@@ -1,0 +1,203 @@
+\subsection{Adding the digit estimates}\label{sec:assembly}
+We have the independent tables \(T_j\), the vector \(o_j\) with its price
+estimate, and the integer correction \(z_j\). Parts (i), (iii) and (iv)
+of Theorem~\ref{th:digit} now hold at one common length \(n\).
+We next show how these estimates produce a large price for the exact
+output \(y\). A carry from the lower digits must be included whenever
+we append a new digit. The argument will use just one extra residue
+per coordinate at each step.
+
+\subsubsection{A new digit in the presence of a carry}
+Suppose a previous table has an integer vector \(w_j\). Let \(I_j\) be the increase in \(\JJ\) for distributing \(w_j\bmod q^j\) on the three segments of \eqref{eq:aperture}, minus the increase for zero on those same segments. This is the normalized increment of \secref{sec:reads} for the profile \(F\). Work in its product with the independent \(T_{j*}\). Write \(I_{j+1}\) for the corresponding increment for
+\[
+                     w_{j+1}=w_j+z_j\pmod{q^{j+1}}.
+\]
+To see how the lower digits affect the new one, consider first
+the update \(w_j+q^jo_j\). We justify this substitution below.
+
+\begin{example}\label{ex:lastcarry}
+In base 5 take \(j=2,\ w_j=34,\ o_j=3\).
+The lower shares \(20,14,0\) sum to 34, while \(24,20,15\)
+sum to 59. In the second case the upper digits must sum to
+\(3+(34-59)/25=2\bmod5\). The carry is \(u=-1=4\bmod5\).
+If just the first site has this residue, it can subtract 4
+from its upper digit. For instance \(4,3,0\) becomes \(0,3,0\)
+with sum \(3\bmod5\). Adding 4 at that same site reverses
+the translation.
+\end{example}
+
+\begin{lemma}\label{lem:step}
+For the digit tables of Theorem~\ref{th:digit},
+\[
+ I_j+L_j+n\{\Delta c-(4+c)\tau_j\}\preceq I_{j+1}.
+\]
+\end{lemma}
+\begin{proof}
+We may replace \(z_j\) by \(q^j o_j\) in this one read by (iii), because \(F\le s_+\). Indeed the first share is held at \(D\), where (iii) supplies the entire difference, coordinate by coordinate. Add the difference to that share at \(O,D\) to pass from one read to the other. Subtraction gives the inverse. The added records can be supplied in either context and then forgotten.
+
+Write each share as \(U_i+q^j v_i\), \(0\le U_i<q^j,\ 0\le v_i<q\), componentwise. This relabelling is bijective at each point and at the centre. First the \(U_i\) sum to \(w_j\bmod q^j\). After that the \(v_i\) have the single constraint
+\[
+           \sum_{i=1}^3v_i=u+o_j\pmod q,\qquad
+           u=(w_j-U_1-U_2-U_3)/q^j\bmod q .
+\]
+The division is exact. The baselines for the two reads add by \eqref{eq:baseline}. All data for \(u\) are in the old factor with its shares. No coordinate independence within \(u\) is necessary.
+
+Put \(\tau=\tau_j\) and add a copy of \(u\) at \(\tau D\)
+to the old factor with its lower shares. Keep this copy fixed.
+Write \(J_{\rm top}(v)\) for the normalized increment in this
+context for reading \(u+o_j\bmod q\) on the three segments
+scaled by \(v\). At \(v=\tau\) the first share is held at
+\(O,\tau D\). Both sites can subtract \(u\) from that share,
+or add it back. This bijection gives the read of \(o_j\).
+Since all data for \(u\) lie in the old factor, the new read
+uses the independent factor \(T_{j*}\) alone. Hence by
+Proposition~\ref{prop:read},
+\[
+ \mathcal R_j(\tau F)=J_{\rm top}(\tau)\le\tau J_{\rm top}(1),
+\]
+using convexity and \(J_{\rm top}(0)=0\).
+
+Without the copy the full read costs \(I_{j+1}-I_j\) above
+its baseline. The copy costs at most \(n\tau c\) after this
+read by \eqref{eq:k8copy}, since \(O\) has \(u\) and its
+alphabet has size \(q^n\). Before the read its cost is
+nonnegative, since it can be dropped. The final records
+and baselines coincide in the two orders. Thus
+\(J_{\rm top}(1)\le I_{j+1}-I_j+n\tau c\).
+By \eqref{eq:balance},
+\[
+ I_{j+1}-I_j\ge\frac{\mathcal R_j(\tau F)}{\tau}-n\tau c
+ \ge L_j+n\Delta c-\frac{4n}{R_j\tau}-n\tau c
+\]
+to any additional positive tolerance. Use \(1/(R_j\tau)=\tau\).
+
+For total tolerance \(e>0\),
+allow \(e/(2N)\) per position. For example before division by \(\tau_j\),
+allocate at most \(\tau_j e/(2N)\) to all errors at that position,
+including those for the prices of the extra copies. The other half
+of \(e\) remains available for the two ends of the sum.
+\end{proof}
+
+At the next step we use the actual integer \(w_j+z_j\), with all its higher digits. The local replacement by \(q^j o_j\) was made only to prove an inequality between tensor values. No claim about its next higher digit is needed.
+
+In Example~\ref{ex:lastcarry} the lower shares can also total 9.
+The figure shows the three possible sums for the same target
+\(34+3\cdot25=109\).
+\art{fig:carrygrid}{\pic{}
+\node[tagx,anchor=west]at(0,137){Updating \(34\) to \(34+3\cdot25=109\)};
+\node[lab,anchor=west]at(0,110){Lower shares \(U_1,U_2,U_3\)};
+\node[lab]at(242,110){sum \(S\)};
+\node[lab]at(310,110){\((34-S)/25\)};
+\node[lab,align=center]at(399,114){upper sum\\modulo 5};
+\foreach \x in {0,25,50}{\draw[ln,dashed] (3.4*\x+1,6)--(3.4*\x+1,100);}
+\foreach \a/\b/\d/\y/\v/\u/\r in {9/0/0/86/9/1/4,20/14/0/52/34/0/3,24/20/15/18/59/{-1}/2}{
+\fill[ink](1,\y-9) rectangle ({1+3.4*\a},\y+9);
+\fill[second]({1+3.4*\a},\y-9) rectangle ({1+3.4*(\a+\b)},\y+9);
+\fill[midfill]({1+3.4*(\a+\b)},\y-9) rectangle ({1+3.4*(\a+\b+\d)},\y+9);
+\node[text=white]at({1+1.7*\a},\y){\(\a\)};
+\ifnum\b>0\node[text=white]at({1+3.4*\a+1.7*\b},\y){\(\b\)};\fi
+\ifnum\d>0\node[text=ink]at({1+3.4*(\a+\b)+1.7*\d},\y){\(\d\)};\fi
+\node at(242,\y){\(\v\)};\node at(310,\y){\(\u\)};
+\draw[arr] (330,\y)--node[above,lab]{\(+3\)}(375,\y);
+\node[text=graphite]at(398,\y){\(\r\)};}
+\stoppic}{The bar lengths give the integer shares with zero
+entries omitted. Their sum \(S\) is congruent to 34 modulo 25.
+Reduce \((34-S)/25\) modulo 5 to get the carry \(u\).
+The last row has \(u=-1\bmod5\), so the upper digits must sum
+to \(2\bmod5\). The possible sums are 2, 7 and 12. With upper
+digits \(4,3,0\) we obtain
+\(59+25\cdot7=234\equiv109\pmod{125}\).}
+
+\subsubsection{Enumerating the assignments and output columns}\label{exec:fold}
+We can now specify the entries of the integer array, including the information needed to enumerate its sectors. Lemma~\ref{lem:rows-prefix} gives a common length. Section~\ref{sec:clock} fixes the late additions. Number the lanes from \(1\) to \(n\) and take the digits in the order \(m,\ldots,N-1\).
+
+\head{Initial columns}
+List every pair of vectors \((Y_0,Y_1)\) in the two boxes of Section~\ref{sec:k8-digit}, in lexicographic order. Keep two integer columns on each assignment. The output \(y=Y_0+q^mY_1\) stays fixed. Set the running sum \(w_m=y\). Place the block labels on \(K_y\).
+
+\head{Updating the running sum}
+The data at step \(j\) consist of the assignment list \(E_j\) of \(T_j\), its labels, the new auxiliary signals and the vector \(z_j\) to be added. The initial column \(y\) occurs just once. Given the assignments \(E\) already listed, use all pairs \((e,e')\in E\times E_j\). At each position concatenate the two old lists of labels in that order. Pull the old columns back along the first projection, append the new auxiliary signals along the second, and put
+\[
+ y(e,e')=y(e),\qquad w_{j+1}(e,e')=w_j(e)+z_j(e').
+\]
+For each auxiliary signal keep its integer values, positions, speed and rule for \(S_i\). Order the signals by insertion, breaking ties by the supplied order. In an early digit the rule is \(S_i=L/k\), so its endpoints are computed only once \(L\) is given. In \secref{sec:sensors} we order the centres within each signal from left to right. Equal centres on different signals give distinct rows.
+
+For example, in the base-five calculation with \(y=34\), consider additions \(75\) and \(375\). The stored pair \((y,w_j)\) runs through
+\[
+                 (34,34)\longmapsto(34,109)\longmapsto(34,484).
+\]
+Only the last column receives the additions. This explains why taking a product of assignment sets does not duplicate the output to be recovered. In general, after a step the old signals depend only on \(e\) and the new ones only on \(e'\). Induction gives \(w_N=y+\sum_{m\le j<N}z_j\) on the entire product. Projection preserves all previously available copies.
+
+\head{Decomposing the final sum into three shares}
+Write \(Q=q^N\). For each assignment enumerate all ordered pairs of vectors \(U_2,U_3\in[0,Q)^n\cap\Z^n\), retaining both at \(O\). Put
+\begin{equation}\label{eq:carry}
+       V_1=w_N-U_2-U_3,\qquad
+       (V_1,U_2,U_3)\ \text{at}\ (D,2D-A_y,2D-B_y).
+\end{equation}
+This completes \(T\). To estimate its value, write \(V_1=U_1+QC_N\) with \(0\le U_1<Q\) in each coordinate. At \(D\) the records \(V_1\) and \((U_1,C_N)\) determine each other, even for negative \(V_1\). The corresponding basis maps in both directions preserve the value. At \(O\) the assignment determines all the entries. Reducing the three shares modulo \(Q\) therefore gives each decomposition of \(w_N\bmod Q\) exactly once. In fact the last two residues determine the first.
+
+The size condition survives taking \(N\) such factors and the angular budget is at most \(n N m b^{10}=n m^2 b^{12}\). The bound on \(y\) is \(mc+ac\). The identity
+\[
+            y=V_1+U_2+U_3-\sum_{m\le j<N}z_j
+\]
+holds over the integers. Section~\ref{sec:k9-input} will use its
+reduction at each required prime. All holdings on an individual
+factor persist by projection.
+
+\head{The range of the exact carry}
+For \(u\ge P_0\) we have \((20\log u)^{6}\le u\). Indeed the ratio of the left side to \(u\) decreases for \(\log u>6\), and \(20\log P_0<2^{28}\). After division by \(q^N\), the sum of the absolute values of the early signals is bounded by
+\[
+ N\exp\{-Nc/2+m(100\log m)^{6}\}=o(1)
+\]
+since \(N/m=b^2\). For the late signals it is at most
+\[
+ e^{P_0+1}\sum_{k\ge1}e^k/q^k\le e^{P_0}.
+\]
+Also \(y/q^N=o(1)\) and the three representatives contribute at most 3. Thus \(|C_N|\le e^{P_0}+5\) in each coordinate. There are at most \(2e^{P_0}+11<e^{P_0+4}\) such integers. Hence each coordinate of \(C_N\) has an alphabet \(\mathcal C\) with \(\log|\mathcal C|\le P_0+4\) for large \(t\).
+
+\begin{proposition}\label{prop:assembly}
+For the constructed table \(T\) and its enlargement \(T^+\) by all
+auxiliary residues at their destinations and \(y\) at \(D/100\),
+\begin{equation}\label{eq:k8-digitresult}
+                 \HH(T)+\BB+nc\preceq\JJ(T^+) .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let \(P_y=n(m+a)cW(K_y)\) and let \(B_{\rm sh}\) be the full baseline of the three shares. The increment for \(w_N\) is at most \(nNI_Fc\) above its baseline by \propref{prop:read}. The carry is determined at \(O\). Copying it to \(D\), at distance one, contributes at most \(n\log|\mathcal C|\) by \eqref{eq:k8copy}. Hence
+\begin{equation}\label{eq:upperassembly}
+ \HH(T)\le\sum_j\HH(T_j)+P_y+B_{\rm sh}+nNI_Fc+n\log|\mathcal C|.
+\end{equation}
+
+In \(T^+\) reduce \(V_1\) at \(D\) to \(U_1\), and at \(D/100\) retain only \(Y_1=\floor{y/q^m}\). Supply this last label and the auxiliary residues before the read, as they do not involve the shares. By the width formula the contribution of the new \(Y_1\) is \(nac\int(s/100-h_{K_y})_+\dd\mu\ge na\Delta c/100\) since \(h_{K_y}=0\) on \(\Omega\). The first read is of \(Y_0=w_m\bmod q^m\). This independent label on \(K_y\) gives
+\[
+ I_m=nmc\int(F-h_{K_y})_+\dd\mu\ge nm\Delta c
+\]
+by \propref{prop:read}. Apply \lemref{lem:step} with \(Y_1\) already supplied, and telescope. We obtain
+\[
+ \JJ(T^+)\ge\sum_j\big(\JJ(T_{j*})+L_j\big)+P_y+B_{\rm sh}
+   +n\big(N\Delta c+a\Delta c/100-(4+c)\sum_j\tau_j\big).
+\]
+The initial terms give \(\HH(T_j)+\BB_j\) exactly. Subtract \eqref{eq:upperassembly}, subtract \(\BB=\sum_j\BB_j\) and divide by \(n\). Write \(G=(\JJ(T^+)-\HH(T)-\BB)/n\). Thus
+\begin{equation}\label{eq:assembled}
+ G\ge \frac{a\Delta c}{100}
+   -N(I_F-\Delta)c-(4+c)\sum_j\tau_j-\log|\mathcal C| .
+\end{equation}
+Here \(\sum_j\tau_j\le Nm^{-50}+\sum_{k\ge1}(k+P_0+1)^{-10}\le2\). Since \(N(I_F-\Delta)\le1\), we get
+\[
+       G\ge a\Delta c/100-P_0-3c-12 .
+\]
+By \eqref{eq:delta}, \(\Delta>1/100\). Also \(11<c<14\) since \(e^{11}<q<e^{14}\). Substituting \(a=1250P_0+165000\) gives
+\[
+ G-c\ \ge\ (c/8-1)P_0+(16.5-4)c-12>0 .
+\]
+This gives \eqref{eq:k8-digitresult} by the finite price convention.%
+\footnote{The formal estimate for the digit stage allows a further
+loss of \(n/128\). The numerical margin above suffices for the
+stated bound. The separation in Section~\ref{sec:finite-test}
+also holds with this loss.}
+The extra height \(W_0=ac\) is fixed, independently of \(m\).
+\end{proof}
+
+The price comparison has used parts (i), (iii) and (iv) of
+Theorem~\ref{th:digit}. We still need part (ii) for the same integer
+tables. We next give a finite test for the multiplicity of a coefficient
+at a prime and apply it to the selected products.

@@ -1,0 +1,78 @@
+
+\art{fig:proofmap}{\pic{%
+  line/.style={draw=hair,line width=.4pt},
+  title/.style={tagx,anchor=west,inner sep=0pt},
+  place/.style={lab,anchor=east,inner sep=0pt},
+  para/.style={anchor=west,align=left,inner sep=0pt}}
+
+\node[title] at(0,536) {The price of recording a bit at another site};
+\node[place] at(432,536) {\S\S\ref{sec:comparisons}--\ref{sec:sharing}};
+\draw[line] (0,525)--(432,525);
+\draw[accent,line width=1.2pt] (17,500)--(17,440)--(97,440);
+\draw[ink,line width=.85pt] (17,500)--(97,440);
+\draw[graphite] (17,448)--(25,448)--(25,440);
+\foreach \xx/\yy in {97/440,17/500}{\fill[ink] (\xx,\yy) circle (2.3pt);}
+\fill[accent] (14.3,437.3) rectangle (19.7,442.7);
+\node[anchor=east,text=accent] at(13,470){\(3\)};
+\node[anchor=north,text=accent] at(57,438){\(4\)};
+\node[anchor=south west] at(58,473){\(5\)};
+\node[para,text width=303pt] at(129,470){The same bit is recorded at both ends of the side of
+length \(5\). Its price is \(5\) bits. With the bit also at the
+third vertex (square), the price is half the perimeter,
+\((3+4+5)/2=6\) bits. The increase is one bit.
+The proof uses such increases to bound the cost of
+recording permuted digits.};
+\node[title] at(0,398){Recovering a column of an integer table};
+\node[place] at(432,398){\S\ref{sub:guide}, \S\ref{sec:reconstruct}};
+\draw[line] (0,386)--(432,386);
+\node[lab] at(55,362){base-five digits};
+\node[lab] at(215,362){column for \(y=34\)};
+\node[lab] at(369,362){powers \(1,y\)};
+\foreach \u/\v/\w/\yy in {34/1/1/340,39/2/0/313}{
+  \node at(43,\yy){\(1\)};
+  \node[text=accent] at(55,\yy){\(\mathbf{\v}\)};
+  \node at(67,\yy){\(4\)};
+  \draw[arr](81,\yy)--node[fill=white]{\(2-\v\)}(151,\yy);
+  \node[anchor=east] at(206,\yy){\(y=\u\)};
+  \node at (219,\yy){\(\mapsto\)};
+  \node at(239,\yy){\(\w\)};
+  \draw[arr] (313,\yy)--(261,\yy);
+  \node at(369,\yy){\((39-\u)/5\)};
+}
+\node[para,text width=432pt] at(0,280){For \(y=34,39\), subtract the middle digit from \(2\), or
+evaluate \((39-y)/5\) over \(\Q\). Both give the column \((1,0)^{\mathsf T}\).
+Reduce its entries modulo \(5\) only after the division.};
+\node[title] at(0,236){Bounds for the same coefficient arrays};
+\node[place] at(432,236){\S\ref{sec:heights}, \S\S\ref{sec:lower}--\ref{sec:divisibility}};
+\draw[line] (0,225)--(432,225);
+\node[para,text width=432pt] at(0,195){Group the coefficients of the powers by degree.
+A bound for every group gives a bound for the output table by
+interpolation. The rays show the increase in price per output
+after the same adjustment for degrees and auxiliary records.};
+\node[anchor=west,inner sep=0pt]at(0,151){Reading the digits forces \emph{some} group above \(11.64\).};
+\node[place]at(432,151){\S\ref{sec:lower}, \S\ref{sec:extraction}};
+\draw[ink,->,line width=1.7pt] (329.28,135)--(428,135);
+\draw[ink,fill=white,thick] (329.28,135)circle(2.45pt);
+\draw[graphite,densely dashed] (329.28,132)--(329.28,116);
+\draw[graphite] (15,116)--(420,116);
+\foreach \z in {0,4,8,12,15} {
+  \draw[graphite]({15+27*\z},113)--({15+27*\z},119);
+  \node[lab]at({15+27*\z},104){\(\z\)};}
+\draw[graphite,densely dashed] (137.31,116)--(137.31,90);
+\draw[graphite,<-,line width=1.7pt] (7,87)--(137.31,87);
+\draw[graphite,fill=white,thick] (137.31,87)circle(2.45pt);
+\node[anchor=west,inner sep=0pt,align=left]at(0,61){If all sample sums were at least \(c+b/m\), divisibility\\
+would put \emph{every} group on this list below \(4.53\).};
+\node[place]at(432,61){\S\ref{sec:divisibility}};
+\draw[line] (0,38)--(432,38);
+\node[para,text width=369pt] at(0,14){For each choice of shifts some sample gives
+\(\sum_{sp/X\in I} d_p\log p<c+b/m\).
+Averaging exponentials gives the one-sided coefficient bound
+used to exclude zeros.};
+\node[place] at(432,15){\S\ref{sec:zeros}};
+\path (0,-10);
+\stoppic}{The triangle and the two integers are examples.
+The two rays show the bounds of Theorem~\ref{th:upper}. Section~\ref{sec:finite-test}
+uses one price assignment for the entire list, so the lower and upper
+bounds would apply to the same array.}
+\clearpage

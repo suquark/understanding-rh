@@ -1,0 +1,778 @@
+\subsection{The cost of recording a permuted word}
+\label{sec:rows-reflection}
+
+Work over \(\mathbb F_q\), with \(q\) prime. Up to Section~\ref{sec:mirror-prefix}
+we measure prices in bits and write \(\log\) for \(\log_2\). Write \(D_A(m)\) for the sum of \(m\) basis
+terms in which the same letter occurs at every point of \(A\).
+Write \(E_{xy}(m)=D_{\{x,y\}}(m)\). If \(m=2\) we often omit it.
+The tensors count choices of independent letters by multiplication.
+We write \(X\le_*Y\) if local linear maps applied to \(Y\) give \(X\).
+For a finite planar set \(A\), let \(W(A)\) be half the perimeter of
+its convex hull, counting a segment twice. A planar evaluation \(J\)
+gives \(D_A(m)\) the value \(W(A)\log m\). We require nonnegative
+values, additivity on nonzero products, monotonicity under local
+maps between nonzero tensors and the binary sum bound
+\eqref{eq:binsum}. A fixed evaluation satisfies these rules for every
+instance. For finite lists we use a corrected family as in
+Section~\ref{sec:rows}, with each rule eventual for the indicated
+tensors. The copying bound of Section~\ref{sec:finlabels} then holds
+in either case, in bits after dividing the natural values by \(\ln 2\).
+
+Suppose a word \(z\in\mathbb F_q^n\) is recorded at every point of
+\(K\) and a permutation \(\pi\) of its positions is recorded at
+every point of \(S\). We adjoin \(\pi z\) at \(V=(-1,1)\), with
+\((\pi z)_{\pi i}=z_i\). Each pair \((z,\pi)\) contributes one basis
+term. Denote the resulting tensor by \(T_n^+\).
+For example, when \(z=(1,0)\), the two permutations give different
+outputs at \(V\) even if \(z\) itself is available there. If
+\(V\in S\cap K\), both indices are present and a local map appends
+the output for free. We want a quantitative lower bound when the
+permutation is recorded below \(V\).
+
+Put \(P=(0,1),\ O=(0,0),\ H=(-1/2,0)\), and denote the
+reflection of \(V\) in the horizontal axis by \(V'=(-1,-1)\).
+Suppose \(K\) is a nonempty finite planar set and \(S\) is
+a finite set in the closed lower half-plane containing \(O,H\).
+
+\begin{theorem}\label{th:rows-reflection}
+Given \(\epsilon>0\), there is a positive integer \(N\) such that
+at every positive multiple \(n\) of \(N\),
+\begin{equation}\label{eq:rows-result}
+ \frac{J(T_n^+)-W(S)\log(n!)}{n}>
+               (W(K\cup\{V'\})-\epsilon)\log q .
+\end{equation}
+The same \(N\) works for all admissible planar evaluations.
+For families of finite evaluations the inequality holds eventually
+for each fixed \(n\) and family.
+\end{theorem}
+
+The conclusion also holds when \(O,H\) belong to the convex hull
+of \(S\). Indeed, adjoin them to \(S\). The copying bound
+bounds the increase in \(J(T_n^+)\) by the change in \(W(S)\)
+times \(\log(n!)\), which is zero. Conversely, a local map can
+forget the extra copies of \(\pi\).
+
+The word alone contributes \(nW(K)\log q\).
+For the arithmetic application let \(H_0\ge T_0\ge3\) and put
+\[
+ L=(-H_0T_0,-H_0),\quad Q=(H_0,H_0),\quad
+ K=\{L,O,Q\},\quad \Delta=\{L,V',Q\}.
+\]
+Since \(O\) lies on \(V'Q\), the two sets \(K\cup\{V'\}\) and
+\(\Delta\) have the same convex hull. Hence
+the gain per letter, divided by \(\log q\), is at least
+\(W(\Delta)-W(K)-\epsilon\). The side \(LQ\) cancels. The change
+from \(OQ\) to \(V'Q\) adds \(\sqrt2\). Projecting \(V'-L\) onto
+the unit vector from \(L\) towards \(O\) gives
+\[
+ |LV'|\ge |LO|-\frac{T_0+1}{\sqrt{T_0^2+1}} .
+\]
+In particular, the gain stays positive for \(T_0\ge3\) and small
+enough \(\epsilon\).
+
+\subsubsection{A wire between two copies of the plane}
+
+Take two copies of the plane and identify corresponding points of
+\(S\). Denote the two copies of \(P\) by \(P_1,P_2\). Let
+\(Y\) be the second copy of \(V\). Keep \(K\) on the first copy.
+We will compare
+\[
+ B=E_{P_1P_2},\qquad A_*=E_{P_1O}E_{OP_2},
+ \qquad U=D_{K\cup\{Y\}}(q).
+\]
+The wire \(B\) can now be supplied by \(A_*\) by equating the two
+letters at \(O\). The route costs \(2\) bits. On auxiliary rows,
+equality of the two costs forces two midpoint identities using
+the shared sites \(O,H\). The comparison on two copies determines
+how close the wire cost must be to \(2\). A construction on one
+plane then produces a matrix at that accuracy. Its rows will
+determine a single permutation length for all the evaluations.
+
+For any nonzero tensor \(Z\) on the two copies, take \(n\) factors
+and permute the factors by the same \(\pi\) at all unshared points
+of the second copy. Record \(\pi\) on \(S\), sum over \(\pi\), and
+group all indices at each planar coordinate. Call the result
+\(\mathcal T_n(Z)\) and put
+\[
+ t_n(Z)=J(\mathcal T_n(Z))-W(S)\log(n!),\qquad
+ \tau_n(Z)=t_n(Z)/n .
+\]
+In particular \(\mathcal T_n(U)=T_n^+\). We use the following inequalities. The value \(\tau_n\) is monotone under
+restriction and subadditive on products. A factor on either copy
+alone adds its full planar value. Also \(t_{j+k}\ge t_j+t_k\) on
+the same tensor. For an arbitrary nonempty indexed list of
+permutations, repetitions allowed, the sum with the list index
+recorded on \(S\) has value at most \(t_n(Z)+W(S)\log m\),
+where \(m\) is the list length.
+
+Let \(\Pi=(\pi_i)_{i=1}^m\) be a nonempty list of permutations of
+\(n\) positions. Write \(\mathcal T_\Pi(Z)\) for the same construction
+with the index \(i\) recorded on \(S\), retaining repeated permutations.
+Put \(t_\Pi(Z)=J(\mathcal T_\Pi(Z))-W(S)\log m\).
+We prove both the product and the list bounds by one comparison.
+
+In \(\mathcal T_\Pi(Z_1)\mathcal T_n(Z_2)\) the shared sites record
+\(i\) and an independent permutation \(\rho\). At these sites relabel
+\((i,\rho)\) by \((i,\sigma)\), where \(\sigma=\rho\pi_i^{-1}\).
+Let \(R\) consist of \(S\) and the unshared sites on copy 2 where
+\(Z_2\) has an index. Record \(\sigma\) also at those sites.
+This raises the value by at most
+\((W(R)-W(S))\log(n!)\) by the copying bound.
+Each of the new sites now applies \(\sigma^{-1}\) to the positions
+of \(Z_2\) alone. Its permutation becomes
+\(\sigma^{-1}\rho=\pi_i\). These local reorderings are reversible.
+The resulting tensor is exactly
+\(\mathcal T_\Pi(Z_1Z_2)D_R(n!)\), since every \(i\) now occurs
+with every \(\sigma\) independently. Hence
+\begin{multline*}
+ J(\mathcal T_\Pi(Z_1Z_2))+W(R)\log(n!)\\
+ \le J(\mathcal T_\Pi(Z_1))+J(\mathcal T_n(Z_2))
+                      +(W(R)-W(S))\log(n!).
+\end{multline*}
+Cancel the \(R\) terms and subtract \(W(S)\log m\) to get
+\[
+                  t_\Pi(Z_1 Z_2)\le t_\Pi(Z_1)+t_n(Z_2).
+\]
+The full list gives subadditivity. Setting \(Z_1=1\) gives
+\(t_\Pi(Z_2)\le t_n(Z_2)\), since \(\mathcal T_\Pi(1)=D_S(m)\).
+For permutations preserving two consecutive blocks of lengths \(j,k\),
+the two block permutations are independent. Their tensor and label
+split as products, so the list bound gives
+\(t_j(Z)+t_k(Z)\le t_{j+k}(Z)\).
+
+For a factor on copy 2 alone, the shared points can use the recorded
+permutation to permute their indices too. The factor is then unchanged.
+A factor on copy 1 separates directly. Finally \(n\) copies of any
+local map commute with these permutations, giving monotonicity.
+
+\subsubsection{A finite restriction from distance estimates}
+
+We recall the finite comparison principle in the form used here.
+On a fixed finite set of sites, a row \(p\) gives nonnegative numbers
+to tensors. A finite request can ask for additivity on specified
+products of nonzero tensors, monotonicity under specified restrictions,
+and the finite comparison tests. Each such test bounds the value of
+one tensor by the maximum of finitely many alternatives certified by
+the comparison. A family satisfies each request eventually, so any
+finite list of requests holds together. A corrected family also
+satisfies a weak affine test exactly whenever it satisfies it to every
+positive tolerance. This applies to finite disjunctions of finite
+systems of weak affine inequalities. For brevity, calculations on
+rows below mean that all the indicated requests hold together.
+The two kinds of rows enter at different steps. We use the
+certified comparisons on the auxiliary rows \(p\) to obtain actual
+local maps. On the plane, \(J\) needs only nonnegativity, additivity
+on nonzero products, monotonicity under local maps, the planar
+label values, the binary sum bound and the copying bound. For
+finite evaluations we use a corrected family for these rules.
+Once the maps are fixed, we can apply them to any such \(J\).
+
+Let \(I\) denote one common bit on all the sites. For nonzero
+\(x,y\) the finite comparison gives the alternative
+\begin{equation}\label{eq:rows-alternative}
+ x^l\le_* (Iy)^l\quad\text{for some }l\ge1,\qquad\text{or}\qquad
+ p(I)=1,\quad p(y)+1\le p(x)
+\end{equation}
+on a family of rows in the second case. To see this, use the
+finite comparison of Section~\ref{sec:fees} over
+\(\mathbb F_q\). In the packet test allow every linear form.
+The binary expansion works over this field, and the argument
+with integer vectors of exponents uses only the rules for
+certified comparisons.
+
+Apply that argument to \(X=x,\ Y=Iy\). The bit \(I\) can supply
+any fixed tensor in sufficiently many copies by expanding it in
+coordinate vectors. The unused factor \(y\) can be discarded.
+If \(x^{h+1}\sqsubseteq  (Iy)^h\) has no certificate at any \(h\ge0\),
+the rows have \(p(y)+p(I)\le1\le p(x)\).
+Since \(x\le_* I^d\) for some \(d\ge1\), we can request
+\(1\le p(x)\le d p(I)\) on these same rows. Division by
+\(p(I)>0\) proves the second alternative.
+
+Otherwise insert one unused \(y\) on the input side of the
+certificate. At precision one, for some \(v>0\), every linear
+form that vanishes on a specified list of at most \(2^v\)
+restrictions of \((y^{h+1}I^h)^v\) vanishes on \(x^{(h+1)v}\).
+Thus the target is in their span. Indeed, if it were outside,
+complete a basis of the span together with the target to a
+basis of the whole space. Assign one to the target and zero to
+the other basis vectors. Absorb each
+coefficient of the resulting linear combination into a local map
+at one site. The remaining \(v\) bits select the same summand at
+all sites. Set the unused choices to zero.
+This gives the first alternative with \(l=(h+1)v\).
+
+We apply this alternative twice. Each time there are one or two
+old lists of planar sites \(\mathcal L_i\), containing a common
+binary wire \(R\) of planar cost \(\rho>0\).
+We specify finitely many widths on each list, including the width
+of the whole list. There are nonzero tensors \(B\le_* A_*\) and
+\(U\). One bit \(I\) can be supplied by old factors \(F_i\)
+together with \(d_0\) copies of \(U\). In both applications take
+\(F_i=D_{\mathcal L_i}(2)\) and
+\(H_1=\sum_i W(\mathcal L_i)=\sum_i J(F_i)\).
+On two copies take \(R=E_{OH}\). Equate the two bits at \(O\),
+then merge the repeated indices at all shared sites. This supplies
+\(I\) with \(d_0=0\). On one copy equate the old bit at \(P\) with
+the bit of the wire \(U\) to the one extra site, so \(d_0=1\).
+
+\begin{lemma}\label{lem:rows-purchase}
+Let \(M\ge0\). Suppose the specified widths, together with
+\begin{equation}\label{eq:rows-impossible}
+   p(A_*)=p(B),\qquad p(U)\le M ,
+\end{equation}
+are impossible on a bounded corrected family of rows.
+Then for arbitrarily large \(b\) there are \(a\ge1\),
+\(0<\sigma\le1\) and nonzero planar factors \(G_i,H_i'\) with
+\begin{equation}\label{eq:rows-restriction}
+ \begin{aligned}
+ B^a\prod_i G_i&\le_* A_*^a U^b\prod_i H_i',\\
+ \sum_i\bigl(J(G_i)-J(H_i')\bigr)&>bM+a\sigma .
+ \end{aligned}
+\end{equation}
+The tensors, local maps and exponents are chosen before \(J\).
+\end{lemma}
+
+\begin{proof}
+One direct sum tests both signs of each width error. Given an
+integer \(k\ge1\), for each prescribed set \(Z\) choose \(m_Z\ge0\)
+integral with \(m_Z\rho\le kW(Z)\le(m_Z+2)\rho\).
+Let \(X_i\) be the product of \(D_Z^k R^{m_Z}\) over that list.
+Form \(Y_i\) as the direct sum of \(X_i\) and the variants replacing
+a single factor \(D_Z^k R^{m_Z}\) by \(D_Z^{2k}\) or
+\(R^{2m_Z+2}\). Projection to any summand shows that
+\(e_i(p)=p(Y_i)-p(X_i)\) is nonnegative. When \(p(R)=\rho\),
+\[
+ \begin{aligned}
+ e_i(p)&\ge\max\{k p(D_Z)-m_Z\rho,\ (m_Z+2)\rho-kp(D_Z)\}\\
+       &\ge k|p(D_Z)-W(Z)|.
+ \end{aligned}
+\]
+For a planar evaluation both changes cost at most \(2\rho\).
+With \(s_i\) tests there are \(1+2s_i\) summands.
+Pad each with zeros in the common format. This preserves the value
+by restriction in both directions. Adding in a binary tree costs
+at most \(W(\mathcal L_i)\) per level in bits. Thus
+\[
+ e_i(J)\le C_i:=2\rho+
+       W(\mathcal L_i)\lceil\log(1+2s_i)\rceil .
+\]
+The upper bound is independent of \(k\).
+
+Suppose \eqref{eq:rows-restriction} fails above a given cutoff.
+Fix \(\delta>0\). Put \(L_0=\sum_i C_i+H_1+d_0 M\).
+Choose an integer \(n\) above the cutoff and \(k\ge1\) with
+\[
+ n\delta>2(L_0+2\rho),\qquad k\delta>n(M+\delta).
+\]
+Set \(\sigma=\min(1,n\delta/(2k))\). Choose \(m\ge0\) integral with
+\[
+ nM+L_0+n\delta/2<m\rho
+ \le nM+L_0+n\delta/2+2\rho<n(M+\delta).
+\]
+Use \eqref{eq:rows-alternative} with
+\[
+ x=B^kR^m\prod_i X_i,\qquad
+ y=A_*^k U^n\prod_i Y_i .
+\]
+A restriction of powers would give \eqref{eq:rows-restriction}
+with \(a=kl,\ b=(n+d_0)l\). Indeed, replace \(I\) by its stated
+supply, include \(R^m\) in the first old factor, and take the
+\(l\)-th powers. The gain before taking powers is at least
+\[
+ m\rho-\sum_i C_i-H_1>(n+d_0)M+k\sigma .
+\]
+Thus the second alternative holds. Expanding its inequality yields
+\[
+ k\bigl(p(A_*)-p(B)\bigr)+\sum_i e_i(p)+np(U)+1\le m p(R).
+\]
+All terms on the left are nonnegative. Multiply each row by
+\(\rho/p(R)>0\), preserving the homogeneous tests, then drop the
+positive contribution of the common bit. The right side is now
+\(m\rho<n(M+\delta)\). The two choices of \(n,k\) give
+\[
+ p(U)\le M+\delta,\qquad
+ p(A_*)-p(B)\le\delta,\qquad
+ |p(D_Z)-W(Z)|\le\delta .
+\]
+
+For a fixed finite request, split the finitely many alternatives
+and eliminate all variables except the error. Projection of each
+branch gives finitely many weak affine inequalities on the error.
+If every branch failed at zero, each would still fail for sufficiently
+small positive error. The corrected family of Section~\ref{sec:fees} therefore
+satisfies the prescriptions and \eqref{eq:rows-impossible} exactly.
+It is bounded on every fixed tensor. Indeed the full widths of
+the old lists bound their common bits. The construction of \(I\),
+and \(p(U)\le M\), bound \(p(I)\). Enough copies of \(I\) can
+enumerate the nonzero entries of any given tensor and supply it by
+local maps. We have obtained the excluded family.
+\end{proof}
+
+\subsubsection{The width of a set of midpoints}
+\label{sec:rows-midpoints}
+
+Write \(w(A)=p(D_A)\), \(d(x,y)=w(\{x,y\})\) and
+\(w(z\mid A)=w(A\cup\{z\})-w(A)\) for a nonempty base \(A\).
+The distance \(d\) is a pseudometric. We need one consequence of
+finite insertion. Suppose \(m_i\) is a midpoint of \(xy_i\) for
+each member of a finite list. Then
+\begin{equation}\label{eq:rows-all-mid}
+      2w(\{m_i\})\le w(\{y_i\}) .
+\end{equation}
+The braces denote the sets of all positions in the list, so that
+the same bit is recorded at every midpoint. For two positions
+this bounds the distance between the midpoints by half the
+distance between the endpoints.
+
+Indeed, adjoin a new position \(z_i\) for every index \(i\).
+The two maps fixing the old sites send \(z_i\) to \(x\) and to
+\(y_i\), respectively. Apply the finite insertion lemma with
+weights \(1/2,1/2\). All old affine tests persist. The \(z_i\)
+are midpoints and the value of their common bit is at most
+\(\tfrac12 w(\{x\})+\tfrac12 w(\{y_i\})=\tfrac12 w(\{y_i\})\).
+The finite uniqueness of division points gives \(d(m_i,z_i)=0\).
+For each \(i\) supply a wire from \(z_i\) to \(m_i\), of value
+zero. At \(z_i\) retain the terms where its letter agrees with the
+common bit, then forget that copy. At each \(m_i\) we now have
+the common bit. Thus \(2w(\{m_i\})\le w(\{y_i\})\) on the
+enlarged set. More precisely, any old bounds
+\(L\le w(\{m_i\})\), \(w(\{y_i\})\le R_0\) that persist in
+a family must satisfy \(2L\le R_0\). This suffices whenever
+the midpoint width is prescribed. On corrected rows the affine
+inequality itself follows, since a violation by any fixed
+positive margin would persist under insertion.
+
+Recall that \(O,H\in S\). For \(x\in K\cup\{V'\}\)
+mark \(m(x)=(P+x)/2\) on the first copy, and mark
+\(M_2=(P+V)/2\) on the second. Prescribe the planar distances
+used below and the planar width of \(m(K\cup\{V'\})\) on the first copy.
+Include also the full width of each old list as required by
+Lemma~\ref{lem:rows-purchase}. The equality \(p(A_*)=p(B)\) forces \(O\)
+to be a midpoint of \(P_2P_1\). Use \eqref{eq:rows-all-mid} on
+the two segments from \(P_2\) ending at \(P_1,Y\). This gives
+\[
+     d(P_1,Y)\ge2d(O,M_2)=\sqrt5 .
+\]
+The route through \(H\) has lengths \(\sqrt5/2,\sqrt5/2\), so
+\(H\) is a midpoint of \(P_1Y\). The identity
+\(H=(P+V')/2\) now locates every required midpoint on the first
+copy. For the segments from \(P_1\) to \(K\cup\{Y\}\),
+\eqref{eq:rows-all-mid} gives
+\begin{equation}\label{eq:rows-all-refl}
+ w(K\cup\{Y\})\ge2 W\big(m(K\cup\{V'\})\big)=W(K\cup\{V'\}).
+\end{equation}
+The last equality follows by scaling each side of the convex
+hull by \(1/2\). This estimate works for every finite \(K\).
+For the arithmetic triangle the right
+side is at least \(W(\Delta)\).
+
+For any integer \(k\ge1\) a label of size \(q^k\) can supply
+\(\lfloor k\log q\rfloor\) common bits and can be supplied by
+\(\lceil k\log q\rceil\) bits. The width is bounded by the value
+of \(I\). Division by \(k\) and affine correction give
+\(p(U)=w(K\cup\{Y\})\log q\). Thus \eqref{eq:rows-impossible}
+fails for every \(0\le M<W(K\cup\{V'\})\log q\). Apply
+Lemma~\ref{lem:rows-purchase} and then apply \(\tau_n\) to its
+restriction. The factors confined to one copy contribute exactly
+their planar values. The route costs \(2\), so for each \(n\ge1\)
+\begin{equation}\label{eq:rows-budget}
+ \tau_n(B^a)+bM+a\sigma<2a+b\tau_n(U).
+\end{equation}
+Thus
+\[
+ b\bigl(\tau_n(U)-M\bigr)>a\sigma-\bigl(2a-\tau_n(B^a)\bigr).
+\]
+Only the loss on the wire \(B^a\) remains. We need to keep it
+below or equal to \(a\sigma\) at one length \(n\) chosen before \(J\).
+
+\paragraph{Widths at the auxiliary sites.}
+On one plane we shall add sites without planar coordinates.
+For these sites we need an inequality about \(w(A)=p(D_A(2))\)
+even when no Euclidean width has been prescribed. Forgetting
+letters shows that \(w\) is increasing. The same comparison with
+powers of two used for \(U\) gives
+\(p(D_A(m))=w(A)\log m\) on the bounded corrected family for
+each fixed nonempty \(A\) and integer \(m\ge1\).
+
+Let \(A\cap B\ne\varnothing\). Apply the restriction
+\eqref{eq:fincopy} to \(X=D_A(2)\), using \(A\cap B\) as the sites
+where the bit can be read, and \(B\setminus A\) as the sites to
+which it is copied. The independent bit returned at \(A\cap B\)
+gives the second term on the left below. For each \(k\ge1\),
+\[
+ \begin{aligned}
+ k^2\bigl(w(A\cup B)+w(A\cap B)\bigr)
+    &\le k^2w(A)+w(B)\log L\\
+    &\le k^2\bigl(w(A)+w(B)\bigr)+k\,w(B)\log C .
+ \end{aligned}
+\]
+Here \(C\) is independent of \(k\). A fixed upper bound on \(w(B)\)
+lets us choose one \(k\) for each tolerance after division by \(k^2\).
+Affine correction gives submodularity,
+\[
+       w(A\cup B)+w(A\cap B)\le w(A)+w(B).
+\]
+For \(\varnothing\ne A\subseteq B\), apply this to
+\(A\cup\{z\}\) and \(B\). Their intersection contains \(A\), so
+\(w(z\mid B)\le w(z\mid A)\). We will use this together with
+the three-point bound of Lemma~\ref{lem:layer-triangle}, which gives
+\begin{equation}\label{eq:rows-three}
+ w(z\mid x,y)\le\tfrac12\big(d(x,z)+d(y,z)-d(x,y)\big).
+\end{equation}
+
+\subsubsection{A matrix of row vectors on one plane}
+
+Given \(0<\eta<1\) and a lower bound on \(s\), we will construct
+\(s\) above that bound, \(j\ge1\), and \(h=2^j\) vectors
+\(v_i\in\mathbb F_q^d\) of dimension \(d=2^s\) such that
+\begin{equation}\label{eq:rows-matrix}
+ X=\sum_{i=1}^h\left(\bigotimes_{x\in S}e_i^x\right)
+       \otimes v_i^P\ne0,\qquad
+ J(X)-jW(S)>s(1-\eta).
+\end{equation}
+The superscripts name the sites of the indices. Knowing the row
+number \(i\) on \(S\) already accounts for \(jW(S)\). What remains
+is almost the cost of a \(d\)-letter wire from \(O\) to \(P\).
+We shall use the same matrix on both planes. A single permutation
+must then produce \(v_i\) at both ends of a connection, with the
+maps at the ends fixed before \(i\) is chosen.
+
+Adjoin a single site \(o\) with no planar coordinates.
+In Lemma~\ref{lem:rows-purchase} take
+\[
+ B=D_S,\quad A_*=D_{S\cup\{o\}},\quad U=E_{oP},
+ \quad R=E_{OP},\quad M=1-\eta .
+\]
+The restriction \(B\le_* A_*\) forgets the letter at \(o\).
+An old diagonal on all planar sites and a copy of \(U\) supply
+the common bit by equating the two indices at \(P\). We must exclude
+\begin{equation}\label{eq:rows-free}
+           w(o\mid S)=0,\qquad d(o,P)\le1-\eta .
+\end{equation}
+We now give the required finite list of planar sites.
+
+\paragraph{Subdivision and error.}
+Set \(r=\eta/8\), \(L_x=\max_{x\in S}|x_1|\), where \(x_1\)
+is the horizontal coordinate. Put
+\[
+ \lambda=\frac{r}{L_x+r},\qquad k>\frac{2}{r^2\lambda},
+ \qquad \delta=\frac r k,\qquad t=\lambda\delta .
+\]
+Take \(k\) integral. Choose a rational \(0<v<rt/8\) and put
+\(\mu=vrt/2\). For \(-k\le i\le k\) mark the points
+\(A_i=(i\delta,r)\), \(A_i+P\), \(A_i+tP\).
+At each interior \(A=A_i\) also use
+\[
+ B_\pm=A+(\pm2\delta,0),\qquad C_\pm=A_{i\pm1}+tP,
+ \qquad \ell=|AC_\pm|=\sqrt{\delta^2+t^2}.
+\]
+Prescribe the planar distances and widths used below. For each
+interior \(A\) insert a point \(Z\) at fraction \(v\) from \(A\)
+towards \(o\) by the finite insertion lemma. The two maps returning
+the new points to their respective endpoints agree on every old
+site. Thus the prescribed old comparisons persist together.
+
+We need the squared distance estimate only with positive error
+\(\mu\). For a point \(c\) at fraction \(u\) from \(a\) to \(b\),
+request
+\begin{equation}\label{eq:rows-square}
+ d(z,c)^2\le(1-u)d(z,a)^2+u d(z,b)^2
+                    -u(1-u)d(a,b)^2+\mu .
+\end{equation}
+After the insertions and affine correction, each \(Z\) divides
+\(Ao\) at \(v\). The prescribed planar distances give the division
+of \(A_j(A_j+P)\) at \(t\) by \(A_j+tP\). Both division conditions
+are eventual. Apply Theorem~\ref{th:sq} on this family to the
+first segments with \(z=C_+,C_-\), and to the second with \(z=o\).
+These finitely many estimates therefore hold on the same row as
+the width comparisons. No square inequality has to survive a
+subsequent insertion.
+
+\paragraph{Two adjacent triangles.}
+Fix a sign and write \(B=B_\pm,\ C=C_\pm\). Let \(M\)
+be the midpoint of \(AB\), directly below \(C\). For \(x\in S\)
+the segment \(Cx\) meets the line of \(AB\) at distance
+\[
+ \frac{t\,|x_1-M_1|}{r+t-x_2}
+ \le \frac{t(L_x+r)}{r+t}<\delta
+\]
+from \(M\), since \(x_2\le0,\ |M_1|\le r\) and
+\(t=\delta r/(L_x+r)\). Thus it meets the segment \(AB\).
+The same holds throughout the convex hull of \(A,B,S\), since
+the region below \(AB\) between the rays \(CA,CB\) is convex.
+Adjoining \(C\) therefore replaces just the edge \(AB\) by
+\(AC,CB\). With or without \(S\) half the perimeter increases by
+\((2\ell-2\delta)/2\). Hence
+\[
+ w(C_\pm\mid A,B_\pm)=w(C_\pm\mid A,B_\pm,S)=\ell-\delta .
+\]
+Adding \(Z\) costs zero on every set containing \(A,S\).
+First add \(o\) for free by \eqref{eq:rows-free}, then \(Z\)
+for free by \eqref{eq:rows-three} on \(Ao\), and drop \(o\).
+We can therefore insert \(Z\) on the right of the last equality.
+Decreasing increments place \(w(C_\pm\mid A,B_\pm,Z)\)
+between its equal ends. Interchanging the increments of \(Z,C_\pm\)
+now gives
+\[
+ w(Z\mid A,B_\pm)=w(Z\mid A,B_\pm,C_\pm)\le w(Z\mid A,C_\pm).
+\]
+Apply submodularity to \(\{A,B_+,Z\}\) and \(\{A,B_-,Z\}\).
+The union has width at least \(d(B_+,B_-)=4\delta\),
+which cancels the two base lengths. By \eqref{eq:rows-three},
+\[
+ d(A,Z)\le\sum_\pm w(Z\mid A,B_\pm)
+    \le\tfrac12\sum_\pm\big(d(A,Z)+d(C_\pm,Z)-\ell\big).
+\]
+Consequently \(\sum_\pm d(C_\pm,Z)\ge2\ell\), so the sum of their
+squares is at least \(2\ell^2\).
+
+\paragraph{Second differences.}
+Put \(g_i=d(o,A_i)^2\) and \(u_\pm=d(o,C_\pm)^2\).
+By \eqref{eq:rows-free},
+\(d(o,A_i)\le1-\eta+1+2r\le2\).
+Apply \eqref{eq:rows-square} twice on \(Ao\), with \(c=Z\),
+and add the results to obtain
+\[
+ 2\ell^2\le 2(1-v)\ell^2+v(u_++u_-)-2v(1-v)g_i+2\mu .
+\]
+Divide by \(v\). Since \(2vg_i\le8v<rt\) and \(2\mu/v=rt\),
+discarding the nonnegative \(2\ell^2\) gives
+\(2g_i\le u_++u_-+2rt\).
+For \(j=i\pm1\), the bound
+\(d(o,A_j+P)\le1-\eta+2r=1-6r\) gives, along the vertical segment,
+\[
+ u_\pm\le(1-t)g_j+t(1-6r)^2-t(1-t)+\mu
+                  \le g_j-3rt .
+\]
+Here \((1-6r)^2\le1-5r\) since \(r\le1/8\), and
+\(t\le r,\ \mu\le rt\). Thus
+\(g_{i+1}+g_{i-1}-2g_i\ge4rt\).
+Multiply by \(k-|i|\) and sum over \(-k<i<k\).
+The coefficient of each interior \(g_i\) vanishes except at \(0\),
+where it equals \(-2\). Both endpoint coefficients equal \(1\)
+and the weights sum to \(k^2\). This gives
+\[
+  8\ge g_k+g_{-k}-2g_0\ge4rt k^2=4 k r^2\lambda>8 .
+\]
+This contradiction excludes \eqref{eq:rows-free}.
+
+\paragraph{The entries of the matrix.}
+Lemma~\ref{lem:rows-purchase}, with exponents now called \(j,s\),
+gives planar factors \(G,H'\) with
+\[
+ D_S(2^j)G\le_*D_{S\cup\{o\}}(2^j)E_{oP}(2^s)H',
+ \qquad J(G)-J(H')>s(1-\eta).
+\]
+The output has no index at \(o\). Its local map is a functional
+\(f\) on \(\mathbb F_q^h\otimes\mathbb F_q^d\).
+Apply this map first. It leaves \(XH'\), with
+\((v_i)_l=f(e_i\otimes e_l)\). The other maps give
+\(D_S(h)G\le_*XH'\), so \(X\ne0\). Monotonicity gives
+\(J(X)+J(H')\ge jW(S)+J(G)\), proving \eqref{eq:rows-matrix}.
+In particular one matrix works for every \(J\).
+
+\subsubsection{Producing a permutation from the rows of the matrix}
+
+Return to the two copies. Write \(E_m=E_{P_1P_2}(m)\) and
+\(W_0=W(S)\). We will turn the row vectors into a lower bound for
+the wire \(E_{2d}\). A letter \(i\) should produce \(v_i\) at
+both ends. Their joint coefficient matrix is
+\(Q_i=v_i v_i^{\mathsf t}\). If the local maps at the ends
+could depend on \(i\), we could just put \(v_i\) at each end.
+Here the maps must be fixed before the letters are chosen.
+Only the permutation of the connections may depend on the words.
+
+Take \(C=Q_1\) as a reference. We can realize each difference
+\(Q_i-C\) as a sum \(A+B'\) in many ways. Fixing \(A\) determines
+\(B'\), and conversely. Thus one connection can specify the
+desired sum while using every block on either side once.
+To make the set of blocks closed under \(A\mapsto Q_i-C-A\), use
+the additive subgroup \(\mathcal H\) generated by the differences.
+It is finite because the entries lie in \(\mathbb F_q\).
+
+A wire with \(2d\) choices allows two blocks of \(d\) columns.
+We use one to contribute \(C+B'\) and the other to contribute \(A\).
+For \(A,B'\in\mathcal H\) take
+\[
+ L_A=[\,I_d\ \ A\,],\qquad
+ R_{B'}^{\mathsf t}=
+ \begin{bmatrix} C+B'\\ I_d\end{bmatrix}.
+\]
+The coefficient matrix of a wire after the maps is
+\(L_A R_{B'}^{\mathsf t}=C+A+B'\). Thus letter \(i\) occurs if
+we connect the left block \(A\) to the right block
+\[
+ \sigma_i(A)=Q_i-C-A .
+\]
+Each \(\sigma_i\) is an involution on \(\mathcal H\).
+The maps at both ends are fixed. Only the connections change.
+
+For instance, over \(\mathbb F_2\) take \(v_1=e_1,\ v_2=e_2\)
+in dimension two. Then \(Q_1=\operatorname{diag}(1,0)\),
+\(Q_2=\operatorname{diag}(0,1)\) and \(Q_2-C=I_2\) in characteristic
+two. Thus \(\mathcal H=\{0,I_2\}\) and \(-A=A\).
+The first letter preserves the block, and the second exchanges
+the two blocks. Write \(12,21\) on the two left blocks and
+\(21,12\) on the two right blocks. In block order \(0,I_2\),
+the four left positions must connect to right positions
+\(2,4,1,3\), in that order. Both ends now display the requested
+words.
+
+\art{fig:wiretie}{\pic{}
+\node[lab] at (34,132){\(A\)};
+\node[lab] at (63,132){Letter};
+\node[lab] at (367,132){Letter};
+\node[lab] at (396,132){\(B'\)};
+\node[lab] at (110,132){Position};
+\node[lab] at (322,132){Position};
+\node[anchor=west] at (153,132){\(B'=Q_i-C-A\)};
+\foreach \x in {42,366}{
+ \fill[pale](\x-23,62)rectangle(\x+37,121);
+ \fill[pale](\x-23,0)rectangle(\x+37,57);}
+\foreach \y/\tag in {91/{0},28/{I_2}}{
+ \node at (37,\y){\(\tag\)};
+ \node at (393,\y){\(\tag\)};}
+\foreach \x/\y/\i in {62/105/1,62/78/2,62/42/2,62/15/1,368/105/2,368/78/1,368/42/1,368/15/2}{
+ \node[font=\bfseries] at (\x,\y){\(\i\)};}
+\foreach \i/\y in {1/105,2/78,3/42,4/15}{
+ \node[lab] at (110,\y){\(\i\)};
+ \node[lab] at (322,\y){\(\i\)};}
+\foreach \a/\b/\style in {105/78/kept,15/42/kept,78/15/outside,42/105/outside}{
+ \draw[white,line width=4pt] (121,\a) --(310,\b);
+ \def\sameblock{kept}%
+ \ifx\style\sameblock\draw[->,accent,line width=1.35pt] (121,\a)--(310,\b);
+ \else\draw[->,\style,dashed,line width=1.15pt] (121,\a)--(310,\b);\fi}
+\stoppic}{In this example over \(\mathbb F_2\) a 1 keeps its
+block (solid) and a 2 changes block (dashed). For example, position
+2 on the left is a 2 in block 0. It goes to the 2 in block
+\(I_2\), position 4 on the right. Reading from the top left gives
+the permutation \(2,4,1,3\).}
+
+In general give each block \(h\) positions, so the total length is
+\(N=h|\mathcal H|\). Expand \(X^h\) into words in the \(h\) row
+indices. Partition the words by their count vectors \(\alpha\),
+where \(\alpha_i\) counts letter \(i\). Write \(N_\alpha\) for
+the number of words and \(X_\alpha\) for the sum of their terms.
+For fixed \(\alpha\), choose one such word independently in every
+left and right block. Match the \(l\)-th occurrence of \(i\)
+in left block \(A\) to the \(l\)-th occurrence of \(i\) in right
+block \(\sigma_i(A)\), counting from the left. The counts agree
+and each \(\sigma_i\) is a bijection. Every position is used exactly
+once.
+
+The list index specifies all \(2|\mathcal H|\) words, even when
+different choices give the same permutation. It supplies the word
+indices at \(S\). The fixed maps at the two ends give a pair
+\(v_i,v_i\) at each matched pair of positions. Summing over the
+independent choices produces \(X_\alpha^{\,2|\mathcal H|}\).
+The list has \(N_\alpha^{\,2|\mathcal H|}\) elements. Applying
+the list bound and dividing by \(2|\mathcal H|\) gives
+\begin{equation}\label{eq:rows-count}
+ J(X_\alpha)-W_0\log N_\alpha\le\tfrac h2\tau_N(E_{2d}).
+\end{equation}
+A zero class may be dropped or given value zero in this upper bound.
+The wire has nonnegative normalized value by the list bound applied
+to its identity permutation.
+
+\paragraph{The cost of specifying the counts.}
+There are \(R=\binom{2h-1}{h-1}\le4^h\) count vectors, since
+\(h-1\) separators divide \(h\) positions into the counts.
+Put \(W_1=W(S\cup\{P\})\). Because \(O\in S\), a unit wire
+from \(O\) gives \(0\le W_1-W_0\le1\).
+With \(b_\alpha=\log(h^h/N_\alpha)\) we have
+\(\sum_\alpha 2^{-b_\alpha}=1\). By \eqref{eq:rows-count},
+\[
+ J(X_\alpha)+W_0 b_\alpha
+       \le F:=\tfrac h2\tau_N(E_{2d})+hW_0\log h .
+\]
+We claim
+\begin{equation}\label{eq:rows-class}
+ hJ(X)\le F+(W_1-W_0)\log R .
+\end{equation}
+
+Pad each class with zeros in the full format of \(X^h\).
+To verify the claim with finite requests, expand
+\((\sum_\alpha X_\alpha)^k\) and group products by the number
+of times each class is used. For a group with \(m\) products,
+let \(b\) be the sum of their \(k\) individual \(b_\alpha\)'s
+in any one product. Expanding
+\((\sum_\alpha 2^{-b_\alpha})^k\) gives \(m2^{-b}\le1\).
+Omit zero products and groups whose sums vanish. The group
+size \(m\) still counts all orders before any omissions. Each
+remaining product therefore has value at most
+\(kF-W_0 b\le kF-W_0\log m\). The sum bound on \(S\cup\{P\}\)
+adds at most \(W_1(1+\log m)\) within this group.
+Since \(m\le R^k\), this gives at most
+\(kF+k(W_1-W_0)\log R+W_1\). Summing the at most
+\((k+1)^R\) groups and dividing by \(k\) yields
+\[
+ hJ(X)\le F+(W_1-W_0)\log R+
+                 \frac{W_1(2+R\log(k+1))}{k}.
+\]
+For each tolerance a single large \(k\) suffices. Apply affine
+correction to the displayed inequality without the last term to
+obtain \eqref{eq:rows-class}. This auxiliary power does not change
+\(N\). In particular the cost per position of specifying the counts
+is at most \(\log R/h\le2\), even for arbitrarily large \(W_0\).
+Rearranging gives
+\[
+ \tau_N(E_{2d})\ge2\bigl(J(X)-jW_0-2\bigr).
+\]
+
+\begin{proof}[Proof of Theorem~\ref{th:rows-reflection}]
+Put \(M=(W(K\cup\{V'\})-\epsilon)\log q\).
+If \(M<0\), restrict to \(z=0\) by projecting its index at
+one point of \(K\). This leaves the permutation index alone,
+so \(J(T_n^+)\ge W(S)\log(n!)\) at every \(n\).
+For \(M\ge0\), first use the two copies to choose \(a,b,\sigma\) in \eqref{eq:rows-budget}. Then choose a rational
+\(0<\eta\le\sigma/4\) and take the matrix of \eqref{eq:rows-matrix}
+with \(s\sigma>4a+8\). Use \(N=h|\mathcal H|\) as above.
+Put \(g=\lfloor s/a\rfloor+1\). Since \(ag\ge s+1\),
+\(g\) parallel copies of \(B^a\) can supply \(E_{2d}\), using
+the same permutation in every copy. The product bound gives
+\[
+ g\tau_N(B^a)\ge\tau_N(E_{2d})
+      >2\big((1-\sigma/4)s-2\big)>(2-\sigma)ag .
+\]
+For the last inequality use \(ag\le s+a\). The difference is
+at least \(s\sigma/2-4-2a>0\).
+Substituting into \eqref{eq:rows-budget} gives
+\(b\tau_N(U)>bM\). Superadditivity gives the same strict bound
+per letter at each positive multiple of \(N\), as required.
+\end{proof}
+
+Take a common multiple for any finite list of configurations and
+tolerances. For a single fixed planar evaluation, \(t_n(U)\) also
+has a linear upper bound. Indeed wires from \(O\) on the respective
+copies can supply all the indices of \(U\) by local maps. Write
+\(n=jm+r\), \(0\le r<m\), and set \(t_0=0\). Then
+\(t_n(U)\ge jt_m(U)+t_r(U)\), so
+\(\lim_n\tau_n(U)=\sup_m\tau_m(U)\).
+Arbitrarily small \(\epsilon\) now give the limiting lower bound
+\(W(K\cup\{V'\})\log q\).
+\footnote{The finite theorem in Lean takes an arbitrary
+\(M<W(K\cup\{V'\})\log q\) and obtains the strict bound at
+every positive multiple of a common length. The arithmetic
+application sets \(M=(W(\Delta)-3/(4T_0))\log q\), uses the
+weak bound and multiplies by \(\ln 2\). In a family of finite evaluations the finite requests forcing
+the inequality may depend on the multiple. The fixed-evaluation limit is a separate consequence.}
+
+\paragraph{The increment for a two-site word.}
+Take \(K=\{O,V\}\) and \(S=\{(-1,0),O,(1,0)\}\).
+For any fixed planar evaluation the extra cost per letter satisfies
+\[
+ \lim_{n\to\infty}\frac{J(T_n^+)-W(S)\log(n!)-nW(K)\log q}
+                          {n\log q}=1 .
+\]
+For the lower bound use \(W(K)=\sqrt2\) and
+\(W(K\cup\{V'\})=1+\sqrt2\).
+For the upper bound let \(I_0=\{O,(-1,0)\}\). Record \(z\)
+at both points of \(I_0\). Each point can apply \(\pi\) locally.
+Record the resulting word also at \(V\), then forget the extra
+indices. By the copying bound, after division by \(n\log q\)
+the two extensions cost at most
+\[
+ W(K\cup I_0)-W(K)+W(I_0\cup\{V\})-W(I_0)
+ =2(1+\sqrt2/2)-\sqrt2-1=1 .
+\]

@@ -1,0 +1,600 @@
+\clearpage
+\section{Tensor heights and reduction modulo primes}\label{sec:heights}
+If a nonzero integer \(a\) is divisible by \(2^4\) and \(3^2\),
+then \(4\log2+2\log3\le\log|a|\). We need a version for an
+array. For \(A=(16,9)\), write \(A=Z_p+E_p\) with
+\(E_2=(16,0)\) and \(E_3=(0,9)\). The entries of \(E_2\)
+are divisible by \(2^4\) and those of \(E_3\) by \(3^2\).
+We must account for the rest of the array, namely \(Z_2=(0,9)\)
+or \(Z_3=(16,0)\), in the same comparison.
+The product bound in Section~\ref{sec:minimum} lets us use
+one assignment of geometric prices for all these decompositions.
+
+Write \(\mathcal H(A)\) for the geometric price of a nonzero
+integer array \(A\) and \(P_p(A)\) for a price at \(p\)
+that accounts for divisibility. For a specified finite set
+\(V\) of primes, the unit-scale case of Theorem~\ref{th:rough}
+gives
+\[
+    \sum_{p\in V}\big(\mathcal H(A)-P_p(A)\big)
+            \le\log\Big(\sum_i |A_i|^2\Big)^{1/2},
+\]
+where \(i\) runs over all entries. For a scalar the summand
+is the exponent of \(p\) in \(a\) times \(\log p\).
+Theorem~\ref{th:prefix} makes these comparisons compatible
+with prices after reduction modulo a prime. This is how
+divisibility estimates for coefficients over \(\Q\) can
+be compared with digit estimates over a finite field.
+
+\subsection{Finite grids for the two tensor inequalities}\label{sec:two-grids}
+
+The problem is to replace a proposed placement of a tensor in the plane
+by a finite product of tensors on named sites. We need two estimates.
+Every sufficiently accurate realization of the product must pay for
+the target tensor. For the opposite comparison we must be able to
+choose the new sites so that all the specified upper bounds hold
+together. The number of sites is allowed to depend on the requested
+scale.
+
+Consider a grid with two directions. On the tile based at
+\(x=(3,2)\) put the two legs of one tensor at \((4,2)\) and
+\((3,3)\). A leg means one index of the tensor. For prescribed
+step vectors \(v_1,v_2\) and scale \(N\), the reference point of
+\(x\) is \(u_x=(3v_1+2v_2)/N\). The displacement between the two
+legs should be \((v_1-v_2)/N\). Upper bounds on the lengths of
+the two steps would allow the legs to coincide.
+
+To measure their separation, use a distant point in the direction
+\(v=v_1-v_2\). In the reference plane,
+\[
+ \|u_{x+e_2}-rv\|^2-\|u_{x+e_1}-rv\|^2
+  =\frac{2r}{N}\|v\|^2+\|u_{x+e_2}\|^2-\|u_{x+e_1}\|^2 ,
+\]
+where \(e_i\) is one step in coordinate \(i\) and \(r\) is large.
+For instance, for \(v_1=(1,0)\), \(v_2=(0,1)\) the difference is
+\(4r/N-2/N^2\) on this tile. If the two sites coincide, their
+squared distances have difference zero. We shall control the
+mean difference by summing along each coordinate line. This
+requires accurate distances at its endpoints only.
+
+\subsubsection{Comparisons on a finite set of sites}
+
+We specify the inputs from tensor comparison. A row \(p\) assigns
+nonnegative real prices to tensors on a finite set of sites. Write
+\(p(V;f)\) for the price after sending leg \(i\) of \(V\) to \(f(i)\).
+A binary diagonal tensor on a list of sites requires one common bit
+at all those sites. Its price is denoted by \(w_p(S)\), where \(S\)
+is the set of sites in the list. Repeated sites cost nothing extra.
+Set \(d_p(a,b)=w_p(\{a,b\})\).
+
+Use the families of Section~\ref{sec:rows}. An admissible family
+has an eventual upper bound for each coordinate. All the price rules
+of Section~\ref{sec:fees}, including every specified certified
+comparison, hold eventually. We impose distance requirements
+separately. Here are the consequences we need.
+
+\begin{enumerate}
+\item The price of a tensor cannot increase under local linear maps.
+Prices add on products of nonzero tensors. The zero tensor and tensors
+at a single site have price zero. Hence \(w_p\) is increasing under
+inclusion. Sending the same bit from \(a\) to every site in \(S\) gives
+\[
+ w_p(S)\le\sum_{b\in S}d_p(a,b).
+\]
+The same construction along two successive edges proves the triangle
+inequality. Thus \(d_p\) is a pseudometric.
+\item First correct the family as in Section~\ref{sec:rows},
+then apply Theorem~\ref{th:insert} and correct again.
+The extension retains every weak affine test with finite alternatives
+that held eventually to every positive tolerance on the old sites.
+We call a corrected family \emph{closed under affine tests}.
+
+\item For any rational \(\theta\in[0,1]\), adjoin any finite list of
+sites \(z_j\) with old endpoints \(a_j,b_j\). There is an extension
+as in the preceding rule with
+\[
+ d(a_j,z_j)=\theta d(a_j,b_j),\qquad
+ d(z_j,b_j)=(1-\theta)d(a_j,b_j).
+\]
+We suppress \(p\) in distances when the row is fixed.
+Replacing every new site by its first or second endpoint gives two
+maps \(r_0,r_1\), each fixing the old sites. For every specified tensor
+on the enlarged list the same extension gives
+\begin{equation}\label{fg:affine}
+ p(V;f)\le (1-\theta)p(V;r_0 f)+\theta p(V;r_1 f).
+\end{equation}
+One may restrict, relabel and multiply all prices by a fixed
+nonnegative scalar when applying the row comparison rules.
+\item We use Theorem~\ref{th:sq}, the squared distance estimate for a specified division
+point \(z\) of \(ab\) at fraction \(\theta\). If both distance equalities
+hold eventually, then for every \(\epsilon>0\) and every specified
+site \(x\), eventually
+\begin{equation}\label{fg:cn}
+ d(x,z)^2\le (1-\theta)d(x,a)^2+\theta d(x,b)^2
+     -\theta(1-\theta)d(a,b)^2+\epsilon .
+\end{equation}
+For two specified segments at the same fraction we use
+\eqref{eq:joint}, which holds exactly on a corrected family because
+it is affine in the binary edge prices.
+\end{enumerate}
+Retaining tests does not require extending an individual row with
+its numerical prices unchanged.
+
+\paragraph{Transport.}
+Suppose a tensor \(V\) has an array representative with at most
+\(2^w\) possible joint indices. Each leg index then fits in \(w\) bits.
+Send its value from \(g(i)\) to \(f(i)\) using \(w\) binary edges.
+The local map at the sending end compares the transmitted bits to the
+index it has, and the receiving end decodes that index. Project away
+unused bit strings. This realizes the desired tensor by local maps, so
+\begin{equation}\label{fg:move}
+ p(V;f)\le p(V;g)+w\sum_i d(f(i),g(i)).
+\end{equation}
+The inequality is automatic for the zero tensor.
+
+\subsubsection{Lower and upper bounds on the grid}
+
+Fix a nonempty finite index set \(I\) of size \(d_0\), vectors
+\(v_i\in\mathbb R^2\) and a subset \(S\subseteq I\).
+Put \(a_i=\|v_i\|\), \(D_{ij}=\|v_i-v_j\|\) and \(E=\sum_i a_i\).
+The local input consists of tensors \(T,Y\) on \(I\), prices
+\(\gamma\ge0,y\), a tolerance \(\eta>0\), and a finite list
+\(\mathcal Q\) of pairs \((V,c_V)\). For each admissible family
+on \(I\), assume that eventually
+\begin{equation}\label{fg:local}
+ \left.
+ \begin{aligned}
+ |d_p(i,j)-D_{ij}|&\le\eta &&(i\in I,\ j\in S),\\
+ p(Y)&\le y+1/16
+ \end{aligned}
+ \ \right\}\quad\Longrightarrow\quad
+ p(T)\ge\gamma-1/8 .
+\end{equation}
+The width bound \(w\ge1\) in \eqref{fg:move} is an integer valid for
+\(T\) and every \(V\) in \(\mathcal Q\). The tensor \(Y\) will only
+be read at prescribed sites. Set
+\[
+ A=\max(w,\gamma/\eta),\qquad
+ C_0=2^{d_0}(E+1)+\gamma,\qquad F=2C_0+2+4E .
+\]
+
+We will use the test with \(TY\) equal to the product in
+Section~\ref{sec:minimum}. A lower bound for that product and
+an upper bound for \(Y\) then force the stated lower bound for \(T\).
+The list \(\mathcal Q\) supplies upper bounds for the other direction.
+
+Choose a power of two \(r\ge2\) satisfying \eqref{fg:size} below.
+For any power of two \(b\ge2\) put
+\[
+ h=1/r,\quad N=r^2b,\quad J=N^{d_0-1},\quad
+ t=hF,\quad \tau=h/N.
+\]
+For an integer \(m\ge1\) write
+\(G_m=\{0,\ldots,m-1\}^I\) and \(\overline G_m=\{0,\ldots,m\}^I\).
+All sums or averages over these grids count sites with multiplicity,
+even if some have distance zero.
+
+Keep the anchors \(A_z\), \(z\in\overline G_{r^2+1}\), a unit
+site \(*\), and a remote site \(F(v)\) for each occurrence of
+\[
+                  v=v_i\quad\text{or}\quad v=v_i-v_j
+                  \qquad(i,j\in I).
+\]
+The first \(d_0\) sites, denoted by \(F_i=F(v_i)\), carry the
+prescribed tensor tests. The \(d_0^2\) remaining sites enter
+distance tests only. Equal vectors may have different site indices.
+Use the reference positions
+\[
+ \pi(A_z)=h^2\sum_i z_i v_i,\qquad
+ \pi(F(v))=r v,\qquad \pi(*)=(1,0).
+\]
+The unit site sets the scale of the comparison in Section~\ref{sec:height}.
+Let \(\sigma=h^3/(d_0+1)\). Use these tests on the retained sites.
+\begin{align}
+ d(A_z,A_{z+e_i})&\le h^2 a_i+\sigma
+       &&\text{if both indices belong to the box},\label{fg:axis}\\
+ |d(u,F(v))-\|\pi(u)-r v\||&\le\sigma
+       &&\text{for all retained \(u\) and all \(F(v)\)},\label{fg:far}\\
+ p(V;F_\bullet)&\le r c_V+\sigma
+       &&\text{for } (V,c_V)\in\mathcal Q\cup\{(Y,y)\}.\label{fg:remote}
+\end{align}
+Here \(e_i\) is the \(i\)-th coordinate vector and \(F_\bullet\)
+is the map \(i\mapsto F_i\). The implementation also lists steps leading outside the box.
+It sends each outside endpoint to \(A_0\) and uses the distance
+of the resulting reference positions plus \(\sigma\) on the right.
+The proof uses \eqref{fg:axis} only for steps inside the box.
+
+For each \(x\in\overline G_N\) add a site \(H_x\). Write
+\(z(x)=\lfloor x/b\rfloor\) coordinate by coordinate. For
+\(z\in\overline G_{r^2}\) put
+\[
+ B_z=\{A_{z+\epsilon}:\epsilon\in\{0,1\}^{I}\},\qquad
+ B'_z=B_z\cup\{H_x:z(x)=z\}.
+\]
+Let \(D(B)\) be the binary diagonal on \(B\). Define the two tensors
+\[
+ P=\prod_z D(B_z)^{r^2},\qquad
+ U=\prod_z D(B'_z)^{r^2J}.
+\]
+Why use these multiplicities? For each \(z\) the price of a
+common bit can only increase when we add the sites in its cell.
+The product rule gives
+\[
+  p(U)-Jp(P)=r^2J\sum_z\bigl(w_p(B'_z)-w_p(B_z)\bigr).
+\]
+If this is at least \(J\gamma\), it already pays for the entire
+lower bound below. Otherwise every width increase is at most
+\(\gamma/r^2\). Since \(B'_z\) contains both \(A_z\) and the
+new sites in that cell, this estimate will keep each new site
+close to its anchor. For the upper bound we will choose an
+extension on which every width increase is zero.
+
+There are \(NJ\) copies of \(T\), one for each \(x\in G_N\), at
+positions \(H[x]:i\mapsto H_{x+e_i}\). Call each copy a tile.
+One step on the grid represents a displacement divided by
+\(N\). Thus we will compare \(N\) times the price on a tile
+with the original price. The \(N^{d_0}\) tiles together count
+as \(N^{d_0}/N=J\) copies in that comparison. This is why
+we compare \(U\) with \(P^J\).
+The sites \(H_x\) are the new sites of the grid. The anchors,
+the sites \(F(v)\) and \(*\) will remain when we remove these new sites.
+
+\paragraph{Lower comparison.}
+On any family on all the sites closed under affine tests and
+eventually satisfying the retained tests, eventually
+\begin{equation}\label{fg:low}
+ p(U)\ge Jp(P),\qquad
+ p(U)+\sum_{x\in G_N}p(T;H[x])\ge J\bigl(p(P)+\gamma-1\bigr).
+\end{equation}
+
+\paragraph{Upper comparison.}
+Start with a family on the retained sites satisfying the tests
+eventually. It can have additional sites, and the retained sites can
+already be identified by a prescribed map. There is an extension
+which retains the old affine tests and is closed under affine tests.
+Fix a list of legs indexed by a finite set \(L\), with
+\(k:L\to I\). If this list is empty, omit the common bit and use
+\(w_p(\varnothing)=0\) in the estimates below. Eventually on that extension,
+\begin{align}
+ p(U)&\le Jp(P), \label{fg:up}\\
+ N\bigl(p(V;H[x])+w_p(H[x](k(L)))\bigr)
+   &\le c_V+\sum_{i\in k(L)}a_i+1/8+e_x
+     &&(x\in G_N,\ (V,c_V)\in\mathcal Q),\label{fg:pay}
+\end{align}
+for common nonnegative errors \(e_x\) with \(\sum_{x\in G_N}e_x\le NJ\).
+Only the distinct elements of \(k(L)\) enter the sum over \(i\).
+The upper comparison does not use \eqref{fg:local}.
+
+\subsubsection{Placement and averaging of the sites}
+
+The first inequality in \eqref{fg:low} follows from \(B_z\subseteq B'_z\).
+To prove the second one, retain a violation by a fixed positive
+margin if that is compatible with every request. On this refinement
+\(p(U)\le J(p(P)+\gamma)\), since all tile prices are nonnegative.
+We retain this weak bound at each insertion below. Then
+\[
+ 0\le w_p(B'_z)-w_p(B_z)\le h^2\gamma
+\]
+for every \(z\), by subtracting the two product prices and retaining
+one nonnegative summand. From \eqref{fg:axis}, each corner is at
+distance at most \(h^2 E+d_0\sigma\) from \(A_z\). Sending a bit to
+each corner from \(A_z\) gives \(w_p(B_z)\le 2^{d_0}h^2(E+1)\).
+It follows that
+\begin{equation}\label{fg:pin}
+ d(H_x,A_{z(x)})\le w_p(B'_{z(x)})\le C_0h^2 .
+\end{equation}
+This is why the exponent \(r^2J\) is used in \(U\). The inequality
+holds simultaneously for all \(x\), even if the whole excess of
+\(p(U)\) is incurred in one cell.
+
+The two comparisons use different starting maps \(f\), averaging
+lengths \(l\) and final side lengths \(m\). Set
+\[
+\begin{array}{c|c|c|c}
+ & f(x)&l&m\\ \hline
+ \text{lower}& H_x & rb & N-rb\\
+ \text{upper}& A_{z(x)} & b & N
+\end{array}
+\]
+In the lower case we extend the given sites to perform the comparison.
+In the upper case the averaged points will themselves serve as
+the new \(H_x\). Write \(\lambda=l/N\). Thus
+\(h^2\le\lambda\le h\), \(N/2\le m\le N\), and in both cases
+\[
+ d(f(x),A_{z(x)})\le \lambda C_0 h
+ \qquad(x\in\overline G_{m+l}).
+\]
+The initial displacement by \(l e_i\) moves the anchor by exactly
+\(l/b\) steps. Applying \eqref{fg:axis} along that coordinate gives
+\[
+ d(f(x),f(x+l e_i))
+ \le 2\lambda C_0h+(l/b)(h^2a_i+\sigma)
+ \le \lambda(a_i+t).
+\]
+
+Initially all step sizes \(s_i\) equal \(l\). Halve them one at a
+time until all are one. To halve \(s_i\), put \(z=(s_i/2)e_i\).
+In one insertion adjoin every midpoint \(w(x)\) of the pair
+\(u(x),u(x+z)\) in the current map \(u\). Replace \(u\) by \(w\).
+The available box has side lengths \(m+s_j\). Reduce its \(i\)-th
+side by \(s_i/2\).
+In that direction compare \(w(x)\) with \(w(x+z)\).
+The pairs share \(u(x+z)\). Reverse the second pair so that
+this endpoint matches itself. By joint convexity
+\[
+  2d\bigl(w(x),w(x+z)\bigr)\le d\bigl(u(x),u(x+2z)\bigr).
+\]
+In any other direction compare the two corresponding
+pairs of endpoints, each bounded by the old step estimate.
+Induction gives for the final map \(g\)
+\begin{equation}\label{fg:fine}
+ N d(g(x),g(x+e_i))\le a_i+t\qquad(x\in G_m).
+\end{equation}
+The order between coordinates can be fixed beforehand. For example,
+when \(l=4\) on a line, the first comparison uses the pairs
+\((0,2)\) and \((2,4)\). The next round pairs consecutive entries
+of the resulting list.
+An original displacement by four has now been divided by four.
+
+All new sites are specified by these operations. One may keep the
+same finite set of indices throughout by storing \(G_{(r^2+2)b}\)
+and one extra index for points outside. A nonnegative shift never returns
+an outside point to the grid. The initial lower map sends unused
+indices to \(H_0\), and the upper map uses \(A_0\) outside the anchor
+range.
+
+Every endpoint used to compute \(g(x)\) has the form \(f(x+y)\)
+with \(0\le y_i\le l\). Its anchor differs from \(A_{z(x)}\) by
+at most \(l/b\) steps per coordinate. By \eqref{fg:axis} and
+\(d_0\sigma\le h^3\) this costs at most \(\lambda(E+h)\).
+The same bound to \(A_{z(x)}\), with \(\lambda C_0h\) added, applies
+to \(g(x)\) by convexity. Write \(u_x=\sum_i x_i v_i/N\).
+The anchor's reference position differs from \(u_x\) by at most
+\(h^2E\). Using \eqref{fg:far} now gives
+\begin{align}
+ \big|d(g(x),F(v))-\|u_x-rv\|\big|&\le t
+            &&(x\in\overline G_m),\label{fg:position}\\
+ h\,d(F_i,F_j)&\le D_{ij}+h . \label{fg:span}
+\end{align}
+Indeed the first error is at most
+\(\lambda(C_0h+E+h)+h^2E+h^3\le hF\).
+For the second it suffices that \(h\sigma\le h\).
+
+There are two consequences for prices. In the lower comparison,
+write \(g[x](i)=g(x+e_i)\), and similarly for any map.
+At a halving, the endpoint maps in \eqref{fg:affine} send
+\(w[x]\) to \(u[x]\) and \(u[x+z]\). Thus
+\[
+ p(T;w[x])\le\tfrac12 p(T;u[x])+\tfrac12 p(T;u[x+z]).
+\]
+The same inequality holds with any common shift of the indices.
+Every subsequent insertion retains it as an affine test. Iterating
+from \(g\) back to \(f\) bounds the sum over \(G_m\) by an average
+of sums for \(x\mapsto f(x+y)\) with \(y\in\overline G_l\).
+Indeed each coordinate of \(y\) is a sum of a subset of
+\(l/2,l/4,\ldots,1\). Each translation embeds \(G_m\) in \(G_N\).
+By nonnegativity,
+\begin{equation}\label{fg:sum}
+ \sum_{x\in G_m} p(T;g[x])\le \sum_{x\in G_N} p(T;H[x]).
+\end{equation}
+In the upper comparison, a shift by \(y\in\overline G_b\)
+sends the hidden sites of each \(B'_z\) to corners already in \(B_z\).
+Thus \(p(U)\le Jp(P)\) for each such shifted placement.
+Apply \eqref{fg:affine} to the entire tensor \(U\) at each halving.
+Both endpoint maps fix the anchor legs and act by the same two shifts
+on all hidden legs. Thus the bound for the translated placements
+also holds after averaging, proving \eqref{fg:up}.
+
+\subsubsection{Distances obtained by summing along coordinate lines}
+
+For each \(x\in G_m\) insert \(y_i(x)\) at fraction \(\tau=h/N\)
+from \(g(x)\) towards \(F_i\). We make these insertions together.
+In the reference plane a step from \(u_x\) towards \(rv_i\) by this
+fraction has displacement
+\(\tau(rv_i-u_x)=(v_i-hu_x)/N\). The points \(y_i(x)\)
+therefore give candidates for the next grid sites. They also give
+a price bound, since their starting points coincide. Set
+\[
+ L_i(x)=N d(g(x+e_i),y_i(x)),\qquad
+ P_{ij}(x)=N d(y_i(x),y_j(x)).
+\]
+Here \(L_i\) measures the error in replacing a grid site and
+\(P_{ij}\) is the distance that enters the local test.
+Joint convexity and \eqref{fg:span} give \(P_{ij}\le D_{ij}+h\).
+We still need to exclude a large contraction on many tiles.
+
+\paragraph{A sum along a coordinate line.}
+Use any of the directions \(v=v_i\) or \(v=v_i-v_j\) with its
+specified remote site \(F(v)\). Write \(a=\|v\|\) and put
+\[
+ \Phi_v(x)=h\,d(g(x),F(v))^2,\qquad
+ \varepsilon(a)=t\bigl(2(a+t)+E^2\bigr).
+\]
+Both \(h\,d(g(x),F(v))\) and \(h\|u_x-rv\|\) are at most \(a+t\).
+Indeed \(\|u_x\|\le E\), \(hE\le t/2\), and \(h\le1/2\), so
+\eqref{fg:position} gives \(a+hE+ht\le a+t\).
+Factoring the difference of squares and using
+\[
+ h\|u_x-rv\|^2=r a^2-2\langle u_x,v\rangle+h\|u_x\|^2
+\]
+gives \(|\Phi_v(x)-(r a^2-2\langle u_x,v\rangle)|\le \varepsilon(a)\).
+Set \(\Delta_i^v(x)=N(\Phi_v(x)-\Phi_v(x+e_i))\).
+Along a line of \(m\) steps, the affine part contributes
+\(2m\langle v_i,v\rangle\). Only the two endpoint errors remain.
+With a bar for the uniform mean over \(G_m\) this gives
+\begin{equation}\label{fg:tel}
+ \big|\overline{\Delta_i^v}-2\langle v_i,v\rangle\big|
+       \le 2N \varepsilon(a)/m\le4\varepsilon(a).
+\end{equation}
+
+\paragraph{A single step.}
+Take \(v=v_i\). Apply \eqref{fg:cn} at \(y_i(x)\) with observer
+\(g(x+e_i)\) and tolerance \(\tau^3\). Multiplication by \(N^2\)
+and the identity \(N\tau=h\) give
+\begin{align*}
+ L_i^2+\Delta_i^{v_i}
+ &\le (1-\tau)\bigl(N d(g(x),g(x+e_i))\bigr)^2
+      +\bigl(h d(g(x),F_i)\bigr)^2+N^2\tau^3\\
+ &\le 2(a_i+t)^2.
+\end{align*}
+The last step uses \eqref{fg:fine} and
+\(N^2\tau^3=\tau h^2\le\tau(a_i+t)^2\).
+By \eqref{fg:tel} and \(a_i\le E\),
+\begin{equation}\label{fg:loss}
+ (\overline L_i)^2\le\overline{L_i^2}
+ \le 2(a_i+t)^2-2a_i^2+4\varepsilon(a_i)
+ \le t(20E+10t+4E^2)=:\beta^2 .
+\end{equation}
+We use the nonnegative square root for \(\beta\).
+
+\paragraph{The difference of two steps.}
+Take \(v=v_i-v_j\), \(D=\|v\|=D_{ij}\). Subtract the two
+differences for this same \(v\). The value at \(g(x)\) cancels.
+Write \(s_i=g(x+e_i)\), \(s_j=g(x+e_j)\). Then
+\[
+ \frac{\Delta_i^v-\Delta_j^v}{2}
+  =\frac{Nh}{2}\bigl(d(s_j,F(v))^2-d(s_i,F(v))^2\bigr)
+  \le (D+t)\bigl(L_i+P_{ij}+L_j\bigr).
+\]
+Indeed the two distances sum to at most \(2(D+t)/h\). Their
+difference is at most \(d(s_i,s_j)\), which we bound by taking the
+path through \(y_i(x),y_j(x)\).
+By \eqref{fg:tel} the mean on the left is at least
+\(\langle v_i-v_j,v\rangle-4\varepsilon(D)=D^2-4\varepsilon(D)\).
+Hence \(z=D+t-\overline P_{ij}-2\beta\) satisfies
+\[
+ z(D+t)\le (D+t)^2-D^2+4\varepsilon(D)
+     =t(10D+9t+4E^2)\le \beta^2,
+\]
+where \(D\le 2E\). If \(z>0\), then \(z^2\le z(D+t)\).
+In all cases \(z\le \beta\). This argument also covers \(D=0\).
+Since \(P_{ij}\le D+h\) and \(2h\le t\),
+\begin{equation}\label{fg:pair}
+ \overline{|P_{ij}-D|}\le D+t-\overline P_{ij}\le 3\beta .
+\end{equation}
+
+\paragraph{Choosing the mesh.}
+For \(t\le1\), \(\beta\le(3E+4)\sqrt t\). Thus the sum of all the
+mean errors in \eqref{fg:loss} and \eqref{fg:pair} is at most
+\(M_0\sqrt t\), where we can take
+\[
+              M_0=d_0(3E+4)+d_0^2(9E+12).
+\]
+Choose the power of two \(r\) so that
+\begin{equation}\label{fg:size}
+ r\ge\max\{F,\ 16F(A M_0)^2,\ 4d_0\gamma\}.
+\end{equation}
+Then \(t=F/r\le1\), \(A M_0\sqrt t\le1/4\),
+\(d_0t\le1/16\) and \(d_0h\gamma\le1/4\). For the third
+inequality use \(d_0\le(A M_0)^2\). The choice is independent of \(b\).
+
+\subsubsection{Application of the local test}
+
+For each \((V,c_V)\in\mathcal Q\cup\{(Y,y)\}\),
+\eqref{fg:affine} for the chords, with their initial endpoints all
+at \(g(x)\), gives
+\begin{equation}\label{fg:chord}
+ Np(V;y_\bullet(x))\le h p(V;F_\bullet)
+   \le c_V+h\sigma\le c_V+1/16.
+\end{equation}
+The first term in the affine estimate vanishes by colocation.
+For a tile put
+\[
+ b_x=\sum_i L_i(x)+\sum_{i\in I,\ j\in S}|P_{ij}(x)-D_{ij}|.
+\]
+Equations~\eqref{fg:loss}--\eqref{fg:size} imply
+\(A\overline b\le1/4\).
+
+In the lower comparison, for each map \(f_0:I\to X\) to the final finite
+site list \(X\), apply \eqref{fg:local} to the family with prices
+\(V\mapsto Np(V;f_0)\). This family is admissible. A prescribed
+comparison pulls back to its certified grouping by \(f_0\),
+products commute with grouping, and the positive factor \(N\)
+preserves the price inequalities and boundedness. These are finitely many requests, so they
+hold together on a common set of rows. When \(b_x\le\eta\) take
+the map \(i\mapsto y_i(x)\). The distances in that test are exactly \(P_{ij}(x)\).
+Use \eqref{fg:chord} for \(Y\) and transport \(T\) by
+\eqref{fg:move}. We obtain
+\[
+  Np(T;g[x])+A b_x\ge\gamma-1/8.
+\]
+This inequality also holds if \(b_x>\eta\), because \(A\eta\ge\gamma\)
+and prices are nonnegative. Thus \(N\overline{p(T;g[x])}\ge\gamma-3/8\).
+By \eqref{fg:sum} and \(m/N=1-h\),
+\begin{align*}
+ \sum_{x\in G_N}p(T;H[x])
+ &\ge J(1-h)^{d_0}(\gamma-3/8)\\
+ &\ge J(\gamma-3/8-d_0h\gamma)\ge J(\gamma-5/8).
+\end{align*}
+Here \((1-h)^{d_0}\ge1-d_0h\) applies to the term with
+\(\gamma\ge0\), and \((1-h)^{d_0}\le1\) to the subtracted term.
+
+To check the quantifiers, suppose the second inequality of
+\eqref{fg:low} fails by at least a fixed \(\epsilon>0\) compatibly
+with every request on the original sites. Restrict to this gap and
+construct the extension just used. The gap and the retained tests
+are affine and persist. On a common row either
+\(p(U)\ge J(p(P)+\gamma)\), which excludes the gap, or the
+preceding lower estimate applies, which also excludes it. Therefore
+the lower estimate holds to every positive tolerance on the original
+sites. Closure under affine tests gives \eqref{fg:low} there.
+
+In the upper comparison take \(H_x=g(x)\). This assignment of indices
+is fixed before the final row is chosen. By \eqref{fg:chord} and
+\eqref{fg:move},
+\[
+ Np(V;H[x])\le c_V+e_x,\qquad
+ e_x=1/16+A\sum_i L_i(x).
+\]
+We have \(\overline e\le5/16\) on \(G_N\). To supply a common
+bit on the target sites, send it from \(g(x)\) once per distinct
+\(i\in k(L)\). Equation~\eqref{fg:fine} gives
+\[
+ Nw_p(H[x](k(L)))\le\sum_{i\in k(L)}(a_i+t)
+                  \le\sum_{i\in k(L)}a_i+1/8 .
+\]
+This proves \eqref{fg:pay}. Restrict back to the original sites and
+the named \(H_x\). Every affine test on this restriction pulls back
+to the same kind of test on the extended list, so closure and the
+old comparisons are retained.
+
+\paragraph{Finite inputs and outputs.}
+Take an integer upper bound for the right side of \eqref{fg:size}
+and choose \(r\) as the first power of two strictly above it.
+Given any integer lower threshold \(n\ge0\), take \(b\) to be the
+first power of two strictly above \(\lfloor n/r^2\rfloor\), starting
+at two. Then
+\[
+ n<N=r^2b\le2\max(r^2,n).
+\]
+These formulas specify \(P,U\) and all \(NJ\) tiles.
+For example, \(U\) has \((r^2+1)^{d_0}r^2J\) binary diagonal factors.
+All remote positions are obtained by subtraction and scaling.
+For rational inputs one can bound \(E\) by the sum of the absolute
+values of all vector coordinates in \eqref{fg:size}. The resulting
+threshold is rational. Distance tests can use rational squares with
+the sign of each threshold specified. The grid construction never
+needs to select a real price assignment.
+
+\paragraph{Repeated positions.}
+The form used in the arithmetic comparison allows the tensor to have
+several legs at the same prescribed position. For a finite leg set
+\(L\) and map \(k:L\to I\), let \(k_*V_0\) denote the tensor on \(I\)
+obtained by grouping the legs of \(V_0\) with the same image. If
+\(T=k_*T_0\), then the price of \(T_0\) at \(H[x]\circ k\) is
+exactly the price of \(T\) at \(H[x]\). Thus \eqref{fg:low} applies
+without modification. For the upper estimate fix
+\(
+ R\ge\sum_{i\in k(L)}a_i+1/8.
+\)
+Take any list of pairs \((V_0,b_0)\) such that for each pair some
+\((V,c_V)\in\mathcal Q\) satisfies \(V=k_*V_0\) and
+\(c_V+R\le b_0\). By \eqref{fg:pay} the same extension and the
+same errors satisfy
+\[
+ N\bigl(p(V_0;H[x]\circ k)+w_p(H[x](k(L)))\bigr)
+ \le b_0+e_x
+\]
+simultaneously for the entire list. Neither the choice of the grid
+nor the transport bound requires a representative of a tensor
+before grouping.

@@ -1,0 +1,314 @@
+\sect{Bounding the number of rows per summand}{sec:recut}
+In \secref{sec:compress} each record specified a vertex state and the ordered pairs to be matched with its neighbours. We will approximate a signed sum modulo 2. Each term of the new sum must use few rows, each with a short description. We apply \lemref{lem:compression} to obtain records and group them by the partition of \secref{sec:separator}. Internal matches cancel from the balance tests, leaving only pairs at the boundary. For fixed boundary data and totals we sum over the choices inside each group. The bound on the number of boundary entries permits a second application of the lemma. Section~\ref{sec:diagonal} uses the resulting bounds on both the number and the size of the rows.
+
+\subsubsection{A signed count on the binary cube}
+Keep \(h,\ell,N,D\) from \secref{sec:compress}. We fix
+\[
+      G=10^{900},\qquad A_0=10^{1000},\qquad
+      m=10^{1400},\qquad n=h^{A_0}.
+\]
+Here \(G\) measures the saving in the final number of rows,
+\(n\) counts the bits in a cable, and \(h^m\) is the common
+bound on panel sizes in both uses of compression. Use \(N\) sites \(p\in\{0,1\}^{\ell}\), joining sites differing in one bit. Each joining cable carries \(n\) bits, read in opposite orders at its two ends. Order the cables at a site by the bit that changes. An input \(x\) assigns one bit \(x_p\) to every site. Use the same table \(f\), with entries in \(\{0,\pm1\}\), at every site. It sees the site name, its input bit, an integer \(i\in[0,D]\) and the \(\ell\) strings \(\mathbf c_p\) at that site. The count is
+\begin{equation}\label{eq:host}
+        F(x)=\sum_{i=0}^{D}2^{-i}
+          \sum_{\text{cable assignments }\mathbf c}\prod_{p} f(p,x_p,i,\mathbf c_p).
+\end{equation}
+We shall specify \(f\) by a Boolean circuit using ordinary
+gates of fan-in at most two, with at most \(h^{100A_0}\) gates
+and wires. The integer \(i\) is written with \(2\ell+1\) bits.
+
+We will also use circuits in which one gate can compute an arbitrary Boolean function on at most \(h^t\) bits. Size here counts wires as well as gates. A polynomial-size circuit of this kind, with some guessed bits and a final test and sign, can be made into a panel of polynomial size and width at most \(h^{t+1}\) for large \(h\). Its value is the signed sum over the guesses. In such a
+circuit one table gate outputs one bit. Its input wires count
+towards the size. We will account separately for the size of
+the truth tables when storing the circuit. To verify this, use a vertex for a guessed bit, fork vertices to distribute bits, and at a gate a state for its input word, with that word accumulated by binary concatenation. It determines the output bit uniquely. Invalid final results have weight zero. Draw the wiring with terminals on a circle in any required order. Resolve each intersection of drawn lines by a four-port vertex that passes the two values independently. These are unrestricted local tables at this stage. The number of intersections is at most quadratic after drawing edges as segments in general position. One can join components by forced unit labels, splitting an edge to provide a spare port if necessary. Add distinct terminal vertices with a free port for each mark. This construction uses width at most a constant times the maximum word length plus a constant, and it gives exactly one internal computation for each choice of bits. In particular the table in \eqref{eq:host} has an initial
+panel of width at most \(h^{100}\) and size at most \(h^m\).
+Indeed forks, accumulators and terminal markers use only a constant
+multiple of the number of circuit wires and input bits. Subdivision
+at intersections gives a quadratic bound, so even \(h^{300A_0}\)
+vertices suffice. Assign a fixed zero to an unused port.
+
+\head{A sum over multisets of rows}
+A type of row \(r\) has a sign \(\omega(r)\in\{0,\pm1\}\), an integer exponent \(e(r)\), and a list of pairs \((u,a)\), meaning an integer contribution \(a\) to coordinate \(u\). Sum repeated contributions. There is also one list from each \((p,x_p)\). A count is the sum over multisets \(M'\) of rows of
+\begin{equation}\label{eq:row}
+               2^{\sum_{r\in M'}e(r)}\prod_{r\in M'}\omega(r)
+\end{equation}
+with size at most a prescribed cap, total exponent in \([-D,0]\), and total contribution at each coordinate \(u\) at most a prescribed nonnegative integer \(b(u)\), including the exterior lists from \(x\). Count occurrences with multiplicities within the product and the sums. Each multiset contributes only once. Use two coordinates with opposite signs to require equality. A fixed limit can be subtracted at the exterior site with name zero. No test is needed at an untouched coordinate.
+
+A description with bound \(h^c\) means that row names have unique binary encodings of a fixed length at most \(h^c\), validity of a name and all the row data are computed by circuits of at most \(h^c\) wires and gates, and the exterior data and the function giving limits from coordinate names have the same bound. The cap, all amounts, addresses and lists, including delimiters and fixed zero padding, fit in the stated number of bits per row or exterior site. The cap describes a number of rows and need not itself be polynomial. For instance \(N h^{A_0}\) needs only \(\ell+O(A_0\log h)\) bits.
+
+\begin{proposition}\label{prop:smallprogram}
+Put \(c=10^{30}\). Fix the stride \(\sigma\), and use the
+constants \(D_\square,R_\square\) of Lemma~\ref{lem:compression}
+for the single value \(m=10^{1400}\). For every sufficiently large
+integer \(T\), put \(h=2^T\) and assume \eqref{eq:side-layer} at
+the lengths required by \lemref{lem:compression} at this scale for
+\(t=100,10000\). Then for every table \(f\) satisfying the circuit
+bound above there are counts \(A,B\), with \(B\) of the form
+\eqref{eq:row}, such that for every \(x\)
+\[
+              F(x)\simeq_{1/4} A(x),\qquad
+              A(x)\simeq_{1/4} B(x),
+\]
+where the cap for \(B\) is at most \(Nh^{A_0-G/2+1}\). The description of \(B\) has bound
+\(h^c\) and uses gates on at most \(h^{20000}\) bits.
+The same \(B\) must work for all inputs \(x\).
+\end{proposition}
+
+\begin{proof}
+The cap has to leave room to verify the count. In
+Section~\ref{sec:diagonal} the \(N\) sites share the rows equally.
+One cable must store the verification records at both of its ends.
+The first bound below permits \(h^{A_0+10^{10}+1}\) rows per site,
+already more than the \(n=h^{A_0}\) bits in a cable. We shall cancel
+the two contributions of each internal connection before applying
+the compression a second time. The final allowance of
+\(h^{A_0-G/2+1}\) rows per site leaves room for \(h^{50c}\)
+bits per row since \(G/2>50c+3\).
+
+The number of terminals per copy in \eqref{eq:host} is
+\(\ell n+O(\ell)\). Use the first compression with
+\[
+            z_1=A_0+10^{10},\qquad S_1=Nh^{z_1},\qquad t=100 .
+\]
+For each \((i,\mathbf c)\) apply \eqref{eq:compressed} once to the whole product with \(j=-i\). The \(N\ell\) cable ends form \(N\ell/2\) pairs, each carrying
+\(n\) bits. Thus the number of choices of \(i\) and the cables is
+\((D+1)2^{N\ell n/2}\le 2^{S_1}\). The sum of their errors is at most \(2^{S_1-S_1h}<1/4\) modulo 2. We now express this sum exactly in the row format.
+
+\subsubsection{Wiring the first assemblies}
+Stamp each panel record by the header \((p,x_p,i)\), initially supplied as guesses. Inside a panel require equality of headers along edges.
+Number the header terminals first, followed by the cable terminals
+in cable and slot order. At each header terminal check the displayed
+bit against the corresponding bit of the stamped header. Disallow
+\(i>D\). A cable terminal's free port now connects to the opposite site, with the reversed slot and the same bit. Use separate names for these ports. Use the names of both sites, the two reciprocal slot
+numbers, the bit and \(i\) to force the prescribed match across
+a cable. The cable match does not compare the input bits of the
+two sites. No row has to store a whole cable.
+
+For each \(p\) and \(\xi=0,1\), require the number of
+roots with stamped pair \((p,\xi)\) to equal
+\(\mathbf1_{\{\xi=x_p\}}\) by cancelling the corresponding
+exterior contribution. Thus the stamp at a root supplies the
+site's input bit, whatever header field its own terminal displays. To see why this suffices, undo the cable connections and restore the stubs. For each site any balanced part with no root is impossible by the record property. With one root we obtain its entire panel. Thus \(i\) is the same throughout by connectedness, all bits of each cable match once and \(\mathbf c\) is recovered. Conversely the tuple in \eqref{eq:compressed} and its cable data give exactly such an assembly. Subtract \(i\) from the exponent at the root of site zero.
+At this root substitute the initial exponent \(-i\) in every
+test in \eqref{eq:coupledclip}. If the preceding updates sum to
+\(E\), the current exponent is \(-i+E\), so its negative contributes
+\(i-E\) on the left of the first inequality. The cap is \(S_1h\). This is a bijection on the data counted, including possible zero weights.
+
+The joined graph is connected. All the cable slots to one neighbour are consecutive on the boundary and are paired in reverse order. By \secref{sec:separator} it satisfies the simple minor bound with \(g=N\ell\), even though the number of individual joined bits is \(N\ell n/2\). Give vertices the distinct names (site, record). Attach the local certificate of \lemref{lem:separator} with \(a=h^{2G}\). At each port the row states the neighbour's name, certificate
+and reciprocal port number. Check that this port carries the reverse
+of the old socket. Append the two endpoint names, port numbers and
+certificates to the socket in order, reversing the order at the
+other end. For each ordered pair require its count minus the
+reverse count to vanish. The old wiring and the local certificates
+determine this extra data uniquely. Conversely the balances
+reconstruct the wiring and enforce the local tests. This defines \(A\).
+
+\head{Boundary contributions}
+Group the rows by their certified part name \(k\). Let \(\gamma_k\) be the vector of their net contributions to all coordinates, before including exterior contributions. If \(c'\) is the number of cut ports, then
+\begin{align}
+  c'&\le (S_1h+K(h^{2G})N\ell)/h^{2G},\label{eq:crossport}\\
+  \sum_{\text{nonempty }k}(1+\#\supp\gamma_k)
+       &\ll (1+c')(1+T)+N\le Nh^{A_0-G}.\label{eq:net}
+\end{align}
+Indeed internal socket differences cancel. Each cut port contributes at most two coordinates. Besides sockets there are \(O(T)\) tests per group and one input condition per site up to sign. There are at most \(1+c'\) parts. By \eqref{eq:gap-partsize}, \(K(h^{2G})\le h^{2000G}\)
+for all sufficiently large \(h\). Thus the two terms in
+\eqref{eq:crossport} are bounded by
+\(Nh^{A_0+10^{10}+1-2G}\) and
+\(Nh^{1998G+10^6}\). Each exponent is less than
+\(A_0-G-2\), which absorbs the factor \(1+T\) and all fixed
+constants. Every group has at most \(K(h^{2G})\) rows. The saving in \eqref{eq:net} concerns net contributions. Two large opposite amounts within a part require no entry at its boundary.
+
+We record a size bound because \(f\) will be chosen only after
+we know the size of the shorter description. Put
+\(U=h^{10^{10}}\) and \(c_1=10^{14}\).
+A compressed record uses at most \(h^{120}\) bits. Each bit of its
+data can be obtained by a table gate on at most \(h^{200}\) inputs.
+The table contents can depend on \(f\). Headers and the fixed
+limits use \(O(\ell)\) bits. A slot number uses
+\(O((A_0+10^6)\lgz h)\) bits. The vertex names (site, record)
+therefore have length at most \(U\). The separator certificate
+and its tests use \(O(U^4)\) bits and operations by
+\lemref{lem:separator}, since \(\lgz(h^{2G})\le U\) for large \(h\).
+
+To find the opposite cable terminal, divide the slot offset by
+\(n\), flip the site bit named by the quotient and reverse the
+slot within the cable. Addition, multiplication and division by
+positive integers on \(b\)-bit words each take \(O(b^2)\) Boolean
+operations by the digit algorithms. There are four neighbours
+and \(O(1+T)\) contributions. The local checks, word comparisons
+and emitted coordinate lists therefore fit within \(U^{20}\)
+gates and wires, even allowing a separate table lookup for each
+bit of the record data. This is less than \(h^{c_1}\).
+These bounds hold uniformly for the specified \(f\).
+
+\subsubsection{A panel for a group}
+Two more totals must cross the boundary of a group. Add two
+coordinates to \(\gamma_k\), the sum of the contributions from
+the rows with key \(k\). Each such row contributes \(1\) at the
+first new coordinate and its exponent at the second. Denote the
+enlarged vector by \(\Gamma_k\). The two coordinates are the same
+for every key. Summing them over keys gives the old row count
+and the old total exponent \(j\).
+
+List the nonzero coordinates of \(\Gamma_k\) in increasing
+order of address. Each packet consists of the key, one address
+and its signed total. The count coordinate guarantees a nonempty
+list for every nonempty group, even if all other contributions
+cancel. A zero exponent uses no packet. The list is unique.
+
+Use a fixed word of \(W_0=h^{c_1+10}\) bits for each packet.
+Use fixed field lengths, unique signed encodings and zero padding.
+Summing at most \(K(h^{2G})\) amounts needs only \(O_G(\lgz h)\)
+extra bits, so the description bound \(h^{c_1}\) leaves ample room.
+The total number of packets is at most
+\[
+  \sum_{k\ \text{used}}\big(2+\#\supp\gamma_k\big)
+       \le 2Nh^{A_0-G}
+\]
+by \eqref{eq:net}. Each group has at most \(h^{2000G}\) rows,
+each with at most \(h^{c_1}\) entries before the two additions.
+Thus \(h^{3000G}\) packets suffice per group.
+
+For every \(1\le r\le h^{3000G}\), make a panel with \(rW_0\)
+terminal bits. At the proposed list \(y\) of \(r\) words let its
+value \(U_r(y)\) be the sum of the products of signs of all
+nonempty groups with exactly that packet list. Guess a sorted
+list of at most \(K(h^{2G})\) old rows, padded uniquely.
+Verify each row and the common key, sort the contributions by
+address, add at each address, discard zeros and compare the
+resulting list bit for bit with \(y\). A different ordering or a
+repeated address in \(y\) gives zero. A cut port is permitted here.
+The other end can be in another group.
+
+To check the size, put \(U'=h^{4000G}\). Including padding, there are
+at most \(U'\) rows, \(U'\) contributions and \(U'\) proposed bits. Row verification costs at most \(U'h^{c_1}\) gates and
+wires. To sort, compare all pairs, resolving ties by the original
+position. Count earlier entries to obtain each rank, then select
+the entry of each rank. For each address sum the matching entries,
+retain only the first occurrence if the sum is nonzero, and number
+the retained entries by the same method. All words and sums fit in
+\(U'\) bits. The pairwise comparisons, sums, selections and final
+output check cost less than \((U')^{10}\) gates and wires for
+large \(h\). Each table gate still has at most \(h^{200}\)
+arguments. The circuit construction gives a panel of width at most
+\(h^{10000}\) and size at most \((U')^{30}<h^m\).
+
+\head{Which lists to sum}
+Take a set of distinct keys in increasing order, with one nonempty
+list \(y_k\) of \(r_k\) packets for each key \(k\). Check each
+word's fields, key and padding separately. Impose both packet caps
+above. Add the signed amounts at each address, including the old
+exterior lists. Require all the old inequalities, the original row
+cap at the count coordinate, and \(-D\le j\le0\) at the exponent
+coordinate. The two added coordinates have zero exterior amounts.
+For every proposal passing these tests put into \(A(x)\) the term
+\begin{equation}\label{eq:summaryprod}
+                           2^j\prod_k U_{r_k}(y_k).
+\end{equation}
+The empty proposal uses an empty product and the same tests.
+Every valid multiset yields exactly one such proposal, with one
+choice of old rows in each factor. Conversely those choices give
+a valid multiset because their sums are the tested totals.
+A list that fails the ordering check inside a panel, or has no
+group for any other reason, contributes exactly zero here.
+
+\head{The second error bound}
+Put \(S_2=Nh^{A_0-G/2}\). Append one bit to each packet marking
+the end of its list. All proposals together range over at most
+\(2^{S_2+1}\) strings, since one proposal uses at most
+\[
+            2Nh^{A_0-G}(W_0+1)\le S_2
+\]
+bits by \(c_1+10<G/2\). The keys are in the packets, so this
+encoding determines the proposal. Apply \lemref{lem:compression}
+with \(t=10000\) and this \(S_2\) to the entire product in
+\eqref{eq:summaryprod}, including \(2^j\). Keep every proposal,
+including those whose exact value is zero. The lemma bounds the
+error for these too. The sum of the errors modulo two is at most
+\(2^{S_2+1-S_2h}<1/4\), and the new cap is
+\(S_2h=Nh^{A_0-G/2+1}\).
+
+\subsubsection{Returning to a single multiset}
+Stamp each compressed record with a key \(k\) and a length \(r\)
+in the allowed range. Balance sockets separately for each \((k,r)\).
+Give the root count at each key limit one. Any nonempty balanced
+collection for \((k,r)\) must then have a root, by the property
+of the records in \secref{sec:compress}. Hence each used key has
+exactly one length and one complete assembly. In particular there
+is exactly one terminal at each bit position of each packet.
+
+For each key and packet number use one integer equality. Number
+the bits from \(b=0\) at the least significant end. Terminal \(b\)
+displays \(\xi_b\) and contributes \(2^b\xi_b\). The terminal
+at \(b=0\) also reports one packet with the given key and a valid
+individual encoding, and subtracts the unsigned integer \(Y\)
+of that entire word. Require
+\begin{equation}\label{eq:packetequality}
+                      \sum_{b=0}^{W_0-1}2^b\xi_b-Y=0
+\end{equation}
+by two inequalities of opposite signs. The equality determines
+the reported packet uniquely, by uniqueness of binary digits.
+Only this terminal has a packet field. Each unused slot has
+total zero on both coordinates.
+
+\art{fig:packets}{\pic{}
+\node[tagx,anchor=west]at(0,141){Bits in one packet};
+\node[tagx,anchor=west]at(236,141){Integer contributed by each bit};
+\draw[ln](221,2)--(221,149);
+\foreach \b/\xv/\yv/\xw/\yw in {0/1/1/1/1,1/0/1/0/2,2/1/0/4/0}{
+ \pgfmathsetmacro{\p}{102+42*\b}
+ \pgfmathsetmacro{\q}{278+42*\b}
+ \ifnum\b=0 \def\bg{keptfill}\def\inkline{kept}\else\def\bg{outfill}\def\inkline{outside}\fi
+ \node[lab]at(\p,119){\(b=\b\)};
+ \node[lab]at(\q,119){\(2^{\b}\)};
+ \fill[\bg](\p-19,39) rectangle(\p+19,108);
+ \fill[\bg](\q-19,39) rectangle(\q+19,108);
+ \draw[ink,fill=white,minimum width=21pt,inner sep=0pt](\p,92)circle(11);
+ \node at(\p,92){\(\xv\)};
+ \node[draw=\inkline,fill=white,minimum width=21pt,minimum height=21pt,inner sep=0pt] at(\p,55){\(\yv\)};
+ \node at(\q,92){\(\xw\)};
+ \node at(\q,55){\(\yw\)};}
+\node[lab,anchor=west]at(0,92){Terminal \(\xi_b\)};
+\node[lab,anchor=west]at(0,55){Report};
+\node[lab] at(412,119){Sum};
+\node at(412,92){\(5\)};
+\node at(412,55){\(3\)};
+\node[lab]at(101,16){Both words contain two ones.};
+\node[lab]at(327,16){The difference \(5-3=2\) fails the test.};
+\stoppic}{The bit at the left of each row has weight one.
+The terminals contribute \(1+0+4=5\). The first terminal reports
+a packet worth \(1+2+0=3\) and subtracts 3. The two rows would
+agree if we counted just the ones.}
+
+The reporting terminal adds the packet's signed amount at its
+address and contributes one to the total packet count. The
+exponent packets also supply every occurrence of \(j\) in the
+second compression. For instance a test with \(-j\) uses the
+negative of their amounts. Use the old exterior lists and subtract
+each fixed global limit once at exterior site zero. The root test
+uses the common limit one for every key. All equality tests use
+zero limits. Include the exponent change and the other additive
+contributions of each new record. The output exponent is thus
+\(j+\sum e\), and each row has its record's sign.
+
+Reading keys in increasing order and slots in terminal order gives
+one proposal per multiset. Conversely each proposal determines
+all packet fields of its assemblies. Packet addresses need no
+further order check, so precisely the proposals in the error
+bound occur.
+
+An individual compressed record uses at most \(h^{10020}\) bits
+before stamping. Its type \(r\) uses \(O_G(\lgz h)\) bits. Hence
+the lookup of its data uses gates on at most \(h^{20000}\) bits.
+Handle the longer keys, words and amounts separately by ordinary
+digit operations. In \eqref{eq:packetequality} a terminal sets
+at most one bit before the possible subtraction, and \(W_0+2\)
+signed bits suffice. A row has a fixed number of socket and packet
+contributions and \(O(T)\) other contributions. Each address,
+amount and limit fits in \(W_0^2\) bits, with fewer than \(W_0^2\)
+fields. Comparing all pairs and copying bits into each comparison,
+with separate lookup gates for the required data bits, costs at most
+\(W_0^{20}\) gates and wires for large \(h\). The exterior circuit writes the \(O(\ell)\)-bit limits and the
+input data. As \(20(c_1+10)<c\), this proves the description bound for \(B\).
+\end{proof}

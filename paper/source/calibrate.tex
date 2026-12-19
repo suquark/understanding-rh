@@ -1,0 +1,70 @@
+\subsection{Local wire and residue comparisons}\label{sec:wires}
+The bound in \eqref{eq:rsum} still depends on the whole set \(D\). It will be costly if we translate the task many times. First remove this dependence. Throughout this subsection, a claim that we may add a rule means that \emph{any prescribed finite number} of its instances can be imposed jointly with the earlier ones. To prove such a claim we enlarge the requests before solving. We never keep an arbitrary solution when adding constraints.
+
+\subsubsection{Bounding the cost of addition at a specified set}
+For a common label \(D_S(r)\) of size \(r\) on a nonempty set \(S\), we may impose
+\[
+           \mathcal H(D_S(r))=W(S)\log r .
+\]
+In fact, project between sizes \(2^{\floor{n\lgz r}},r^n,2^{1+\floor{n\lgz r}}\) and use (iii) of Lemma~\ref{lem:regular}. The error after division by \(n\) is at most \(W(S)(\log2)/n\). Eliminate the error on the fixed list. Thus \(P_v(D_S(r))\le W(S)\log r\) by \eqref{eq:rough}.
+
+For sums on \(S\) apply the addition estimate of
+Section~\ref{sec:price-sums} with \(C=W(D)\log 2\) from
+\eqref{eq:rsum} and \(B_0=W(S)\log 2\) from the common bit.
+The maps permuting and selecting slots there are integral at \(v\).
+Eliminating the error for this fixed list gives
+\[
+         P_v(X+Y)\le\max\{P_v(X),P_v(Y)\}+W(S)\log 2 .
+\]
+The same bound holds for a sum of two integral restrictions on
+\(S\), by applying the restriction bounds first. We kept \(D\)
+fixed while removing its cost. In the following application the
+set \(D\) grows with the number of translates.
+
+\subsubsection{Calibrating the wires before reducing modulo a prime}
+Use the actual target \(T\) of a task. List the requested wires as \(I_e=D_{\{x_e,y_e\}}(r_e)\),
+\(e\in E\). Use a separate index for each pair and size,
+omitting unit wires and coincident ends, whose prices are zero.
+Write \(B=\sum_e\log r_e\).
+
+Choose an integer \(m\ge2\), put \(R=m^2\), and translate the whole list by
+\[
+       z_i=\sum_{e\in E} i_e(y_e-x_e),\qquad
+       i\in G=\{0,\ldots,R-1\}^E,\qquad M_0=|G|.
+\]
+Keep repetitions. Varying just \(i_e\) joins \(R\) short wires into a line \(C\). Contracting consecutive ends using equality gives a long wire \(J_C\) of size \(r_e\). Its geometric price is the sum of their prices since their displacements agree. Its ordinary norm is still \(\sqrt{r_e}\). For this task apply Theorem~\ref{th:rough} with target
+\[
+           A=\prod_{i\in G}T_i\prod_C J_C^m,\qquad
+ \log F_\infty(A)=M_0\log F_\infty(T)+mBM_0/(2R).
+\]
+Here \(T_i\) is the translate of \(T\). There are
+\(M_0/R\) lines for each \(e\), giving the displayed norm.
+Include a copy of the original local rules
+\eqref{eq:rough}--\eqref{eq:rsum} and the improved binary bounds at
+each translate, using a single set of local columns on the union.
+Include geometric translation tests for these arrays.
+At this step request \eqref{eq:rheight} only for \(A\).
+The estimate for \(T\) will come from choosing the same translate
+for every prime. All arrays are fixed before the height comparison. If necessary clear denominators as in Section~\ref{sec:depth}. All tasks use one geometric table on the union of the translated sites.
+
+Write \(L_v(X)=\mathcal H(X)-P_v(X)\). Each short wire has \(L_v\ge0\). Contraction and additivity give \(L_v(J_C)\ge\sum_{i\in C}L_v(I_{e,i})\). Substituting in \eqref{eq:rheight} and dividing by \(M_0\) gives
+\[
+ \frac1{M_0}\sum_{i\in G}\left(\sum_v L_v(T_i)+
+           m\sum_{v,e}L_v(I_{e,i})\right)
+ \le \lambda\log F_\infty(T)+\frac{\lambda B}{2m}.
+\]
+Take the first minimizing translate in lexicographic order and pull its local values back. Geometric prices agree by the prescribed translation tests. At this translate the first sum is bounded below by \(-\sum_v b_v(T)\). Hence each wire deficit is at most
+\[
+    \frac{\lambda\log F_\infty(T)+\sum_v b_v(T)}{m}
+        +\frac{\lambda B}{2m^2}.
+\]
+We may drop the nonnegative wire sum to bound the target deficit. Eliminate these errors on the original list. This gives \eqref{eq:rheight} for \(T\) and the exact wire prices together.
+
+\head{Interpolation before reduction}
+Apply Lemma~\ref{lem:motion} over \(\Q\). Every matrix used there
+has entries \(0,1,-1\), hence is integral at \(v\). The fixed
+constant for a sum is \(W(S)\log2\) on the indicated sites.
+When all positions coincide, \eqref{eq:rough} forces
+\(P_v(X)=b_v(X)\) there, independently of the point.
+Therefore joint convexity and translation are available on each
+specified finite list. Dilation of the local prices was not needed.

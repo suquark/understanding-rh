@@ -1,0 +1,234 @@
+\sect{A universal signed count on the binary cube}{sec:diagonal}
+Return to the two approximations in \propref{prop:smallprogram}. Together they force \(F(x)-B(x)\) to be within \(1/2\) of an even integer for every input \(x\). We need only one input on which the difference is exactly 1. To find it we use the fact that the description of \(B\) from \secref{sec:recut} is small enough to be checked inside the larger sum defining \(F\).
+
+The gain in the number of rows now has a concrete consequence. We can put a full verification of the shorter computation on the cables of the original one. The verification must count each multiset exactly once. An arbitrary certificate for a correct answer would not have this property.
+
+\begin{lemma}\label{lem:host}
+With \(c,G,A_0\) as in \secref{sec:recut}, for each sufficiently
+large \(h\) there is a table \(f\) in \eqref{eq:host}, computed
+using at most \(h^{100A_0}\) ordinary Boolean gates and wires,
+with the following property. For every count \(B\) of the form \eqref{eq:row}, with the description and cap in \propref{prop:smallprogram}, there is an \(x\) with
+\begin{equation}\label{eq:diag}
+                              F(x)=1+B(x).
+\end{equation}
+\end{lemma}
+
+\begin{example}\label{ex:rows}
+Suppose the cap is two rows, a single coordinate has limit 4 and the exterior list already uses 1. Type \(a\) uses 2, has positive sign and exponent 0. Type \(b\) uses 1, has negative sign and exponent \(-1\). The empty multiset is allowed. The row \(aa\) of the table in \figref{fig:countcheck} exceeds the limit. The list \(ba\) is absent because it specifies the same multiset as \(ab\). Consequently the row sum is
+\[
+        B(x)=1+1-\tfrac12-\tfrac12+\tfrac14=\tfrac54.
+\]
+To get the extra 1 in \eqref{eq:diag}, use a binary
+choice common to all sites. At one value we test exactly the
+multisets just listed. At the other value accept only the term
+\(i=0\) of \eqref{eq:host}, with all remaining bits zero and
+all local signs positive. Its weight is \(2^{-0}=1\).
+The two choices give \(F(x)=5/4+1=9/4\). The gap of one would be impossible even if the two successive approximations both lost \(1/4\) modulo 2. The example concerns the verification once the rules have been stored. The proof must ensure that \emph{one} verifier accommodates every permitted rule.
+\end{example}
+
+\art{fig:countcheck}{\pic{}
+\begin{scope}[shift={(1,0)}]
+\node[tagx,anchor=west]at(0,131){Rows};
+\node[tagx]at(84,131){Units used};
+\node[tagx]at(166,131){Weight};
+\draw[ln](0,121)--(190,121);
+\foreach \u/\xx/\yy/\vv/\hh in {{\varnothing}/1/110/1/graytext,a/3/91/1/graytext,b/2/72/{-1/2}/graytext,aa/5/53/{\text{omit}}/outside,ab/4/34/{-1/2}/graytext,bb/3/15/{1/4}/graytext}{
+\node[anchor=west]at(2,\yy){\(\u\)};
+\fill[hair](39,\yy-4)rectangle(54,\yy+4);
+\ifnum\xx>1 \fill[kept!85](54,\yy-4)rectangle({39+15*\xx},\yy+4);\fi
+\ifnum\xx>4 \draw[ink](99,\yy-4)rectangle(114,\yy+4) (99,\yy-4)--(114,\yy+4) (99,\yy+4)--(114,\yy-4);\fi
+\foreach \h in {1,...,5}{\draw[white,thin]({39+15*\h},\yy-4)--++(0,8);}
+\node[text=\hh]at(125,\yy){\(\xx\)};
+\node[text=\hh]at(166,\yy){\(\vv\)};}
+\draw[outside,dashed](99,4)--(99,118);
+\end{scope}
+\draw[ln](202,1)--(202,139);
+\begin{scope}[shift={(221,0)}]
+\node[tagx,anchor=west]at(0,131){Sum of error intervals modulo 2};
+\node[anchor=west]at(0,109){\(B(x)=5/4\)};
+\node[anchor=west]at(88,109){\(F(x)=B(x)+1\)};
+\node[lab]at(104,87){separate choice at \(i=0\)};
+\foreach \x in {40,168}{\fill[midfill](\x-32,50)rectangle(\x+32,76);}
+\draw[ink,->](1,65)--(209,65);
+\foreach \x/\t in {8/{-\frac12},40/0,72/{\frac12},104/1,136/{\frac32},168/2,200/{\frac52}}{
+\draw[ink](\x,62)--(\x,68);
+\node[lab]at(\x,39){\(\t\)};}
+\draw[accent,thick,->](104,81)--(104,69);
+\fill[accent](104,65)circle(2.4);
+\node[text=outside]at(103,12){\(F(x)-B(x)=9/4-5/4=1\)};
+\end{scope}
+\stoppic}{The left column lists multisets of at most two rows.
+The first square counts the exterior contribution. The dashed line
+marks the limit 4, so \(aa\) is excluded. The five allowed
+contributions sum to \(B(x)=5/4\).
+A separate switch setting accepts just one configuration of weight
+1 at \(i=0\). Hence the difference is 1, outside all the
+shaded intervals of radius \(1/4+1/4=1/2\) about even integers.}
+
+\begin{proof}
+Put \(L=h^{A_0-G/2+1}\). At any fixed \(i\) between \(0\) and \(D=N^2\) we will verify entire multisets of at most \(NL\) rows. We use \(L\) slots at each of the \(N=2^\ell\) sites. The verifier is fixed before a choice of \(B\). Only the input string \(x\) will depend on that choice.
+
+\head{Storing the rule in the input}
+Pad each circuit description to a common format, with topologically ordered gates and blanks in unused fields. An ordinary instruction gives its type and input wire numbers. A gate with an arbitrary truth table on \(r\le h^{20000}\) bits has a designated array of \(2^{h^{20000}}\) bits, addressed by its input word padded with zeros. Supply also the lengths, the cap, and the rules for exterior
+contributions and limits. Fix this format for every count in
+the proposition. With \(U=h^c\), at most \(U\) instructions per
+circuit are needed. A list of at most \(U\) operands fits in
+\(U^2\) bits for sufficiently large \(h\). The total number of bits is at most
+\[
+                       U^{10} 2^{h^{20000}}<2^{h^{10^6}}=N
+\]
+for large \(h\). Store this description at the first addresses of \(x\) in binary order and put zeros elsewhere. We will still use each bit \(x_p\), including every program bit, as the input for the exterior list at \(p\).
+
+A site can evaluate such a circuit if it may request individual bits of \(x\). It reads the instructions, works through the gates in order, and requests just the addressed bit of each required truth table. Guess answers to the requests, recording their addresses and values for later checking. This works also for adaptive requests, since the earlier answers determine the next address. Given the actual \(x\), there is exactly one correct sequence of answers. Impose zero padding after the last request. For each evaluation there are at most \(U^{10}\) requests
+for description bits, since reading any one table gate uses just
+one additional request. Use canonical padding for all fields.
+Even after recording the \(\ell\)-bit address of every request,
+an ordinary circuit of size \(U^{20}\) per evaluation suffices. For instance it may select an operand by comparing its number to every wire number and summing the selected bits. Computing an address requires arithmetic on words of at most \(\ell\) bits. We require the computation only on descriptions of the specified kind. Invalid instruction numbers can simply cause rejection.
+
+\head{Local consistency conditions}
+Order slots by site and then by their position at that site. Guess a nondecreasing list of valid row names with a special blank larger than all names. The row name alone determines the slot data, including any sign. At each site evaluate the exterior rule on \((p,x_p)\). For each entry \((u,a)\) emitted by a row or a site, evaluate \(b(u)\) and record \((u,a,b(u))\). Require all of the following.
+\begin{enumerate}
+\item The ordered list has at most the stated cap of nonblank entries. Their exponents sum to \(-i\).
+\item For each address \(u\) the sum of the emitted amounts is at most the indicated \(b(u)\).
+\item All recorded answers to requests at \(p\) coincide with \(x_p\).
+\end{enumerate}
+Put one distinguished record \((p,x_p)\) at each site to check the last requirement. The sign at a site is the product of its row signs, with value \(1\) for the empty product. Once the requirements hold, each permissible multiset of exponent \(-i\) gives one list and one set of local evaluations, and conversely. It remains to implement the global tests without creating any further multiplicity.
+
+\head{Sending the comparisons along the cube}
+The row array has exactly \(L\) slots per site, a power of two
+since \(h=2^T\). Check the row order across site boundaries as
+well as within sites. Its blanks form one final interval in the
+whole array. Use separate arrays for the contributions and the
+requests, each padded to its own common power of two of slots per
+site. These padding slots play no part in the row order. An array
+index consists of the site bits followed by the slot bits. Indices differing in a single bit are at one site or at adjacent sites.
+
+Here are two operations on an array of length \(2^b\). First, it can be sorted by at most \(b^2\) stages of comparisons between indices differing in one bit. Use Batcher's bitonic sorting network. First sort the two halves in opposite orders. For the merge place the lesser of each opposite pair in the first half and the greater in the second, then merge recursively within each half. To see why this works, test the keys against any threshold. The ones in the resulting word before the merge form a cyclic interval. If their number is at most half the length, no pair has two ones, and the remaining ones form a cyclic interval in the second half. If it is larger, apply the same argument to zeros. Thus the two halves are separated and the induction continues. Success at every threshold proves the assertion. The merge takes \(b\) stages, giving depth \(b(b+1)/2\). Resolve ties deterministically.
+
+Second, one can compute associative prefix products in \(O(b)\) stages. For each dyadic block store the product at its first slot by combining the products of its two halves. Their first slots differ in one bit. In reverse order pass each block the product strictly preceding it, appending its left half's product for the right child. This computes all prefixes. Reversing the array gives suffixes as well.
+
+
+Use prefix and suffix data in the original order to compare each
+row name with its predecessor, count nonblanks and add exponents.
+At the last slot compare the count with the cap and the sum with
+\(-i\), using the cap from the verified description. For the second test sort all triples by address and add within runs. More explicitly, mark the first member of each run, found by a prefix keeping the last address seen. A marked amount \(a\) acts on a running total by the constant map \(z\mapsto a\), and an unmarked amount by \(z\mapsto z+a\). A product of such maps is still of one of the two forms. Prefix composition therefore gives each partial total inside its run. Test against the limit only at the last member, determined by the following address. For example, on inputs \(5,-4,3\) with one address and limit \(4\), the successive totals \(5,1,4\) give acceptance. Testing every partial total would give an incorrect rejection. For the last test sort requests by address with the distinguished record first in each run. Check equality of consecutive values within that run.
+A coordinate absent from the entire list needs no check because
+its total is zero and its limit is nonnegative. Blank entries in
+these arrays are distinguished from valid keys and have fixed
+padding.
+
+\head{Size and uniqueness}
+Each of the \(L\) slots emits at most \(U\) entries.
+Checking a row calls at most \(U+1\) evaluations including its
+limits. Allow for all instructions, requests and the exterior
+computation. By the \(U^{20}\) bound, \(LU^{30}\) slots per site
+suffice in each array, including rounding up to a power of two.
+The full array index length satisfies
+\[
+ b\le\ell+(A_0+30c+1)\lgz h+1\le2\ell
+\]
+for sufficiently large \(h\). Summing \(2^b\) signed words
+requires at most \(b+2\) additional bits. The intermediate words
+therefore fit in \(U^3\) bits.
+
+Store the slot data at all stages, including the initial guesses
+and the answers to requests. There are \(O(b^2)\) stages, so a
+history at one site fits in \(LU^{50}\) bits. For the data local
+to a site, including the gates of the verification circuit, use
+fixed positions for every field. The schedule of pairwise exchanges
+uses the slot indices and site bits. In particular the comparison
+partner is specified by the bit changed at that stage. Prefix
+and suffix combinations use the corresponding block endpoints.
+The operations on a word use digit comparisons and additions.
+Reading a specified field can even be done by comparing its
+address with all field positions. Thus a circuit of size
+\((LU^{50})^{10}\) suffices to check a history and all of its
+neighbour comparisons. More explicitly there are at most
+\(LU^{50}\) stored slots and operations, each checking a bounded
+number of words of at most \(LU^{50}\) bits. Comparing all possible
+field addresses and selecting the stated operands takes at most a
+cubic number of gates in this bound per operand. The remaining
+local circuit evaluations fit by the previous \(U^{20}\) estimate.
+
+Since \(G/2>50c+3\), a cable of \(n=h^{A_0}\) bits can carry
+the histories at both endpoints and a switch bit. Store them in
+the two disjoint end fields in the orders read at the two ends.
+Index the switch slot from the lesser endpoint and require zero
+on all unused bits. A site checks that its copies on all adjacent
+cables agree and reads the indicated fields of the neighbouring
+histories. The input contains \(\ell n+O(\ell)\) bits, so all
+of these extra checks cost at most \((2\ell n)^3\) gates and wires
+for large \(h\). The two circuit size bounds together are at most
+\(h^{100A_0}\). With the verifying switch value, the guesses of
+program bits are forced by \(x\), and all histories are forced by
+the deterministic computations. Every valid multiset therefore
+has exactly one accepting cable assignment.
+
+Require the switches to agree at each site. Connectivity gives a single switch for the entire array. One value runs the verification just described. At the other value permit only \(i=0\), ignore the input bit
+\(x_p\), require every cable bit except the switch to be zero,
+and give value \(+1\) at each site. At fixed \(i\) the inner sum in \eqref{eq:host} thus counts the multisets of exponent \(-i\) with their signs, plus \(\ind_{\{i=0\}}\). Multiplying by \(2^{-i}\) and summing proves \eqref{eq:diag}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:side-obstruction}]
+We give the order of the choices explicitly. With \(m=10^{1400}\)
+put \(a_*=2^{m+1}\), \(K=K(12a_*)\) as in
+\lemref{lem:separator} with \(R=32\), and put
+\[
+ \begin{aligned}
+ q_*&=4a_*(K+1),& C&=12000K(K+1),\\
+ B_*&=96a_*Kq_*^K,& L_*&=8B_*(C+2),\quad H_*=2B_*L_*.
+ \end{aligned}
+\]
+These are the same constants for both applications of
+\lemref{lem:compression}. As in \lemref{lem:patch}, take
+\(N_0=4K,\ F_0=N_0^2+2,\ \gamma=4N_0^3,\ d_0=\gamma F_0+1\).
+The two integers of the theorem are
+\[
+       D_\square=2\gamma+2,\qquad
+       R_\square=2F_0(2K+2H_*+1+4d_0).
+\]
+They are now fixed independently of the stride and starting count.
+
+Given the stride \(s\) and the lower bound \(A\), use \(\sigma=s\)
+in \eqref{eq:gap-blocks}. At \(h=2^T\) the entire list of counts is
+\begin{equation}\label{eq:gap-list}
+ a_{t,i}=\floor{\frac{2\cdot4096^i h^{t+1}}{F_0D_\square s}},
+             \qquad t\in\{100,10000\},\quad 0\le i<T .
+\end{equation}
+Choose \(T\) large enough for the preceding estimates and
+\(2h^{101}\ge(A+1)F_0D_\square s\). All \(2T\) counts are then
+at least \(A\). Repetitions need only one test.
+Only finitely many growth estimates were used, all with fixed
+exponents. For the terminal trees in \secref{sec:patch} set
+\(r=8K,\ Q=2D_\square(K+d_0),\
+\lambda=\ceil{\lgz(rQ+1)}\) and \(v=\floor{w/D_\square}\).
+Take \(v\ge r(2\lambda+1)\) and put \(u=\floor{v/r}\).
+Then \(w\le 2D_\square v\), \(v<r(u+1)\), and
+\[
+  ((K+d_0)w+1)^r\le (Qv+1)^r
+    \le (2^\lambda(u+1))^r\le 2^{ru}\le 2^v .
+\]
+Indeed \(u+1\le2^{u-\lambda}\) at \(u=2\lambda+1\)
+by \(\lambda+1\le2^\lambda\), and each step doubles the
+right side while adding one on the left.
+The final digit corrections there require
+\(2^w+2(Mw+1)\le2^{2w}\), where \(M=12000K+3\).
+It suffices to have \(2^w\ge2(Mw+1)\), which follows for
+\(w\ge4M+4\) from \(2^w\ge w(w-1)/2\).
+
+The bounds involving \(i\) were uniform over \(0\le i<T\)
+by \(4096^i\le h^{12}\). Thus every sufficiently large \(T\)
+works for this choice of \(s,A\).
+
+Suppose all the four-site assertions at
+\(n=D_\square s a_{t,i}\) held. For this scale choose \(f\)
+from \lemref{lem:host}. Its circuit is fixed before we compute
+any reduced count. First compress its panel using the lengths
+for \(t=100\). Then form the library of summary panels and compress
+it using the lengths for \(t=10000\).
+By \propref{prop:smallprogram} one count \(B\) satisfies
+\(F(x)-B(x)\in2\Z+[-1/2,1/2]\) for every \(x\).
+This one \(B\) now determines an input \(x\) by storing its
+description. For that input \lemref{lem:host} gives
+\(F(x)-B(x)=1\), which is impossible. This proves the claimed failure on the finite list.
+\end{proof}

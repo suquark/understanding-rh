@@ -1,0 +1,186 @@
+\subsection{Extension of finite price constraints to new sites}\label{sec:insertion}
+
+A binary wire records the same bit at two sites. Write \(D(A,B)\)
+for its price. A wire whose ends coincide is just one local vector,
+reversibly supplied by the unit, so \(D(A,A)=0\).
+These prices satisfy the triangle inequality. Two wires through \(U\) give a
+wire from \(A\) to \(B\) by retaining equal indices at \(U\) and
+summing that index. If we want \(U\) to be a midpoint, we need
+\[
+ D(A,U)\le \tfrac12D(A,B),\qquad
+ D(U,B)\le \tfrac12D(A,B).
+\]
+The triangle inequality will then force equality twice.
+The problem is to impose these bounds together with the price rules
+for other tensors at \(U\). We must also retain the earlier
+inequalities involving \(A,B\) even if their numerical prices change.
+
+Let \(S\) be a nonempty finite set of old sites and \(T\) a finite
+set containing \(S\). A map \(f:T\to S\) that fixes \(S\) regroups
+all indices at their images. Write \(fY\) for the regrouped tensor. In the opposite direction,
+view a tensor on \(S\) as one on \(T\) by giving each added site a
+singleton index.
+Take two such maps \(f_0,f_1\) and \(0\le t\le1\).
+
+\keepspace{8}
+\begin{theorem}\label{th:insert}
+Given a bounded family of prices on \(S\), we can obtain a
+bounded family of prices on \(T\) that retains all
+eventual weak affine conditions on old tensors, including finite
+conjunctions and disjunctions, and satisfies
+\begin{equation}\label{eq:insert}
+        p(Y)\le(1-t)p(f_0Y)+t p(f_1Y)
+\end{equation}
+eventually for each \(Y\). All three prices in \eqref{eq:insert}
+are evaluated in the same new row.
+\end{theorem}
+
+For example, put a site \(U_{AB}\) for each ordered pair and identify
+\(U_{AA}\) with \(A\). Use the two coordinate projections as
+\(f_0,f_1\). At \(t=1/2\) these projections give the two desired
+midpoint bounds. More generally, applying \eqref{eq:insert} to a
+wire gives
+\[
+  D(U_{AB},U_{CE})\le(1-t)D(A,C)+tD(B,E).
+\]
+In particular \(D(A,U_{AB})=tD(A,B)\) and
+\(D(U_{AB},B)=(1-t)D(A,B)\). The construction gives all these
+division points at once for this value of \(t\). For several
+fractions, insert one batch per fraction, with each pair of
+endpoints already present. Correct after each insertion. All
+earlier eventual affine conditions, including the prescribed
+division equalities, then hold eventually on the new family.
+This works for any finite sequence of such batches.
+
+\subsubsection{Projecting an entire word}
+
+To prove the theorem we will use Lemma~\ref{lem:fees} on \(T\).
+Suppose a finite alphabet of tensors on \(T\) has been chosen.
+For the moment take \(t\) rational. On the old sites let \(u(B)\)
+be nonnegative rational upper bounds for the prices of the projected
+letters, valid together with the old tests. Give a letter \(Y\)
+the cost
+\[
+             v(Y)=(1-t)u(f_0Y)+t u(f_1Y).
+\]
+Suppose that a tensor \(Z\) on \(S\) has an eventual lower bound
+\(p(Z)\ge L\) in that same family. We claim that any comparison
+of \(Z^\ell\) with a list of words of cost at most \(b\) implies
+\begin{equation}\label{eq:project-fee}
+                  \ell L\le b+D_0,
+   \qquad D_0=\max_{Y,\,j=0,1}u(f_jY).
+\end{equation}
+The alphabet may include a unit of cost zero. Pad all words with
+units to a common length \(k\).
+
+Take a product of \(m\ge1\) of the supply words. The weighted
+average of its two projected costs is at most \(mb\), so one
+projection of the \emph{entire product} has cost at most \(mb\).
+Its \(mk\) letters can be divided into \(m\) groups, each
+containing \(k\) letters and having total cost at most \(b+D_0\).
+For example, if two groups have totals \(3,7\) and the next
+two letters cost \(1,4\), give \(4\) to the first and \(1\) to the
+second. The new totals are \(7,8\). In general, in each of \(k\)
+rounds pair the current totals in increasing order with the next
+\(m\) costs in decreasing order. The difference between two new
+totals is the difference of two numbers in \([0,D_0]\), by
+induction on the rounds. The largest total is at most \(D_0\)
+above the mean.
+
+Let \(V\) consist of the unit and the words of length \(k\)
+in the finite alphabet of projected letters and the unit whose
+cost is at most \(b+D_0\). We must justify
+\(Z^\ell\sqsubseteq V\) even though we chose the projection after
+seeing the whole product. To do this, test the original comparison
+with the following placement. For any proposed placement
+\(g:S\to P\) in the definition of the power comparison, send
+\(y\in T\) to
+\[
+                 \big(g(f_0y),g(f_1y)\big)\in P\times P .
+\]
+Both projections fix the old sites, so every old index lies on
+the diagonal. Put the auxiliary tensor and the desired output there
+too, with singleton indices off the diagonal. The supply words
+may still have indices off the diagonal. Apply the comparison
+with this placement.
+Discard zero products in the test. Every remaining product
+has a singleton output index off the diagonal. Index sizes
+multiply and are positive, so each packet used in that product
+also has a singleton output index there.
+
+Fix a packet of length \(l\). If the exponent in \eqref{eq:comp-rule}
+is \(m\), its source uses \(l\) copies of the auxiliary tensor and
+\(ml\) supply words. Group this packet by the cheaper projection
+of those \(ml\) words, keeping the auxiliary factors. The division
+into groups above gives \(ml\) members of \(V\). When \(m=0\)
+only the auxiliary tensor is needed. The maps are still local,
+and either projection fixes the diagonal. Thus the packet is
+available on the original sites of \(P\) with the same entries.
+Projection can be chosen separately for each packet, since
+its output has only singleton indices off the diagonal. Products
+of these outputs agree in the original format up to index
+bijections. This preserves all integer coefficient bounds.
+This proves the power
+comparison. The same construction, recorded by the two retractions,
+the costs, \(k\) and the bound \(D_0\), is the finite projection rule
+for the certificates.\footnote{In the project these two steps are
+the retraction lemmas for words and certificates in the file
+\code{Retract.lean} under \code{RH/Tensor/Cost}.}
+Requesting the old tests for \(Z^\ell\), for \(V\) and for this
+comparison gives \eqref{eq:project-fee}. The bound \(D_0\) depends on
+the alphabet, independently of \(\ell\) and the number of words.
+
+\subsubsection{Preserving a finite list of inequalities}
+
+Fix a finite set \(A\) of old nonzero tensors that includes all the
+coordinates of the old conditions to be retained and the projections
+of all the requested new letters. Include the unit.
+Cover the price ranges by bounded intervals with rational
+endpoints, using \(\{0\}\) for the unit. For
+\(\delta>0\), subdivide these intervals into
+finitely many intervals of length at most \(\delta\) with rational
+endpoints. One of the resulting boxes can be required together with
+every finite list of old tests. Otherwise a finite obstruction for
+each box, taken together, would exclude every box.
+
+Require this one box on the old rows. Thus every finite list
+of old comparisons needed in \eqref{eq:project-fee} can still be
+used with these same upper endpoints, even though the words and
+their lengths can vary. Use the upper endpoints \(u(B)\) on \(A\), and eventual
+nonnegative rational upper bounds on all other projections of
+letters in the finite calculation. Include the product tests
+for the following \(Z\) and its factors before applying
+Lemma~\ref{lem:fees}. We can
+now take
+\[
+              Z=\prod_{B\in A}B,\qquad
+              L=\sum_{B\in A}u(B)-|A|\delta .
+\]
+Indeed the product rule gives \(p(Z)\ge L\) in the selected box.
+By \eqref{eq:project-fee} and Lemma~\ref{lem:fees} the new prices
+\(p'\) may be chosen with \(p'(Y)\le v(Y)\) and \(p'(Z)\ge L\).
+For each \(B\in A\) both projections fix \(B\). Consequently
+\[
+   u(B)-p'(B)\ge0,\qquad
+   \sum_{B\in A}\big(u(B)-p'(B)\big)\le |A|\delta .
+\]
+This one bound for a product keeps each of its factors within
+\(|A|\delta\) of its upper endpoint. Choose an old row in the
+box satisfying the finitely many old conditions. The new row
+differs from it on \(A\) by at most \(|A|\delta\) in each
+coordinate. An affine expression with coefficients \(a_B\)
+changes by at most \(|A|\delta\sum_{B\in A}|a_B|\). The error in
+\eqref{eq:insert} is at most \(|A|\delta\).
+
+For a real \(t\) use a rational \(t'\) in \([0,1]\).
+The additional error on a requested letter \(Y\) is at most
+\(|t'-t|\cdot|u(f_0Y)-u(f_1Y)|\), with the second factor bounded
+independently of the subdivision. On a fixed finite list both errors
+can be made arbitrarily small. The affine elimination in
+Lemma~\ref{lem:fees} gives exact feasibility for that list,
+including all its requested product and comparison rules.
+The requirements are the old eventual affine conditions, the
+new price rules, and \eqref{eq:insert} for every specified letter.
+In particular, for each new coordinate the two old bounds and
+\eqref{eq:insert} together imply an eventual bound by the larger
+of those bounds. This proves Theorem~\ref{th:insert}.

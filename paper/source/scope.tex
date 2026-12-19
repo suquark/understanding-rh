@@ -1,0 +1,97 @@
+\clearpage
+\appendix
+\section{Constructivity and the scope of the elementary argument}\label{sec:scope}
+
+\head{Inputs, outputs and termination}
+The input consists of two integers \(J\ge100000\) and \(A\ge1\).
+The output is an exponent \(t\) and a list of rational dilations,
+one for every allowed choice of cells and intervals at that exponent.
+For the inputs \(\epsilon,N\) of Corollary~\ref{cor:prime-bins},
+the prescribed \(J,A\) reduce the task to this same computation.
+The endpoints \((1+\epsilon)^j\) are rational. We form the
+intervals in order until the next right endpoint exceeds \(b\).
+For each entry in the list one recomputes the primes and checks
+the integer inequality \eqref{eq:integer}. All decisions in this
+test are exact. Section~\ref{sec:finite-test} specifies the order of
+enumeration and the condition for stopping. A certificate for one
+input says nothing about the next. The mathematical assertion is
+that the algorithm terminates on every input in this range.
+
+A proof that a search eventually succeeds can involve estimates
+whose thresholds the program never computes. For example, a
+search may enumerate pairs \((i,j)\) with \(i+j=0,1,\ldots\),
+using increasing \(i\) at each sum. If for all large \(i\) some
+\(j\) works, and success can be decided for a given pair, this
+loop halts. Trying \(j=0,1,\ldots\) to exhaustion at \(i=0\)
+could fail to halt. This distinction matters when a cutoff for
+the number of coefficients depends on a previously chosen exponent.
+We give no practical running time for the full search.
+
+\head{Elementary tools in the arithmetic argument}
+Selberg's elementary proof of the prime number theorem
+\cite[p.~305]{selberg} provides the number-theoretic input used
+here. We specify the following extension of this convention.
+For the arithmetic implication through Section~\ref{sec:finite-test}
+we allow integer and rational arithmetic, elementary divisibility,
+finite fields given by residue tables, finite-dimensional linear
+algebra, polynomial and formal series calculations that use only
+finitely many coefficients at each degree, and finite counting.
+We also allow Euclidean geometry, inequalities of real numbers,
+real sequences, elementary functions and single-variable real
+calculus. This convention concerns the tools used to prove the
+estimates. It places no small bound on the size of the arrays,
+the depth of the argument or the number of inequalities.
+
+Several distinctions affect this convention.
+\begin{itemize}[leftmargin=1.6em]
+\item A tensor here is an array with local linear maps.
+The comparison argument is in the tradition of the asymptotic
+spectrum of tensors \cite{strassen,wz}. Its use of large powers
+requires proof. For a fixed finite list of weak affine conditions we prove feasibility
+at every positive tolerance, allowing the auxiliary requests
+to depend on that tolerance. We then eliminate the variables
+of the fixed list. The integer search need not decide whether
+a proposed tensor comparison holds at all powers. In particular the estimates
+for a new point must hold together with the old tests that a
+subsequent comparison will use. We do not infer the existence of a
+single assignment to an infinite set of tensor prices from the
+solvability of all finite subsystems.
+\item A real distance, a logarithm or a real angle in an estimate
+need not have a finite representation. The integer algorithm never
+decides the equality of two arbitrary real numbers. Where a
+strict margin is available the intermediate tests use rational
+enclosures inside that margin. The finite solvability arguments
+distinguish equality from strict separation.
+\item Section~\ref{sec:sensors} uses the prime number theorem for
+fixed endpoints. With
+\(\vartheta(x)=\sum_{p\le x}\log p\), the needed input is
+\(\vartheta(x)=x+o(x)\). Applied after the endpoints are fixed,
+it supplies no uniform error rate in those endpoints.
+The fixed-interval limit as the horizontal coordinate tends to zero
+guarantees that repeated interval tests terminate. The same theorem
+gives \(\vartheta(2x)-\vartheta(x)>0\) for large \(x=q^{5m}\).
+This bounds the interpolation prime by \(2q^{5m}\).
+The formal proof is free to use an analytic proof of this same
+standard input. The elementary classification refers to the
+written dependency on the stated theorem with Selberg's proof.
+\end{itemize}
+
+\head{Complex analysis in the deduction about the zeros}
+In the series \eqref{eq:radius-series}, the displacement
+\(1-\rho\) of a zeta zero determines the position
+\(1+(1-\rho)/\alpha\) of a pole. Cauchy's coefficient bound in
+Section~\ref{sec:poles} separates the nearest poles from all the
+others by a geometric factor. Translation then separates equal
+moduli by their real parts. This explains why the arithmetic
+estimate needs a choice of short intervals and why an upper bound
+suffices. The conclusion about zeros also uses analytic continuation,
+isolation of zeros and the functional equation. These steps are
+outside the elementary arithmetic assertion. The additional
+Rouch\'e argument in Section~\ref{sec:recovery} certifies one
+numerical example and has no role in the general estimate.
+
+The construction of the prime sets is uniform in the integer
+inputs. The implication from these sets to a statement about
+all complex zeros is classical. In particular the limiting formula
+of Section~\ref{sec:recovery} does not give a stopping rule for
+listing all zeros to a prescribed accuracy.

@@ -1,0 +1,95 @@
+\subsection{Planar distances from the arithmetic four-point test}\label{sec:three-rays}
+We need a triangle in which to place a finite grid. If its base
+or height could be arbitrarily small, no fixed mesh would work.
+We will obtain a lower bound for each of the three differences
+between a two-edge path and the remaining edge. This will bound
+the base and height from below, even as the prices vary.
+
+Write \(d_{ij}=d(i,j)\). Over \(\Q\), take \(D_0=D\) from \eqref{eq:pair-margin}.
+The normalized shared bit there bounds each tensor by the number
+of bits needed to number its entries. This gives a bounded family
+on four sites for which, writing \(G_0=1/D_0\),
+\begin{equation}\label{eq:four-site}
+ d_{ij}\le1,\qquad
+ d_{02}+d_{13}\ge
+ \max(d_{01}+d_{23},d_{03}+d_{21})+G_0 .
+\end{equation}
+
+\head{Balancing the two paths to one site}
+Put \(L=d_{02}\). We seek a point \(O\) on \(02\) and a site
+\(Z\in\{1,3\}\) such that the paths from both ends to \(Z\)
+through \(O\) exceed the direct distances by at least \(G_0/4\).
+For the square of side \(1/\sqrt2\) take \(O\) at the centre and
+\(Z=1\). Both excesses are \(1-1/\sqrt2\), enough for \(G_0=1/2\).
+
+Try \(Z=1\) first. At fraction \(t\) on \(02\) the two excesses are
+\[
+       tL+d(O,1)-d_{01},\qquad (1-t)L+d(O,1)-d_{21}.
+\]
+Their difference, second minus first, is \(A_0-2tL\), where
+\(A_0=d_{01}-d_{21}+L\) lies in \([0,2L]\) by the triangle inequality.
+For \(t=k/(4D_0)\), \(k=0,\ldots,4D_0\), this difference starts
+nonnegative, ends nonpositive and decreases by
+\(2L/(4D_0)\le G_0/2\) at each step. On each row take the last
+\(k\) with nonnegative difference. The next value would be negative,
+or we have reached the end and the difference is zero. Thus
+\[
+            0\le A_0-2tL\le G_0/2 .
+\]
+We must fix the fraction before insertion. Since the list is finite,
+one choice of \(k\) is compatible with every further finite request.
+Retain the displayed affine bounds and \eqref{eq:four-site} when
+inserting \(O\) at fraction \(t\). All old and new distances are
+at most one since \(d(O,j)\le(1-t)d_{0j}+td_{2j}\).
+For \(i=0,2\) and \(j=1,3\) put
+\(\delta_{ij}=d(i,O)+d(O,j)-d_{ij}\).
+Since \(d(O,1)+d(O,3)\ge d_{13}\), we obtain
+\[
+ \delta_{01}+\delta_{23}\ge G_0,\quad \delta_{03}+\delta_{21}\ge G_0,\quad
+ 0\le\delta_{21}-\delta_{01}\le G_0/2 .
+\]
+If \(\delta_{01}\ge G_0/4\), both excesses for site 1 are at least \(G_0/4\).
+Otherwise \(\delta_{21}<3G_0/4\), so both excesses for site 3 exceed \(G_0/4\).
+Fix a compatible choice of \(Z\) and put \(g=G_0/4\). We now
+need only \(0,2,O,Z\). On these four sites correct the family,
+retaining the division, both excess bounds and the upper bound one
+on distances. All these tests are affine.
+
+\head{Using the longer part of the segment}
+Let \(X=0\) if \(t\ge1/2\) and \(X=2\) otherwise. Write \(Y\)
+for the other end. Set
+\[
+ a=OX,\quad a'=OY,\quad b=OZ,\quad c=XZ,\quad c'=YZ .
+\]
+Thus \(a\ge a'\), \(XY=a+a'\) and
+\[
+ c\le a+b-g,\qquad c'\le a'+b-g .
+\]
+The triangle inequality gives \(g\le a'+b-c'\le2a'\), so
+\(a\ge a'>0\). The first bound supplies one of the three
+differences for \(OXZ\).
+The second supplies the other two. First,
+\(a+a'\le c+c'\le c+a'+b-g\), so \(a+g\le b+c\).
+Next apply \eqref{eq:joint} to the division of \(XY\) at \(O\)
+and the constant segment \(ZZ\). The respective weights of \(X,Y\)
+are \(a'/(a+a'),a/(a+a')\), so
+\[
+ (a+a')b\le a'c+ac'\le a'c+a(a'+b-g).
+\]
+Cancelling \(ab\) and using \(a\ge a'>0\) gives
+\(a'(b+g)\le a'b+ag\le a'(c+a)\). In all,
+\[
+ c+g\le a+b,\qquad a+g\le b+c,\qquad b+g\le a+c .
+\]
+
+To mark this triangle we need the midpoint equality for \(XZ\).
+Use the rescaling of Section~\ref{sec:flat}, testing the same
+chord \(XZ\) twice in the sum for \eqref{eq:two-chords}.
+Retain the division of \(XY\) at \(O\), the upper bound one
+and the two original excess bounds. The radii stay fixed under
+rescaling and \(c,c'\) can only decrease, so these tests persist.
+On the resulting corrected family the same \(X\) gives the longer
+part. Reapply the path and joint bounds there to recover the
+two inequalities with \(c\) on the right. All three inequalities
+are now affine tests that we retain when inserting marks on \(OXZ\).
+Only this triangle needs marks.

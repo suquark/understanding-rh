@@ -1,0 +1,140 @@
+\thispagestyle{plain}
+\phantomsection\pdfbookmark[0]{An elementary bound for weighted prime sums in the tensor proof of the Riemann hypothesis}{start}
+\begin{center}
+{\LARGE\bfseries An elementary bound for weighted prime sums\\[3pt]
+in the tensor proof of the Riemann hypothesis\par}
+\medskip
+{\large Siyuan Zhuang\par}
+\end{center}
+\begin{abstract}
+Let \(p\) run over primes and fix \(q=1\,000\,003\).
+Given a rational \(0<\epsilon<1/2\)
+and an integer \(N\ge1\), we construct an integer \(X>N\)
+with the following property. Put \(\tau=1+\epsilon\).
+For an explicit exponent \(\nu>0\) depending only on \(\epsilon\),
+all but an \(\epsilon\)-fraction of the intervals
+\([\tau^j,\tau^{j+1}]\subset[1,X^\nu]\), \(j=0,1,\ldots\),
+contain a rational \(s\) for which
+\[
+   \sum_{X<sp\le qX}\frac{(p-1)\log p}{p^2}
+      <\log q+X^{-1/2+\epsilon}.
+\]
+We compute these dilations by integer arithmetic.
+For the same \(X\) we construct a partition of \((1,q]\) into
+half-open intervals with rational endpoints. We can multiply
+each cell independently by an integral power of \(q\) in
+\([X^{-\nu},X^\nu)\) and count primes with \(sp/X\) in the
+resulting union. The same bound holds, with dilations and exceptional
+intervals that may depend on these choices.
+
+We give an elementary proof of this estimate%
+\footnote{Appendix~\ref{sec:scope} specifies the elementary tools,
+the use of the prime number theorem and the scope of the analytic
+deduction.}
+by specializing OpenAI's arithmetic tensor argument.
+We place the indices of finite arrays at points of the plane.
+For each finite list of comparisons we assign costs so that
+sharing a binary index between two points costs their Euclidean
+distance in bits, to any prescribed accuracy.
+We compare two ways of recording an integer in such an array.
+Recovering its digits gives a lower bound on the cost.
+Divisibility of power series coefficients gives an upper bound
+that decreases as the prime sum increases.
+
+Averaging over the cell choices gives a one-sided bound for
+smoothed prime sums. For each fixed translation these sums are
+coefficients of a power series. Translation multiplies the residues
+at poles arising from zeros of \(\zeta\) by known exponentials.
+By choosing the intervals as a function of the degree,
+we make the leading conjugate pair contribute positively.
+The upper bound then gives a lower bound for the radius of convergence.
+We deduce the Riemann hypothesis by classical complex analysis.
+Lean verifies that one computed scale works for each input
+and that the resulting integer inequalities imply the hypothesis.
+\end{abstract}
+
+\begingroup
+\setcounter{tocdepth}{1}
+\phantomsection\label{toc:main}
+\small
+\tableofcontents
+\endgroup
+\clearpage
+
+\bookmarksetup{startatroot}
+\section{The Riemann hypothesis and a finite test on primes}\label{sec:series-start}
+Let \(\zeta(s)\) denote the meromorphic continuation of
+\(\sum_{n\ge1} n^{-s}\) from \(\operatorname{Re}s>1\).
+\begin{theorem}\label{th:rh}
+If \(\zeta(\rho)=0\) and \(0<\operatorname{Re}\rho<1\), then
+\(\operatorname{Re}\rho=1/2\).
+\end{theorem}
+
+\subsection{Outline of the proof}\label{toc:outline}
+Of the nine residue classes modulo \(9\), just \(3\) and \(6\)
+are divisible by \(3\) exactly once. In general \(p-1\) classes
+modulo \(p^2\) are divisible by \(p\) exactly once. Give each
+such occurrence the weight \(\log p\) of one prime factor.
+The average contribution of \(p\) and the sum over a finite set
+\(S\) of primes are
+\[
+    d_p\log p,\qquad d_p=\frac{p-1}{p^2}=\frac1p-\frac1{p^2},\qquad
+    \mathcal G(S)=\sum_{p\in S}d_p\log p .
+\]
+All logarithms without a base are natural.
+
+Place this mass at \(\log p\). Fix \(q=1\,000\,003\) and put
+\(c=\log q\). The interval \(X<sp\le qX\) has length \(c\)
+on the logarithmic axis. We seek a dilation \(s>0\) for which
+the mass in the interval is at most \(c\) plus a small error.
+We also need the same estimate when we cut the interval into
+short pieces and move each piece by its own multiple of \(c\).
+This freedom will let us average over the positions of the pieces.
+
+\head{The arithmetic estimate}
+Write \(I\) for the chosen union in the variable \(sp/X\), with
+a small gap left between adjacent pieces. Section~\ref{sec:opening}
+specifies the cuts, the shifts and a finite list of possible
+dilations, called samples. For every allowed choice of shifts
+and dilation intervals we prove that
+\[
+  \mathcal G(\{p:sp/X\in I\})<c+b/m
+             \qquad\text{for some listed }s .
+\]
+Here \(J\ge100000\) is an integer, \(b\) is a sufficiently large power of \(q\), \(m=b^J\) and \(X=m^2 b^{100}\).
+Thus \(b/m=X^{-(J-1)/(2J+100)}\), with exponent tending to \(-1/2\).
+
+We construct one table of integers before choosing the shifts.
+Each row specifies the data used to compute the integers.
+A column records which rows give a particular answer.
+We can recover the column from the digits of the answer or by
+interpolating its powers. We compare the two calculations by
+placing the indices of the table at points of the plane.
+A linear map at one point can read only the indices there.
+A price measures the cost of sharing an index across points.
+
+Recovering the digits forces a price increase. Interpolation
+would give a cheaper way to recover the same columns if all
+the sums were large. Indeed, the coefficients used for
+interpolation have both a bound on their ordinary size and
+a divisibility requirement at each counted prime. One already
+sees the constraint for an integer \(a\ne0\). If \(p^{r_p}\)
+divides \(a\) for each of several primes, then
+\(\sum_p r_p\log p\le\log|a|\).
+Section~\ref{sec:heights} proves the corresponding estimate for
+the prices of arrays. Figure~\ref{fig:proofmap} shows where
+the two calculations meet.
+
+\head{The deduction about zeros}
+The successful sample can depend on the shifts. We sum negative
+exponentials of the prime sums over the samples, then average over
+the shifts. This gives a small smoothed sum at some sample. The
+smoothed sums are coefficients of a power series involving
+\(-\zeta'/\zeta\). A zero \(\rho\) with \(\Re\rho>1/2\) would give a
+pole at \(1+(1-\rho)/\alpha\) too close to the origin for large
+\(\alpha>0\). We choose the sample intervals where the nearest pair
+of poles makes a large positive contribution at \emph{every} sample.
+The functional equation then gives Theorem~\ref{th:rh}.
+
+\input{overview}
+\input{dependencies}

@@ -1,0 +1,171 @@
+\subsection{Recovering the integer before reduction}\label{sec:extraction}
+The last group of \secref{sec:sensors} gives intervals whose dilates by powers of \(\ell\) cover every positive scale, for one large prime \(\ell\). In characteristic \(\ell\) we can therefore recover a full range of powers using the rule of \secref{sec:probes}. The digit argument will use a different prime, \(q\). Reducing the values of the outputs at \(q\) now would lose the higher digits. We shall use interpolation to give every integer its own basis vector in characteristic zero. Both calculations must give bounds for the same quantity at the same geometric values.
+
+Keep \(T,\BB,n\) as in the digit estimate. For a fixed system of all the sensors of \secref{sec:sensors}, let \(P_\kappa\) be its geometric pressure less the sum of the reference pressures, before adjoining either kind of output copy. Under the excess assumption \eqref{eq:excess}, \secref{sec:sensors} gives, for sufficiently large \(t\) and then sufficiently large \(\kappa\),
+\begin{equation}\label{eq:pressureupper}
+       P_\kappa\preceq\HH(T)+\BB+4n+1/2 .
+\end{equation}
+Indeed the low sensors contribute at most \(\BB+n\), and the three groups together cost at most \(3n+1/2\). Compose the comparisons in reverse order of installation. For each requested final sector the last comparison gives a finite list for the preceding group. Request the preceding comparison separately on every member of this list, and continue to the low sensors. Divide any extra tolerance by the number of steps. Taking the union of these finite lists of tests leaves all occurrences of the geometric prices on one assignment. The threshold on \(\kappa\) is independent of which final sectors are requested.
+
+\subsubsection{Keeping the same integer sector}
+Suppose a sector has two copies, integer coefficient array \(B\), and score \(v\) per copy after the subtraction of the reference pressure. If the reduction \(\bar B\) is nonzero, then \(B\ne0\). The reduction rule \eqref{eq:red} gives, to any requested accuracy,
+\[
+             \JJ(\bar B)/2+v\le \HH(B)/2+v .
+\]
+Even when another array has the same reduction, we can keep this particular \(B\). Its copy count and score have not changed.
+
+At either prime request the residue values for a task with target 1 and all the necessary reduction inequalities. Write \(B_i\) for an integral sector, \(N_i\) for its number of copies and \(v_i\) for the fixed score per copy less the numerical reference costs. Coefficient extraction commutes with reduction. The degree tuple and \(N_i\) stay fixed, and the references agree by \thref{th:bose}. Thus
+\begin{equation}\label{eq:sectorlift}
+ \big(\JJ(\bar B_i)/N_i+v_i\big)_{\bar B_i\ne0}
+       \preceq \big(\HH(B_i)/N_i+v_i\big)_{B_i\ne0}.
+\end{equation}
+The response to each request is the one integer sector with that same index \(i\). We will request finitely many such responses at \(\ell\) and at \(q\), retaining one geometric column for each placed rational tensor.
+\subsubsection{The pressure of an independent integer label}
+We will recover the exact label of an output \(w\) from
+translations \(z+uw\), using one parameter \(u\) on \(B\) copies.
+Let \(W,C_*,Z\) be the possible values of \(w,u,z\), respectively.
+Interpolation will need more than \(B(|W|-1)\) distinct choices
+of \(u\). To keep the translation inexpensive we want the enlarged
+interval \(Z'\) containing \(z+uw\) to have bounded size relative
+to \(Z\). This suggests \(|Z|=\max|u|\max|w|\).
+Let \(V=D/100\) and put
+\[
+ a_*=q^{2m},\quad c_*=q^{3m},\quad d_*=q^{5m},\quad B=m^2 .
+\]
+The following are intervals of \emph{integers}, including both endpoints,
+\begin{equation}\label{eq:boxes}
+ \begin{aligned}
+ W&=[-a_*,a_*],&\quad C_*&=[1,c_*],\\
+ Z&=[0,d_*-1],& Z'&=[-d_*,2d_*-1].
+ \end{aligned}
+\end{equation}
+All output values are in \(W\), since \(mc+W_0\le2mc\) for large \(m\). We have \(z+uw\in Z'\) for \(z\in Z,u\in C_*,w\in W\) because \(a_*c_*=d_*\). Further
+\[
+ B(|W|-1)=2m^2 q^{2m}<q^{3m}=|C_*|
+\]
+for \(m\ge5\), using \(m^2<2^m\) by induction.
+
+For one output \(w\) take an independent label \(z\in Z\) at \(O\). For each of its group 3 profiles \(\min(f,g)\) put a mask on \(z\) with the \emph{three} clauses \(f,g,V\cdot P\). It has \(f(0)<0<g(0)\) and the third intercept 0, so is admissible. Let \(C_Z\) be the pressure of this independent system, \(C_{\rm d}\) the sum of its reference pressures.
+\begin{lemma}\label{lem:independent}
+For the independent system,
+\[
+ |V|\log |Z|-(\ell-1)/\kappa\preceq C_Z-C_{\rm d}.
+\]
+\end{lemma}
+\begin{proof}
+Adjoin a task with target 1 at \(\ell\) and the required residue values. The reference pressures agree by \thref{th:bose}. Since \(\ell>d_*\), reduction on \(Z\) is injective. The masks reach \(V\cdot P=s/100\) on the union of the last cores, which covers modulo \(\ell^\Z\). By \lemref{lem:frobread} we can add the basis label at \(V\) with increment at most \((\ell-1)C'/\kappa\) with \(C'=1\), since every core lies below \(2b/X<1\) for large \(m\). Deleting all masks cannot raise the normalized pressure by \thref{th:mask}. What remains is a wire of size \(|Z|\). Thus the reduced family less the reference costs admits the lower comparison with
+\[
+                  |V|\log|Z|-(\ell-1)C'/\kappa .
+\]
+The sectors are coefficients of powers of integral linear forms. Apply \eqref{eq:sectorlift} at \(\ell\) for each member of the finite response list. This proves the assertion with the same reference costs.
+\end{proof}
+
+\subsubsection{Interpolation in a variable shared across copies}
+Given \(u,z'_j=z_j+uw_j\), we can evaluate \(w_j+t z_j\)
+at \(t=1/u\) by taking \(z'_j/u\). We need its value at \(t=0\).
+We can do this for a whole tuple of labels in one interpolation.
+For example, with two binary labels the indicator of the tuple
+\((1,0)\) is \(x_1(1-x_2)\). Take \(w=(1,0)\), \(z=(2,5)\).
+Then
+\[
+ p(t)=(1+2t)(1-5t),\qquad
+ p(1)=-12,\quad p(1/2)=-3,\quad p(1/3)=-10/9 .
+\]
+The weights \(1/2,-4,9/2\) at these three points give
+\(p(0)=-6+12-5=1\). Indeed their sum is one and their weighted
+sums against \(t,t^2\) vanish. The same weights work for all four
+tuple indicators, since each gives a polynomial of degree at most two.
+
+\begin{lemma}\label{lem:interpolation}
+Write \(R,R'\) for the geometric pressures with all sensors installed, before and after adding the exact label \(e_w\) at \(V\). Other exact labels may already have been added. With \(D_*=64A\),
+\begin{equation}\label{eq:inter}
+ R'\preceq R+ (2D_*+1/100)\frac{\log |C_*|}{B}
+           +\frac1{100}\log\frac{|Z'|}{|Z|}+(\ell-1)/\kappa.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take \(B\) copies with separate degree indices. Supply \emph{one} label \(u\in C_*\) shared at \(O,V\) and all positions of the group 3 sensors for \(w\). Those positions are horizontal with absolute coordinate at most \(D_*\). Their width including \(O,V\) is at most \(2D_*+1/100\) irrespective of their number. Also give each copy an independent wire on \(Z'\) between \(O\) and \(V\).
+
+In each copy we may now install the independent system's masks, with signal \(z'-uw\), at only their reference value. For every original group 3 row \(Y\) the identity
+\[
+              z'-uw=-u(w+Y)+uY+z'
+\]
+gives a decomposition on \(f,g,V\cdot P\) respectively, because the local copies of \(u\) allow multiplication at every relevant position. The central label supplies zero depth, so the strict requirement at the origin in \thref{th:mask} holds.
+
+At \(O\) keep exactly the assignments where \(z'_j=z_j+uw_j\) with \(z_j\in Z\) for \(1\le j\le B\). Replace that index by \(z_j\) and forget \(u\) there and everywhere except \(V\), summing its alternatives. For fixed \(u,(w_j)_j,(z_j)_j\) there is exactly one such
+tuple \((z'_j)_j\), by \eqref{eq:boxes}. The new masks now
+depend on \(z_j\) alone. At \(V\) we retain \(u,z'_1,\ldots,z'_B\).
+
+At \(V\) the row for a proposed tuple \(a\in W^B\) must give one
+when \(w=a\) and zero otherwise. For \(b\in W\) put
+\[
+ L_b(x)=\prod_{v\in W\setminus\{b\}}\frac{x-v}{b-v}.
+\]
+On \(W\) this is the indicator of \(b\). Thus we want \(p_a(0)\) for
+\[
+ p_a(t)=\prod_{j=1}^B L_{a_j}(w_j+t z_j).
+\]
+The degree is at most \(B(|W|-1)<|C_*|\). The column
+\((u,z'_1,\ldots,z'_B)\) supplies \(p_a(1/u)\) because
+\(z'_j/u=w_j+z_j/u\). Give this column the entry
+\[
+ \left(\prod_{v\in C_*\setminus\{u\}}\frac{u}{u-v}\right)
+                    \prod_{j=1}^B L_{a_j}(z'_j/u).
+\]
+Indeed the first factor is the value at zero of
+\(\prod_{v\ne u}(t-1/v)/(1/u-1/v)\), with \(v\) in \(C_*\).
+The sum of these polynomials weighted by \(p_a(1/u)\) agrees
+with \(p_a\) at all \(|C_*|\) nodes and has degree below \(|C_*|\),
+so it equals \(p_a\). Summing the entries over \(u\) therefore
+gives \(p_a(0)=\ind_{\{a=w\}}\). All divisions take place in \(\Q\).
+
+The \(B\) translated masks have become \(B\) independent systems on
+the labels \(z_j\), beside the \(B\) copies with their exact outputs.
+These local maps use only ordinary indices. On a block of \(N\)
+copies apply them separately in each of the \(N\) coordinates.
+Each coordinate gets a fresh \(u\), shared across its \(B\) copies.
+All degree totals stay fixed. The product rule gives
+\[
+ B(R'+C_Z)\preceq
+ B(R+C_{\rm d}+|V|\log |Z'|)+(2D_*+1/100)\log |C_*|.
+\]
+For a requested sector of \(R'\), pair it with every sector in
+the finite response list of \lemref{lem:independent}. Repeat each
+pair to a common length by \lemref{lem:sector}(ii) and take the
+union of the tests. On any solution one of these pairs supplies
+\(C_{\rm d}+|V|\log|Z|-(\ell-1)/\kappa\) as a numerical lower
+bound for the second summand on the left, up to the requested
+tolerance. Divide by \(B\) and subtract this number.
+Since \(|V|=1/100\), this gives \eqref{eq:inter}.
+\end{proof}
+
+\subsubsection{The two bounds on the sectors}
+Fix the straight sensors. The scale \(\kappa\) changes intercepts but leaves all tensor positions fixed. Since \(D_*=64A\) is fixed, for \(m\ge128D_*\) the two terms independent of the scale in \eqref{eq:inter} total at most
+\[
+ c\left(\frac{3(2D_*+1/100)}{m}+\frac1{100}\right)<c/12 .
+\]
+Here \(\log|C_*|=3mc\), \(B=m^2\), and \(|Z'|/|Z|=3\le q\). Apply the interpolation lemma to the \(n\) outputs. Let \(P^+_\kappa\) denote the geometric family less reference costs with all exact labels appended. Write \(\bar P^+_\kappa\) for its reduction at \(q\). The reference costs agree. Exact labels remain distinct under reduction, since the indices are unchanged. For the auxiliary signals the low sensors reach \(v_i s\) on \(S_i\). Put
+\[
+ C_q=(q-1)\sum_i(1+v_i\max S_i).
+\]
+Apply \lemref{lem:frobread} at \(q\) with \(C=1+v_i\max S_i\) to each auxiliary signal. Deleting the masks by the lower comparison of \eqref{eq:mask} leaves the table \(T^+\). The digit bound gives
+\begin{equation}\label{eq:recover}
+ \HH(T)+\BB+nc\ \preceq\ \JJ(T^+)\ \preceq\ \bar P^+_\kappa+C_q/\kappa .
+\end{equation}
+Lift each requested sector to the integers using \eqref{eq:sectorlift}. Then successively remove the exact output copies by \eqref{eq:inter}. This gives
+\[
+ \bar P^+_\kappa\preceq P^+_\kappa
+       \preceq P_\kappa+nc/12+n(\ell-1)/\kappa .
+\]
+The roles of the two primes are different. At \(\ell\) we priced
+the independent label \(z\). Interpolation over \(\Q\) recovered
+the integer index of \(e_w\). Reducing the entries of this array
+modulo \(q\) leaves the index intact. For example \(e_{34},e_{39}\)
+would still be distinct at 5. At \(q\), include all the tests for the digit bound \eqref{eq:k8-digitresult} for the same residue price as the one used to lift these sectors. The same \(\HH\) occurs at every step. We include all the requests for the two primes and all their geometric columns in one batch.
+
+\head{The estimate needed for the finite test}
+For any positive integer \(\kappa\ge C_q+n(\ell-1)\) in the stated range, addition of the two errors gives
+\begin{equation}\label{eq:recoveredpressure}
+ \HH(T)+\BB+11nc/12-1\preceq P_\kappa .
+\end{equation}
+The left side is a single expression. At a prescribed tolerance the comparison supplies a finite list of sectors on the right. This list is chosen before the values. The successful sector may depend on them.

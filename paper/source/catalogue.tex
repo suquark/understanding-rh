@@ -1,0 +1,129 @@
+\subsubsection{Constructing the approximations}
+
+Fix a prime \(v\). For a nonzero tensor \(X\) write
+\(b(X)=\log F_v(X)\). We measure an approximation \(Z\) by
+its geometric price and the size of \(X-Z\) at this prime.
+Say that a finite list for \(X\) has bound \(R\) if, for
+every real \(z\), some member \(Z\) satisfies
+\[
+      \mathcal H(Z)\le z,\qquad b(X-Z)\le b(X)+R-z .
+\]
+We use the convention for zero in both inequalities.
+The two choices \(0,X\) give bound \(\mathcal H(X)\).
+Take zero for \(z<\mathcal H(X)\) and \(X\) otherwise.
+The subtraction of \(b(X)\) in measuring the error makes the
+operations of Lemma~\ref{lem:replacement} apply directly.
+
+Use the two choices at each leaf and work
+backwards. The bounds for the lists follow the same arithmetic as
+the branch costs.
+\begin{itemize}[nosep]
+\item To undo an insertion of \(U_i\), evaluate its extra indices at
+the first entry of maximum \(v\)-adic norm and divide by that entry.
+The price cannot increase. Both the bound on the log error and the
+target log norm decrease by \(b_i\), so \(R\) is unchanged.
+\item To restore a removed factor \(U_i\), ask at \(z-H_i\) and
+multiply by \(U_i\). The bound increases by \(H_i\).
+A product identity merely reorders indices.
+\item For \(U_i=\sum_\nu\Lambda_\nu U_{i_\nu}\), take the Cartesian
+product of the lists, apply the maps and add. Request
+\(z-w\log t\) on each branch. For \(t=2\) a common bit on \(D\)
+costs \(w\log 2\), so the price is at most \(z\). The maps act as
+the identity on unchanged factors. Writing \(Y\) for the product of the unchanged factors,
+the log error is at most
+\[
+ \max_\nu \big(b(Y)+b_{i_\nu}+R_\nu-z+w\log t\big)
+ =b(YU_i)-z+\max_\nu(R_\nu+c_\nu).
+\]
+This uses integrality at \(v\) and works also when \(t=1\).
+\end{itemize}
+
+Enumerate all the trees up to depth \(N(m+1)\) in the order of
+the tests, and take the union of their lists at the root, adding
+zero. Include the geometric tests for every intermediate nonzero
+array, product, restriction and sum. All arrays are rational,
+so neither their enumeration nor the requests use the prices.
+
+For any row satisfying these geometric tests, the bound at the
+root of each tree is at most the largest complete branch cost,
+by the three operations above. The row recorded in
+Lemma~\ref{lem:replacement} has first entry at most \(p_v^*-b_1\).
+Thus \eqref{eq:energy} gives one tree of bound at most
+\(C_h+N(p_v^*-b_1+h)\) for \(A^N\).
+If \(d_v>0\), take \(z=N(H_1-h)\). As \(C_h\le Nh\),
+\[
+ b(A^N-Z_v)\le Nb_1+C_h+N(p_v^*-b_1+h)-z
+       \le N(p_v^*-H_1+3h)=-Nd_v .
+\]
+This proves \eqref{eq:passing}. For \(d_v=0\) use zero,
+since \(A\) is integral.
+
+\head{One scaling factor for each tuple}
+Before choosing a geometric row, form the following proposals
+using only the rational entries of the lists.
+Discard candidates with \(F_v(A^N-Z_v)>1\).
+For each remaining candidate find the largest integer \(k_v\ge0\)
+with
+\[
+       v^{k_v}\le2^{2NB},\qquad
+       v^{k_v} F_v(A^N-Z_v)\le1 .
+\]
+These are rational comparisons, and \(k_v\le2NB\) even for zero
+error. For instance, at \(v=3\) an error of norm \(1/27\)
+gives \(k_v=3\) whenever \(2^{2NB}\ge27\).
+For every tuple of candidates form the rational number
+\(c=\prod_{v\in V}v^{L-k_v}\). Use target \(cA^N\) and
+approximations \(cZ_v\), with zero approximation at infinity.
+Outside \(V\) the target is integral. At each finite \(v\in V\),
+\[
+ F_v(c(A^N-Z_v))\le v^{-L}\le2^{-L},\qquad
+ F_v(cZ_v)\le v^{k_v-L}\le2^{CL},
+\]
+since \(Z_v=A^N-(A^N-Z_v)\) is integral there. Retain the proposal if
+\(c^2M^N\le 2^{-2L}\), precisely the error test at infinity.
+
+In particular, if \(\sum_v d_v\ge\log F_\infty(A)+h\),
+every tuple satisfying \eqref{eq:passing} is retained. Indeed
+\(k_v\ge\floor{Nd_v/\log v}\), since this integer passes both
+tests by \(d_v<B\) and \(e<4\). Hence
+\begin{align*}
+ \log F_\infty(cA^N)
+ &\le N\log F_\infty(A)-N\sum_v d_v+(L+1)\sum_v\log v\\
+ &\le -2HL+(L+1)(H-1)\log 2\le -L\log 2 .
+\end{align*}
+Thus one factor chosen from entry norms gives the required
+bounds at all places.
+
+Translate the sites by the negative of a chosen site and dilate
+by a positive integer \(s\) clearing all coordinate denominators.
+Let \(D_*\) be an integer bounding the sum of the resulting lengths,
+counting each distinct site once. It is independent of \(N\).
+Require \(sNh\ge(D_*+22)(3C+3)\). Both size conditions are
+met by doubling \(L\) from 6. In Theorem~\ref{th:height} we may
+take \(\Delta=sNh\), since
+\(1+(CL+3)/\floor{L/2}\le3C+3\).
+
+Use that theorem for all retained proposals and all tasks together.
+Include the geometric tests in the preceding construction and the scalar,
+power, translation and dilation tests giving, in bits at the
+new positions,
+\[
+ p'(cA^N)-p'(cZ_v)
+       =\frac{s}{\log2}\big(NH_1-\mathcal H(Z_v)\big)
+                  \qquad(Z_v\ne0).
+\]
+If a retained tuple satisfied \eqref{eq:passing}, each such
+difference would be at least \(sNh/\log2\ge\Delta\),
+contradicting \eqref{eq:height}. Hence the required bound on \(\sum_v d_v\) holds.
+
+\head{Choosing all local values together}
+For the common geometric solution given by Theorem~\ref{th:height},
+take at each prime a row attaining \(p_v^*\). Then
+\[
+ \sum_v(H_1-p_v^*)\le\sum_v d_v+3|V|h
+    \le\log F_\infty(A)+(1+3|V|)h .
+\]
+All the original inequalities now hold with errors bounded by
+fixed multiples of \(1/Q\), for every \(Q\). Eliminate the
+error from this fixed list, including the original geometric
+demands. This proves Theorem~\ref{th:rough}.

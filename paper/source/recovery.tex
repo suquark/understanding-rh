@@ -1,0 +1,442 @@
+\clearpage
+\bookmarksetup{startatroot}
+\section{Recovering a conjugate pair from four coefficients}\label{sec:recovery}
+
+The proof of Theorem~\ref{th:rh} is complete. We now remove
+the contribution of the real pole due to even powers of primes.
+If the remaining series has a pole in the disk of
+Proposition~\ref{prop:four-coefficients}, four consecutive
+coefficients give estimates converging to the nearest conjugate
+pair as the degree increases. A separate calculation certifies
+one numerical example.
+
+\subsection{The contribution of the real pole}\label{sec:squares}
+Section~\ref{sec:poles} gives the residue
+\((\sqrt q-1)e^{u/2}\) of \(H_u\) at \(r_\alpha=1+1/(2\alpha)\).
+By Theorem~\ref{th:rh} there are no poles inside this circle.
+At every other point of the circle,
+\(\operatorname{Re}(1+\alpha-\alpha z)>1/2\).
+Thus \(R_\alpha=r_\alpha\).
+
+In the coefficient formula of Section~\ref{sec:poles}
+choose \(r_\alpha<r'<1+2/(3\alpha)\) so close that only
+the real pole contributes. This is possible since the poles
+are isolated and finite on each smaller closed disk.
+For \(u=0\) its term gives
+
+\begin{equation}\label{eq:square-bias}
+  B_k(0)-c=-(\sqrt q-1)r_\alpha^{-k-1}
+                         +O_{\alpha,q}((r')^{-k}) .
+\end{equation}
+The minus sign comes from expanding \(1/(z-r_\alpha)\)
+at zero. Thus \(B_k(0)\) eventually approaches \(c\) from below.
+Conversely, \eqref{eq:square-bias} for an unbounded sequence of
+\(\alpha\) would give \(R_\alpha=r_\alpha\) along that sequence.
+The final argument of Section~\ref{sec:poles} would then give
+Theorem~\ref{th:rh}. This describes the conclusion using only
+weighted sums of primes.
+
+\head{The contribution of prime squares at \(q=2\)}
+The generating identity and the pole calculation hold for any
+\(q>1\), although the arithmetic construction fixed a much larger
+prime. In this example take \(q=2,\ \alpha=24,\ r=49/48\).
+Recall \(d_p=(p-1)/p^2\) and
+\(W_k(y)=\int_y^{y+\log2}24e^{-24x}(24x)^k/k!\,dx\)
+for \(y\ge0\). Compare
+\[
+ \begin{split}
+ A_k&=r^{k+1}\left(\log2-\sum_p d_p\log p\,W_k(\log p)\right),\\
+ S_k&=r^{k+1}\sum_p\frac{\log p}{p^2}\,W_k(2\log p).
+ \end{split}
+\]
+The second sum includes only the omitted squares. Its unscaled
+generating function uses \(\sum_p(\log p)p^{-2s}\) in place of
+\(P(s)\) in \eqref{eq:prime-generator}. The difference between
+this series and \(D(2s)\) is holomorphic for
+\(\operatorname{Re}s>1/4\), by the geometric series estimate
+following \eqref{eq:prime-part}, now applied to
+\(\sum_p(\log p)p^{-4s}/(1-p^{-2s})\).
+The same calculation at
+\(r\), now with residue \(+1/2\) in the \(s\)-plane, gives
+\(S_k\to\sqrt2-1\). For this limit the zero-free line
+\(\operatorname{Re}s=1\) suffices. The limit for \(A_k\)
+uses the zero bound just proved.
+
+\art{fig:prime-deficit}{\pic{}
+\input{prime-profile}
+\end{tikzpicture}}{The solid curve shows \(A_k\), the scaled deficit
+in the prime sum, and the dashed curve shows \(S_k\), the scaled
+contribution of prime squares. At \(k=200\) the values are about
+\(0.5352\) and \(0.3772\). The horizontal line is their common limit
+\(\sqrt2-1=0.4142\ldots\). The arrow shows the scaled value
+after removing the real pole,
+\((\sqrt2-1)-A_{200}\simeq0.4142-0.5352=-0.1210\).}
+
+The plot uses primes \(p\le N\) in \(A_k\) and squares
+\(p^2\le N\) in \(S_k\), with \(N=2^{20}\).
+For either cutoff, use \(v=\log(2/3)\) in the exponential
+bound of Section~\ref{sec:moments}. Then
+\(W_k(\log n)\le24(\log2)(3/2)^k n^{-8}\).
+Both unscaled masses at \(n\) are bounded by \((\log n)/n\).
+Integrating \((\log x)/x^9\) from \(N\) to infinity bounds
+each scaled tail by
+\[
+     r^{201}24(\log2)(3/2)^{200}
+            \frac{\log N+1/8}{8N^8}<3\cdot10^{-10}.
+\]
+We used floating-point arithmetic to draw the curves.
+The accompanying script \texttt{check\_prime.py} encloses the
+402 truncated values by integer arithmetic, with interval widths
+below \(10^{-10}\). Even after the tail allowance, each interval
+rounds to the five decimal places used for the drawing.
+
+\subsection{The oscillation after removing the real pole}
+For the next calculation define the corrected observations
+\[
+       E_k(u)=B_k(u)-c+
+                 (\sqrt q-1)e^{u/2}r_\alpha^{-k-1}.
+\]
+In Figure~\ref{fig:prime-deficit}, with \(q=2\), \(u=0\)
+and \(r=r_\alpha\), the scaled correction is
+\(r^{k+1}E_k(0)=(\sqrt2-1)-A_k\).
+For instance \(r^{201}E_{200}(0)\simeq0.4142-0.5352=-0.1210\).
+The square contribution \(S_k\) explains the limiting constant.
+The constant itself cancels the real pole exactly.
+By \eqref{eq:even} and Theorem~\ref{th:rh}, the corrected
+generating function has only poles from zeta zeros in
+\(|z|<1+2/(3\alpha)\). Indeed \(D(2s)\) has no further pole for
+\(\operatorname{Re}s>1/3\), and the pole at \(s=1\) has already
+been cancelled by \(c\). In this disk all the remaining poles have
+real part \(1+1/(2\alpha)\). Among them those of least modulus
+therefore form a single conjugate pair, if the disk contains any.
+For any fixed zero on the line the corresponding pair belongs to
+this disk once \(\alpha\) is sufficiently large.
+
+\head{The recurrence for a conjugate pair}
+For a pure pair \(d_j=A\xi^j+\overline A\,\overline\xi^j\)
+with \(A\ne0\) and \(\operatorname{Im}\xi\ne0\), set
+\(P=\xi+\bar\xi\) and \(Q=\xi\bar\xi\).
+Both \(\xi\) and \(\bar\xi\) satisfy \(x^2-Px+Q=0\). Hence
+\(d_{j+2}=P d_{j+1}-Qd_j\). For example, the first four values of
+\(2\operatorname{Re}((1+i)^j)\) are \(2,2,0,-4\). The first two
+equations give \(0=2P-2Q\) and \(-4=-2Q\). Thus \(P=Q=2\),
+and the roots are \(1\pm i\).
+
+For any four real observations we use the equations
+\(d_2=P d_1-Qd_0\) and \(d_3=P d_2-Qd_1\).
+Multiplying these by \(d_1,d_0\) and subtracting the first
+result from the second eliminates \(Q\). Using \(d_2,d_1\)
+instead eliminates \(P\). With \(D\) denoting the determinant,
+we get
+\begin{equation}\label{eq:prony}
+ D=d_0d_2-d_1^2,\qquad
+ P=\frac{d_0d_3-d_1d_2}{D},\qquad
+ Q=\frac{d_1d_3-d_2^2}{D}
+\end{equation}
+when \(D\ne0\). This is the two-term case of Prony's method
+\cite[\S2]{prony}. For a pure pair the terms in \(A^2\) and
+\(\overline A^2\) cancel in \(D\), leaving
+\[
+               D=|A|^2(\xi-\bar\xi)^2
+                 =-4|A|^2(\operatorname{Im}\xi)^2 .
+\]
+Even a single vanishing observation causes no difficulty.
+
+\begin{proposition}\label{prop:four-coefficients}
+Suppose the corrected series has a pole inside
+\(|z|<1+2/(3\alpha)\). Take the nearest pole \(a\) with positive
+imaginary part and put \(u_n=\floor{\sqrt n}\).
+Use the same translation for all four observations
+\(d_j=E_{n+j}(u_n)\), \(0\le j\le3\).
+For large \(n\) the roots of \(x^2-Px+Q\) are a nonreal pair
+tending to \(1/a,1/\bar a\). Applying
+\(\xi\mapsto1+\alpha-\alpha/\xi\) gives the corresponding pair of
+zeta zeros in the limit.
+\end{proposition}
+\begin{proof}
+Apply the same coefficient formula with
+\(|a|<r''<1+2/(3\alpha)\) chosen so that only the real pole
+and the nearest pair contribute. The correction in \(E_k(u)\)
+cancels the real term. For \(k=n+j\), \(0\le j\le3\), the
+error divided by \(e^{u_n/2}|a|^{-n}\) is
+\[
+ O\big(\exp((\alpha(r''-1)-1/2)u_n-n\log(r''/|a|))\big)=o(1),
+\]
+since \(u_n=o(n)\).
+
+Set \(C_a=-r_a/a\), \(A_n=C_a e^{\lambda_a u_n}a^{-n}\)
+and \(\xi=1/a\). The same \(u_n\) in all four observations
+keeps the factor \(e^{\lambda_a u_n}\) in \(A_n\) fixed
+as \(j\) varies. Each observation is
+\(A_n\xi^j+\overline{A_n}\bar\xi^j+o(|A_n|)\).
+Every product in \eqref{eq:prony} differs from its pure value
+by \(o(|A_n|^2)\). The displayed identity for \(D\) bounds its
+magnitude below by a fixed positive multiple of \(|A_n|^2\) for
+large \(n\). Thus the quotients tend to \(2\operatorname{Re}\xi\)
+and \(|\xi|^2\), with limiting discriminant
+\(-4(\operatorname{Im}\xi)^2<0\). The pole formula gives the last
+assertion.
+\end{proof}
+
+For integer \(\alpha\ge1\) the observations in this limit can be
+approximated by finite sums with error \(o(|A_n|)\). For example,
+truncate the primes at \(2^{16n}\). The exponential bound of
+Section~\ref{sec:moments} with \(v=-1\) gives
+\(W_{n+j}(\log p+u_n)\le\alpha c\,e^{n+3}p^{-1/2}\).
+Summing the tail by comparison with
+\(\int_{2^{16n}}^\infty (\log x)x^{-3/2}dx\) costs
+\(O_\alpha(n e^n 2^{-8n})\). Here \(|a|<2\) and
+\(\operatorname{Re}\lambda_a>0\), so even an additional \(2^{-3n}\)
+of error in the finite sum suffices. Integration by parts expresses
+\(W_k\) as a difference of exponential polynomials at its two
+endpoints. One can enclose all terms by rational intervals,
+doubling the precision until the prescribed width is reached.
+The limit argument alone gives no certified distance from a
+finite estimate to a zero.
+
+\subsection{A sum over 6,635 prime powers}
+
+Consider a zero \(\rho=1/2+iy\) at height near 14. The disk
+in Proposition~\ref{prop:four-coefficients} requires
+\[
+ (\alpha+1/2)^2+y^2<(\alpha+2/3)^2,\qquad
+ y^2<\alpha/3+7/36 .
+\]
+At \(\alpha=24\) this requires \(y^2<8+7/36\), far short of the
+desired height. To keep \(\alpha\) small we return to all the
+prime powers in \(D(s)\). This lets us remove known poles
+individually before extracting the four coefficients. Put \(\Lambda(p^j)=\log p\)
+for primes \(p\) and \(j\ge1\), and \(\Lambda(d)=0\) otherwise.
+In \eqref{eq:prime-average} replace \(d_p\log p\) at \(\log p\)
+by \(\Lambda(d)/d\) at \(\log d\), and call the result
+\(B_k^\Lambda(u)\). Exactly the terms of \eqref{eq:prime-part}
+have been added. This lets us work beyond the real pole from
+prime squares without having to resolve the smaller terms of
+\eqref{eq:even}. For \(x=\log d>0\), apply \eqref{eq:two-cuts} to the successive
+windows. Adjacent endpoints cancel and the last term tends to zero.
+Thus
+\[
+ \sum_{h\ge0}W_k(x+hc)
+ =P_k(\alpha x)=e^{-\alpha x}\sum_{j=0}^k\frac{(\alpha x)^j}{j!}.
+\]
+
+Subtract the same identity at \(k-1\), with \(W_{-1}=0\). Just
+the last term remains. Thus, with \(B_{-1}^\Lambda=0\),
+\begin{align}
+ C_k&=\sum_{h\ge0}\big(B_k^\Lambda(hc)-B_{k-1}^\Lambda(hc)\big)\notag\\
+    &=\sum_{d\ge2}\frac{\Lambda(d)}{d^{1+\alpha}}
+                    \frac{(\alpha\log d)^k}{k!}
+       =[z^k]\left(-\frac{\zeta'}{\zeta}\right)(1+\alpha-\alpha z).
+       \label{eq:unwindowed}
+\end{align}
+Here \([z^k]\) takes the coefficient of \(z^k\) at zero.
+Both sums before subtraction converge since a fixed polynomial
+in \(\log d\) times \(d^{-1-\alpha}\) is summable.
+We use these joined intervals only for computing an example.
+The arithmetic bound in Section~\ref{sec:moments} concerns
+\(B_k\) at a selected translation. Here we calculate
+\(B_k^\Lambda\) independently at the translations \(hc\).
+
+The pole of \(\zeta\) at 1 contributes \(1/\alpha\) to \(C_k\).
+Each trivial zero \(-2\nu\) gives a simple pole in the \(z\)-plane
+at \(a_\nu=1+(1+2\nu)/\alpha\) with residue \(1/\alpha\).
+Indeed the functional equation used in Section~\ref{sec:poles}
+holds as a meromorphic identity. At \(s=-2\nu\) the factor
+\(\Gamma(s/2)\) has a simple pole, while the other side is
+finite and nonzero since \(\zeta(1+2\nu)>0\). A term
+\(1/(\alpha(z-a_\nu))\) contributes
+\(-a_\nu^{-k-1}/\alpha\). Remove the first ten such terms and
+the pole at 1 by setting
+\[
+        F_k=C_k-\frac1\alpha+
+              \frac1\alpha\sum_{\nu=1}^{10}a_\nu^{-k-1}.
+\]
+Use \(d_j=F_{n+j}\) in \eqref{eq:prony}.
+The recovery proposition concerns the translated coefficients.
+Here \(F_k\) is a different sequence, used to propose a point
+for a separate local test. For \(D\ne0\) and \(P^2<4Q\) the
+candidate with positive imaginary part is
+\begin{equation}\label{eq:estimatezero}
+       \widehat\rho_n
+       = 1+\alpha-\frac{\alpha P}{2Q}
+                +i\,\frac{\alpha\sqrt{4Q-P^2}}{2Q}.
+\end{equation}
+This computation assumes no height or count of nontrivial zeros.
+
+Take \(\alpha=24\) and \(D_*=65\,536\). Enumerating \(p^j\le D_*\)
+for primes \(p\) and \(j\ge1\) gives \(6\,635\) terms in each sum.
+To bound the missing terms put \(t=\log D_*\).
+For \(k+1<\alpha t\), the function
+\((\log x)^{k+1}x^{-1-\alpha}\) decreases for \(x\ge D_*\).
+Use \(\Lambda(d)\le\log d\), compare the sum with the integral,
+and substitute \(x=D_*e^v\). Since
+\((1+v/t)^{k+1}\le e^{(k+1)v/t}\), the missing amount lies in
+\[
+  \left[0,\,
+     \frac{tD_*^{-\alpha}(\alpha t)^k}
+           {k!\,(\alpha-(k+1)/t)}\right].
+\]
+Propagating these intervals through the four coefficients gives
+the following enclosures of \(\widehat\rho_n\).
+\begin{center}\small
+\begin{tabular}{r@{\quad}cc}
+\toprule
+\(n\)& Real part & Positive imaginary part\\
+\midrule
+ 36 & \([0.463106264,0.463106265]\)& \([14.151325401,14.151325402]\)\\
+ 72 & \([0.499586899,0.499586900]\)& \([14.134654063,14.134654064]\)\\
+100 & \([0.499993423,0.499993424]\)& \([14.134737031,14.134737032]\)\\
+120 & \([0.500000561,0.500000562]\)& \([14.134724812,14.134724813]\)\\
+128 & \([0.500000151,0.500000239]\)& \([14.134725258,14.134725409]\)\\
+132 & \([0.499998405,0.500001672]\)& \([14.134722406,14.134728064]\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last intervals widen. Increasing \(k\) with fixed \(D_*\)
+puts more weight on the omitted integers. These bounds describe
+the arithmetic estimator. Certifying a zero requires another step.
+
+The next trivial zero after the ten corrections in \(F_k\) is \(-22\).
+Its image \(1+23/\alpha\) lies farther from the origin than the images
+of all \(1/2+iy\) with \(|y|\le15\), since
+\((\alpha+1/2)^2+15^2<(\alpha+23)^2\).
+This holds also for \(\alpha=1\) below.
+
+\subsection{Series division on a disk}
+
+For a more precise estimate, take \(\alpha=1\) and compute the
+same \(C_k\) by series division. Define
+\(\eta(s)=(1-2^{1-s})\zeta(s)\). In \(\operatorname{Re}s>1\)
+this is the series for \(\zeta\) with alternating signs.
+The following acceleration uses only \(\log j\) for integers
+\(1\le j\le N\). Write
+\[
+ \Delta_r(s)=\sum_{j=0}^r(-1)^j \binom rj(1+j)^{-s},
+ \qquad \eta_N(s)=\sum_{r=0}^{N-1}2^{-r-1}\Delta_r(s).
+\]
+The coefficient of \(j^{-s}\) in \(\eta_N\), \(1\le j\le N\), is
+\[
+                (-1)^{j-1}2^{-N}\sum_{i=j}^N \binom Ni.
+\]
+Indeed, adding the next row increases the unsigned weight by
+\(2^{-N-1}\binom N{j-1}\), by Pascal's rule. These weights
+have absolute value at most one and tend, for each fixed \(j\),
+to the alternating sign. Thus \(\eta_N\to\eta\) in
+\(\operatorname{Re}s>1\) by absolute convergence.
+
+\head{An explicit remainder}
+Let \(s=\sigma+i y\), \(\sigma>0\).
+Applying the fundamental theorem of calculus to each difference gives
+\[
+ \Delta_r(s)=\prod_{j=0}^{r-1}(s+j)
+    \int_{[0,1]^r}(1+x_1+\cdots+x_r)^{-s-r}\,dx .
+\]
+For real \(s=\sigma\) this is nonnegative, also when 1 in the
+base is replaced by any positive number. Taking another difference
+therefore can only decrease its value at 1. It follows that
+\(0\le\Delta_r(\sigma)\le\Delta_0(\sigma)=1\).
+Taking moduli under the integral now gives
+\[
+ |\Delta_r(s)|\le
+ \prod_{j=0}^{r-1}\left(1+\frac{y^2}{(\sigma+j)^2}\right)^{1/2}.
+\]
+This product stays bounded on each compact subset of
+\(\operatorname{Re}s>0\), since the logarithms are bounded by a
+summable series. Thus the limit is holomorphic there and agrees
+with \(\eta\) by continuation. Any uniform bound \(M\) on the
+product gives \(|\eta-\eta_N|\le M2^{-N}\).
+
+For \(s=2-z,\ |z|\le1/2\), we may take \(M=2\), since the
+logarithm of the product is at most
+\(\frac18\sum_{j\ge1}j^{-2}\le1/4\).
+Cauchy's estimate bounds the error in the coefficient of \(z^k\)
+by \(2^{k+1-N}\). For the polynomial calculation use
+\([z^k]j^{z-2}=j^{-2}(\log j)^k/k!\).
+Set \(G(z)=\eta(2-z)\) and \(H(z)=1-2^{z-1}\).
+From \(\zeta(2-z)=G(z)/H(z)\) we obtain
+\[
+               C_k=[z^k]\left(\frac{G'}{G}-\frac{H'}{H}\right).
+\]
+If \(g(z)=\sum a_jz^j\), \(a_0\ne0\), and
+\(g'(z)/g(z)=\sum b_jz^j\), multiplication by \(g\) gives
+\(a_0 b_k=(k+1)a_{k+1}-\sum_{i=1}^k a_i b_{k-i}\).
+This computes the two quotients recursively. For the
+four-point estimator we still subtract \(1/\alpha\) and add
+the ten corrections in \(F_k\), now with \(\alpha=1\).
+
+With \(N=1400\) we use coefficients through degree 204 before
+division. Some values of \eqref{eq:estimatezero}, rounded to
+16 decimal places, are
+\begin{center}\small
+\begin{tabular}{r@{\qquad}rr}
+\toprule
+\(n\)&Real part&Positive imaginary part\\
+\midrule
+12&0.4929096781314095&14.1651175006594328\\
+24&0.4998130360072488&14.1348239124936040\\
+48&0.4999999873649645&14.1347251412922596\\
+96&0.5000000000000000&14.1347251417346937\\
+200&0.5000000000000000&14.1347251417346938\\
+\bottomrule
+\end{tabular}
+\end{center}
+Rounding both coordinates at \(n=200\) to 28 decimal places gives
+\[
+          s_0=0.5+14.1347251417346937904572519836\,i .
+\]
+
+\head{Certification of a zero near the computed point}
+On \(|s-s_0|\le 1/8\) we have \(\sigma\ge1/4\) and \(|y|\le15\).
+For the product bound on \(\Delta_r\), the first factor is at
+most 61. The factors for \(1\le j\le15\) have product at most
+\(\prod_{j=1}^{15}(1+15/j)=\binom{30}{15}<2^{30}\).
+The rest have product at most
+\(\exp((225/2)\int_{15}^\infty x^{-2}dx)<2^{13}\).
+We may use \(M=2^{50}\). Thus \(|\eta|\le 2^{50}\) there, and
+\(\eta_{256}\) gives errors at the centre at most \(2^{50-256}\)
+in the value and \(2^{53-256}\) in the derivative by Cauchy's
+estimate.
+
+Evaluate the Taylor polynomial of \(\eta_{256}(2-z)\) of degree
+460 and its derivative at \(z=2-s_0\). Since
+\(|z\log j|\le16\cdot6=96\) for \(j\le256\), the omitted
+exponential terms decrease by a factor of at least two.
+Using \(\sum j^{-2}\le2\) and the extra factor of \(\log j\)
+for differentiation, the two further error bounds are
+\[
+           4\,\frac{96^{461}}{461!},
+           \qquad 24\,\frac{96^{460}}{460!}.
+\]
+The derivative with respect to \(z\) changes sign when converted
+to a derivative in \(s\). Including all these errors the
+interval calculation gives
+\[
+          |\eta(s_0)|<2^{-85},\qquad |\eta'(s_0)|>1/2 .
+\]
+For \(r=2^{-80}\), Cauchy's bounds on the terms of degree
+at least two give, on \(|s-s_0|=r\),
+\[
+ |\eta(s)-\eta'(s_0)(s-s_0)|
+ \le 2^{-85}+2^{50}\frac{(8r)^2}{1-8r}
+       < r/2 < |\eta'(s_0)(s-s_0)|.
+\]
+Rouch\'e's theorem now gives \(\eta\) and the linear function
+\(\eta'(s_0)(s-s_0)\) the same number of zeros in the disk,
+counted with multiplicity, namely one. The factor \(1-2^{1-s}\)
+cannot vanish there because \(|2^{1-s}|=2^{1-\sigma}>1\).
+The map \(s\mapsto1-\bar s\) preserves both this disk and the
+zeros of \(\zeta\) in the strip. Uniqueness therefore places
+this zero on the critical line. This check does not count zeros
+at other heights.
+
+\head{Reproducible bounds}
+The files \texttt{prime\_sample.py} and \texttt{recover.py} use
+integer endpoints in units of \(2^{-512}\) and \(2^{-2304}\),
+respectively. Each division rounds endpoints outwards. To compute
+a logarithm, factor out a power of 2 so that the remaining ratio
+is between 1 and 2. Write that ratio as \((1+v)/(1-v)\) with
+\(0\le v\le1/3\). Sum \(2\sum_{i\ge0}v^{2i+1}/(2i+1)\) until the
+next power is at most one unit. Three times that next power
+bounds the tail by a geometric series. The scripts check the
+signs in all divisions, the discriminants and the final bounds
+using integer comparisons.

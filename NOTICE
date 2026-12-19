@@ -1,0 +1,43 @@
+Understanding the Riemann hypothesis, v1
+Source and modification notices compiled for this project
+
+This distribution includes original and adapted material from OpenAI's
+openai/math project. Stage 1 records upstream revision
+0a7d702ba75db81ba09de7600adeefcd637588c1. The Apache License, Version 2.0,
+from the local source archive is included in LICENSE-OpenAI.
+
+The ordinary RH development specializes the argument to the rational case
+and changes constructions and proofs. Stage 2 reorganizes modules, rewrites
+imports, removes selected declarations and separates additional construction
+checks. The file ledger in inventory/sources.tsv identifies the main
+predecessor of each Lean source under RH/. See
+docs/sources.md for the evidence, limits of the comparison and additional
+cross-file credits.
+
+RH/Tensor/Identities/Batcher.lean retains the source note for the modified
+port of parts of OpenAI's OAI/Computability/VPVNP/RAMSort*.lean.
+RH/Geometry/Width/Base.lean retains the credit for API patterns from Mathlib's
+Analysis/Convex/Body.lean, Paul A. Reichert, 2022, Apache 2.0.
+
+RH/Tensor/Identities/FusionBox.lean and FusionTable.lean credit the
+Arch/Summable.lean and Arch/Word.lean arguments.
+RH/Bounds/PrimePowers/Sensors/Bose.lean credits Arch/Bose.lean.
+RH/Tensor/Wires/Blocks.lean credits pad_price in Tensor/Flat/Laws.lean. The locations and context of these notes, including
+references to related work, are listed in inventory/source-credits.tsv.
+
+The revision after f3e87999d5ca3871f39997339b155c93c1e2f51c replaces
+parts of the price comparison, the geometric tests, the integer
+construction and the analytic deduction for the ordinary zeta function.
+File changes, including changes of path, are listed in
+inventory/changes.tsv. The original attributions continue to apply
+to retained and adapted material.
+
+
+The Lean formalization and verification software in this distribution
+are licensed under Apache-2.0. See LICENSE. LICENSE-OpenAI preserves the
+upstream license text. The software license does not extend to the
+manuscript, its TeX sources or its figures.
+
+The file notices identify changes to the corresponding source files.
+The stage1 and cache paths in inventory/sources.tsv refer to different
+comparisons. A similar path alone does not establish authorship.

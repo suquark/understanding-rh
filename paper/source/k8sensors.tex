@@ -1,0 +1,371 @@
+\subsection{Bounds on three ranges of powers from the prime sum}\label{sec:sensors}
+Use the parameters and intervals of Section~\ref{sec:opening}. Put
+\(d_p=(p-1)/p^2\), \(\mathcal G(S)=\sum_{p\in S}d_p\log p\), and \(c=\log q\).
+Here \(s\) denotes the horizontal coordinate of \(P=(s,r)\). The dilation variable of that section will be \(Xs\), so its prime condition is \((Xs)p/X=ps\in I\). If every tested midpoint has sum at least \(c+b/m\), then by the closed endpoints
+\begin{equation}\label{eq:excess}
+       \mathcal G(\{p:ps\in I\})\ge c+b/m
+                   \qquad(Xs\in\cH).
+\end{equation}
+Section~\ref{sec:opening} gives \(c-m^{-3}\le |I|_{\log}\le c\).
+
+The first group of output sensors uses the prime sum
+\eqref{eq:excess} with multiplicity \(m\). It gives a saving of at
+least \(m(c+b/m)=mc+b\) against log height at most \(mc+W_0\) with fixed \(W_0\). To extend the range far enough for interpolation, the next two
+groups will use the length bound \(|I|_{\log}\ge c-m^{-3}\)
+together with the prime number theorem, after fixing \(m\).
+
+\subsubsection{The allowance for auxiliary signals}
+Call a centred integer table with \(n\) outputs qualifying if it has the following size bounds and admits the finite deductions of Corollary~\ref{cor:finite-digits}. The \(n\) output coordinates have absolute values at most \(q^m e^{W_0}\) for a fixed \(W_0\ge0\). For the table of Section~\ref{sec:k8-digit} take \(W_0=ac\) since \(0\le y_j<q^{m+a}\). The remaining bounds for this table come from Theorem~\ref{th:digit}(i). Each auxiliary signal \(x_i\) is held on \(K_i\ni O\). It has log height \(h_i=\log\max(1,\max_E|x_i|)\), a destination \(V_i=v_iD\) with \(v_i>0\), and a union \(S_i\) of \(J_i\) closed positive intervals with minimum \(s_i\). As for the digit table, put
+\[
+ \BB=c\sum_i\big(W(K_i\vee\{V_i\})-W(K_i)\big).
+\]
+We require \(\int_{S_i}\dd s/s=c\), and the sets \(q^jS_i\) for \(j\in\Z\) cover all positive reals. Require the angular estimate
+\begin{equation}\label{eq:angularbudget}
+ \sum_i\frac{1+h_i}{s_i}
+ \int_{\{\theta\in\sph:\ s(\theta)>0,\ h_{K_i}(\theta)\le2v_i s(\theta)\}}
+                     s(\theta)\dd\mu(\theta)
+   \le n m^2 b^{50}.
+\end{equation}
+The bounds on \(1/s_i,v_i,J_i\) and the number of signals per output are \(\exp((\log m)^{C_1})\) for some fixed \(C_1\). In the digit construction each position contributes at most \(nm b^{10}\) to \eqref{eq:angularbudget} by \eqref{eq:k8-single-budget} and Theorem~\ref{th:digit}(i). Summing over fewer than \(N=mb^2\) positions gives at most \(nm^2 b^{12}\). The factor \(N\) in the total signal count is absorbed by enlarging \(C_1\). The angular estimate applies only to the directions where the extra copy can cost something, allowing a factor two at the boundary.
+
+Choose a power \(B=m^d\), \(d\ge1\) an integer, bounding \(1/s_i,v_i,J_i\) on every signal and the number of signals divided by \(n\). For the rational data constructed in Sections~\ref{sec:k8-digit}--\ref{sec:assembly} we can use the supplied bound or increase \(d\) from 1 until these comparisons hold. Set
+\[
+       \eta=\frac{1}{b B^3},\qquad \rho=\eta^2/4 .
+\]
+The size assumptions give \(\log B=O(\log m+(\log m)^{C_1})\) for the least choice. Any supplied bound with this property works. For each component \([u,v]\) of \(S_i\), start at \(x=u\) and set
+\[
+       y=\min\{v,(1+13\eta^2/4)x\},\qquad a=(x+y)/2.
+\]
+Record \(a\) once per signal, stop when \(y=v\), and otherwise replace \(x\) by \(y\). The endpoints in the construction will be rational. The distance in logarithms from either endpoint of the step to \(a\) is at most \(13\eta^2/8\), by \(\log(1+z)\le z\). Each nonfinal step adds at least \(3\eta^2\) to \(\log x\), by \(\log(1+z)\ge z/(1+z)\) and \(\eta\le1/16\). Thus the total number of rows is at most \(J_i+c/(3\eta^2)\).
+
+Use two straight clauses at each centre, with minimum
+\[
+                  W_a(s)=(1+3\eta)v_i s-(v_i/\eta)|s-a|.
+\]
+Call these the low sensors. Within log distance \(\rho\) of \(S_i\) an appropriate centre satisfies \(|1-a/s|\le e^{2\eta^2}-1<3\eta^2\). Hence the maximum reaches \(v_i s\). Conversely \(W_a>0\) only within log distance \(O(\eta)\) of \(a\).
+
+\begin{example}\label{ex:commoncentre}
+A row is indexed by its signal and centre. Take one interval on each of two signals. With \(\eta=1/16\) both \([1,129/128]\) and \([513/512,515/512]\) have centre \(257/256\) in one step. If the rows read different labels, a local observer receives the ordered pair. Retaining just one of the rows would change the tensor. With \(v_i=10\) the two affine functions at this centre have slopes \(1375/8,-1185/8\) and intercepts \(-10280/64,10280/64\), respectively.
+\end{example}
+
+\begin{lemma}\label{lem:low}
+The normalized geometric family of the low sensors is \(\preceq\HH(T)+\BB+o(n)\), uniformly in \(\kappa\). Their contribution to the bound \(U_0\) in \eqref{eq:k9-old} is at most \(nm^2 b^{60}\) for large \(m\), even after further sensors are added.
+\end{lemma}
+\begin{proof}
+For any homogeneous nonnegative \(F\) of degree one vanishing on \(s\le0\),
+\[
+ \int_{s(P)\in S_i} F(P)\dd\Lambda(P)
+   =\int_{\sph}F(\theta)\dd\mu(\theta)\int_{S_i}\frac{ds}s
+\]
+by \(s(P)=r s(\theta)\) in polar coordinates. The old read of \(x_i\) is \(h_{K_i}\). Apply \eqref{eq:envelope} and \(\nu_\kappa\le\Lambda\) from \lemref{lem:radial}. On \(S_i\) use \(F=(v_i s-h_{K_i})_+\) and \(|S_i|_{\log}=c\). The increased slope and the enlargement of the intervals contribute \(O(\eta v_i(c+J_i))\) in all for signal \(i\), since \(\int s_+\dd\mu=1\). Over at most \(nB\) signals this is \(O_q(n\eta B^3)=O_q(n/b)\).
+
+For the second assertion, increase all intercepts on all low sensors for one signal \(x_i\) by the same \(\delta>0\). Take \(\delta<v_i s_i/8\). This preserves the negative first intercept. The reference costs do not change. In comparing the two families use \(h_{K_i}\) as old read, leaving all other sensors in place. The envelope increases by at most \(\delta\). For \(s\le s_i/2\), each \(W_a\) is increasing up to \(s_i/2\), and
+\[
+ W_a(s_i/2)\le v_i(s_i/2)\big(1+3\eta-1/\eta\big)<-\delta .
+\]
+For \(s\ge s_i/2\), \(W_a(s)+\delta\le(1+3\eta+1/4)v_i s<2v_i s\). Thus the increase vanishes unless \(s\ge s_i/2\) and \(2v_i s\ge h_{K_i}\). On a ray \(P=R\theta\) with \(s(\theta)>0\), the integral of \(\dd R/R^2\) from \(s_i/(2s(\theta))\) to infinity equals \(2s(\theta)/s_i\). By \eqref{eq:envelope} the normalized cost of this simultaneous increase is therefore at most \(\delta L_i\), where
+\[
+ L_i=\frac2{s_i}\int_{s>0,\ 2v_i s\ge h_{K_i}}s\dd\mu .
+\]
+Group the old low sensors by signal. The simultaneous shift bound of the finite activation estimate applies to each group with coefficient \(L_i\), and \(\sum_i(1+h_i)L_i\le 2nm^2b^{50}\) by \eqref{eq:angularbudget}. Denote the cutoff called \(s_j\) in \eqref{eq:k9-increment} by \(s_{0,j}\) here, to distinguish it from the minimum of \(S_i\). For a low sensor \(j\) on \(i\), the cutoff \(s_{0,j}=s_i/2\) is valid, since its increasing clause is negative there and its decreasing clause positive. Hence
+\[
+ \sum_{j\text{ low}}1/s_{0,j}\le 2nB^2\big(B+c/(3\eta^2)\big)=O_q(n b^2 B^8).
+\]
+Choose the binomial parameter \(R_B=3b\) for every low group. The shift of all intercepts is charged once per signal
+through \(L_i\). The degree terms for the individual clauses
+still have to be charged at every centre. The bound contributed by all of them satisfies
+\[
+ \begin{aligned}
+ \sum_i(h_i+3b)L_i+e^{-3b}\sum_{j\text{ low}}1/s_{0,j}
+ &\le 2(1+3b)nm^2 b^{50}+O_q(n b^2 B^8 e^{-3b})\\
+ &<nm^2 b^{60},
+ \end{aligned}
+\]
+since \(\log B=o(b)\) for fixed \(J\).
+\end{proof}
+
+The low sensors also give the starting reads in Lemma~\ref{lem:qualify}. At a qualifying horizontal coordinate \(s'\), choose \(l\in I\) with \(|\log(ps'/l)|\le\rho\). At any other coordinate \(s\) satisfying \(ls/s'\in S_i\), the product \(ps=(ps'/l)(ls/s')\) is within logarithmic distance \(\rho\) of \(S_i\). Thus \(\max_a W_a(ps)/p\ge v_i s\), as required for the tag-one step.
+
+\subsubsection{Three ranges of powers}
+Let \(r_0=1/(8A)\), \(r_1=r_0/1000\), \(L_0=4/r_0\). At a positive centre \(S\) use one sensor for every output with the common profile
+\begin{equation}\label{eq:tent}
+                W(s)=a s-L_0|s-S|.
+\end{equation}
+Its two facets meet at \(s=S\). The number \(a\) specifies the depth there per unit \(s\). The core is \(|\log(s/S)|\le r_1\).
+
+How many centres do we need? Section~\ref{sec:extraction} will use
+a prime \(\ell\) just above \(q^{5m}\) to distinguish that many
+independent integer labels. To cover one logarithmic period of
+length \(\log\ell\) by cores of length \(2r_1\) requires order
+\(m\) centres for fixed \(A\). In \eqref{eq:k9-increment} we
+can afford this many if \(r=8\log m\), since then
+\(m e^{-r/2}=m^{-3}\). The first group has just \(h\) cores.
+The bound \(Ah\ge\floor{\log_2 m}\) does not guarantee
+\(r_1h\ge8\log m+1+W_0\). We first construct a second group
+of \(B_2=160000A^2h\) cores, still of order \(\log m\). Then
+\(r_1B_2=20Ah\) suffices for the last group. The estimates
+below include the cost of each preceding group.
+\begin{center}\small
+\begin{tabular}{@{}cclp{.50\linewidth}@{}}
+\toprule
+Group&\(a\)&Number of centres&Source of surplus over \(mc+W_0\)\\
+\midrule
+1&\(1/2\)&\(h\asymp_A\log m\)&The excess in \eqref{eq:excess}, counted \(m\) times.\\
+2&\(1/5\)&\(B_2\)&One additional count on each disjoint core of group 1.\\
+3&\(1/16\)&\(B_3\)&One additional count on each disjoint core of group 2.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The positive part of \eqref{eq:tent} lies in \(|\log(s/S)|<r_0\), since otherwise \(|1-S/s|\ge r_0/2\) for \(s>0\). On the core we have \(L_0|1-S/s|\le 8/1000<0.2a\). Thus with strict margins
+\begin{equation}\label{eq:tentrestrict}
+ W(s)<1.1a s\ \ (s>0),\qquad W(s)>0.8a s\ \ \text{on the core}.
+\end{equation}
+Also \(f<\min(0,g)\) for \(s\le S/2\). The slopes have absolute value at most \(2L_0=64A\).
+
+\head{One prime list on each short interval}
+The primes available in \lemref{lem:qualify} can change along
+one side of a tent. Apply \thref{th:finite-activation} to the
+straight profile \eqref{eq:tent}. Take
+\[
+ [d,e]=[S e^{-r_0}, S e^{r_0}],\qquad
+ \omega=\min\{\rho,r_1/4\},\qquad L=\ceil{6/\omega}.
+\]
+Divide \([d,e]\) into \(L+1\) equal intervals, starting at
+\(t_0=d\). Keep the last endpoint \(t_{L+1}=e\) as a singleton
+interval too. Since \(e\le4d\), the step is less than
+\(d\omega/2\). Hence the interval starting at \(t_i\)
+lies in the interior of
+\(N_i=[t_i e^{-3\omega/4},t_i e^{3\omega/4}]\).
+Choose a rational \(s_*\in(d,e)\) with
+\(|\log(s_*/t_i)|<\omega/4\). The inequalities are strict, so
+one may enumerate dyadic rationals with successively finer
+bounds on the endpoints. The search stops because the allowed
+interval has positive length, even at an end of the window.
+For \(s\in N_i\) we now have
+\[
+          |\log(s/s_*)|<\omega\le\min\{\rho,r_1/2\}.
+\]
+
+In group 1 put \(I_*=\varnothing\). In each later group we
+will fix one rational subinterval of log radius at most \(r_1/2\)
+about each of the \(B_0\) preceding centres. More precisely,
+the subinterval lies in \([S_o e^{-r_1/2},S_o e^{r_1/2}]\)
+for its centre \(S_o\). Their union \(I_*\) lies below \(2b/X\),
+whereas \(I\subset[1/b,b]\). For each sample use
+\[
+ S_1(s)=\{p:ps\in I\},\qquad S_2(s)=\{p:ps\in I_*\},
+ \qquad \mathcal P_i=S_1(s_*)\cup S_2(s_*).
+\]
+
+\head{Disjoint prime ranges in each window}
+For any two points \(s,s'\) in the closed window, including its endpoints,
+\[
+                 S_1(s)\cap S_2(s')=\varnothing .
+\]
+Indeed \(|\log(s/S)|,|\log(s'/S)|\le r_0\), so \(s/s'\le e^{2r_0}\). A common prime would give
+\[
+ \frac{s}{s'}=\frac{ps}{ps'}\ge\frac{X}{2b^2}>e^{2r_0},
+\]
+since \(X=m^2b^{100}\) and \(m\) is large. Thus the two unions
+\(P_k=\bigcup_{s_*}S_k(s_*)\), \(k=1,2\), over all samples of this window are disjoint. For each sensor \(j\) in the window set
+\[
+ n_j(p)=
+ \begin{cases}
+ m & p\in P_1,\\
+ 1 & p\in P_2,\\
+ 0 & p\notin P_1\cup P_2 .
+ \end{cases}
+ \qquad
+ \gamma_i=m\GG(S_1(s_*))+\GG(S_2(s_*)).
+\]
+The sum for \(\gamma_i\) uses only \(p\in\mathcal P_i\). Each list is finite since \(s_*>0\) and the bands are bounded. Take \(\mathcal P\) in \secref{sec:finite-activation} to be the union of these lists over all windows being added together.
+
+\head{A common certificate on the selected intervals}
+Assume for now that \(p\ge X/b^5\) for \(p\in P_1\) and \(p>m\) for \(p\in P_2\). We verify this for each group below. Fix a sensor \(j\), with signal \(z_j\) equal to one of the outputs, and a prime \(p\in P_1\). For each selecting sample use \(l=ps_*\in I\) in \lemref{lem:qualify}. Hence for \(s\in N_i\),
+\[
+ \dist(\log(ps),\log I)\le|\log(s/s_*)|<\omega\le\rho .
+\]
+This holds even at an endpoint of \(I\). The union \(K_{j,p}\) of these closed intervals is a finite union of closed bounded intervals and every point in it qualifies for \(p\). Apply \lemref{lem:qualify} once with \(K=K_{j,p}\) and just this list of \(l\)'s. For any prescribed error it gives one tag-\(m\) certificate above \(3s/4\) throughout the inverse image of this union. Only \(T\) and the low sensors are needed.
+
+For \(p\in P_2\), each selecting sample satisfies \(ps_*\in I_*\). Choose an old centre \(S_{\rm old}\) whose inner interval contains \(ps_*\). For \(s\in N_i\),
+\[
+ |\log(ps/S_{\rm old})|\le|\log(s/s_*)|+|\log(ps_*/S_{\rm old})|
+ \le\omega+r_1/2\le r_1 .
+\]
+The old sensor reads \(z_j\). Since \(z_j^p\equiv z_j\bmod p\) entrywise, rule (ii) of \secref{sec:finite-tags} gives a tag-1 certificate on \(W_{\rm old}(ps)/p\). The old centre may depend on the sample. Take the maximum of these profiles over the selected samples, as allowed by rule (iii) at the common tag \(1\). The resulting certificate uses no auxiliary rows. At each \(s\in K_{j,p}\) at least one of the profiles exceeds \(0.8a_{\rm old}s\).
+
+Both certificates have a margin independent of the prescribed error. Indeed \(W_j(s)<1.1a s\), and the differences
+\[
+ 3/4-1.1a,\qquad 0.8a_{\rm old}-1.1a
+\]
+are positive whenever used. For \((a_{\rm old},a)=(1/2,1/5)\) and \((1/5,1/16)\) the second difference is \(0.18\) and \(0.09125\), respectively. Each nonempty \(K_{j,p}\) has a positive minimum. Taking half the least product of this minimum and the applicable difference gives a common \(\delta_*>0\) for the finite family in the finite activation estimate.
+
+Apply \eqref{eq:k9-increment} to the whole first group and
+then to one centre at a time. Each application compares the
+straight profiles with the preceding straight profiles. Its
+scale threshold is fixed before the request for a sector.
+
+\head{Centres obtained from the dilation intervals}
+Take as centres the geometric means of the endpoints of the components of \(X^{-1}\cH\). Their logarithmic lengths are \(\ge1/(2A)=4r_0\). Hence \(Xs_*\in\cH\) for every sample. If \(ps_*\in I\), then \(p\ge X/b^2\ge X/b^5>m\). The tag-\(m\) choice alone gives
+\[
+       \gamma_i=m\GG(\{p:ps_*\in I\})\ge mc+b
+\]
+by \eqref{eq:excess}. In the finite activation estimate take \(r=8\log m\), since \(b-W_0>8\log m\) for large \(m\). As \(1/(bX)\le S\le b/X\), the peak is at most \(2b/X\) and \(1/s_0\le2bX\). Apart from the prescribed allowance, the normalized cost of adding the entire first group is at most
+\[
+ O_A\left(\frac{b}{Xr}
+        \big(nm^2 b^{60}+n b X(\log m)e^{-r/2}\big)\right)=o(n)
+\]
+by the finite activation estimate, \lemref{lem:low} and \(X=m^2b^{100}\). The factor \(b^{-39}/r\) in the first term is the reason for the spare power of \(b\) in the definition of \(X\).
+
+\head{Centres determined by the preceding group}
+Fix \(m\) and the preceding group before choosing the new centres. Both bands have positive lower endpoints. For sufficiently small \(S\), all primary primes exceed \(X/b^5\) and all others exceed \(m\), since \(s_*\le S e^{r_0}\). Thus the certificates just constructed apply. It remains to bound \(\gamma_i\) from below uniformly in this window.
+
+For any fixed \(0<\alpha<\beta\) the prime number theorem
+\(\vartheta(u)=\sum_{p\le u}\log p=u+o(u)\) gives the following
+fixed-interval limit.\footnote{The form of the theorem used here
+has an elementary proof in Selberg~\cite[p.~305, (1.1)]{selberg}.
+We require no rate. In Lean, the one-sided estimate for
+fixed intervals is proved analytically in \texttt{Primes.rational\_band}.}
+\begin{equation}\label{eq:pntband}
+ \lim_{s\downarrow0}\sum_{\alpha\le ps\le\beta}d_p\log p
+                       =\log(\beta/\alpha).
+\end{equation}
+Indeed for \(u=\alpha/s,v=\beta/s\), summing with \(1/p\) on \((u,v]\) gives \(\vartheta(v)/v-\vartheta(u)/u+\int_u^v\vartheta(w)dw/w^2\). The first two terms tend to zero together. Replacing
+\(\vartheta(w)\) by \(w\) in the integral costs at most
+\[
+ \sup_{w\ge u}\left|\frac{\vartheta(w)}w-1\right|
+             \log(\beta/\alpha)=o(1).
+\]
+Including \(u\) costs at most \((\log u)/u\). The contribution
+of \(p^{-2}\) is at most \(1/u\) times the bounded sum with
+\(1/p\). Use this limit on each component of a fixed finite band,
+merging touching intervals. We will use it to terminate a search
+for centres satisfying, throughout their windows,
+
+\begin{equation}\label{eq:bothsets}
+ m\GG(S_1(s))+\GG(S_2(s))\ \ge\ mc-1+r_1 B_0 .
+\end{equation}
+The preceding centres stay fixed in each such search.
+
+\head{Covering all scales}
+Let \(\ell\) be the first prime greater than \(q^{5m}\). For large \(m\) we have \(\ell\le2q^{5m}\), since the same prime number theorem gives \(\vartheta(2x)-\vartheta(x)=x+o(x)>0\) at \(x=q^{5m}\). We need the last cores to meet every class modulo \(\log\ell\) in logarithmic coordinates. Use
+\[
+   B_2=160000 A^2h,\qquad
+   B_3=\min\{m^3,4000 A(\floor{\log_2\ell}+1)\}
+\]
+centres in groups 2 and 3. For large \(m\) the second term attains the minimum and \(B_3=O_A(m)\). It gives \(2r_1B_3\ge\log\ell\), since \(\log2<1\).
+
+In each group number the centres from \(i=0\) in order of installation. Place the \(i\)-th centre at
+\begin{equation}\label{eq:phasechoice}
+ S=\ell^{(2(i\bmod B_3)+1)/(2B_3)-j}.
+\end{equation}
+In group 3 put \(\Delta=(\log\ell)/B_3\le 2r_1\).
+For \(x>0\) write \(\floor{\log x/\Delta}=b' B_3+i\)
+with \(0\le i<B_3\). If \(j_i\) is the integer shift used
+for that centre, then
+\[
+ \left|\log\frac{x}{\ell^{b'+j_i}S^{(i)}}\right|
+      =|\log x-(b' B_3+i+1/2)\Delta|\le\Delta/2\le r_1.
+\]
+Thus every choice of the shifts covers the period. For \(x\ge1\)
+the exponent is nonnegative. Even when a phase repeats between
+groups, the shifts will put its cores at disjoint scales.
+
+\head{A rational interval inside each old core}
+For a fixed preceding group write \(u=r_1/2\) and \(M=8(B_0+1)\). Each old centre \(S_o\) is a positive root of a rational number, by the geometric mean in group 1 and by \eqref{eq:phasechoice}. Bisect to obtain rational numbers
+\[
+ 0<l\le S_o\le v,\qquad v/l\le 1+\min\{u/4,1/(2M)\}.
+\]
+Each comparison uses integer powers. Starting with the radicand and 1 as endpoints gives a positive lower bound and hence termination. Set \(z=(1+u/M)^M\). Use \([v/z,lz]\) inside \([S_o e^{-u},S_o e^u]\). Indeed \(u-u^2/(2M)\le\log z\le u\) by integrating \(1/(1+x)\) between 0 and \(u/M\). Thus \(2\log z-\log(v/l)>0\), and the loss in log length is at most \(u^2/M+1/(2M)\le 1/M\).
+
+Let \(I_*\) be the union of these smaller intervals. Write \(\mathcal J_*\) for its components. Their disjointness gives
+\[
+ R_*=\prod_{[a,d]\in\mathcal J_*}d/a,\qquad
+ r_1 B_0-1/4\le\log R_*=|I_*|_{\log}\le r_1 B_0 .
+\]
+Here \(B_0/M<1/8\). Both the numerator and the denominator of \(R_*\) are known before \(j\) is chosen.
+
+\head{A finite test uniform over the window}
+For a trial \(j\) the interval
+\[
+ [l_j,u_j]=[1/(2\ell^j),\,2\ell/\ell^j]
+\]
+contains \([S/2,2S]\) for every phase in \eqref{eq:phasechoice}. For \(s\) in this larger interval let \(P=S_1(s)\), \(Q=S_2(s)\). If \(v_*\) is the largest right endpoint of either band, enumerate primes up to \(\floor{v_*/l_j}\). Subdivide at each band endpoint divided by each of these primes. Test the midpoint of every open gap. At a boundary all primes from an adjacent gap still qualify because the bands are closed. The lower bound on the prime sum derived from a successful midpoint therefore holds also at that boundary.
+
+The number of factors to round depends on these two prime lists. Put
+\[
+ D=\prod_{p\in P}p\prod_{p\in Q}p,\qquad
+ k=2(\floor{\log_2 D}+1),\qquad
+ A_k(P)=\prod_{p\in P}p^{\floor{k d_p}} .
+\]
+Round only after multiplying the first weights by \(m\). At every midpoint require
+\begin{equation}\label{eq:integercheck}
+       (q^m R_*)^k \le 2^k A_{mk}(P) A_k(Q) .
+\end{equation}
+Clearing the denominator of \(R_*\) gives an integer comparison. To verify its precision let \(H=mc+\log R_*\) and \(V=m\GG(P)+\GG(Q)\). The two products satisfy
+\[
+  0\le kV-\log\big(A_{mk}(P)A_k(Q)\big)\le\log D
+    \le (k/2)\log 2 .
+\]
+Write \(V_k=\log(A_{mk}(P)A_k(Q))/k\).
+The integer test asks for \(V_k+\log 2\ge H\). Since
+\(V-(\log 2)/2\le V_k\le V\), we obtain both implications
+\[
+ V\ge H-1/4\ \Longrightarrow\ V_k+\log 2\ge H
+ \ \Longrightarrow\ V\ge H-\log 2>H-3/4 .
+\]
+Here \(1/2<\log 2<3/4\). The last bound on \(V\) extends
+from the midpoints to the endpoints by inclusion of the prime
+sets, even if \(k\) changes. Since \(\log R_*\ge r_1 B_0-1/4\),
+we have proved \eqref{eq:bothsets} throughout the window.
+
+For termination, keep the two bands fixed. By \eqref{eq:pntband}, \(V\) tends to \(m|I|_{\log}+\log R_*\ge H-1/m^2\) as \(s\downarrow0\). For \(m\ge4\) this limit exceeds \(H-1/4\). Thus every sufficiently large \(j\) passes, since \(u_j\to0\). The search uses no rate for the prime number theorem.
+
+\head{One shift condition for separation and cost}
+The two bands in \eqref{eq:integercheck} stay fixed throughout
+one group. A successful \(j\) works at every phase. We use
+successively smaller scales to keep the earlier costs small.
+
+Let \(N\) count the installed high centres and let \(K\) be
+an integer bound for all their reciprocals. Start with
+\(N=h,\ K=bX\). The old cost is \(O(nU_*)\), as checked below.
+To make \(S U_*<1/F\) we use \(S<\ell^{1-j}\) and set
+\[
+ U_*=m^2b^{60}+N(mq+4)K,\qquad
+ \begin{array}{c|cc}
+ &r&F\\ \hline
+ 2&r_1 h/2&2^{\ceil{h/(16000A)}}\\
+ 3&8\log m&m^4
+ \end{array}
+\]
+Here \(r\) is the surplus over \(mc+W_0\) and \(F\ge e^{r/2}\)
+since \(\log2>1/2\). Indeed \eqref{eq:bothsets} gives this
+surplus in group 2 once \(r_1 h/2\ge1+W_0\). In group 3
+\(r_1 B_2=20Ah\ge20\floor{\log_2 m}\ge8\log m+1+W_0\)
+for large \(m\).
+
+Starting with the least \(j\ge0\) such that
+\[
+                   \ell^j>\ell U_* F ,
+\]
+increase \(j\) by one until every midpoint passes
+\eqref{eq:integercheck}. Then \(1/S<\ell^j\) and
+\[
+         S K< K/(U_* F)<1/(4m)
+\]
+since \(N\ge1\), \(q\ge4\). Thus \(S\) is less than half every
+earlier centre and the cores stay disjoint. In the new window
+\(s\le 2S\), so \(ps\in I\) gives \(p>K/b\ge X\).
+If \(ps\in I_*\) then \(ps\ge1/(2K)\), giving \(p\ge1/(4KS)>m\).
+After installing this centre set \(K=2\ell^j\), increase \(N\)
+by one and continue. The same strict inequality on \(j\)
+forces the updated bound to exceed the previous \(K\).
+
+\head{Total cost}
+
+The previous contribution \(U_0\) is \(O(nU_*)\). Indeed \lemref{lem:low} handles the low sensors. Choose the binomial parameter zero for every earlier high sensor. Each earlier high centre \(S_o\) then contributes at most \(2n(1+mc+W_0)/S_o\) with cutoff \(s_0=S_o/2\). Hence \(S U_0=O(n/F)\). The new peak is \(O(S)\) and each \(1/s_0\le 2/S\). The finite activation estimate bounds the normalized cost per centre, apart from the prescribed allowance, by
+\[
+     O\big((S U_0+ne^{-r/2})/r\big)=O(ne^{-r/2}/r).
+\]
+In group 2, \(B_2/r=O_A(1)\) and \(r\to\infty\). In group 3, \(B_3=O_A(m)\) and \(e^{-r/2}=m^{-4}\). Thus the three groups have a combined bound \(o(n)\) apart from the prescribed allowances. For group 1 and each later centre take \(e=1/[2(1+B_2+B_3)]\) in \eqref{eq:k9-increment}. This adds at most \(1/2\) in all. Take the largest of the finitely many scale thresholds. On the group 3 cores every output has a read of value at least \(0.8s/16=s/20\). These finitely many closed cores cover all positive scales modulo \(\ell^\Z\).

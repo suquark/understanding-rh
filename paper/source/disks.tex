@@ -1,0 +1,58 @@
+To see the geometry, write \(s=1-\lambda=1+\alpha-\alpha z\).
+Since \(|z|=|s-(1+\alpha)|/\alpha\), the disk just used becomes
+\[
+             |s-(1+\alpha)|<\alpha+\tfrac12 .
+\]
+Its left edge remains at \(1/2\) as \(\alpha\) increases.
+Writing \(s=\sigma+i\tau\), the condition for membership is
+\[
+  \tau^2<(\sigma-\tfrac12)(2\alpha+\tfrac32-\sigma).
+\]
+For each fixed \(\sigma>1/2\) the right side tends to infinity.
+
+\art{fig:pitch}{\pic{}
+\begin{scope}[shift={(6,90)},x=22pt,y=22pt]
+ \fill[pale] (4,0) circle (77pt);
+ \draw[kept,line width=.95pt] (4,0) circle (77pt);
+ \draw[graphite,dashed] (.5,-3.74)--(.5,3.94);
+ \draw[graphite,->] (-.22,0)--(8.35,0) node[right]{\(\sigma\)};
+ \draw[graphite,->] (0,-3.55)--(0,4.05) node[above]{\(\tau\)};
+ \draw[second,densely dashed,line width=1pt] (2,0) circle (33pt);
+ \foreach \v in {2,4}{\fill[ink](\v,0)circle(1.7pt) node[below=2pt]{\(\v\)};}
+ \node[below right=1pt and 3pt]at(.5,0){\(\frac12\)};
+ \fill[accent](.75,1)circle(2.25pt);
+ \draw[graphite](.75,1)--(1.35,2.1)--(2,2.1);
+ \node[right,text=accent] at (2,2.1){\(s_*\)};
+ \node[text=outside]at(2,-1.99){\(\alpha=1\)};
+ \node[text=kept]at(5.65,-2.16){\(\alpha=3\)};
+\end{scope}
+\draw[ln](204,4)--(204,187);
+\begin{scope}[shift={(238,30)},x=15pt,y=199pt]
+ \foreach \y/\n in {.25/{\frac14},.5/{\frac12}}{
+  \draw[ln] (0,\y)--(11,\y);
+  \node[left] at (0,\y){\(\n\)};}
+ \draw[arr](0,0)--(11.55,0)node[right]{\(\alpha\)};
+ \draw[arr](0,0)--(0,.714);
+ \foreach \x in {1,3,5,7,9,11}{\draw[graphite](\x,.012)--(\x,-.012)node[below]{\(\x\)};}
+ \node[text=accent] at(5.35,.745){\(\alpha\log|1+(1-s_*)/\alpha|\)};
+ \draw[accent,thick,domain=1:11,samples=100] plot(\x,{.5*\x*ln(1+.5/\x+1.0625/(\x*\x))});
+ \draw[outside,densely dashed,domain=1:11,samples=80] plot(\x,{\x*ln(1+.5/\x)});
+ \node[text=outside]at(8.25,.575){\(\alpha\log r_\alpha\)};
+ \foreach \x in {1,3}{
+   \pgfmathsetmacro{\a}{.5*\x*ln(1+.5/\x+1.0625/(\x*\x))}
+   \pgfmathsetmacro{\bnd}{\x*ln(1+.5/\x)}
+   \draw[graphite](\x,\a)--(\x,\bnd);
+   \fill[accent](\x,\a)circle(2pt);
+   \draw[graphite,fill=white](\x,\bnd)circle(1.9pt);}
+ \node[lab,anchor=west] at(1.08,.61){outside};
+ \draw[graphite,thin](1.15,.577)--(1,.499);
+ \node[lab,anchor=west] at(3.5,.156){inside};
+ \draw[graphite,thin](3.9,.19)--(3,.346);
+\end{scope}
+\stoppic}{Keep the test point \(s_*=\tfrac34+i\) fixed.
+The condition above reduces to \(\alpha>13/8\), so the disk
+excludes \(s_*\) at \(\alpha=1\) and contains it at \(\alpha=3\). On the right compare its image (solid curve)
+with the boundary (dashed curve) at the same \(\alpha\).
+The filled dot is below the open circle exactly when \(s_*\)
+is inside. The curves tend to \(1-\operatorname{Re}s_*=\tfrac14\)
+and \(\tfrac12\), respectively.}

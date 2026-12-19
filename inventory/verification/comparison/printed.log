@@ -1,0 +1,2 @@
+PrintedStatement.openStrip (ρ : ℂ) : riemannZeta ρ = 0 → 0 < ρ.re ∧ ρ.re < 1 → ρ.re = 1 / 2
+'PrintedStatement.openStrip' depends on axioms: [propext, Classical.choice, Quot.sound]

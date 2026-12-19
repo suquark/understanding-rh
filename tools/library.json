@@ -1,0 +1,8 @@
+{
+  "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "files": {
+    "lean-toolchain": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b",
+    "lake-manifest.json": "8f67b2cf24143ac091cdb425e886c2164b2fc2d6fbccd6db9454b697f9541a67",
+    "Mathlib/NumberTheory/LSeries/RiemannZeta.lean": "8d24b729a30f1fef0820f0f7c9cdbb5910df30dfac2c597eb666794bead08b1c"
+  }
+}

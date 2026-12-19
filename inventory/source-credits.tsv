@@ -1,0 +1,11 @@
+stage1	lines1	stage2	lines2	note_kind	marker	reference
+src/OAI/NumberTheory/Transcendence/Shared/Batcher.lean	14	RH/Tensor/Identities/Batcher.lean	14	port	RAMSort*	OpenAI OAI/Computability/VPVNP/RAMSort*.lean
+src/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Geometry/Base.lean	8	RH/Geometry/Width/Base.lean	8	API	Paul A. Reichert	Mathlib Analysis/Convex/Body.lean
+src/FusionBox.lean	8	RH/Tensor/Identities/FusionBox.lean	8	adaptation	Arch/Summable	OAI/NumberTheory/ExtendedRiemannHypothesis/Activation/Arch/Summable.lean
+src/FusionTable.lean	7	RH/Tensor/Identities/FusionTable.lean	7	estimate	Arch/Word	OAI/NumberTheory/ExtendedRiemannHypothesis/Activation/Arch/Word.lean
+src/OAI/NumberTheory/ExtendedRiemannHypothesis/Activation/Arch/Bose.lean	9	RH/Bounds/PrimePowers/Sensors/Bose.lean	9	estimate	Arch/Bose	OAI/NumberTheory/ExtendedRiemannHypothesis/Activation/Arch/Bose.lean
+src/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean	10	RH/Prices/Rules/Arch.lean	10	comparison	ThermalPrice.Operator	OAI/NumberTheory/Transcendence/Schanuel/ThermalPrice/Operator.lean
+src/OAI/NumberTheory/ExtendedRiemannHypothesis/TensorRate/Blocks.lean	44	RH/Tensor/Wires/Blocks.lean	27	adaptation	pad_price	OAI/NumberTheory/Transcendence/Tensor/Flat/Laws.lean
+src/OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarSpec.lean	11	RH/Tensor/Grammar/GrammarSpec.lean	11	reference	framed-map compression	Framed-map compression and diagonal theorem
+src/OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchSpec.lean	19	RH/Tensor/Planar/PatchSpec.lean	19	reference	patch theorem in OpenAI	Patch theorem
+src/OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchCrossing.lean	17	RH/Tensor/Planar/PatchCrossing.lean	17	reference	Wire Templates	Four-terminal replacement and wire comparison

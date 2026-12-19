@@ -1,0 +1,53 @@
+\head{Computing the subtractions}
+All original positions of the constructed table are rational by the digit construction in Section~\ref{sec:assembly}. The low sensors have slopes \((1+3\eta)v_i\pm v_i/\eta\) and the three high groups have slopes \(a\pm32A\). Thus every straight sensor sector has rational sites even at irrational centres. For a tent \(as-L|s-S|\) the reference profile after subtracting the row is \(2L(s-S)_+\). By \eqref{eq:hinge} the reference cost is \(2L b_\kappa(S)\), where \(b_\kappa(S)=-\log(1-e^{-S/\kappa})\).
+
+For an independent integer system at \(\ell\), the extra clause \(s/100\) leaves instead
+\[
+ \max\{0,2Ls-2B,ds-B\}=(ds-B)_++((2L-d)s-B)_+,
+ \quad B=LS,\qquad d=L+1/16-1/100 .
+\]
+Indeed \(0<2L-d<d\), so the first bend occurs at \(B/d\). Each term \((as-B)_+\) costs \(a b_\kappa(B/a)\). These are numerical expressions independent of the price assignment. The budget \(\BB\) uses differences of half perimeters of rational polygons. Therefore it is also computable to arbitrary absolute precision.
+
+To bound this cost for a small positive argument, we first replace the exponential by a rational number. Put \(\phi(x)=-\log(1-e^{-x})\). Given \(0<\epsilon<1\), choose rational \(z>0\) with \(z\le x\le(1+\epsilon)z\) by bisection of the positive root for the centre. For an integer \(N\ge z/\epsilon\),
+\[
+ z/(1+\epsilon)\le w=N\log(1+z/N)\le z,\qquad
+ 0\le \phi(w)-\phi(x)\le\log(x/w)\le2\epsilon .
+\]
+The first inequality follows by integrating \(1/(1+t)\), the second from \(-\phi'(x)\le1/x\). Now \(e^{-w}\) is rational. The remaining logarithms of rationals can be enclosed by integrating the geometric series for \(2/(1-t^2)\) from zero to \((r-1)/(r+1)\) for \(\log r\). The omitted absolute value after \(l\) terms is bounded by \(2|t|^{2l+1}/((2l+1)(1-t^2))\) at this endpoint. Refine each enclosure with its known multiplicity included. These operations approximate each numerical subtraction in a finite row list to the prescribed accuracy.
+
+\subsubsection{A uniform finite list of rows}\label{sub:uniform}
+Fix the integer table, its straight sensors and a positive integral scale \(\kappa\). For a nonzero sector \(U\) let \(s_U\) be its number of copies and \(B_U\) its total score, including division by \(\kappa\). Write \(C_{\rm d}\) for the sum of the numerical reference costs of the straight sensors. With \(x\) the geometric values over \(\Q\), set
+\[
+ Y_U=f_U(x)=\frac{x(U)+B_U}{s_U}-C_{\rm d},\qquad L_T(x)=x(T)+\BB .
+\]
+The family \(P_\kappa\) consists of these \(Y_U\). Define the two reference expressions and their numerical errors by
+\[
+ A_{\rm lo}=L_T(x)+nc,\quad c_{\rm lo}=nc/12+1,\qquad
+ C_{\rm hi}=L_T(x),\quad d_{\rm hi}=4n+1/2.
+\]
+
+\begin{theorem}[Finite sector comparisons]\label{th:upper}
+Take the arithmetic parameters in the range of the preceding
+estimates. Fix a qualifying table and its straight sensors as in
+Section~\ref{sec:sensors}. There is a threshold, allowed to depend
+on these data, such that the following conclusions hold for every
+integer \(\kappa\) above it and every \(\delta>0\).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If the fixed table is the constructed digit table, there is a finite list of nonzero sectors and one finite batch of tests such that every solution satisfies
+\begin{equation}\label{eq:lowpressure}
+          A_{\rm lo}\le Y_U+c_{\rm lo}+\delta
+          \qquad\text{for some listed }U .
+\end{equation}
+\item Under \eqref{eq:excess}, for any given finite list of nonzero sectors, there is a finite batch of tests such that every solution satisfies
+\begin{equation}\label{eq:highpressure}
+             Y_U\le C_{\rm hi}+d_{\rm hi}+\delta
+             \qquad\text{for every listed }U .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For (i) request the single left side of \eqref{eq:recoveredpressure} at tolerance \(\min(\delta,n/256)\). For (ii) request \eqref{eq:pressureupper} for each listed sector at tolerance \(\min(\delta,1/2)\) and take the union. Thus (i) also gives \(Y_U>L_T(x)+11nc/12-1-n/128\) for one listed sector and (ii) gives \(Y_U\le L_T(x)+4n+1\) for each. The scale threshold in (ii) was chosen before its list, so it also works for the list in (i).
+\end{proof}
+The straight sensors of the constructed table have rational positions. Their intercepts enter only the numerical scores. At a fixed scale the retained columns are \(T\) and the finitely many \(U\)'s. The finite tests above allow a positive tolerance in every underlying price rule. Take the smallest of these tolerances and request the entire batch before projecting to the retained columns. No completion for infinitely many columns is needed.
+
+Corollary~\ref{cor:prefix} therefore transfers these inequalities to the projected rational columns of every sufficiently long prefix, with the stated allowances. For the two separate residue checks, request the intermediate lower comparisons before lifting, at tolerance \(r/2\) for any \(r>0\). The endpoints are \(x(T)+\BB+nc-C_q/\kappa\) at \(q\) and \(|V|\log|Z|-(\ell-1)/\kappa\) at \(\ell\) for each output. Rounding both the endpoint and each row constant within \(r\) leaves a strict inequality with allowance \(3r\), since \(r/2+2r<3r\). Take the finite union of the lists of tests for these comparisons, using a single residue column for any repeated reduction in the same task.

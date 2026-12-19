@@ -1,0 +1,92 @@
+\subsection{Finite comparisons of sums and common labels}\label{sec:price-sums}
+
+For each calculation take a finite set of sites. For a nonempty
+subset \(S\) and a positive integer \(q\), \(D_S(q)\) records the same letter
+from \(\{1,\ldots,q\}\) at every site of \(S\). Its entries are
+one for matching letters and zero otherwise.
+For two sites write \(E_{ab}(q)=D_{\{a,b\}}(q)\).
+For a finite nonempty set \(S\) of points in the plane write
+\(W(S)\) for half the perimeter of its convex hull. A segment
+counts twice and a point has perimeter zero.
+
+In this subsection prices can be rescaled by any fixed positive factor.
+We indicate when a bit has price equal to a distance and when the
+corresponding factor is a natural logarithm. Products of nonzero tensors add prices. Local maps cannot
+increase price. For the arithmetic prices in
+Section~\ref{sec:depth} we use this rule at a prime \(v\) only
+for rational maps whose reduced denominators are prime to \(v\).
+
+\paragraph{A binary sum.}
+The binary comparison of Section~\ref{sec:power} gives
+\begin{equation}\label{eq:binsum}
+ p(A+B)\le \max\{p(A),p(B)\}+p(D_S(2))
+\end{equation}
+when \(A,B\) have the same format on \(S\) and \(A+B\ne0\).
+Indeed \(A+B\) is compared with the list
+\(\{A D_S(2),B D_S(2)\}\). Taking the largest price of a nonzero member
+and using the product rule gives \eqref{eq:binsum}. A vanishing summand can be omitted. The shared bit need
+only cover the sites carrying indices of the summands. To see
+this directly in \eqref{eq:comp-rule}, a site carrying neither
+summand acts only on its auxiliary indices, in the same way for
+every order of the factors.
+Thus on a planar row with \(p(D_S(2))=W(S)\log 2\)
+we can add \(m\) terms in \(\lceil\log_2 m\rceil\)
+rounds at this cost per round. At each round pair up the
+current terms and carry a last unpaired one forward.
+When a partial sum vanishes, omit it from the next round.
+The bound concerns a nonzero output. For the nonnegative
+geometric prices one may also set \(p(0)=0\).
+
+In a direct sum every site has separate coordinate blocks for
+the \(m\) nonzero summands. Each entry outside matching blocks
+is zero. This tensor has price between the largest block price and that price
+plus \(\lceil\log_2 m\rceil W(S)\log 2\).
+Projection gives the lower bound. For the upper bound pad each
+block with zeros and add. Each padded block has the same price
+as its source, since projection recovers it. If every block can
+be converted reversibly into the same tensor \(T\), use the known
+block index to perform its conversion at each site. Retaining the
+index gives exactly \(T D_S(m)\). The permutation argument below
+will use this product identity.
+
+\paragraph{Improvement of a uniform bound for addition.}\label{par:cost-of-sum}
+Suppose at one prime we can add two arrays on the given sites for
+the larger price plus a fixed \(C\ge0\), independent of their sizes.
+Assume the requested arithmetic prices satisfy the product rule
+and monotonicity for the allowed local maps, up to the tolerances
+specified below. Suppose \(p(D_S(2))\le B_0\) up to the same tolerance,
+where \(B_0\) is a geometric upper bound on this row. Then the same calculation gives
+\[
+ p(A+B)\le\max\{p(A),p(B)\}+B_0+\epsilon
+\]
+for any prescribed \(\epsilon>0\) using finitely many requests.
+Assume \(A,B,A+B\ne0\). Expand \((A+B)^n\) and group by the
+number \(i\) of \(A\)'s. For \(n=2\), the two middle terms
+are obtained from \(AB D_S(2)^2\) by retaining the labels
+\(10,01\) and reversing the factors on \(01\).
+In general \(n\) shared bits specify the \(i\) slots for the \(A\)'s.
+At each site assign the \(A\)'s to those slots and the \(B\)'s to
+the rest, in order. Give zero on any label of the wrong weight
+and drop the bits. This uses integer maps and sums all words in
+the group once. With exact product, restriction and bit bounds, each
+nonzero group therefore has price at most
+\(n(\max\{p(A),p(B)\}+B_0)\). The \(n+1\) groups cost at most
+\(C\lceil\log_2(n+1)\rceil\) extra to add.
+
+Take a positive integer \(q\ge 2C/\epsilon\) and the least
+\(b\ge1\) with \(bq+1\le2^b\). Such a \(b\) exists since the
+ratio \(2^b/(bq+1)\) grows by a factor of at least \(4/3\)
+at each step from \(b=2\) on. Take \(n=bq\).
+After division by \(n\) the extra cost is at most \(\epsilon/2\).
+The remaining half covers approximate price rules.
+For example, allow \(\eta=\epsilon/18\) on each restriction,
+product, unit price and diagonal upper bound, with \(C\)
+already covering the tolerance for a binary sum.
+On the source \((A D_S(2))^i(BD_S(2))^{n-i}\)
+the two powers, their product and the restriction cost at most
+\((n+4)\eta\) in total. Splitting each factor and bounding its
+bit costs at most \(2n\eta\). Recovering the output power costs
+\((n+1)\eta\). The error per copy is at most
+\((4+5/n)\eta\le\epsilon/2\).
+This argument only needs an upper bound on the geometric price
+of the bit.

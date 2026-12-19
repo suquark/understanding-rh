@@ -1,0 +1,123 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.23in,textheight=8.8in,centering,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,fancyhdr,xcolor,tikz}
+\definecolor{links}{HTML}{104F9E}
+
+\usepackage[colorlinks=true,linkcolor=links,citecolor=links,urlcolor=links,bookmarksnumbered=true,bookmarksdepth=3,linktoc=all,pdfauthor={Siyuan Zhuang},pdflang=en,pdftitle={An elementary bound for weighted prime sums in the tensor proof of the Riemann hypothesis}]{hyperref}
+\usepackage{bookmark}
+\makeatletter
+% Only the main headings are printed. The PDF bookmarks include all levels.
+\renewcommand*\l@section{\@dottedtocline{1}{0pt}{2.3em}}
+\makeatother
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\nouppercase{\rightmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
+\renewcommand{\subsectionmark}[1]{}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\clubpenalty=8500 \widowpenalty=8500
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries #1.}\enspace}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\bit}{\mathbf{2}}
+\newcommand{\res}{\le_*}
+\newcommand{\od}{\mathbin{\odot}}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\lgz}{\log_2}
+\newcommand{\finle}{\mathrel{\le_{\mathrm{fin}}}}
+\newcommand{\wh}{\widehat}
+
+\newcommand{\tr}{\mathcal D}
+\newcommand{\eqw}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert#1\rVert_2}
+\newcommand{\code}[1]{\texttt{#1}}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{claim}[theorem]{Claim}
+\setlength{\textfloatsep}{14pt plus 2pt minus 3pt}
+\setlength{\intextsep}{14pt plus 2pt minus 3pt}
+\setcounter{tocdepth}{3}
+\allowdisplaybreaks[1]
+\input{figure-style}
+\begin{document}
+\input{lead}
+\input{opening}
+\input{comparisons}
+\input{substitution}
+\input{fees}
+\input{rows}
+\input{accuracy}
+\input{insertion}
+\input{addition}
+\input{crossing}
+\input{routes}
+\input{unique}
+\input{flat}
+\input{quadratic}
+\input{transfer}
+\input{four-gap}
+\input{gap-patch}
+\input{gap-separator}
+\input{gap-compression}
+\input{gap-recut}
+\input{gap-diagonal}
+\input{square-test}
+\input{scaling}
+\input{triangle-block}
+\input{copy}
+\input{labels}
+\input{mirror}
+\input{mirror-prefix}
+\input{motion}
+\input{regular}
+\input{grid}
+\input{grid-height}
+\input{local-depth}
+\input{catalogue}
+\input{calibrate}
+\input{residues}
+\input{prefix}
+\input{exact-batch}
+\input{k8macros}
+\input{k8sharing}
+\input{k8sectors}
+\input{k8masks}
+\input{k8probes}
+\input{k8layout}
+\input{k8angles}
+\input{k8filter}
+\input{k8increment}
+\input{ordered}
+\input{correction}
+\input{k8assembly}
+\input{coefficients}
+\input{cuts}
+\input{digit-proof}
+\input{walk}
+\input{k8sensors}
+\input{k8extraction}
+\input{k8rows}
+\input{search}
+\input{mixture}
+\input{moments}
+\input{radius}
+\input{recovery}
+\input{scope}
+\input{verification}
+\input{literature}
+\input{navigation}
+\end{document}

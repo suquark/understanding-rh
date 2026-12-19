@@ -1,0 +1,318 @@
+\subsection{Recovering an integer from digits and from powers}\label{sub:guide}
+Testing \eqref{eq:integer} for a particular \(s\) is a finite
+calculation. It leaves open why the test must ever succeed. We need to compare two costs for the same table
+of integers. Recovering the digits of each integer will give a
+lower bound. We can also recover it by interpolating its powers.
+If every sample sum were large, the coefficients in these power
+expansions would be sufficiently divisible to make this second cost
+too small. We first specify how the table records an integer.
+
+\head{The integer as a column index}
+Let \(i=0,1\), and let \(y=34+5i\). We want to retain the choice
+of \(i\) and also give the exact value of \(y\) at another position.
+Make one row for each \(i\). For each possible answer \(v\), make
+one column and put a 1 in it precisely when \(v=34+5i\).
+Every other entry is 0. Reducing the entries modulo 5 preserves
+both columns. Reducing the answers first would leave just one.
+
+\art{fig:maplabels}{\pic{}
+\foreach \x/\t in {0/{Value of \(y=34+5i\)},148/{One residue},304/{Two integers}}{
+\node[tagx,anchor=west]at(\x,124){\t};}
+\draw[ln](134,0)--(134,133) (282,0)--(282,133);
+\foreach \x/\t in {12/i,60/y,104/{y\bmod 5},162/i,219/4,315/i,358/34,403/39}{
+\node[lab]at(\x,97){\(\t\)};}
+\foreach \y/\i/\v/\a/\b in {72/0/34/1/0,42/1/39/0/1}{
+\foreach \x/\m in {12/\i,60/\v,104/4,162/\i,315/\i}{\node at(\x,\y){\(\m\)};}
+\fill[pale](197,\y-15)rectangle(241,\y+15);
+\node at(219,\y){\(1\)};
+\fill[pale]({336+45*\i},\y-15)rectangle({381+45*\i},\y+15);
+\node at(358,\y){\(\a\)};
+\node at(403,\y){\(\b\)};}
+\draw[ln](197,57)--(241,57) (336,57)--(426,57) (381,27)--(381,87);
+\draw[graphite](197,27)rectangle(241,87) (336,27)rectangle(426,87);
+\node[lab]at(62,10){two choices};
+\node[lab]at(211,10){rank \(1\)};
+\node[lab]at(372,10){rank \(2\) even modulo \(5\)};
+\stoppic}{The rectangles are matrices. In the middle the
+two rows both select the column for residue 4. On the right the
+columns are indexed by 34 and 39. Reducing the matrix entries modulo
+5 leaves the rows \(e_{34}=(1,0)\) and \(e_{39}=(0,1)\) distinct.}
+
+With a third index, for instance to record \(y\bmod 5\) as well,
+the entries equal to 1 have indices \((0,34,4)\) and \((1,39,4)\).
+We call such a table with several indices a tensor. In the proof a
+row specifies a complete choice of digits, permutations and other
+integers. We call this choice an \emph{assignment}. A function of the
+assignment, such as \(y\), can supply an additional index.
+
+We could recover the columns of Figure~\ref{fig:maplabels} from
+powers of \(y\). Indeed, over the rationals,
+\[
+ \frac15\begin{pmatrix}39&-1\\-34&1\end{pmatrix}
+     \binom{1}{y}
+   =\begin{cases} (1,0)^{\mathsf T}& y=34,\\
+                   (0,1)^{\mathsf T}& y=39 .
+     \end{cases}
+\]
+More generally, when \(y\) ranges over \(d\) distinct integers,
+the polynomial \(\prod_{a\ne v}\frac{Y-a}{v-a}\), with the product
+over the other possible answers, selects \(v\) using degrees
+0 through \(d-1\). The division by 5 in our example explains why
+we must do the interpolation before reducing the entries modulo 5.
+Section~\ref{sec:extraction} also has to bound the cost of obtaining
+the powers and of using a common interpolation parameter for many copies.
+
+\head{Sites and local linear maps}
+Associate a point of the plane to each group of indices which a single
+linear map may read together. We call such a point a site.
+At a site with index \(i\), the map on basis vectors
+\(e_i\mapsto e_i\otimes e_{34+5i}\) appends the exact answer there.
+At a site with just the residue, the same vector \(e_4\) occurs for
+both answers. A linear map on that vector alone cannot produce the
+two different columns.
+
+A linear map at either of two sites cannot increase the rank of
+their matrix. The values \(d\log\rank\) at separation \(d\)
+for the two matrices in Figure~\ref{fig:maplabels} are \(0\) and
+\(d\log 2\). For many sites we will impose inequalities on
+unknown numbers, called prices, that extend this calculation.
+A local map cannot increase the price, and independent products
+add their prices. The \emph{cost} of appending an index is the
+price after the operation minus the price before it.
+The difficulty is to justify the geometric values that enter these
+rules. In particular, the distance between sites must be compatible
+with all ways of making the same array by local linear maps.
+
+\head{The cost of a permuted word}
+Put \(O=(0,0)\) and \(V=(-1,1)\). At both points record the same
+word of \(l\) digits with \(q\) choices for each digit. At the three
+points \((-1,0),O,(1,0)\) record a permutation of the \(l\) positions.
+Take all pairs of a word and a permutation. We want to append
+the permuted word at \(V\). The two rows on the left of
+Figure~\ref{fig:mapmirror} explain why knowing the original word
+there does not suffice. At \(O\) the original word and the
+permutation are both available. At \(V\) there is only the word.
+
+For a common index with \(d\) choices, the geometric price is
+\(\log d\) times half the perimeter of the convex hull of the sites
+that carry it. A segment contributes twice its length to the
+perimeter. The relevant comparison here is between the segment
+\(OV\) and the triangle obtained by reflecting \(V\) in the
+horizontal axis and adjoining the reflected point \(V'\).
+
+\art{fig:mapmirror}{\pic{}
+\node[tagx] at(88,153){Words at \(V\) before and after copying};
+\node[tagx] at(320,153){Half-perimeters in the lower bound};
+\draw[ln](194,0)--(194,160);
+\foreach \x/\t in {18/{given},84/{on the axis},154/{appended}}{\node[lab]at(\x,124){\t};}
+\foreach \y/\perm/\answer in {99/{identity}/{(1,4)},72/{swap}/{(4,1)}}{
+\node at(18,\y){\((1,4)\)};
+\node at(84,\y){\perm};
+\node[fill=pale,minimum width=45pt]at(154,\y){\(\answer\)};}
+\draw[ln](0,53)--(177,53);
+\node[align=center]at(89,27){The same word at \(V\) requires\\different words to be appended.};
+\foreach \x in {222,346}{
+ \draw[ln](\x-5,93)--(\x+59,93);
+ \draw[ink,thick](\x,131) node[left]{\(V\)}--node[sloped,above]{\(\sqrt2\)}(\x+38,93)node[above right=0pt and 2pt]{\(O\)};
+ \fill[ink](\x,131)circle(1.8pt)(\x+38,93)circle(1.8pt);}
+\draw[accent,line width=1.2pt](346,131)--node[left,text=accent,fill=white]{\(2\)}
+   (346,55) node[left,text=accent]{\(V'\)}--node[sloped,below,text=accent]{\(\sqrt2\)}(384,93);
+\fill[accent](346,55)circle(1.8pt);
+\node[lab]at(242,29){segment};
+\node[lab]at(369,29){with the reflection};
+\node at(242,10){\(\frac{2\sqrt2}{2}=\sqrt2\)};
+\node at(369,10){\(\frac{2\sqrt2+2}{2}=\sqrt2+1\)};
+\stoppic}{The output stays at \(V\) for either permutation.
+The reflected point \(V'=(-1,-1)\) occurs in the lower bound.
+Adding it to the segment \(OV\) replaces one copy of \(OV\)
+on the boundary by the two sides \(VV'\) and \(V'O\).
+The perimeter increases by \(2+\sqrt2-\sqrt2=2\).}
+
+For the unpermuted word, each digit is a common index at \(O,V\).
+The permuted word depends on an additional choice. Theorem~%
+\ref{th:rows-reflection} shows that the extra cost per digit is at
+least the increase in geometric price in the figure, up to any
+fixed positive error for suitable lengths \(l\).
+The theorem applies because \(O\) and \((-1/2,0)\) lie in
+the convex hull of the three sites recording the permutation.
+The increase is
+\[
+   \left(\frac{\sqrt 2+\sqrt 2+2}{2}-\sqrt 2\right)\log q=\log q .
+\]
+The permutation contributes to both prices. Its cost cancels in
+the difference.
+In the actual construction we vary the other sites to control
+which digits can be obtained together. Sections~\ref{sec:power}--%
+\ref{sec:rows-reflection} justify the use of the plane and the
+reflection estimate.
+
+\head{The output and the running sum}
+A digit of a sum can change when we add a later term. We therefore
+need to know which earlier digits survive an update. Keep the
+output \(y\) unchanged and update a separate running sum. With two base-five steps one
+might take \(34+75=109\) and \(109+375=484\). The first addition
+preserves the two lowest digits and the second preserves three.
+Store \(484\) as the sum of \(-16,300,200\) at three sites. Now
+\[
+               y=-16+300+200-75-375=34 .
+\]
+In this example the additions were multiples of the place
+values. For a more general update, replace \(75\) by \(77\).
+The new sum is \(111\). If one site also has \(77-3\cdot25=2\)
+modulo \(125\), it can subtract \(2\) from its share. The shares
+now sum to \(109\) modulo \(125\), just as for the addition of
+\(3\cdot25\). Adding \(2\) back reverses the operation. The
+integer used for the next step remains \(111\).
+
+In the construction the units digit has position 0. At positions
+\(j=m,\ldots,N-1\), with \(N=mb^2\), the addition is an integer
+\(z_j\) in each coordinate. At the site that holds the first
+share we can record \(z_j-q^jo_j\bmod q^{j+1}\) at no extra
+cost, where \(o_j\) is the digit to be estimated. Subtracting
+this residue lets us use \(q^jo_j\) in the cost calculation.
+Section~\ref{sec:assembly} proves the assertion including carries.
+Each update is constructed from its own permuted word. It must
+meet two requirements. At \(q\) it must force a cost for a new digit
+even in the presence of a carry. At many other primes its factors
+must allow separate divisibility estimates. Sections~\ref{sec:k8-digit}--%
+\ref{sec:assembly} construct the updates with both properties.
+
+\head{Prime divisibility of the coefficients}
+The second calculation uses coefficients. For instance
+\[
+          [Y^4](y+Y)^5Y^2=\binom53 y^3 .
+\]
+The notation extracts the term of degree 4 in \(Y\) and drops
+\(Y^4\). Of the five factors, two supplied \(Y\) and three supplied
+\(y\). Letting the assignment vary gives a column of integers,
+here \(10\cdot34^3\) and \(10\cdot39^3\). Both entries are
+multiples of 5 although neither cube is. The divisibility estimate
+applies to the entire coefficient.
+
+The number of occurrences of \(y\) in the example is
+\(5+2-4=3\). In a product of copies it suffices to keep
+the total degrees across the copies. For example, if one power
+in each of \(N\) copies ranges from 0 to \(\ell-1\), there
+are \(\ell^N\) choices but only \(N(\ell-1)+1\) totals.
+With a fixed number of powers, the number of groups is still
+polynomial in \(N\). A binary tree adds them in \(O(\log N)\)
+rounds, so the extra price per copy tends to zero.
+Section~\ref{sec:sectors} uses this fact to pass from a lower
+bound for the sum to a lower bound for some group.
+
+For the upper bound, suppose \(|y|\le e^h\). If \(a\) out of
+\(D_0\) factors supply \(y\), we have
+\[
+ \left|\binom{D_0}{a}y^a\right|
+ \le \exp\!\left((h+R)a+D_0 e^{-R}\right),\qquad R\ge0 .
+\]
+Indeed \(\binom{D_0}{a}e^{-Ra}\) is one term of
+\((1+e^{-R})^{D_0}\), which is at most \(\exp(D_0 e^{-R})\).
+
+To see where divisibility can constrain such an estimate, write
+\(v_p(C)\) for the exponent of \(p\) in a nonzero integer \(C\).
+A single integer satisfies
+\(\sum_p v_p(C)\log p=\log |C|\).
+We can see the factor \(d_p\) in a single coefficient.
+Count the permutations of \(n\) letters with cycles of lengths \(1\) and \(p\).
+With \(j\) cycles of length \(p\), divide the number of ordered
+choices of \(pj\) letters by \(p^j\) for rotations and by \(j!\)
+for the order of the cycles. The count is
+\[
+ \sum_{0\le j\le n/p}\frac{n!}{(n-pj)!\,p^j j!}
+    =n![Y^n]\exp(Y+Y^p/p),
+\]
+where \([Y^n]\) takes the coefficient of \(Y^n\).
+For \(p=3,\ n=9\) we get
+\(1+168+3360+2240=5769=3^2\cdot641\).
+The exponent \(2\) is \(9d_3\). In general, if \(p^2\mid n\),
+the exponent of \(p\) in this count is exactly \(nd_p\). This is proved in Lemma~\ref{lem:dwork}.
+
+These permutation counts vary with \(p\).
+In the full argument one must estimate the \emph{same} coefficient
+table at all the primes.
+
+Section~\ref{sec:finite-tags} shows how to use the polynomial
+version of the count separately for several factors, keeping
+track of the factorials in the coefficient formula.
+
+Suppose every sample fails \eqref{eq:prime-minimum}.
+At every \(s\in\mathcal H\) some sample \(s'\) satisfies
+\(S_{s'}\subseteq S_s\). In the first range of powers
+Section~\ref{sec:sensors} chooses representatives \(\sigma_*\)
+in short pieces of \(X^{-1}\mathcal H\). Their dilations
+\(X\sigma_*\) need not be on the sample list. The inclusion
+just proved gives
+\[
+ m\mathcal G(\{p:p\sigma_*\in I\})=m\mathcal G(S_{X\sigma_*})\ge mc+b .
+\]
+For \(\sigma=s/X\) nearby, \(\log(p\sigma)\) is within \(|\log(\sigma/\sigma_*)|\)
+of \(\log I\) for those primes. For each output and prime,
+Lemma~\ref{lem:qualify} covers the corresponding neighbourhoods
+together. Section~\ref{sec:k9-input} obtains \(m\) by adding
+multiplicities in products. This factor stays \(m\) even when
+several representatives select the same prime.
+
+Here is the comparison for a single integer. Suppose the
+counted primes force a nonzero coefficient \(C=\binom{D_0}{a}y^a\)
+to satisfy the first inequality below. The size bound gives the last.
+\[
+ a(mc+b)\le\sum_p v_p(C)\log p=\log|C|\le a(h+R)+D_0e^{-R}.
+\]
+Our outputs satisfy \(h\le mc+W_0\) with \(W_0\) fixed. Taking
+\(R=(b-W_0)/2>0\) gives \(mc+b-(h+R)\ge R\), hence
+\(aR\le D_0 e^{-R}\). This estimate would severely restrict
+how often \(y\) could occur. For an array the divisibility can
+hold in different linear combinations at different primes.
+Section~\ref{sec:heights} gives the corresponding price inequality
+and Theorem~\ref{th:finite-activation} applies it to the coefficients.
+
+\keepspace{27}
+\head{Upper and lower bounds for the same table}
+For each output \(w\), Section~\ref{sec:extraction} uses
+an auxiliary integer \(z\) and records \(u,z+uw\) for several
+nonzero integers \(u\). Division by \(u\) gives \(w+tz\) at \(t=1/u\).
+Substitute these values in the indicator polynomials of
+Figure~\ref{fig:maplabels} and use the same \(t\) in all copies.
+There are more distinct values of \(t\) than the degree of the
+product. Interpolation at \(t=0\) then recovers the exact output
+columns over \(\Q\) before reduction modulo \(q\).
+
+Write \(T\) for the table with \(n\ge1\) outputs.
+A \emph{sector} \(U\) collects the coefficients for specified
+total degrees across \(s_U\) copies. We compare prices \(x(U)\)
+and \(x(T)\) for a single solution \(x\) of the price inequalities.
+Section~\ref{sub:uniform} adds the score \(B_U\) for the degrees
+and subtracts the reference cost \(C_{\rm d}\) of the powers.
+The auxiliary records for \(T\) cost \(\BB\). Thus the two
+prices per copy to compare are
+\[
+ Y_U=\frac{x(U)+B_U}{s_U}-C_{\rm d},
+       \qquad L_T=x(T)+\BB .
+\]
+The three adjustments depend on the construction alone.
+The digit argument produces a finite
+list of sectors. For some member of this list,
+\[
+             Y_U-L_T\ge 11nc/12-1-\delta ,
+       \qquad \delta=(\log 2)/33 .
+\]
+The argument from large prime sums gives \(Y_U-L_T\le
+4n+1/2+\delta\) for every member of any requested finite list.
+Apply the upper estimate to the list from the digit argument.
+By Theorem~\ref{th:upper} and the joint feasibility argument
+in Section~\ref{sec:finite-test}, we can use one solution of
+the combined inequalities. This ensures that both occurrences
+of \(L_T\) have the same value. Apply both bounds to the selected sector and divide by \(n\).
+Since \(n\ge1\), this would give
+\[
+  11.64<11c/12-(1+\delta)/n
+          \le (Y_U-L_T)/n
+          \le 4+(1/2+\delta)/n<4.53 .
+\]
+These are the disjoint ranges in Figure~\ref{fig:proofmap}.
+
+We can now state what is needed from tensor comparisons.
+The price inequalities must admit a common solution after all the
+required sectors and reductions have been specified. The next
+sections build the finite systems and prove this compatibility.

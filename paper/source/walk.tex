@@ -1,0 +1,516 @@
+\subsection{A finite bound on the cost of new sensors}\label{sec:finite-activation}
+
+A divisibility certificate can be valid on just part of a profile.
+Different primes can cover different parts. We need to combine
+them on \emph{one} integer coefficient table, so that its ordinary
+size enters the comparison once. We first compute how changing
+an intercept changes that table's score. Then we give a finite
+recursion for the resulting rates.
+
+\subsubsection{A coefficient and its ordinary size}
+
+Fix a centred integer table with finite labels and a separate
+variable \(Y\) for each sensor. A sensor on an integer signal
+\(z\) has profile \(W(s)=\min(f(s),g(s))\), where \(s\) is the
+first coordinate of \(P\). Each clause is a maximum of finitely
+many affine functions, called its facets. The slopes in \(f\)
+are positive, those in \(g\) negative, \(f(0)<0<g(0)\), and a
+unique facet \(g_0\) gives \(g(0)\). Assume the peak is positive.
+Use powers of \(z+Y\) at the facets of \(f\), a coefficient row
+at \(g_0\), and powers of \(Y\) at the remaining facets of \(g\).
+This is the mask of Section~\ref{sec:masks} with a sign change.
+Keep the full list of indices when changing intercepts. If a
+facet becomes redundant, its power index can be retained at no
+extra cost by Lemma~\ref{lem:taps}(i). This keeps the coefficient
+array fixed during any such change.
+The reference cost is
+\begin{equation}\label{eq:k9-reference}
+           \int\big(\max(f,g)-g_0\big)\,d\nu_\kappa .
+\end{equation}
+Only \(f(0)<\min(0,g(0))\) and the unique choice of \(g_0\)
+are needed for this formula. Lowering all intercepts by a common
+amount preserves both conditions and leaves the cost unchanged.
+
+In one copy write \(a,d\) for the sums of the exponents at the
+\(f\)- and \(g\)-powers and \(e\) for the row degree. Then
+\[
+ [Y^e](z+Y)^aY^d=\binom{a}{k'}z^{k'},\qquad k'=a+d-e,
+\]
+with zero outside \(0\le k'\le a\). For \(a=5,d=2,e=4\) this
+gives \(10z^3\). Increasing all intercepts by \(c\) adds \(3c/\kappa\)
+to this score. Raising just the \(f\)-intercepts adds \(5c/\kappa\).
+
+Index the sensors by \(j\). In a nonzero sector \(A\) on \(N\)
+copies put
+\[
+ k_j=\frac{\sum k'}{\kappa N},\qquad
+ D_j=\frac{\sum a}{\kappa N},\qquad
+ E_j=\frac{\sum d}{\kappa N},
+\]
+with all sums over copies of sensor \(j\). They are determined by
+the prescribed degree totals. In particular \(0\le k_j\le D_j\).
+A common increase \(c\) on that sensor adds \(ck_j\) to the rate,
+and an increase on its \(f\)-facets alone adds \(cD_j\).
+
+\begin{lemma}\label{lem:k9-mass}
+Choose \(h_j\ge0\) with \(|z_j|\le e^{h_j}\) on all assignments.
+For \(R_j\ge0\), put \(b_j=\log(1+e^{-R_j})\le e^{-R_j}\).
+For each \(\xi>0\), independently of the degree totals and \(N\),
+\begin{equation}\label{eq:k9-mass}
+ \frac{\log F_\infty(A)}{\kappa N}
+ \le \sum_j\big((h_j+R_j)k_j+b_jD_j+\xi(D_j+E_j)\big)
+                    +\frac{C_\xi}{\kappa}.
+\end{equation}
+Here \(F_\infty\) is the Euclidean norm of the entries and
+\(C_\xi\) depends only on \(\xi\) and the format in one copy.
+\end{lemma}
+\begin{proof}
+For each of the displayed coefficients use the single term
+\(\binom{a}{k'}e^{-R_j k'}\) in \((1+e^{-R_j})^a\).
+Each central label fixes the assignment. Multiplying the
+coefficient bounds over copies and sensors bounds the absolute
+value of every entry by
+\(\exp(\kappa N\sum_j((h_j+R_j)k_j+b_jD_j))\).
+
+For a fixed degree total \(H\), each admissible list of length \(N\)
+has weight \(e^{-\xi H}\) in the product of \(N\) geometric sums.
+Their number is at most \(e^{\xi H}(1-e^{-\xi})^{-N}\).
+The same bound follows using sums truncated at \(H\).
+Let \(a_0\) be the product of the dimensions of ordinary indices
+in one copy and \(a_1\) the number of degree indices. Since each
+row total is at most the sum of its power totals,
+\(\sum H\le2\kappa N\sum_j(D_j+E_j)\).
+Multiply the entry bound by the square root of the number of
+entries. This gives \eqref{eq:k9-mass} with
+\(
+ C_\xi=(\log a_0-a_1\log(1-e^{-\xi}))/2.
+\)
+\end{proof}
+
+\subsubsection{Prices for changes of intercepts}
+
+All sensor rates below are normalized by subtracting the numerical
+reference costs \eqref{eq:k9-reference}. For each sensor choose
+\(s_j>0\) so that \(f(s_j)<\min(0,g(s_j))\). By the signs of the
+slopes the same strict inequality holds for \(s\le s_j\).
+
+\head{Changing one clause}
+Raising all \(f\)-intercepts by sufficiently small \(c>0\)
+increases the \emph{unnormalized} family by at most \(c/s_j\)
+in the sense of \(\preceq\). Indeed the increase in
+\(\max(f,g)\) plus the increase in \(\min(f,g)\) is \(c\).
+Replacing the latter minimum by its positive part, or taking
+its maximum with any fixed previous read, can only reduce the
+increase. Both changes vanish on \(s\le s_j\). Use
+\eqref{eq:k9-reference}, \eqref{eq:envelope} and
+\(\nu_\kappa\{s>s_j\}\le1/s_j\).
+
+For the non-row facets of \(g\), choose \(a_j>0\) so small that
+on \(|s|\le a_j\) every one lies strictly below \(g_0\).
+For example if \(g_i-g_0=u_i s-v_i,\ v_i>0\), take
+\(a_j=\min_i v_i/(2(1+|u_i|))\), or 1 for an empty list.
+A small common increase \(c\) of these facets costs at most
+\(2c/a_j\), by the same argument on the two tails. All these
+estimates hold over the local and geometric prices. They persist
+under sufficiently small changes of the intercepts and after any
+common downward shift on a sensor. In the latter operation the
+clause differences stay fixed and the negative upper bound on
+\(f(s_j)\) only improves.
+
+\head{Changing a group of old sensors}
+Partition the old sensors into groups \(B\) using common \(h_B,R_B\)
+within each group. Suppose raising \emph{all} intercepts of
+the group by any sufficiently small \(c>0\) costs at most
+\(c L_B\) by the envelope comparison, uniformly in the presence
+of the other masks. For one sensor take \(L_B=1/s_j\) since
+the reference does not change. Several sensors on one signal
+may admit a much better joint estimate since the envelope takes
+their maximum. Put
+\begin{equation}\label{eq:k9-old}
+ U_0=\sum_B(h_B+R_B)L_B+
+                    \sum_{j\ {\rm old}} e^{-R_j}/s_j .
+\end{equation}
+For example a single old sensor with \(R_j=0\) contributes at
+most \((h_j+1)/s_j\).
+
+\subsubsection{The prime lists and the upper bound}
+
+The available primes can vary along a single straight side of a
+profile \(W_j=\min(f_j,g_j)\). Mark an interval containing
+\(\{W_j\ge0\}\), and divide it into closed intervals \(J_i\).
+We will attach one prime list to each interval. We need the
+corresponding certificates on slightly larger intervals, since
+a change of intercept can move a crossing.
+
+\art{fig:facet}{\pic{}
+\begin{scope}[shift={(6,16)},x=36pt,y=25pt]
+\fill[pale](1,0)--(2,1)--(3,3)--(4,1)--(5,0)--cycle;
+\draw[graytext,->](0,0)--(5.65,0)node[right]{\(s\)};
+\draw[graytext,->](0,-.32)--(0,3.88);
+\draw[graphite!55,dashed](.45,-.55)--(4.5,3.5) (1.4,-.2)--(3.4,3.8);
+\draw[second!55,dashed](2.6,3.8)--(4.6,-.2) (1.5,3.5)--(5.55,-.55);
+\draw[graphite,very thick](1,0)--(2,1);
+\draw[accent,line width=1.7pt](2,1)--(3,3);
+\draw[second,very thick](3,3)--(4,1)--(5,0);
+\foreach \j in {1,2,3,4,5}{\node[lab]at(\j,-.34){\(\j\)};}
+\node[text=graphite]at(1,2.65){\(f\)};
+\foreach \x/\z in {2/1,3/3}{\fill[accent](\x,\z)circle(2.15pt);}
+\node[text=second]at(5.05,2.65){\(g\)};
+\draw[accent,line width=1.7pt](2,-.05)--(3,-.05);
+\draw[accent,dotted](2,0)--(2,1) (3,0)--(3,3);
+\node[lab]at(.39,3.53){\((W_j)_+\)};
+\end{scope}
+\draw[ln](232,0)--(232,119);
+\fill[pale](243,56)rectangle(423,76);
+\draw[accent,line width=1.9pt](243,56)--(243,76);
+\node[tagx,anchor=west]at(251,110){Facet};
+\node[tagx]at(370,110){Active interval};
+\foreach \str/\interval/\yy/\co in {s-1/{[1,2]}/87/graphite,2s-3/{[2,3]}/66/kept,9-2s/{[3,4]}/45/second,5-s/{[4,5]}/24/second}{
+\node[anchor=west,text=\co]at(251,\yy){\(\str\)};
+\node[text=\co]at(370,\yy){\(\interval\)};}
+\draw[ln](0,-6)--(428,-6);
+\begin{scope}[shift={(20,-100)},x=1130pt,y=134pt]
+ \node[tagx,anchor=west]at(-.013,.57){Near \(s=3\) after lowering \(2s-3\) by \(0.4\)};
+ \fill[pale](0,.10)--(0,.50)--(.10,.30)--cycle;
+ \draw[second,dashed](0,.50)--(.10,.30);
+ \draw[graphite,thick](-.01,.48)--(0,.5)--(.10,.30)--(.155,.19);
+ \draw[accent,line width=1.45pt](-.01,.08)--(.1,.3);
+ \draw[hair](0,.01)--(.158,.01) (0,.01)--(0,.53);
+ \foreach \x/\lbl in {0/3,.05/3.05,.10/3.1,.15/3.15}{
+ \draw[graphite,thin](\x,.01)--(\x,-.01);
+ \node[lab,below]at(\x,-.014){\(\lbl\)};}
+ \draw[ink,->,thick](.05,.4)--(.05,.2);
+ \fill[ink](.05,.4)circle(1.65pt);
+ \fill[accent](.05,.2)circle(1.65pt);
+ \node[anchor=west]at(.056,.459){\(2.9\)};
+ \node[anchor=west,text=accent]at(.056,.15){\(2.7\)};
+ \node[lab,anchor=west]at(.16,.02){\(s\)};
+\end{scope}
+\draw[ink,thick](249,-39)--(269,-39);
+\node[anchor=west] at(275,-39){original minimum};
+\draw[accent,line width=1.4pt](249,-59)--(269,-59);
+\node[anchor=west] at(275,-59){decreased minimum};
+\node[lab,anchor=west]at(246,-83){At \(3.1\) the two values agree.};
+\stoppic}{For \(f=\max(s-1,2s-3)\) and \(g=\max(9-2s,5-s)\)
+the profile is \(W_j=\min(f,g)\). The upper graph shows its
+positive part \((W_j)_+\).
+The second line contributes on \([2,3]\).
+Below, \(s=3.05\) is outside that interval.
+The old minimum there is \(\min(3.1,2.9)=2.9\).
+Lowering the line changes it to \(\min(2.7,2.9)=2.7\).
+The two panels have different scales.}
+
+For instance, in Figure~\ref{fig:facet} the line \(2s-3\)
+determines the profile on \([2,3]\). Decreasing it by
+\(0<\sigma<1\) still changes the profile on
+\(3<s<3+\sigma/4\), since there
+\(s-1<2s-3-\sigma<9-2s\).
+
+For each new sensor \(j\) choose the marked interval \([d,e]\)
+with \(s_j<d<e\). Here \(s_j\) is the cutoff in the clause estimate.
+Use consecutive intervals \(J_i=[t_i,t_{i+1}]\) with
+\(d=t_0\le\cdots\le t_{l+1}=e\). The indices \(i=0,\ldots,l\)
+are local to \(j\). A singleton can be kept at a repeated endpoint.
+One possible division is at the breaks of the two clauses and
+their crossing on \(\{W_j\ge0\}\). On each resulting interval one
+affine piece gives the profile, including the endpoints by continuity.
+Thus lists supplied for such pieces also suffice here.
+
+Fix a finite list \(\mathcal P\) of distinct primes \(p>m\)
+and one integer \(0\le n_j(p)\le m\) for each pair \(j,p\).
+Each \(J_i\) selects \(\mathcal P_i\subset\{p:n_j(p)>0\}\).
+Let \(N_i\) be a finite union of closed positive intervals
+containing \(J_i\) in its interior. Put
+
+\[
+ K_{j,p}=\bigcup_{\substack{i\text{ on }j\\p\in\mathcal P_i}}N_i,
+ \qquad
+ \gamma_i=\sum_{p\in\mathcal P_i} n_j(p)d_p\log p .
+\]
+For instance, two intervals of the same sensor can use
+\(\{5,7\}\) and \(\{5\}\). With \(m=3,\ n_j(5)=3,\ n_j(7)=1\),
+the two sums are \(3d_5\log5+d_7\log7\) and \(3d_5\log5\).
+Prime 5 must provide one tag-3 certificate on the union of the
+two intervals.
+
+\begin{theorem}\label{th:finite-activation}
+Suppose every interval \(J_i\) of a new sensor \(j\) has
+\(\gamma_i\ge h_j+r\) for a common \(r>0\). Assume that some
+\(\delta_*>0\) works as follows. For each nonempty \(K_{j,p}\)
+and every positive error allowance, a program on the old system
+supplies one certificate of tag \(n_j(p)\) on a profile
+\(L_{j,p}\) satisfying
+\[
+ L_{j,p}(P)\ge W_j(s)+\delta_*
+             \qquad(s\in K_{j,p},\ P=(s,v)).
+\]
+The intervals and margin are fixed before the allowance.
+Let \(P_*\) bound the peaks of the new sensors. For each
+\(\epsilon>0\) and all sufficiently large integers \(\kappa\),
+the normalized geometric families satisfy
+\begin{equation}\label{eq:k9-increment}
+ \mathcal N_{\rm full}\preceq\mathcal N_{\rm old}
+       +\frac{2P_*}{r}
+         \left(U_0+e^{-r/2}\sum_{j\ {\rm new}}\frac1{s_j}\right)
+       +\epsilon.
+\end{equation}
+The conclusion is simultaneous for any prescribed finite list
+of sectors. At each step of the recursion one task compares
+the same sector at all the primes in \(\mathcal P\).
+\end{theorem}
+
+\begin{proof}
+An empty new list costs zero. Otherwise \(M=|\mathcal P|\ge1\),
+since each interval needs a positive sum. Set
+\[
+ \tau=r/2,\qquad R_j=\tau,\quad H_j=h_j+r\quad(j\ {\rm new}),
+ \qquad U=U_0+e^{-\tau}\sum_{j\ {\rm new}}1/s_j .
+\]
+For each interval put
+\[
+ w_{ip}=\frac{\ind_{\{p\in\mathcal P_i\}}n_j(p)d_p\log p}{\gamma_i}.
+\]
+These nonnegative weights sum to 1 over \(p\) and
+\(H_jw_{ip}\le\ind_{\{p\in\mathcal P_i\}}n_j(p)d_p\log p\).
+For one interval, of the available \(\gamma_i\),
+we use \(H_j=h_j+r\), distributed in the amounts \(H_jw_{ip}\).
+Take a small step \(u>0\) and put \(t=u/M\). The ordinary size
+estimate below requires an increase \(t(h_j+r/2)\) in every
+intercept of this sensor. At \(p\) we can then subtract \(uH_jw_{ip}\).
+The mean change in the intercept is
+\[
+ \frac1M\sum_p\bigl(t(h_j+r/2)-uH_jw_{ip}\bigr)
+       =t(h_j+r/2)-tH_j=-t\tau .
+\]
+Separate this common decrease from the changes that average to
+zero. We shall denote the accumulated common decrease by \(y\)
+and the remaining changes by \(x_i\). For two primes with shares
+\(3/4,1/4\), the changes of \(x_i\) are \(-uH_j/4,+uH_j/4\).
+The average of \(x_i^2\) increases by only \(u^2H_j^2/16\).
+This quadratic error lets us take enough steps to lower all the
+peaks while keeping the total error small.
+
+\head{Changing both clauses by the same amount}
+We need to vary the intercept separately on each \(J_i\), even
+when several intervals lie on one straight side. Add the same
+maximum of affine functions to both clauses. The identity
+\[
+ \min(f_j+B_x,g_j+B_x)=W_j+B_x=:W_j^x
+\]
+lets us locate a decrease by looking only at \(B_x\).
+Each affine piece of a clause receives one copy of every
+affine summand in the maximum. Retain all these indices.
+
+Choose \(P^\sharp>P_*\). For a fixed sensor take
+\(0<\delta<\min(1,d-s_j)\) with
+\([t_i-\delta,t_{i+1}+\delta]\subset N_i\) for every \(i\).
+Choose \(\lambda_0>0\) small, and set
+\[
+ \alpha=\frac{\lambda_0}{4(l+2)(e+1)},\qquad
+ b_i(s)=\frac{\lambda_0}{2}+\alpha\sum_{k=0}^{i}(s-t_k),
+ \qquad B_x(s)=\max_i(b_i(s)+x_i).
+\]
+The intercepts lie between \(\lambda_0/4\) and \(\lambda_0/2\).
+The slopes are positive and below \(\lambda_0/(4(e+1))\).
+Take \(a>0\) with \(4a<\min(\lambda_0/4,\alpha\delta)\).
+For \(\|x\|_\infty\le2a\), on \([0,e+\delta]\) we have
+\(0<B_x<2\lambda_0\). For all \(s\ge0\) we still have \(B_x>0\).
+
+Take \(2\lambda_0\) below each of
+\[
+ \delta_*,\quad P^\sharp-P_*,\quad
+ -f_j(d-\delta),\quad -g_j(e+\delta),
+ \quad\min_{\text{pieces of }g_j}|\text{slope}|.
+\]
+These bounds are positive by the support and slope assumptions.
+The new clauses retain their slope signs, their strict conditions at
+zero and the cutoff \(s_j\). Indeed the first clause is negative at
+\(d-\delta\), and the difference between clauses stays fixed.
+The leading piece of the second clause uses \(b_0+x_0\), since
+the intercepts decrease by at least \(\alpha d\) before perturbation.
+The new profile is negative off \([d-\delta,e+\delta]\)
+and stays below \(P^\sharp\).
+
+If \(i\) attains the maximum in \(B_x\), then
+\(b_i-b_{i-1}=\alpha(s-t_i)\) and
+\(b_{i+1}-b_i=\alpha(s-t_{i+1})\) give
+\[
+ t_i-4a/\alpha\le s\le t_{i+1}+4a/\alpha
+\]
+whenever the respective neighbours exist. At a missing neighbour
+use the corresponding end of \([d-\delta,e+\delta]\).
+Thus whenever \(W_j^x(s)>0\), every maximizing \(i\) has
+\(s\in N_i\), even at ties.
+
+Use the least of the chosen radii \(a\) for all new sensors.
+At \(x=0\) the new profile dominates the original wherever
+the latter is positive. By \eqref{eq:envelope} with the zero
+read at the central label, the original normalized family is
+bounded by this one. It suffices to work with the enlarged
+array for the rest of the proof. The old sensors stay fixed.
+
+\head{The change of intercept at each prime}
+Choose a small positive rational \(u\), put \(t=u/M\), and
+require \(u\max_j H_j\le a\). At a position
+\(\|x\|_\infty\le a,\ y\ge0\), use the intermediate position
+\((x^\uparrow,y')\) and \(M\) children \((x^{(p)},y')\) given by
+\begin{equation}\label{eq:k9-step}
+ y'=y+t\tau,\qquad
+ x_i^\uparrow=x_i+tH_j,\qquad
+ x_i^{(p)}=x_i^\uparrow-uH_jw_{ip}\quad(i\text{ on }j).
+\end{equation}
+All lie in the larger box since
+\(|tH_j-uH_jw_{ip}|\le uH_j\). The intermediate change of the
+actual intercept of every piece on \(j\) is exactly
+\(t(H_j-\tau)=t(h_j+R_j)\).
+
+At prime \(p\) let \(E^+,E^-\) be the maxima of zero and
+the respective new profiles for one signal, at the intermediate
+position and at child \(p\). Suppose \(E^+>E^-\).
+Take \(j\) attaining \(E^+=W_j^{x^\uparrow}(s)-y'>0\)
+and \(i\) attaining the maximum in \(B_{x^\uparrow}(s)\).
+Use this same summand to bound the child's maximum from below.
+Then \(s\in N_i\) and
+\[
+ 0<E^+-E^-\le
+ B_{x^\uparrow}(s)-B_{x^{(p)}}(s)
+ \le x_i^\uparrow-x_i^{(p)}=uH_jw_{ip}.
+\]
+Thus \(p\in\mathcal P_i\), and \(s\in K_{j,p}\).
+Since \(\beta_p=u d_p\log p\), we have
+\[
+ E^+\le E^-+n_j(p)\beta_p,\qquad
+ E^+\le W_j(s)+2\lambda_0\le L_{j,p}(P).
+\]
+These are \eqref{eq:k9-drop}. For the same signal and tag
+take the maximum of the available profiles, retaining a single
+order for each sensor and prime.
+
+\head{The contribution of the ordinary absolute value}
+Write \(Y(x,y)\) for the normalized geometric family and
+\(Y_p(x,y)\) for its local version in the task at hand. We prove
+that, given \(\zeta>0\), for sufficiently small \(u\) and
+sufficiently large \(\kappa\) the required step is
+\begin{equation}\label{eq:k9-mean}
+ Y(x,y)\preceq
+       \frac1M\sum_{p\in\mathcal P}Y(x^{(p)},y')+t(U+\zeta).
+\end{equation}
+We will need this only at a finite list of positions fixed
+before choosing \(\kappa\).
+
+Fix a sector \(A\) at \((x,y)\) and keep it unchanged for all
+primes. Write \(Y(A;x,y)\) for its rate in this family.
+Request the joint height test of Theorem~\ref{th:prefix} with
+\(\lambda=u/\kappa\) for this integer array, including every
+prime in \(\mathcal P\). The sector contains no auxiliary rows.
+The scores and references agree before comparing prices. Thus
+\begin{align*}
+ \sum_p\big(\HH(A)-\PP_p(A)\big)&\le(u/\kappa)\log F_\infty(A),\\
+ Y(A;x,y)&\le \frac1M\sum_p Y_p(A;x,y)
+                +t\,\frac{\log F_\infty(A)}{\kappa N}.
+\end{align*}
+In particular there is no factor \(M\) multiplying the log norm. The
+same nonzero integer array occurs in the height test at every
+prime. Auxiliary rows enter only in the comparisons of the
+individual local rates. We request all the tests together.
+
+Apply Lemma~\ref{lem:k9-mass}. In each local rate the new terms
+\(t(h_j+R_j)k_j\) for new sensors are paid exactly by the move
+to \((x^\uparrow,y')\), with no reference change. For old
+groups increase their intercepts by \(t(h_B+R_B)\). This pays
+the old terms and costs at most
+\(t\sum_B(h_B+R_B)L_B\) in the envelope comparison.
+
+To supply the remaining degree terms in that same sector,
+increase every \(f\)-intercept of sensor \(j\) by \(t(b_j+\xi)\)
+and every non-row \(g\)-intercept by \(t\xi\).
+The row itself stays fixed. This adds precisely
+\(t((b_j+\xi)D_j+\xi E_j)\) to the rate \emph{before} reference
+subtraction. Bound the resulting family by removing these last
+increases first, using the unnormalized comparisons above. They
+cost at most
+\[
+ t\sum_j\left(\frac{b_j+\xi}{s_j}+\frac{2\xi}{a_j}\right).
+\]
+Then remove the old group increases. Throughout this comparison
+subtract the original references, which equal the intermediate
+ones by the common shift on each sensor. In particular no reference
+difference for the individual clause changes is omitted.
+
+Choose \(\xi>0\) with
+\(\xi\sum_j(1/s_j+2/a_j)<\zeta/4\). Take \(u\) small enough
+for all these comparisons, then \(\kappa\) large enough that
+\(C_\xi/\kappa<\zeta/4\). Using \(b_j\le e^{-R_j}\), the
+right side of the height estimate is bounded, in the finite
+comparison sense, by
+\[
+             \frac1M\sum_p Y_p(x^\uparrow,y')
+                           +t(U+\zeta/2).
+\]
+For each \(p\), concatenate the required programs on the old
+system with total error at most \(t\zeta/4\).
+Apply Corollary~\ref{cor:k9-roof} with
+\(\epsilon'=t\zeta/4\) to the comparison already proved at
+every drop. Subtract the unchanged old references. This gives
+\eqref{eq:k9-mean}. Each intermediate request over \(\Q\)
+at \(p\) uses the local columns of the original task for \(A\).
+Include them all in the finite batch before asking for values.
+The child sectors may depend on the assignment and on the prime.
+
+\head{A stopping test on the prime counts}
+Take a rational \(R>P_*/\tau\) with
+\((R-P_*/\tau)U<\epsilon/3\). Use \(P^\sharp=R\tau\)
+above, and choose \(0<\zeta<\epsilon/(3R)\).
+Take the radius \(a>0\) rational and fix a rational
+\(H>\max_{j\ {\rm new}} H_j\).
+For a positive integer \(L\) set \(t=R/L,\ u=Mt\).
+
+After \(d\) steps let \(c_p\) count the steps at \(p\).
+Then \(\sum_p c_p=d\) and \eqref{eq:k9-step} gives
+\[
+ y=dt\tau,\qquad x_i=uH_{j(i)}\sum_p w_{ip}(d/M-c_p)
+\]
+for interval \(i\) on sensor \(j(i)\). Because the weights sum
+to one, \(x_i^2\le(uH)^2 V(c)\) for every \(i\), where
+\[
+ V(c)=\sum_p(c_p-d/M)^2=\sum_pc_p^2-d^2/M .
+\]
+Raising \(c_p\) by one adds \(2c_p+1\) to the sum of squares.
+Averaging and subtracting the change in \(d^2/M\) gives
+\begin{equation}\label{eq:k9-variance}
+ \frac1M\sum_p V(c+e_p)
+  =V(c)+\frac{2d}M+1-\frac{2d+1}M
+  =V(c)+1-\frac1M.
+\end{equation}
+
+Put \(D=P^\sharp\sum_{j\ {\rm new}}1/s_j\) and
+\(K=D(uH/a)^2\). Increase \(L\) until the preceding conditions
+on \(u\) hold and \(LK=D(MRH/a)^2/L<\epsilon/3\).
+At a position reached by the following recursion we claim
+\[
+ Y(x,y)\preceq\mathcal N_{\rm old}
+         +(L-d)\big(t(U+\zeta)+K\big)+K V(c) .
+\]
+Stop at \(d=L\), when \(y=P^\sharp\) removes every positive
+part. Also stop if \((uH)^2V(c)\ge a^2\), a rational test.
+The position is still in the larger box, so each positive
+part is at most \(P^\sharp\), supported on \(s>s_j\).
+Equation~\eqref{eq:envelope} bounds the cost by \(D\le K V(c)\).
+Otherwise \(\|x\|_\infty<a\). Insert the claim for the children
+in \eqref{eq:k9-mean} and use \eqref{eq:k9-variance}.
+The mean of the requested old rates is at most their largest
+member. Include all of them in the response list.
+This proves the claim by backward induction. At the origin
+\(V=0\) and the cost is at most
+\[
+ R(U+\zeta)+LK<P_*U/\tau+\epsilon .
+\]
+
+Choose the programs and one scale threshold for the finitely
+many positions. At each larger integral scale expand the requested
+sectors into their finite response lists down the tree, starting
+with the envelope comparison at the origin. Equal counts give
+equal intercepts, but retain all sector requests at that position.
+Take the union of the tests, dividing the comparison tolerance
+over the levels. This proves \eqref{eq:k9-increment}.
+\end{proof}

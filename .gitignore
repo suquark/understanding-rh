@@ -1,0 +1,12 @@
+.build/
+.lake/
+stage2-work/
+__pycache__/
+*.py[cod]
+*.olean*
+*.ilean
+*.ir
+*.ir.sig
+.DS_Store
+
+/paper/source/build/

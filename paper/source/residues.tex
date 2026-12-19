@@ -1,0 +1,104 @@
+\subsubsection{Reading residue prices on small copies}
+Fix a prime within a task. Represent each nonzero tensor over \(\F_v\) by its lift \(U\) with entries in \(\{0,\ldots,v-1\}\). Also include the specified integral lifts, and the lifts obtained by multiplying, adding or restricting using the requested residue maps lifted entrywise. Each nonzero residue tensor has a unit entry in every such lift. For \(t>0\) rational put
+\[
+          j_U(t)=P_v(U;t\mathbf x)/t .
+\]
+The local price at zero placement is zero. Thus convexity and domination give, on every requested pair \(0<s\le t\),
+\[
+                0\le j_U(s)\le j_U(t)\le\mathcal H(U;\mathbf x).
+\]
+
+\head{Agreement of lifts}
+Let \(U,U'\) have the same nonzero residue and the same positions \(S\). For an integer \(r\ge1\) put \(V_r=U^r-(U')^r\). Unless zero, its entries have \(v\)-adic norm at most \(1/v\). Bound \(\mathcal H(V_r)\) above by a known movement bound \(B_r\). Choose \(t\) so small that \(t B_r\le\lambda\log v\). By domination \(P_v(V_r;tS)\le0\). Each power has nonnegative price. Adding the difference or its negative, and using the binary bound on \(tS\), gives
+\[
+              |j_U(t)-j_{U'}(t)|\le W(S)(\log2)/r .
+\]
+If the difference vanishes there is equality of the prices. First choose \(r\) for the requested list and precision. Then a single rational \(0<t_0\le1\) works for the comparisons at any specified finite set of scales below \(t_0\).
+
+\head{Reading the residue prices at one scale}
+Choose one rational \(0<t\le t_0\) and use
+\(J_v(\bar U)=j_U(t)\) on the preferred lifts.
+Products, restrictions, scalar rules, translations and joint
+convexity follow from the corresponding tests at this scale.
+For a restriction apply its lifted matrix first, then compare
+the result with the preferred lift of the output.
+For a sum omit terms with zero residue before lifting and treat
+only nonzero outputs. The binary fee \(t W(S)\log2\) divides
+by \(t\) to give \(W(S)\log2\). Wires use their integral
+identity matrices, so their values divide by the same factor.
+For each specified lift, agreement and \(j_U(t)\le j_U(1)\)
+give, up to the chosen error in the first inequality,
+\[
+ J_v(\bar U)\le P_v(U)\le \mathcal H(U)
+       \qquad (U\text{ integral at }v,\ \bar U\ne0).
+\]
+The second bound uses \eqref{eq:rough} and holds also for
+\(\bar U=0\). Impose all geometric requests for all tasks
+and primes together. Elimination removes the errors on the
+fixed list of linear and maximum tests.
+
+If the list also requests dilations of the residue prices,
+choose a rational \(R>1\) with \(1/R\le s\le R\) for every
+requested ratio \(s\). Test centres \(t_j=t_0 R^{-2j-1}\)
+for \(0\le j<M\), their endpoints \(t_j/R,Rt_j\) and the
+scales \(st_j\). Include the preceding tests at every centre.
+The nonnegative differences
+\(j_U(Rt_j)-j_U(t_j/R)\) telescope in \(j\).
+Their total over all lifts and centres is at most the sum
+of the movement bounds. Take \(M\) larger than that sum divided
+by \(\epsilon>0\). At one centre their sum over all lifts is
+at most \(\epsilon\). Thus
+\(s|j_U(st_j)-j_U(t_j)|\le s\epsilon\), as needed.
+This extra choice is unnecessary for the read calculations
+in Section~\ref{sec:reads}.
+
+\head{The price of a common letter}
+A nonzero residue wire of size \(r\) has value
+\(|x-y|\log r\) on the selected scale. After correction we may
+request every fixed finite list of restriction and product tests
+over the residue field. Thus the argument of
+Section~\ref{sec:finlabels} gives \(J_v(D_S(r))=W(S)\log r\)
+for each specified label. Here we lift the local matrices
+entry by entry before applying \eqref{eq:rsum}. In particular this
+works for maps that merge indices or keep one term in a direct sum.
+Since the label tensor itself has a unit entry, the comparison with
+its lift gives
+\[
+ W(S)\log r=J_v(D_S(r))\le P_v(D_S(r))
+                 \le\mathcal H(D_S(r))=W(S)\log r.
+\]
+
+\subsubsection{Direct sums at a prescribed precision}
+\begin{theorem}\label{th:prefix}
+For finitely many tasks at rational positions and positive rational parameters, one may simultaneously impose the following finite lists of tests, given the arithmetic input of Section~\ref{sec:four-certificate}.
+\begin{enumerate}[nosep,label=(\roman*)]
+\item For \(\mathcal H\), use nonnegativity, products, restrictions,
+wire prices and (i)--(iii) of Section~\ref{sec:minimum}. For \(P_v\),
+use \eqref{eq:rough}--\eqref{eq:rheight}, the scalar and wire prices,
+convexity and translation invariance. For both prices allow the binary
+sum bound with \(W(S)\log 2\) on the actual support \(S\).
+\item For \(J_v\), use nonnegativity, products, restrictions, binary
+sums, common label prices, convexity, translation invariance and the
+comparison with each integral lift of a nonzero residue tensor. Use
+rational interpolation fractions throughout, and allow rational
+positive dilations for \(\mathcal H,J_v\).
+\item For each of \(\mathcal H,P_v,J_v\), in natural logarithmic
+units, take a direct sum of \(m\ge1\) nonzero blocks with the block
+index present at every site of the nonempty set \(S\) supporting
+the sum. Use any prescribed finite list of positive integers \(n\). Write \(x_i\) for the values of the \(m\) nonzero blocks, \(y\) for the direct sum price, and \(W=W(S)\). For nonnegative multiplicities with \(\sum_i\alpha_i=n\), put
+\[
+ D_n=\max_\alpha\left(\sum_i\alpha_i x_i+W\log
+                    \frac{n!}{\prod_i\alpha_i!}\right),\qquad
+ q_n=\binom{n+m-1}{m-1}.
+\]
+Then \(D_n\le ny\le D_n+W\log q_n\) for each requested functional.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Only (iii) remains. For an expansion into \(q\) ordinary summands on \(S\), tensor the identity \(a\) times and expand. Binary addition costs at most \(W(\log2)\ceil{a\lgz q}\) on the \(q^a\) terms. Divide by \(a\), then eliminate the error to give a cost of \(W\log q\). All extra product and sum tests are finite. Now group words in the \(n\)-th power of the direct sum by multiplicities. The sites of \(S\) all carry the word, so local permutations give the product of the blocks and a common label of size \(n!/\prod_i\alpha_i!\) on each group. Projection gives the lower bound. Pad the groups by zeros and apply the \(q_n\)-term estimate for the upper bound.
+\end{proof}
+
+For \(W>0\), expanding \((\sum_i \exp(x_i/W))^n\) shows that
+\(nW\log\sum_i\exp(x_i/W)\) lies in the same interval. For \(W=0\) the interval is the singleton \(n\max_i x_i\). Thus the nonlinear equality is approximated within \(W\log q_n/n\), and the linear inequalities in (iii) hold exactly. If \(l\le W\le u\) are rational enclosures, using \(l\) in the lower bound and \(u\) in the upper one only relaxes these tests. The finite program uses these two relaxed inequalities for a direct sum. For \(m=2,n=4,W=1\) and \(x_1=-\log2,x_2=0\), the five group sizes after exponentiation are \(1,2,3/2,1/2,1/16\). The resulting bounds are \(\log2\le4y\le\log10\). The exact exponential sum would give \(4y=\log(81/16)\).
+
+The conclusion is simultaneous feasibility of each prescribed finite system of this form, including the price and residue part of any finite rational prefix. No nonlinear equality at positive width was deduced by choosing a limiting table.

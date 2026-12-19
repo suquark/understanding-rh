@@ -1,0 +1,117 @@
+\subsubsection{The price of a common label in the plane}
+\label{sec:finlabels}
+
+Fix a nonempty finite set \(S\) in the plane and use natural
+logarithms. Write \(W(S)\) for half the perimeter of its convex hull,
+counting a segment twice and a point with length zero. Suppose we may request local restrictions, product
+equalities and, for any specified \(a,b,q\) and \(\eta>0\),
+\[
+   \big|p(E_{ab}(q))-|a-b|\log q\big|\le\eta .
+\]
+We claim that for each \(q\ge1\) and \(\epsilon>0\) finitely many such
+requests suffice for
+\begin{equation}\label{eq:finlabels}
+       \big|p(D_S(q))-W(S)\log q\big|\le\epsilon .
+\end{equation}
+The proof first bounds the increase on adjoining a point. We will use
+the same upper bound twice, starting first from a singleton and then
+from \(S\).
+
+\paragraph{The case of a triangle.}
+Let \(a,b\in S\) and \(c\notin S\). By
+Lemma~\ref{lem:layer-triangle} the label on \(U=\{a,b,c\}\)
+has price at most \(W(U)\log L\) up to any requested error, for
+each alphabet size \(L\). The label at \(a,b\) is a wire.
+The letter of \(D_S(q)\) is available at \(a,b\), so
+\eqref{eq:fincopy-price} with \(P=\{a,b\}\) gives
+\begin{equation}\label{eq:fin-add-point}
+ p(D_{S\cup\{c\}}(q))-p(D_S(q))
+ \le \tfrac12\big(|a-c|+|b-c|-|a-b|\big)\log q+\eta .
+\end{equation}
+Take \(k>(1+W(U)\log C)/\eta\). Coincident old sites count as
+one site, with old wire price zero. We may discard any old copies
+after this comparison by mapping each of their basis vectors to \(1\).
+
+\paragraph{Increasing a convex hull.}
+Suppose \(z\notin S\) and \(|z|\ge\max_{x\in S}|x|\).
+Then \(x\cdot z<|z|^2\) on \(S\), so \(z\) is an exposed vertex.
+For a supporting line through \(z\), take
+\(z^\perp=(-z_2,z_1)\) and minimize
+\((x-z)\cdot z^\perp/(|z|^2-x\cdot z)\) over \(x\in S\).
+The denominator is positive. The line of equality after clearing
+the denominator passes through \(z\) and all minimizers, with
+every other point on one side. Let \(a\) be its last old point
+towards \(z\).
+Move a point \(u\) from \(a\) to \(z\) on this line.
+While the other neighbour \(b\in S\) of the moving vertex stays
+fixed, only the two incident edges change. Hence on advancing
+from \(u\) to \(v\),
+\[
+ W(S\cup\{v\})-W(S\cup\{u\})
+     =\tfrac12\big(|u-v|+|b-v|-|b-u|\big).
+\]
+This is exactly the coefficient in \eqref{eq:fin-add-point}
+with old points \(u,b\) and new point \(v\). Discard the extra
+copy at \(u\) if \(u\notin S\). In the collinear case take \(b=a\)
+throughout.
+
+For an explicit subdivision use orthogonal coordinates with \(a=(0,0)\),
+\(z=(T,0)\), \(T>0\), and \(S\) above or on the axis.
+At \(u=(t,0)\) choose the point \(b=(x,y)\) with \(y>0\) maximizing
+\((x-t)/y\). For \(c=(x',y')\) above the axis,
+\((x-t)y'-y(x'-t)\ge0\) by maximality. The same inequality holds
+for old points on the axis since \(x'\le0\). Thus the line to
+\(b\) supports the hull. Each affine function is maximal on
+an interval, obtained by intersecting its pairwise comparisons. Use the successive intervals of positive length,
+at most \(|S|\) in number. At a tie the collinear edge lengths add,
+so the displayed identity holds at the endpoints too.
+For example, for \(S=\{(0,0),(0,1),(-1,2)\}\) and \(z=(3,0)\),
+the two functions are \(-t\) and \((-1-t)/2\).
+The two steps meet at \(t=1\) and add \(\sqrt2/2\) and
+\(1+\sqrt5-\sqrt2\) to the half-perimeter.
+For rational points the two coordinate axes may use the direction
+\(z-a\) and its perpendicular without normalizing their lengths.
+All subdivision points are then rational.
+
+\paragraph{Equality of the two bounds.}
+Put \(m=|S|\) and \(\eta=\epsilon/(2(m+2)^2)\).
+Adjoin the points in order of increasing norm, starting at a
+singleton, whose price is zero by local restriction in both directions
+to the scalar unit. The width differences telescope. At most
+\(m(m-1)/2\) triangle steps give the upper bound in \eqref{eq:finlabels}.
+
+For the lower bound choose an integer \(R\) larger than both
+\(\max_{x\in S}|x|\) and \((\log q)\sum_{x\in S}|x|^2/\epsilon\).
+Put \(z=(R,0)\) and \(V=S\cup\{z,-z\}\).
+Adjoining \(z,-z\) in turn uses at most \(2m+1\) steps.
+Forgetting the old copies gives a wire of length \(2R\). Hence
+\[
+ 2R\log q-\eta\le p(D_V(q))
+ \le p(D_S(q))+(W(V)-W(S))\log q+(2m+1)\eta .
+\]
+The excess of \(W(V)\) over \(2R\) is at most
+\[
+ \sum_{x\in S}\frac{|z-x|+|z+x|-2R}{2}
+ \le\sum_{x\in S}\frac{|x|^2}{2R}.
+\]
+To see the first inequality, split the hull into its two chains
+from \(a=-z\) to \(b=z\). For successive interior vertices \(x,y\)
+on one chain the diagonals of the quadrilateral \(a,x,y,b\)
+intersect. Splitting them at the intersection gives
+\[
+              |x-y|+|a-b|\le |x-b|+|a-y| .
+\]
+Sum along the chain and include the first and last edges.
+Its length minus \(|a-b|\) is at most the sum of
+\(|x-a|+|x-b|-|a-b|\) over its interior vertices.
+This also holds for a chain with zero or one interior vertex.
+Adding the two bounds and dividing by two proves the claim,
+since all omitted terms are nonnegative. The last inequality follows
+from \((|z-x|+|z+x|)/2\le\sqrt{R^2+|x|^2}\le R+|x|^2/(2R)\).
+The excess times \(\log q\) is at most \(\epsilon/2\), and the
+errors total at most \((2m+2)\eta\le\epsilon/2\). This proves
+\eqref{eq:finlabels}. On a family closed under finite affine
+correction we can therefore request equality on each specified list.
+Likewise \eqref{eq:fincopy-price} now gives the copying bound
+\(p(Y)-p(X)\le(W(U)-W(P))\log q\) on such a family, by
+choosing \(k\) for each tolerance.

@@ -1,0 +1,629 @@
+\clearpage
+\section{Divisibility of coefficients and the prime sum}\label{sec:divisibility}
+Keep the integer table of Section~\ref{sec:lower}.
+Suppose every listed dilation gives a prime sum at least
+\(c+b/m\). For a selected prime \(p\), the coefficient
+calculation must retain \(m\) contributions of
+\(d_p\log p\). Together they give at least \(mc+b\) at
+each relevant dilation. The logarithm of the ordinary size
+of an output is at most \(mc+O(1)\). This difference will
+bound the price of the coefficients used to recover the outputs.
+
+Theorem~\ref{th:upper} compares the resulting upper bound with
+the digit estimate. The latter requires a large price for at
+least one member of a finite list. The former puts a smaller
+bound on every member of that same list. Section~\ref{sec:finite-test}
+makes the comparison with a single assignment of prices
+and proves Theorem~\ref{th:moving}.
+
+\subsection{Multiplicities in coefficient tables}\label{sec:finite-tags}
+
+At a prime \(p>m\), Fermat's congruence gives \(x^p\equiv x\)
+for an integer \(x\). Applying it to a product gives just one
+congruence, even if we know how to compute each factor. We want
+to retain up to \(m\) separate gains of \(d_p\log p\), where
+\(d_p=(p-1)/p^2\). This subsection explains the operation on
+coefficients that adds two such gains. We work on the finite
+lists of Section~\ref{sec:sectors}.
+All profile comparisons here take place on \(\R^2\).
+
+\subsubsection{Divisibility from a single congruence}
+
+Use \(v_p\) for the exponent of \(p\) in a rational number,
+\(v_p(0)=+\infty\). The ring \(\Z_{(p)}\) consists of rationals of
+nonnegative valuation. For a polynomial we take the minimum
+valuation of its coefficients. The exponential of a series with
+zero constant term means its formal power series. Every coefficient
+up to degree \(n\) can be computed with at most \(n\) factors of
+that series.
+
+\head{The scalar coefficient}
+Let \(C_n\) count the permutations of \(n\) letters having
+only cycles of lengths \(1\) and \(p\). Grouping by the number
+\(j\) of \(p\)-cycles as in Section~\ref{sub:guide} gives
+\begin{equation}\label{eq:cycles}
+ C_n=\sum_{0\le j\le n/p}\frac{n!}{(n-pj)!\,p^j j!}
+       =n![T^n]\exp(T+T^p/p) .
+\end{equation}
+For \(p=3\), \(C_9=5769=3^2\cdot641\).
+The next lemma explains why its exponent of \(3\) is the
+number of integers among \(1,\ldots,9\) divisible by \(3\) just once.
+
+The scalar divisibility
+law is classical \cite{ochiai,km}. We need the version in which
+a congruence between polynomials replaces the two constants 1.
+
+\begin{lemma}\label{lem:dwork}
+For polynomials \(x,z\) over \(\Z_{(p)}\) with
+\(x^p\equiv z\bmod p\), put \(F=\exp(xT+zT^p/p)\). Then
+\begin{equation}\label{eq:valuation}
+ v_p(n![T^n]F)\ge
+        \floor{n/p}-\floor{n/p^2}.
+\end{equation}
+Equality holds for \(x=z=1\) if \(p^2\mid n\).
+In terms of the coefficient itself the bound we use is
+\begin{equation}\label{eq:dwork}
+ v_p\big([T^n]\exp(xT+zT^p/p)\big)+\frac{n}{p-1}\ \ge\ n d_p.
+\end{equation}
+\end{lemma}
+\begin{proof}
+On polynomials in \(T\) set \(Df=f'+(x+zT^{p-1})f\).
+Then \((fF)'=(Df)F\), so \(n![T^n]F=[T^0]D^n1\).
+A block of \(p\) steps can lower a degree by at most \(p\).
+We claim
+\[
+                D^pT^i\equiv z^p T^{i+p(p-1)}\pmod p .
+\]
+Indeed put \(A=D-x\). Modulo \(p\) we have \(D^p=A^p+x^p\)
+since \(x\) commutes with \(A\). For \(Y_j=T^j A^j T^i\)
+the product rule gives
+\(Y_{j+1}=TY_j'+(zT^p-j)Y_j\).
+Starting at \(Y_0=T^i\), each \(Y_j\) is \(T^i\) times a polynomial
+in \(T^p\), so \(TY_j'=iY_j\). Hence
+\[
+ T^p A^p T^i=T^i\prod_{j=0}^{p-1}(i+zT^p-j)
+            =T^i(z^pT^{p^2}-zT^p).
+\]
+We used the factorization of \(u^p-u\) over the \(p\) elements
+of \(\F_p\). Cancel \(T^p\) and use \(x^p=z\).
+
+Apply \(n\bmod p\) steps first, then \(b=\floor{n/p}\) blocks.
+In a term contributing to degree zero, let \(r\) blocks raise
+the degree by \(p(p-1)\). Then \(rp(p-1)\le (b-r)p\), so
+\(r\le h=\floor{b/p}\). Each other block contributes a factor
+\(p\) by the congruence. This proves \eqref{eq:valuation}.
+
+For \(x=z=1,\ n=hp^2\), valuation \(b-h\) requires \(h\)
+rises and drops of exactly \(p\) elsewhere. The degrees are
+multiples \(pl\). Each drop uses only derivatives, with
+coefficient \((pl)!/(pl-p)!\) of valuation \(1+v_p(l)\).
+Reaching \(l\ge p\) forces a drop from \(p\), costing an extra
+factor \(p\). Thus only repeated rises from zero, each of
+coefficient one and followed by \(p-1\) drops, give the minimum.
+This term cannot cancel. At \(p=3,n=9\) the degrees \(0,6,3,0\)
+give \(1\cdot120\cdot6=720\), and \(5769-720=27\cdot187\).
+
+Counting multiples gives
+\begin{equation}\label{eq:k9-factorial}
+ v_p(n!)=\sum_{j\ge1}\floor{n/p^j}=\frac{n-s_p(n)}{p-1},
+\end{equation}
+where \(s_p(n)\) sums the base-\(p\) digits. A digit \(a\) at
+position \(j\) contributes \(a(1+p+\cdots+p^{j-1})\)
+to the middle sum. As \(v_p(n!)=b+h+v_p(h!)\), this gives
+\[
+ v_p([T^n]F)\ge -2h-v_p(h!)
+ \ge -\frac{n}{p^2}\left(2+\frac1{p-1}\right)
+ = n\left(d_p-\frac1{p-1}\right),
+\]
+proving \eqref{eq:dwork}.
+\end{proof}
+
+\art{fig:cycleval}{\pic{}
+\begin{scope}[x=10.5pt,y=12pt,shift={(2.1,1.5)}]
+ \foreach \x in {0,9,18,27,36}{
+   \draw[ln] (\x,0)--(\x,10.5);
+   \node[below] at (\x,-.15){\(\x\)};}
+ \foreach \y in {0,2,4,6,8,10}{
+   \draw[ln] (0,\y)--(36,\y);
+   \node[left] at (-.25,\y){\(\y\)};}
+ \draw[arr] (0,0)--(37,0)node[right]{\(n\)};
+ \draw[arr] (0,0)--(0,11);
+ \draw[second,densely dashed] (0,0)--(36,8);
+ \draw[accent,thick] (0,0)--(3,0)|-(6,1)|-(12,2)|-(15,3)|-(21,4)|-(24,5)|-(30,6)|-(33,7)|-(36,8);
+ \foreach \n/\val in {0/0,1/0,2/0,3/1,4/2,5/1,6/4,7/3,8/2,9/2,10/2,11/2,12/3,13/4,14/3,15/6,16/5,17/4,18/4,19/4,20/4,21/5,22/6,23/5,24/10,25/7,26/6,27/6,28/6,29/6,30/7,31/8,32/7,33/10,34/9,35/8,36/8}{
+   \fill[ink] (\n,\val) circle(1.85pt);}
+ \foreach \x/\y in {9/2,18/4,27/6,36/8}{\draw[ink] (\x,\y)circle(3.4pt);}
+ \fill[ink](1,9.65)circle(1.85pt);
+ \node[anchor=west,fill=white] at (1.5,9.65){\(v_3(C_n)\)};
+ \node[text=accent,anchor=west,fill=white] at (1,8){\(\floor{n/3}-\floor{n/9}\)};
+ \draw[graphite,thin](10,2.35)--(10,5.65)--(12,5.65);
+ \node[anchor=west,fill=white]at(12,5.65){\(2<20/9\)};
+ \node[fill=white] at (31,4.8){\(2n/9\)};
+ \draw[graytext] (31,5.4)--(31,6.89);
+\end{scope}
+\stoppic}{The dots give \(v_3(C_n)\) in \eqref{eq:cycles}.
+The staircase counts integers divisible by 3 just once and is a
+lower bound at every \(n\). At multiples of 9 they agree on the line
+\(2n/9\) (circles). At \(n=10\) both values are 2, below this line.}
+
+For example, \(C_{10}=1+240+8400+22400=31041=9\cdot3449\).
+So \(v_3(C_{10})=2<20/9\). The linear bound \eqref{eq:dwork}
+applies to the coefficient after division by \(10!\), with the
+displayed correction. It gives
+\(v_3(C_{10}/10!)+10/2=2-4+5=3\ge20/9\).
+
+For a common period \(D\) as in
+Section~\ref{sec:opening}, \(v_p(C_D)=D d_p\) for each prime
+\(p\) in the set. The permutation count here depends on \(p\).
+The proof below must obtain gains at many primes in the
+\emph{same} coefficient table. It also has to recover the
+term \(n/(p-1)\) in \eqref{eq:dwork} in that table's score.
+
+\subsubsection{Rules for the multiplicity of a signal}
+
+At \(p=3\), for example, \(v_3(C_9/9!)=2-4=-2\).
+Adding \(9/(3-1)\) gives \(5/2\), enough for the desired
+\(9d_3=2\). We will recover the linear factorial term by exchanging
+a power and a row. A tag \(a\) will specify how much we may then
+lower an intercept. It places no divisibility condition on each
+value of the signal itself.
+
+Fix a starting system of polynomial powers and rows over
+\(\Z_{(p)}\), with series 1 in \eqref{eq:bosearray}. A signal is
+a polynomial in the rows for each assignment. A \emph{tag}
+\(a\in\{1,\ldots,m\}\) on a profile \(L\) for \(x\) records a
+derivation by the following rules. All profiles have finitely many
+affine pieces and are continuous. We use the convolution
+\((F*G)(P)=\inf_{U+V=P}(F(U)+G(V))\) only when finite.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A read by decomposition as in Section~\ref{sec:masks}
+gives every tag on its profile. A multiple of \(p\) has every
+tag on every profile.
+\item If \(x^p\equiv z\bmod p\) and \(z\) has a read by decomposition
+on \(M\), give \(x\) tag 1 on \(M(pP)/p\).
+\item At the same tag take minima for sums and maxima for
+alternative derivations for one signal. One may lower a profile.
+\item From \(x\) at tag \(a\) on \(L\), and powers of \(y\) on
+a convex \(K\), give \(xy\) tag \(a\) on \(L*K\).
+\item Suppose \(x,y\) have tags \(a,b\) on the constant \(C>0\)
+and \(a+b\le m\). Both must have powers at \((O,0)\), where \(O\)
+is the origin. One factor, say \(x\), must also have powers at
+\((w,C)\) for some \(w\) and zero constant term in the rows at
+each assignment. Then \(xy\) has tag \(a+b\) on \(C\).
+\end{enumerate}
+A tag may be reduced to any smaller positive integer. Induct down
+the derivation. In (v) use two positive parts no larger than
+\(a,b\) for any requested sum at least two. For tag 1 use (iv)
+and \(C*0=C\). A scalar in \(\Z_{(p)}\) preserves a profile.
+Indeed it has powers at every site with intercept zero. In (iv)
+take \(K(P)=c\|P\|_\infty\) for a Lipschitz bound \(c\) of \(L\)
+in this norm. Then \(L*K=L\).
+
+For a positive rational \(u\) and integer scale \(\kappa\ge1\), put
+\[
+ \lambda=u/\kappa,\qquad \ell_p=u\log p,\qquad
+ \beta_p=\ell_p d_p,\qquad
+ \chi_a=\frac1{p-1}-a d_p.
+\]
+An intercept \(c\) in a displayed profile contributes \(c/\kappa\)
+per power and \(-c/\kappa\) per row degree. Write \(\HH\) for the
+geometric price in natural logs and \(\PP_p\) for the local price
+at this \(\lambda\) in one task. In particular we can request
+\(\PP_p(A)\le\HH(A)+\lambda\log F_p(A)\), where \(F_p(A)\) is
+the largest \(p\)-adic norm of an entry. The pressure \(R_Q\)
+is the family of sector rates at price \(Q\).
+
+\begin{theorem}\label{th:finite-tag}
+Let \(p>m\) be prime. For each of finitely many signals \(x\) with powers at \((O,0)\)
+add a mask \(F=\min_{0\le i\le l} A_i\) with affine clauses,
+\(A_0(0)<0\) and \(A_i(0)>A_0(0)\) for \(i>0\).
+A signal may occur several times. For each mask assume a
+derivation at tag \(a\) on \(L\) with \(\inf(L-F)>0\) in the
+starting system. Call the enlarged system \(+\). In system \(-\)
+lower all intercepts of each added mask by its \(a\beta_p\).
+For a constant \(c\) depending only on these data, their derivations
+and \(u,p\),
+\[
+ R_{\PP_p}(+)\preceq R_{\HH}(-)+c\frac{\log(2+\kappa)}{\kappa}.
+\]
+Every fixed sector request uses only finite tests, with the
+geometric columns shared through all comparisons.
+\end{theorem}
+
+\begin{proof}
+Give the initial rows weight zero. If a row \(Y_i\) has weight
+\(\omega_i\), the degree of \(Y^{\mathbf d}\) is
+\(\sum_i\omega_i d_i\). Each polynomial raised to a power will be
+homogeneous of some weight \(\gamma_j\), the same at all assignments.
+The zero polynomial may be given any weight. Allow either sign,
+since for example \(\chi_2=1/4-8/25=-7/100\) at \(p=5\).
+In the local score only, increase the
+row and power intercepts by \(\ell_p\omega_i,\ell_p\gamma_j\).
+For row totals \(D_i\) and power totals \(N_j\), the score changes by
+\[
+ -\lambda\log p\,D_H,\qquad
+ D_H=\sum_i\omega_iD_i-\sum_j\gamma_j N_j.
+\]
+In \eqref{eq:bosearray} the series must supply precisely the
+remaining degree \(D_H\) over all copies. It will suffice to
+transform the series until each term \(cY^{\mathbf d}\) satisfies
+\begin{equation}\label{eq:k9-integral}
+               v_p(c)+\sum_i\omega_i d_i\ge0 .
+\end{equation}
+Indeed this persists in products and in sums at fixed monomials.
+All power polynomials are integral at \(p\), so each sector entry
+then has valuation at least \(-D_H\). Thus \(F_p(A)\le p^{D_H}\), whence
+\[
+ \PP_p(A)-\lambda\log p\,D_H
+ \le\HH(A)+\lambda\log F_p(A)-\lambda\log p\,D_H
+ \le\HH(A).
+\]
+
+The power operations of Lemma~\ref{lem:taps} preserve the shifts
+when sums combine equal weights. In a mask on a signal of weight
+\(c\), give every fresh row that weight. Every clause and its
+supporting powers shift by the same \(\ell_p c\). Thus the gap
+between the new mask and the old read is preserved. In a reference
+system total row and power degrees agree, so its numerical cost is
+unchanged.
+
+\head{Exchanging a power and a row}
+With one private variable, compare
+\[
+ [Y^r](x-Y)^d=(-1)^r\binom dr x^{d-r},\qquad
+ [U^d]e^{xU}(-U)^r=\frac{(-1)^r x^{d-r}}{(d-r)!}
+ \quad(0\le r\le d).
+\]
+Multiplying the second coefficient by \(d!/r!\) restores the first.
+For \(p=3,d=9,r=3\) this multiplier has valuation \(4-1=3\),
+exactly \((d-r)/(p-1)\). In general there is also a digit sum error.
+
+For the new power of \(x-\sum_iY_i\), write \(d\) for its exponent
+and \(r_i\) for the private row degrees in one copy. The identity
+\[
+ [U^d]\exp(xU)(-U)^{\sum_i r_i}
+  =\frac{\prod_i r_i!}{d!}
+       [Y^{\mathbf r}](x-\textstyle\sum_iY_i)^d
+\]
+has value \((-1)^{\sum_i r_i}x^j/j!\) for \(j=d-\sum_i r_i\ge0\)
+and zero otherwise. Make \(U\) a row at the site of \(A_0\)
+and \(-U\) a power at each site of \(A_i\) for \(i>0\). At each
+site use intercept \(-A_i(0)+a\beta_p\). Geometrically the score
+is that of \(-\), and the factorial multipliers are invertible
+diagonal matrices, one per index.
+
+We want the shift \(a\beta_p\) for tag \(a\) and the weight
+of the new variable to account together for the linear factorial
+term. This requires
+\[
+ a\beta_p+\ell_p\chi_a=\ell_p/(p-1),
+ \qquad\text{hence}\qquad
+ \chi_a=1/(p-1)-a d_p .
+\]
+In one copy let \(S_+\) be the original contribution of these
+indices to the score. The \(d\) factors now count with the row
+sign and the \(r_i\) with the power sign. Since
+\(j=d-\sum_i r_i\), the new scores are
+\[
+ S_{\rm geom}=S_+-\frac{a\beta_p j}{\kappa},\qquad
+ S_{\rm loc}=S_{\rm geom}-\frac{\ell_p\chi_a j}{\kappa}
+            =S_+-hj,\qquad h=\frac{\lambda\log p}{p-1}.
+\]
+The multiplier from the original array to the new one is
+\(\prod_i r_i!/d!\). Its log norm times \(\lambda\) is
+\[
+ hj-h\left(s_p(d)-\sum_i s_p(r_i)\right)
+\]
+by \eqref{eq:k9-factorial}. To bound the old local price
+from above we use the \emph{inverse} maps. For one exchange
+on \(N\) copies let \(D\) be the total of \(d\) and \(R_i\)
+the total of \(r_i\). The inverse multiplier in each coordinate
+is \(d!/\prod_i r_i!\). Its linear contribution over the block
+is \(-h(D-\sum_i R_i)\), independent of how the totals split
+among copies.
+
+Indeed, for each inverse diagonal map divide by an entry of
+largest local norm, apply the integral restriction and restore
+that scalar. For the old array \(B\) and the exchanged array
+\(A\) this gives, up to the requested comparison tolerance,
+\[
+ \PP_p(B)\le \PP_p(A)-h\Big(D-\sum_i R_i\Big)
+                    +\text{digit-sum error}.
+\]
+The adjusted score of \(A\) equals the old score of \(B\)
+minus exactly \(h(D-\sum_i R_i)\). Adding that old score thus
+leaves only the digit-sum error. For several exchanges add their
+bounds. Since \(s_p(d)\le c_p\log(1+d)\) for a constant \(c_p\),
+the total error per copy is at most
+\begin{equation}\label{eq:k9-exchange}
+ c_p h\sum_{\text{exchanged indices }i}\log(1+D_i/N)
+\end{equation}
+by concavity, with \(N\) copies and total \(D_i\) at index \(i\).
+
+This is a uniform comparison for arbitrary requests. Increase each
+new power intercept in \(+\) by a small fixed \(\delta>0\),
+preserving the strict gaps at zero. The mask bound from the zero
+read puts the resulting local family below the initial local
+family plus \(C\log(2+\kappa)\), including reference costs.
+Indeed the integrands vanish on a fixed ball about \(O\) and
+grow at most linearly. Off that ball they are bounded by a
+fixed sum of multiples of \((\pm P_i-c)_+\) for \(i=1,2\)
+and some \(c>0\). Use \eqref{eq:hinge}. If the sum of the new
+power totals exceeds \(N\kappa C\log(2+\kappa)/\delta\), the
+score increase already pays this cost. The original request is
+then bounded by the starting local family, hence by the starting
+geometric family by integrality, and finally by the zero new degrees
+of \(-\). Otherwise every new row total is bounded by the sum of
+the new power totals and \eqref{eq:k9-exchange} is
+\(O(\log(2+\kappa)/\kappa)\). The case distinction uses only the
+requested indices.
+
+\head{Reversing the exchanges of powers and rows}
+After the exchange each exponential is \(\exp(x\eta)\), with
+\(x\) certified at tag \(a\) on \(L\), and \(\eta\) of weight
+\(\chi_a\) with powers on a convex \(G\) such that
+\begin{equation}\label{eq:k9-phase}
+             \inf_P\big(L(P)+G(-P)\big)>a\beta_p.
+\end{equation}
+Initially \(\eta=U\) and \(G(P)=-F(-P)+a\beta_p\). Use unadjusted
+intercepts in this test. The signal \(x\) lies in the starting
+variables, and \(\eta\) vanishes on setting the new variables to zero.
+Thus every requested coefficient involves only finitely many
+exponential terms even when \(\chi_a\le0\).
+We use each of the following transformations on the local and
+geometric sides with the indicated scores. Supporting powers belong
+to the polynomial system and remain available if its series changes.
+
+For a sum of signals split its exponential into a product.
+The minimum in rule (iii) gives \eqref{eq:k9-phase} for each
+summand. For \(L=\max_i L_i\), choose \(2\delta>0\) less than
+the strict margin. Write
+\[
+                 a\beta_p-L_i(-P)+\delta
+\]
+as a finite minimum of convex profiles, as after
+\eqref{eq:pairmatch}. Combine all clauses in one mask on \(\eta\).
+Taking their minimum gives \(a\beta_p-L(-P)+\delta<G(P)\)
+by \eqref{eq:k9-phase}. Lower their affine intercepts by distinct amounts less than
+\(\delta/2\), avoiding the finitely many ties at zero. Its minimum
+is below \(G\) everywhere and strictly below at zero. Thus this
+addition costs just the same reference on both sides by
+Theorem~\ref{th:mask}. Each share is a polynomial of weight
+\(\chi_a\) vanishing at zero in the new rows. Its own convex clause
+gives \eqref{eq:k9-phase} for the corresponding \(L_i\).
+Distribute the exponential over these shares.
+
+If \(x\) has powers on a convex \(L\), apply \eqref{eq:pairmatch}
+at zero to \(L,G\). We obtain a common site with intercept sum
+greater than \(a\beta_p\), so \(x\eta\) has a power there.
+Insert \(\exp(\pm x\eta)\) by contracting that power at total
+degree \(j\) against
+\(\prod_i(\pm1)^{r_i}/r_i!\), where \(\sum_{i=1}^N r_i=j\).
+The available local score exceeds or equals
+\[
+ \frac{j}{\kappa}(a\beta_p+\ell_p\chi_a)
+       =jh\ \ge\ \lambda\log p\sum_i v_p(r_i!).
+\]
+Thus division by the largest norm of a covector entry, followed by
+restoration of this scalar, costs no more than the score. In the
+geometric calculation the score is nonnegative and coefficients
+are rational. The total \(j\) cannot exceed the total new row
+degree. On repeating a requested block this gives only linearly
+many totals. Lemma~\ref{lem:sector}(iv) gives the comparison and
+the other sign reverses it. A read by decomposition reduces to this
+case by the sum and maximum operations above.
+
+For a multiple of \(p\), each term of \(\exp(x\eta)\) already
+satisfies \eqref{eq:k9-integral}, since
+\[
+                j-v_p(j!)+j\chi_a\ge j(1-a d_p)\ge0.
+\]
+In rule (ii) the powers of \(\eta^p\) have profile \(pG(P/p)\).
+Multiplying \eqref{eq:k9-phase} by \(p\) gives the test against the
+read of \(z\) at threshold \(p\beta_p\). Insert
+\(\exp(z\eta^p/p)\) using that read. Any new rows for the shares
+have weight \(p\chi_1\). The extra \(p^{-j}\) in the covector
+is allowed because
+\[
+ \lambda\log p\left(j+\sum_i v_p(r_i!)\right)
+ \le pjh=\frac{j}{\kappa}(p\beta_p+\ell_p p\chi_1).
+\]
+The same estimate holds with the other sign. Now
+\(\exp(x\eta+z\eta^p/p)\) satisfies \eqref{eq:k9-integral} by
+Lemma~\ref{lem:dwork} applied before substituting \(\eta\).
+
+In rule (iv) test \(x\) against \(y\eta\), of the same weight as
+\(\eta\), with profile \(K*G\). Both ways of forming the test
+give the infimum of \(L(U)+K(V)+G(W)\) over \(U+V+W=0\).
+The strict lower bound makes \(K*G\) finite at each point.
+
+\head{The extra factor for two positive tags}
+To justify rule (v), write \(a,b\) for the tags of \(x,y\).
+For \(xy\) the multiplier \(\eta\) has weight \(\chi_{a+b}\).
+To use the tags separately we want one term \(xu_2\) with \(u_2\)
+of weight \(\chi_a\) and one \(y\eta u_1\) with \(\eta u_1\) of
+weight \(\chi_b\). The required weights of the new variables are
+\[
+ \omega_1=\chi_b-\chi_{a+b}=a d_p,\qquad
+ \omega_2=\chi_a,\qquad \omega_1+\omega_2=\frac1{p-1}.
+\]
+Their sum pays for the factorials in \(\exp(-u_1u_2)\).
+This permits the extra product in the identity
+\begin{equation}\label{eq:k9-pair}
+  -(u_1-x)(u_2-y\eta)+xy\eta=-u_1u_2+xu_2+y\eta u_1 .
+\end{equation}
+Take \(m=2,\ p=3,\ a=b=1\), so
+\(\chi_2=1/18,\ \chi_1=5/18\).
+The coefficient of \(x^9y^9\eta^9\) in \(\exp(xy\eta)\)
+has adjusted valuation \(-4+9\chi_2=-7/2\).
+If \(x^3,y^3\) can be read, the two cubic corrections give
+\(\exp(-u_1u_2)F(xu_2)F(y\eta u_1)\) with
+\(F(T)=\exp(T+T^3/3)\). For formal \(x,y\) the powers
+\(x^9,y^9\) use all nine copies of \(u_2,u_1\) in the term
+of degree nine in each variable. Its coefficient is therefore
+\((5769/9!)^2\) by \eqref{eq:cycles}. Each factor now contributes
+\(2-4+9\chi_1=1/2\) to \eqref{eq:k9-integral}.
+Lemma~\ref{lem:dwork} gives the bound at every degree.
+
+It remains to justify the cost
+of introducing \(u_1,u_2\) and changing the variables.
+
+The test on the left says \(C+\inf G>(a+b)\beta_p\).
+Choose \(0<\rho<\min(C,C+\inf G-(a+b)\beta_p)\).
+The original rows have weight zero. The multiplier \(\eta\)
+involves only rows already present. Introduce two fresh rows
+\(u_1,u_2\) in an independent system with series
+\(\exp(-u_1u_2)\). Before adjustment its data are
+\[
+\begin{array}{@{}lccc@{}}
+\toprule
+ &\text{row }u_1&\text{row }u_2&\text{power of }u_1\\
+\midrule
+\text{site}&w&O&O\\
+\text{intercept}&C-a\beta_p&a\beta_p-C+\rho&-a\beta_p\\
+\bottomrule
+\end{array}
+\]
+The two numerical costs agree to \(O(\log(2+\kappa)/\kappa)\).
+Here is the calculation. The coefficient
+\([u_1^d u_2^e]\exp(-u_1u_2)u_1^r\) vanishes unless \(d=e+r\),
+when it equals \((-1)^e/e!\). For \(N\) copies and totals \(D,j\)
+of \(d,r\), its geometric score is
+\(-(\rho D+(C-\rho)j)/\kappa\).
+A wire of size \(\binom{N+D-1}{D}\) from \(w\) to \(O\) suffices.
+At \(O\) send each list of \(d\)'s to the sum over its indicated
+splittings with those coefficients. For \(j=0\) the map is
+invertible and the score is largest. Thus by \eqref{eq:hingevalue}
+the geometric family is equivalent to the number
+\[
+ T(\rho)=|w|\log\frac1{1-\exp(-\rho/(\kappa|w|))}
+\]
+when \(w\ne O\), and to zero otherwise.
+
+Locally \eqref{eq:k9-integral} gives the upper bound \(T(\rho)\).
+At \(j=0\) let \(c_*\) be a diagonal entry of smallest local norm.
+Multiplying each entry \(c\) by \(c_*/c\) gives \(c_*\) times the
+wire by an integral map. The extra local score is \(-hD\).
+By \eqref{eq:k9-factorial},
+\[
+ hD-\lambda\log|c_*|_p
+ =h\max_{\sum_i d_i=D}\sum_i s_p(d_i)
+ \le \frac{M}{\kappa}\left(N\log(1+\kappa)+D/\kappa\right)
+\]
+for fixed \(M\), since
+\(\log(1+d)\le\log(1+\kappa)+d/\kappa\).
+Using the finite wire lists for \(T(\rho+M/\kappa)\) gives a local
+lower comparison by that number less \(M\log(1+\kappa)/\kappa\).
+For \(w\ne O\), \(-T'(\sigma)=1/(\kappa(e^{\sigma/(\kappa|w|)}-1))
+\le |w|/\sigma\). This proves the claimed error.
+
+\head{Implementing the two substitutions}
+Set \(g=(a+b)\beta_p-C+\rho<\inf G\). Thus \(\eta,y\eta\) have
+powers at \((O,g)\), using the powers of \(y\) at \((O,0)\).
+The row of \(u_2\) gives the constant profile \(g-b\beta_p\).
+The power of \(u_1\) at \(O\) gives \(\eta u_1\) the constant
+profile \(g-a\beta_p\). The two new tests on the right of
+\eqref{eq:k9-pair} have margin
+\(C+g-a\beta_p-b\beta_p=\rho\).
+
+To perform the substitutions on the left, at both sites for
+\(u_1\) the intercept available for \(x\) is higher by \(a\beta_p\).
+For \(u_2\) the intercept for \(y\eta\) is higher by \(b\beta_p\).
+Locally the adjusted intercepts agree since
+\(\ell_p\omega_1=a\beta_p\) and
+\(\ell_p(\omega_2-\chi_{a+b})=b\beta_p\).
+For a row shift by \(-z\), output degree \(d\) uses source degree
+\(d+l\) with multiplier \(\binom{d+l}l(-z)^l\). The power of
+\(z\) at this row supplies the extra degree at the required score.
+Restore the separate power at \(O\) by expanding
+\(u_1^r=((u_1-x)+x)^r\) there. The term with \(s\) translated
+factors uses \(r-s\) copies of \(x\) at \(O\) with coefficient
+\(\binom rs\).
+
+Neither shift involves \(u_1,u_2\), and both shifts have zero
+constant term in earlier rows. Each extra copy thus consumes an
+earlier row degree. After repeating a requested sector, the
+number of extra copies is at most a constant times the repetition
+count. Grouping by totals as in Lemma~\ref{lem:sector}(iv)
+uses polynomially many integral binomial maps, also for the reverse
+shifts. Equation~\eqref{eq:k9-pair} therefore leaves the auxiliary
+exponential, which satisfies \eqref{eq:k9-integral}, and two
+exponentials with shorter derivations.
+
+At each step bound the local rate of the current system
+by rates of the transformed system. At the end every factor
+satisfies \eqref{eq:k9-integral}, so the adjusted local rate
+is bounded by the geometric rate on the very same sector.
+Now use the geometric comparisons in reverse order, ending
+with the score of \(-\).
+
+A mask used to split a multiplier contributes the same numerical
+reference on both sides. For each independent two-row system use
+its numerical lower comparison locally and its upper comparison
+geometrically, by the product rule of Lemma~\ref{lem:sector}.
+The finite number of discrepancies and \eqref{eq:k9-exchange}
+give the stated error. Each operation replaces one fixed request
+by finitely many others, all within the same local task.
+\end{proof}
+
+\subsubsection{The increment on the part of the profile that changes}
+
+A program is a finite succession of masks, with each new profile
+\(f\) strictly below a previous read \(g\) at \(O\). We bound
+its error by summing the integrals of \((f-g)_+\) against
+\(\nu_\kappa\) as in \eqref{eq:undo-mask}. Our programs will
+satisfy the stated error for every \(\kappa\). They may be
+concatenated by taking distinct fresh rows. All earlier powers and
+reads are still available.
+
+Take two families of masks \(+,-\) on one starting system. Their
+profiles are negative at zero and each signal \(z\) has powers
+at \((O,0)\). For each sign let \(E_z^\pm\) be the maximum of zero
+and the corresponding profiles for \(z\). Write \(\mathcal N_Q\)
+for the rate family after subtracting the numerical reference
+costs of these masks. The following comparison uses only points
+where a positive profile decreases.
+\begin{corollary}\label{cor:k9-roof}
+Suppose a program of error at most \(\epsilon\) on the starting
+system gives finitely many tags \(a\) with profiles \(L_{z,a}\).
+At a fixed tag take the maximum. Assume that whenever
+\(E_z^+(P)>E_z^-(P)\), some such tag satisfies
+\begin{equation}\label{eq:k9-drop}
+ E_z^+(P)\le\min\{L_{z,a}(P), E_z^-(P)+a\beta_p\}.
+\end{equation}
+For any \(\epsilon'>0\) and all sufficiently large \(\kappa\),
+\[
+             \mathcal N_{\PP_p}(+)
+              \preceq\mathcal N_{\HH}(-)+\epsilon+\epsilon'.
+\]
+The threshold precedes the choice of sector requests.
+\end{corollary}
+\begin{proof}
+First include the program on both sides. Its signals use only
+the starting rows and earlier program rows. For each signal
+with a plus mask, let \(f_z^+\) be the maximum of its plus profiles
+before adjoining zero. This distinction matters at \(O\).
+The function \(f_z^+\) is strictly negative there, whereas
+\(E_z^+=\max(0,f_z^+)\) is zero. For each available tag write
+\(\min(f_z^+,L_{z,a},E_z^-+a\beta_p)\) as a finite maximum of
+minima of affine functions, by negating the minimum representation
+after \eqref{eq:pairmatch}. In each minimum, lower one affine
+piece attaining the minimum at zero by \(\alpha>0\), and the
+others by \(\alpha/2\). This makes a mask with a unique lowest
+piece at zero. Its profile lies below \(L_{z,a}\) by at least
+\(\alpha/2\).
+
+By \eqref{eq:k9-drop} the envelope of the minus family and these
+extra masks misses \(E_z^+\) by at most \(\alpha\). Any positive
+deficit lies outside a fixed ball about zero since \(f_z^+(0)<0\).
+By \eqref{eq:envelope} and Lemma~\ref{lem:radial} the normalized
+local cost of this comparison is at most \(C\alpha\) for fixed
+\(C\). Apply Theorem~\ref{th:finite-tag} to the extra masks with
+the minus family already present. Their lowered profiles lie below
+\(E_z^-\), and common shifts preserve their reference costs.
+Thus their normalized geometric increment is zero by
+\eqref{eq:envelope}. Choose \(\alpha\) with \(C\alpha<\epsilon'/2\),
+then \(\kappa\) large enough for the other half.
+Removing the program by \eqref{eq:undo-mask} costs at most
+\(\epsilon\).
+\end{proof}

@@ -1,0 +1,66 @@
+\paragraph{Prices at the requested precision.}
+We now turn an eventual price inequality back into a power test.
+Let \(V\) be a supply list, \(m\ge0\) an integer, and
+\(V^{[m]}=\{v^m:v\in V\}\). We give a sufficient condition for
+\(x\trianglelefteq V^m\). From each bounded family of prices,
+suppose we can obtain a family of prices, possibly on more sites,
+with both of the following properties.
+\begin{itemize}[nosep]
+\item Each eventual gap \(p(B)\ge l p(A)+\delta\), with \(l\) a
+positive integer and \(\delta>0\), holds eventually on the old
+tensors in their specified new positions with some positive margin.
+That margin may depend on the gap.
+\item The inequality \(p(x)\le m p(V)\) holds eventually there.
+\end{itemize}
+An old tensor on more sites has a singleton index at every added
+site, with the original indices in their specified positions.
+Both properties must refer to the same resulting family. We prove
+that this suffices for the claimed test of powers.
+
+For \(x\ne0\), fix integer height and precision parameters
+\(c,q\ge1\). Here \(q\) denotes the precision parameter called
+\(e\) in Section~\ref{sec:power}. In
+\eqref{eq:no-one-extra} take
+\[
+ X=x^q,\qquad Y=(V^{[m]})^{[q]}\Delta,
+\]
+where \(\Delta\) is shared by all old sites. Select a nonzero
+\(v\in V\) and discard \(v^{mq}\) from one member of \(Y\).
+This supplies \(\Delta\). In turn \(\Delta\) supplies each tensor
+after taking enough copies. Suppose \eqref{eq:no-one-extra} holds.
+The family from the preceding price argument includes the tests
+\(p(X)\ge1,\ p(Y)\le1\). For each nonzero \(T\), choose
+\(c_T\ge1\) with \(T\le_*\Delta^{c_T}\) and include
+\(p(T)\le c_T p(\Delta)\). Hence \(p(\Delta)\ge 1/c_X\).
+For each finite request include \(p(\Delta)\ge1/c_X\)
+and divide by \(p(\Delta)\). The homogeneous price rules survive
+and \(p(T)\le c_T\) holds for each requested \(T\).
+For every nonzero \(v\in V\), before division the two tests give
+\(p(v^{mq}\Delta)\le1\le p(X)\). After division and the product
+rules, this gives
+\[
+                    q p(v^m)+1\le p(x^q).
+\]
+Use the first property with \(B=x^q,\ A=v^m,\ l=q\).
+After the change, request all these finitely many gaps and the
+product tests together. They give \(m p(v)<p(x)\) for every
+nonzero \(v\in V\), contradicting the second property.
+
+Consequently \(X^{k+1}\sqsubseteq Y^k\) for some \(k\ge0\).
+Set \(M=q(k+1)\). In \eqref{eq:comp-rule} use the identity grouping,
+exponent one and auxiliary scalar one. This gives a test for
+\(x^M\) from \(Y^k\). At height parameter \(cM\) and precision
+one, \(n\) copies use at most \(2^n\) products for all
+sufficiently large multiples \(n\) of some \(J\ge1\). A packet of length
+\(j\) uses \(qkj\) factors from \(V^{[m]}\) and \(kj\) common bits.
+Expand the bits before applying its maps. In each resulting term
+append \(qj\) nonzero factors from \(V^{[m]}\) and discard them
+by local maps. This gives a packet of length \(Mj\) over \(V^m\).
+The original alphabet was finite, so the expanded alphabet is finite.
+At total length \(Mn\) the new block length is \(MJ\)
+and the list size is at most
+\(2^n 2^{kn}=2^{Mn/q}\). An allowed form has coefficients bounded
+by \(2^{cMn}\) in the rational case. If it vanishes on the new
+list it vanishes on the old products by linearity, hence on \(x^{Mn}\).
+This proves the claim. The zero target uses the empty expansion.
+In particular no lower bound on \(m\) depending on \(q\) is required.

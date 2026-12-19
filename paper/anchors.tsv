@@ -1,0 +1,389 @@
+section	topic	declaration	used_by	file	first	last	proof_edges	supplement_edges
+1	The statement of the Riemann hypothesis	ResidueGrowth.Grid.AllNatural	proof	RH/IntegerTest/IntegerCut.lean	55	57	2	
+1	The statement of the Riemann hypothesis	ResidueGrowth.Grid.arithmetic_checks	proof	RH/Theorem.lean	7	9	1	
+1	The statement of the Riemann hypothesis	ResidueGrowth.Grid.integer_check_suffices	proof	RH/Analysis/FromIntegerTest.lean	9	10	1	
+1	The statement of the Riemann hypothesis	ResidueGrowth.Grid.via_integer_test	proof	RH/Theorem.lean	11	11	0	
+1	The two estimates for the same table	OAI.NumberTheory.ExtendedRiemannHypothesis.apertureMass_lower	proof	RH/Digits/Comparison/ApertureMass.lean	29	46	11	8
+1	The two estimates for the same table	OAI.NumberTheory.ExtendedRiemannHypothesis.Thermal.Witness.recover_all	proof	RH/Bounds/Assembly/DirectCollect.lean	94	110	11	8
+1	The two estimates for the same table	OAI.NumberTheory.ExtendedRiemannHypothesis.Thermal.Witness.Paired.row_lower	proof	RH/Bounds/Assembly/DirectLower.lean	50	97	10	7
+1	The two estimates for the same table	OAI.NumberTheory.ExtendedRiemannHypothesis.Thermal.Witness.Paired.direct_rates	proof	RH/Bounds/Assembly/DirectTransfer.lean	54	67	11	8
+1	The two estimates for the same table	ResidueGrowth.Ordinary.readings_for	proof	RH/IntegerTest/Assembly/ResolveSearch.lean	27	33	4	3
+1	The two estimates for the same table	ResidueGrowth.Ordinary.stable_for	supplement	RH/IntegerTest/Assembly/ResolveSearch.lean	23	25		1
+1	Integer tests and the order of choices	ResidueGrowth.Grid.price_ok	proof	RH/Primes/Grid/GrowthAt.lean	17	32	8	3
+1	Integer tests and the order of choices	ResidueGrowth.Grid.primesAt_ok	proof	RH/Primes/Grid/GrowthAt.lean	38	46	8	3
+1	Integer tests and the order of choices	OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.DilationGrid.hit	proof	RH/Primes/Intervals/DilationHit.lean	151	192	7	4
+1	Integer tests and the order of choices	OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.DilationGrid.count	proof	RH/Primes/Intervals/DilationCount.lean	57	60	10	
+1	Integer tests and the order of choices	ResidueGrowth.Grid.station_ok	proof	RH/Primes/Grid/GrowthChoice.lean	35	65	7	2
+1	Integer tests and the order of choices	ResidueGrowth.Grid.Good	proof	RH/Primes/Grid/GrowthDeck.lean	23	25	4	2
+1	Integer tests and the order of choices	ResidueGrowth.Ordinary.start	proof	RH/Primes/Grid/RationalStart.lean	23	26	3	1
+1	Integer tests and the order of choices	ResidueGrowth.Grid.scale_ready	proof	RH/Bounds/Levels/GrowthScale.lean	11	14	3	2
+1	Integer tests and the order of choices	ResidueGrowth.Ordinary.checked_from_tables	proof	RH/IntegerTest/Rows/Checked.lean	11	22	3	2
+1	Integer tests and the order of choices	ResidueGrowth.Grid.from_rows	proof	RH/IntegerTest/Arithmetic.lean	18	25	2	
+1	Integer tests and the order of choices	ResidueGrowth.Grid.naturalTest	proof	RH/IntegerTest/IntegerCut.lean	36	42	2	
+1	Integer tests and the order of choices	ResidueGrowth.Grid.integerCut	proof	RH/IntegerTest/IntegerCut.lean	9	13	3	
+1	Integer tests and the order of choices	ResidueGrowth.Grid.integerCut_iff	proof	RH/IntegerTest/IntegerCut.lean	29	34	3	
+1	Integer tests and the order of choices	ResidueGrowth.Grid.exact_test	proof	RH/IntegerTest/IntegerCut.lean	44	53	2	
+1	Integer tests and the order of choices	ResidueGrowth.Grid.arithmetic_checks	proof	RH/Theorem.lean	7	9	1	
+1	Integer tests and the order of choices	ResidueGrowth.Grid.integer_check_suffices	proof	RH/Analysis/FromIntegerTest.lean	9	10	1	
+2	Local maps and repeated restrictions	OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.PowerBound.covers_of_res	proof	RH/Prices/Height/Powers.lean	151	159	21	16
+2	Local maps and repeated restrictions	OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.PowerBound.explicit_restriction	proof	RH/Prices/Height/Powers.lean	161	223	23	18
+2	Local maps and repeated restrictions	OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.mask_block	proof	RH/Tensor/Comparison/Mask.lean	88	116	13	8
+2	Local maps and repeated restrictions	OAI.NumberTheory.Transcendence.Tensor.Tropical.Units.settle	proof	RH/Tensor/Layout/CountableOrder.lean	186	287	18	13
+2	Local maps and repeated restrictions	OAI.NumberTheory.Transcendence.Tensor.Tropical.Units.keep	proof	RH/Tensor/Layout/CountableOrder.lean	289	323	17	12
+2	Local maps and repeated restrictions	OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Cert.laws	proof	RH/Tensor/Comparison/ProofTree.lean	86	93	8	4
+2	Local maps and repeated restrictions	OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.tx_sum	proof	RH/Tensor/Cost/Sum.lean	267	282	8	4
+2	Composition of the certificates	OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.CertifiedSpan	proof	RH/Tensor/Comparison/Composition.lean	33	34	9	5
+2	Composition of the certificates	OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.CertifiedOrder	proof	RH/Tensor/Comparison/Composition.lean	36	41	9	5
+2	Composition of the certificates	OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.CertifiedOrder.trans	proof	RH/Tensor/Comparison/Composition.lean	249	260	10	6
+2	Composition of the certificates	OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.CertifiedOrder.mul_right	proof	RH/Tensor/Comparison/Composition.lean	262	270	10	6
+2	Failure of a finite comparison	OAI.NumberTheory.Transcendence.Tensor.Tropical.Units.settle	proof	RH/Tensor/Layout/CountableOrder.lean	186	287	18	13
+2	Failure of a finite comparison	OAI.NumberTheory.Transcendence.Tensor.Tropical.Units.keep	proof	RH/Tensor/Layout/CountableOrder.lean	289	323	17	12
+2	Failure of a finite comparison	OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Cert.laws	proof	RH/Tensor/Comparison/ProofTree.lean	86	93	8	4
+2	Failure of a finite comparison	OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.tx_sum	proof	RH/Tensor/Cost/Sum.lean	267	282	8	4
+2	Precision and simultaneous requests	InsertRows.exact_old	proof	RH/Prices/Interpolate/Transfer.lean	44	54	12	7
+2	Precision and simultaneous requests	InsertRows.Rows.force	proof	RH/Prices/Fractions/ForceRows.lean	17	33	13	8
+2	Precision and simultaneous requests	InsertRows.issue	proof	RH/Prices/Interpolate/OneMark.lean	16	19	15	10
+2	Adding new sites	InsertRows.insert_exact	proof	RH/Prices/Interpolate/ExactLift.lean	30	98	11	6
+2	Adding new sites	InsertRows.Rows.insertList	proof	RH/Prices/Fractions/ForceRows.lean	48	88	14	9
+2	Adding new sites	OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.CertifiedOrder.word_retract	proof	RH/Tensor/Cost/Retract.lean	38	71	16	11
+2	Addition of tensors	OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.sum_at	proof	RH/Tensor/Cost/Sum.lean	245	265	9	5
+2	Addition of tensors	OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.tx_sum	proof	RH/Tensor/Cost/Sum.lean	267	282	8	4
+2	Addition of tensors	OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Cert.plus	proof	RH/Tensor/Comparison/ProofTree.lean	76	81	7	3
+2	Addition of tensors	OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.BinaryWords.restrict	proof	RH/Tensor/Cost/Sum.lean	203	220	11	7
+2	Addition of tensors	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Desk.binary	proof	RH/Prices/Compatibility/H17Cube.lean	90	163	13	5
+2	Addition of tensors	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Desk.move_test	proof	RH/Prices/Compatibility/H17Move.lean	22	69	12	4
+3	Identity matrices at four sites	OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Partitions.Crossing.integral_eq	proof	RH/Tensor/Crossing/Integral.lean	92	106	18	13
+3	Identity matrices at four sites	OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Partitions.commonSize	proof	RH/Tensor/Crossing/Growth.lean	270	272	17	12
+3	Identity matrices at four sites	OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Partitions.finite_dimensions	proof	RH/Tensor/Crossing/Growth.lean	320	350	16	11
+3	The cost along two paths	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Desk.hot_edge	proof	RH/Prices/Compatibility/H17Triangle.lean	33	44	17	9
+3	The cost along two paths	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Desk.steps	proof	RH/Prices/Compatibility/H17Triangle.lean	69	82	15	7
+3	The cost along two paths	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Words.total	proof	RH/Prices/Compatibility/H17Bundle.lean	48	62	13	5
+3	The cost along two paths	FiniteRoutes.Routes.two_routes	proof	RH/Prices/Planar/Routes.lean	14	14	13	8
+3	Division points at fixed distances	InsertRows.Contracts.segment	proof	RH/Prices/Fractions/Contracts.lean	61	66	11	6
+3	Division points at fixed distances	FiniteRoutes.Chart.midpoint	proof	RH/Prices/Planar/FiniteMidpoint.lean	39	52	19	14
+3	Lengths on parallel chords	FiniteRoutes.Chart.parallel	proof	RH/Prices/Planar/FiniteChart.lean	20	20	17	12
+3	Lengths on parallel chords	FiniteRoutes.Chart.bisect	proof	RH/Prices/Planar/FiniteTriangle.lean	44	62	18	13
+3	The parallelogram inequality on the chart	FiniteRoutes.Chart.parallelogram	proof	RH/Prices/Planar/FiniteMidpoint.lean	16	37	20	15
+3	The parallelogram inequality on the chart	FiniteRoutes.Chart.differences	proof	RH/Prices/Planar/FinitePara.lean	42	73	23	18
+3	Distances determined by a quadratic form	FiniteRoutes.Chart.quadratic	proof	RH/Prices/Planar/FiniteTriangle.lean	93	103	16	11
+3	Distances determined by a quadratic form	FiniteRoutes.Chart.gram_bound	proof	RH/Prices/Planar/FiniteGram.lean	82	116	14	9
+3	Transfer to the original distances	InsertRows.cat	proof	RH/Prices/Fractions/CatRows.lean	57	62	14	10
+3	Transfer to the original distances	InsertRows.Rows.square	proof	RH/Prices/Fractions/CatRows.lean	36	55	15	11
+3	Transfer to the original distances	InsertRows.Diagram.square	proof	RH/Prices/Fractions/SquareEstimate.lean	53	81	17	13
+4	The four-site obstruction	OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Square.test_blocks	proof	RH/Tensor/Comparison/Square.lean	320	334	12	7
+4	The four-site obstruction	OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.inputFailures	proof	RH/Prices/Height/Inputs.lean	52	55	8	3
+4	The four-site obstruction	OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Book.Schedule.forbidden	proof	RH/Prices/Supply/Demand.lean	25	46	11	6
+4	Ordered terminals and replacement inside a disk	_private.RH.Tensor.Planar.PatchFinish.0.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Patch.balanced_edges	proof	RH/Tensor/Planar/PatchFinish.lean	69	134	13	8
+4	Ordered terminals and replacement inside a disk	OAI.NumberTheory.Transcendence.Tensor.Diagonal.Patch.Ready.expand	proof	RH/Tensor/Planar/PatchFinish.lean	236	301	11	6
+4	The local order and the cut between groups	OAI.NumberTheory.Transcendence.Tensor.Diagonal.HasPanelCert.rootStep	proof	RH/Tensor/Planar/DiskPanel.lean	378	393	17	12
+4	The local order and the cut between groups	OAI.NumberTheory.Transcendence.Tensor.Diagonal.HasOpenLift.treeStep	proof	RH/Tensor/Planar/DiskRouting.lean	317	341	16	11
+4	The local order and the cut between groups	OAI.NumberTheory.Transcendence.Tensor.Diagonal.SparseGenus.pairStep	proof	RH/Tensor/Planar/DiskRouting.lean	746	759	14	9
+4	The local order and the cut between groups	_private.RH.Tensor.Separation.SeparatorMeso.0.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Separator.Fast.check_cost	proof	RH/Tensor/Separation/SeparatorMeso.lean	80	83	12	7
+4	The local order and the cut between groups	OAI.NumberTheory.Transcendence.Tensor.Diagonal.Separator.replay	proof	RH/Tensor/Separation/SeparatorConstruction.lean	37	82	14	9
+4	Grouping signed products and tracking volume	OAI.NumberTheory.Transcendence.Tensor.Diagonal.combined_product	proof	RH/Tensor/Diagonal/Clip.lean	250	294	17	12
+4	Grouping signed products and tracking volume	OAI.NumberTheory.Transcendence.Tensor.Diagonal.Grammar.Step.descend	proof	RH/Tensor/Grammar/GrammarStep.lean	188	194	15	10
+4	Grouping signed products and tracking volume	OAI.NumberTheory.Transcendence.Tensor.Diagonal.one_window	proof	RH/Tensor/Grammar/GrammarStep.lean	700	719	11	6
+4	Grouping signed products and tracking volume	OAI.NumberTheory.Transcendence.Tensor.Diagonal.Patch.Ready.twoCuts	proof	RH/Tensor/Grammar/GrammarStep.lean	729	748	10	5
+4	Encoding a signed count by additive tests	OAI.NumberTheory.Transcendence.Tensor.Diagonal.CompressionImpliesPhaseA.paired_calls	proof	RH/Tensor/Simulation/PhaseA.lean	121	122	10	5
+4	Encoding a signed count by additive tests	OAI.NumberTheory.Transcendence.Tensor.Diagonal.Recut.grouped	proof	RH/Tensor/Simulation/PhaseBOutput.lean	516	523	10	5
+4	Uniqueness and the diagonal evaluation	OAI.NumberTheory.Transcendence.Tensor.Diagonal.Host.Sim.Session.plans_injective	proof	RH/Tensor/Simulation/HostSimulate.lean	254	258	14	9
+4	Uniqueness and the diagonal evaluation	OAI.NumberTheory.Transcendence.Tensor.Diagonal.Host.assemble_gates	proof	RH/Tensor/Simulation/HostSimulate.lean	407	412	10	5
+4	Uniqueness and the diagonal evaluation	OAI.NumberTheory.Transcendence.Tensor.Diagonal.Host.Sim.Session.diagonal	proof	RH/Tensor/Simulation/HostSimulate.lean	398	402	11	6
+4	Uniqueness and the diagonal evaluation	OAI.NumberTheory.Transcendence.Tensor.Diagonal.NoCrossing.of_two_cuts	proof	RH/Tensor/Diagonal/Final.lean	50	54	10	5
+4	The choice of a nondegenerate triangle	InsertRows.pick	proof	RH/Prices/Interpolate/Balance.lean	22	52	10	5
+4	The choice of a nondegenerate triangle	InsertRows.choose_side	proof	RH/Prices/Interpolate/ThreeRays.lean	18	46	10	5
+4	The choice of a nondegenerate triangle	InsertRows.longMargins	proof	RH/Prices/Fractions/PickTriangle.lean	46	70	11	6
+4	The choice of a nondegenerate triangle	InsertRows.Rows.seed	proof	RH/Prices/Fractions/PlaneSeed.lean	16	56	10	5
+4	A finite grid for prescribed sites	FiniteRoutes.axes	proof	RH/Prices/Planar/FiniteAxes.lean	66	70	14	9
+4	A finite grid for prescribed sites	FiniteRoutes.Chart.place_grid	proof	RH/Prices/Planar/FinitePlacement.lean	52	74	13	8
+4	A finite grid for prescribed sites	FiniteRoutes.Chart.seed	proof	RH/Prices/Planar/FiniteSeed.lean	15	37	11	6
+5	Planar price of a common index	Certified.Watch.Width.Reading.triangle	proof	RH/Geometry/Sharing/Models/PaperTriangle.lean	32	59	15	5
+5	Planar price of a common index	Certified.Watch.Width.increment	proof	RH/Geometry/Sharing/Bounds/PaperStep.lean	24	69	14	4
+5	Planar price of a common index	Certified.Watch.Width.lower	proof	RH/Geometry/Sharing/Lanes/PaperLabel.lean	20	52	12	2
+5	Planar price of a common index	Certified.Watch.trial_label	proof	RH/Geometry/Sharing/Lanes/PaperLabel.lean	65	79	11	7
+5	Reflection and the finite comparison	FiniteMirror.extend	proof	RH/Geometry/Reflection/Geometry/TriLower.lean	19	45	10	7
+5	Reflection and the finite comparison	LocalMirror.IceLane.cost_list_le	proof	RH/Geometry/Reflection/Lanes/IceBlock.lean	67	70	19	15
+5	Reflection and the finite comparison	LocalMirror.IceLane.per_factor	proof	RH/Geometry/Reflection/Lanes/IceRates.lean	42	46	18	14
+5	Reflection and the finite comparison	LocalMirror.IceLane.per_mul	proof	RH/Geometry/Reflection/Lanes/IceRates.lean	19	24	18	14
+5	Reflection and the finite comparison	ShortMirror.feed	proof	RH/Geometry/Reflection/Comparisons/FitMul.lean	28	67	18	14
+5	Reflection and the finite comparison	LocalMirror.IceLane.wire_budget	proof	RH/Geometry/Reflection/Lanes/IceRows.lean	63	91	17	13
+5	Reflection and the finite comparison	FiniteReflection.displayed	proof	RH/Geometry/Reflection/Rows/Flags.lean	97	153	20	16
+5	Reflection and the finite comparison	FiniteReflection.force	proof	RH/Geometry/Reflection/Rows/Force.lean	41	95	18	14
+5	The distance bound and a common row matrix	OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Capacity.contract	proof	RH/Geometry/Reflection/Geometry/CapacityContraction.lean	127	148	18	14
+5	The distance bound and a common row matrix	FiniteReflection.midpoint	proof	RH/Geometry/Reflection/Rows/Pin.lean	41	51	19	15
+5	The distance bound and a common row matrix	FiniteReflection.reflected_midpoint	proof	RH/Geometry/Reflection/Rows/Pin.lean	55	86	18	14
+5	The distance bound and a common row matrix	FiniteReflection.finite_separation	proof	RH/Geometry/Reflection/Rows/Split.lean	23	90	18	14
+5	The distance bound and a common row matrix	FiniteReflection.rows	proof	RH/Geometry/Reflection/Rows/Split.lean	92	108	17	13
+5	A permutation from matrix addition	AffineRows.shifts	proof	RH/Geometry/Reflection/Lanes/PairTest.lean	25	28	17	13
+5	A permutation from matrix addition	AffineRows.sampleLength	proof	RH/Geometry/Reflection/Lanes/PairTest.lean	30	31	17	13
+5	A permutation from matrix addition	OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Twist.lane_pairing	proof	RH/Geometry/Reflection/Twist/TwistMatching.lean	90	112	21	17
+5	A permutation from matrix addition	OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Twist.match_cv	proof	RH/Geometry/Reflection/Twist/TwistMatching.lean	61	86	21	17
+5	A permutation from matrix addition	OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Twist.systems_coset	proof	RH/Geometry/Reflection/Twist/TwistMatching.lean	114	144	20	16
+5	A permutation from matrix addition	LocalMirror.IceLane.price_type	proof	RH/Geometry/Reflection/Lanes/IceTypes.lean	33	49	19	15
+5	A permutation from matrix addition	LocalMirror.IceLane.weighted	proof	RH/Geometry/Reflection/Lanes/StickMaximum.lean	29	59	20	16
+5	A permutation from matrix addition	LocalMirror.IceLane.partition	proof	RH/Geometry/Reflection/Lanes/StickPartition.lean	30	105	19	15
+5	A permutation from matrix addition	FixedLength.type_bits	proof	RH/Geometry/Reflection/Lanes/LaneTest.lean	58	70	19	15
+5	A permutation from matrix addition	LocalMirror.IceLane.short	proof	RH/Geometry/Reflection/Lanes/IceRows.lean	18	59	18	14
+5	The common length for the requested tests	LocalMirror.IceLane.wire_target	proof	RH/Geometry/Reflection/Lanes/IceRows.lean	95	140	17	13
+5	The common length for the requested tests	LocalMirror.IceLane.at_multiple	proof	RH/Geometry/Reflection/Lanes/IceBlock.lean	80	93	17	13
+5	The common length for the requested tests	ShortMirror.mirror_length	proof	RH/Geometry/Reflection/Length/MirrorSchedule.lean	15	24	13	9
+5	The common length for the requested tests	ExactPrice.Residue.Room.Length.all_sizes	proof	RH/Geometry/Reflection/Length/MirrorCases.lean	64	77	10	6
+5	The common length for the requested tests	ExactPrice.Residue.Room.Length.terminates	proof	RH/Geometry/Reflection/Length/MirrorProgram.lean	25	33	9	5
+5	The common length for the requested tests	ExactPrice.Residue.Room.Length.block_ok	proof	RH/Geometry/Reflection/Length/MirrorProgram.lean	53	57	7	4
+5	The common length for the requested tests	FiniteReflection.mirror_length	proof	RH/Geometry/Reflection/Rows/Top.lean	102	128	14	10
+5	The common length for the requested tests	FiniteReflection.full_bound	proof	RH/Geometry/Reflection/Rows/Top.lean	19	63	16	12
+5	The common length for the requested tests	FiniteReflection.paid_multiple	proof	RH/Geometry/Reflection/Rows/Top.lean	65	93	15	11
+5	Convexity in the positions	OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Joint.anticommutator	proof	RH/Prices/Joint/Exterior.lean	108	127	19	9
+5	Convexity in the positions	OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Joint.both_cuts	proof	RH/Prices/Joint/Cut.lean	60	96	18	8
+5	Convexity in the positions	Certified.Kit.LocalSheet.Quotation.paired	proof	RH/Prices/Requests/PairStep.lean	34	111	17	7
+5	Convexity in the positions	Certified.Kit.LocalSheet.Pose.Prepared.joint	proof	RH/Prices/Requests/Coupled.lean	131	192	16	6
+5	Geometric lower bounds that admit more tests	Certified.Kit.LocalSheet.Request.issue	proof	RH/Prices/Requests/Adaptive.lean	31	73	16	8
+5	Geometric lower bounds that admit more tests	Certified.Kit.LocalSheet.Forces.get	proof	RH/Prices/Requests/Conditions.lean	36	46	12	4
+5	Geometric lower bounds that admit more tests	Certified.Watch.paper_live	proof	RH/Geometry/Sharing/Lanes/PaperDemand.lean	32	40	11	3
+6	Squared distances along the grid	OAI.NumberTheory.Transcendence.Schanuel.Cube.Slab.gap_step	proof	RH/Prices/Layer/TreeSlab.lean	204	234	23	18
+6	Squared distances along the grid	OAI.NumberTheory.Transcendence.Schanuel.Cube.Slab.pair_avg	proof	RH/Prices/Layer/TreeSlab.lean	236	279	22	17
+6	Squared distances along the grid	FiniteStock.lower_bundle	proof	RH/Prices/Market/RowGrid.lean	34	67	18	13
+6	Squared distances along the grid	OAI.NumberTheory.Transcendence.Schanuel.Cube.Slab.mean_progress	proof	RH/Prices/Layer/TreeSlab.lean	137	150	20	15
+6	The grid bounds and their precision	OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Derives.check	proof	RH/Prices/Supply/Registered.lean	35	49	13	8
+6	The grid bounds and their precision	FiniteStock.grid_budget	proof	RH/Prices/Market/RowOffer.lean	92	147	18	13
+6	The grid bounds and their precision	FiniteStock.grid_price	proof	RH/Prices/Market/RowWindow.lean	82	87	18	13
+6	The grid bounds and their precision	FiniteStock.of_grid	proof	RH/Prices/Market/RowGrid.lean	122	146	17	12
+6	Ordinary and local size in a common comparison	Certified.FiniteInput.by_bits	proof	RH/Prices/Program/BitLedger.lean	37	50	14	9
+6	Ordinary and local size in a common comparison	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Ledger.Docket.HeightRows.Plan.exclude	proof	RH/Prices/Program/H17Closed.lean	129	203	13	8
+6	Ordinary and local size in a common comparison	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Ledger.Docket.HeightRows.Plan.height	proof	RH/Prices/Program/H17Levels.lean	42	98	12	7
+6	Ordinary and local size in a common comparison	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Ledger.Docket.HeightRows.Plan.paper_wall	proof	RH/Prices/Program/H17Depth.lean	54	69	10	5
+6	Assembly of the finite height bound	ShortFit.Batch.combine_succ	proof	RH/Prices/Purchases/BuyDifference.lean	38	50	20	15
+6	Assembly of the finite height bound	ShortFit.Batch.combine_pick	proof	RH/Prices/Purchases/BuyDifference.lean	14	26	19	14
+6	Assembly of the finite height bound	FiniteStock.buy	proof	RH/Prices/Market/RowBuy.lean	29	69	19	14
+6	Assembly of the finite height bound	FiniteStock.accepted	proof	RH/Prices/Market/RowStage.lean	58	83	19	14
+6	Choosing simultaneous local approximations	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.Credit	proof	RH/Prices/Program/H17Credit.lean	30	34	11	6
+6	Choosing simultaneous local approximations	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.inspect	proof	RH/Prices/Program/H17Local.lean	26	141	12	7
+6	Choosing simultaneous local approximations	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.alternatives	proof	RH/Prices/Program/H17Threshold.lean	32	111	10	5
+6	Choosing simultaneous local approximations	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.same	proof	RH/Prices/Program/H17Board.lean	16	35	9	4
+6	Choosing simultaneous local approximations	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.payment	proof	RH/Prices/Program/H17Board.lean	37	69	8	3
+6	Choosing simultaneous local approximations	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.cover	proof	RH/Prices/Program/H17Cover.lean	63	83	7	2
+6	Choosing simultaneous local approximations	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.settle	proof	RH/Prices/Program/H17Demand.lean	48	51	12	7
+6	Rational and residue comparisons on one list	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Words.collect	proof	RH/Prices/Compatibility/H17Bundle.lean	64	77	12	4
+6	Rational and residue comparisons on one list	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Words.setup	proof	RH/Prices/Compatibility/H17Wires.lean	34	51	12	4
+6	Rational and residue comparisons on one list	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Words.victory	proof	RH/Prices/Compatibility/H17Choose.lean	70	85	12	4
+6	Rational and residue comparisons on one list	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.Unified.local_supply	proof	RH/Certificates/Unified/UnifiedRequests.lean	33	98	11	3
+6	Rational and residue comparisons on one list	Certified.RationalRead.LocalBound.FiniteDemand.prepared	proof	RH/Prices/Compatibility/HPlus.lean	49	78	10	2
+6	Rational and residue comparisons on one list	ExactPrice.Payments.Sparse.Level.simultaneous	supplement	RH/Supplement/Certificates/SheetAll.lean	36	61		0
+6	Rational and residue comparisons on one list	ExactPrice.Residue.Room.unchanged_on	supplement	RH/Supplement/Residues/Extension/LiftProtect.lean	22	35		3
+6	Rational and residue comparisons on one list	ExactPrice.Residue.Room.certified	supplement	RH/Supplement/Residues/Extension/LiftProtect.lean	67	73		7
+6	Rational and residue comparisons on one list	ExactPrice.Payments.IssuedLevel.Signal.quote	supplement	RH/Supplement/Sectors/WireValue.lean	27	43		2
+6	Rational and residue comparisons on one list	ExactPrice.Payments.IssuedLevel.Signal.ternary	supplement	RH/Supplement/Sectors/WireCourse.lean	58	70		3
+7	The cost of recording the summands	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Desk.obtain_page	proof	RH/Prices/Compatibility/H17Session.lean	48	65	12	4
+7	The cost of recording the summands	Certified.RationalRead.LocalBound.FiniteDemand.prepared	proof	RH/Prices/Compatibility/HPlus.lean	49	78	10	2
+7	The cost of recording the summands	Certified.RationalRead.LocalBound.FiniteDemand.Probe.observed	proof	RH/Prices/Places/Sampling/JLink.lean	43	47	15	6
+7	The cost of recording the summands	Certified.RationalRead.LocalBound.FiniteDemand.Probe.given	proof	RH/Prices/Places/Sampling/VActual.lean	37	47	13	4
+7	The cost of recording the summands	OAI.NumberTheory.ExtendedRiemannHypothesis.View.read	proof	RH/Digits/Labels/Read.lean	32	38	9	6
+7	The cost of recording the summands	OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.maskCost	proof	RH/Bounds/Cold/PairedRead.lean	21	22	8	5
+7	The cost of recording the summands	OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.maskCost_eq_zero	proof	RH/Bounds/Cold/PairedZero.lean	24	37	15	12
+7	The cost of recording the summands	OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.maskCost_nonneg	proof	RH/Bounds/Cold/PairedPositive.lean	37	42	12	9
+7	The cost of recording the summands	OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.freshCost_eq_value	proof	RH/Bounds/Lower/DemandBasic.lean	102	127	12	9
+7	The cost of recording the summands	OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.read_ceiling	proof	RH/Bounds/Lower/DemandBasic.lean	129	134	11	8
+7	Coefficient sectors at a fixed degree	OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.graded	proof	RH/Coefficients/Bose/Press.lean	41	47	7	2
+7	Coefficient sectors at a fixed degree	OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.by_checks	proof	RH/Coefficients/Grading/SectorFamilyTransform.lean	52	67	17	14
+7	The integral for a wire and the cost of adding one row	OAI.NumberTheory.ExtendedRiemannHypothesis.finite_hinge_bounds	proof	RH/Geometry/Approximation/Sandwich.lean	645	679	11	10
+7	The integral for a wire and the cost of adding one row	OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.compare_hinges	proof	RH/Coefficients/Weights/FireExtrusion.lean	188	222	18	15
+7	The integral for a wire and the cost of adding one row	OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.spread_cost	proof	RH/Coefficients/Weights/FireScalar.lean	102	125	19	16
+7	The integral for a wire and the cost of adding one row	OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.insertion	proof	RH/Coefficients/Weights/FireInsertion.lean	98	109	17	14
+7	The integral for a wire and the cost of adding one row	ArcCost.arc_total	proof	RH/Geometry/Integration/Abel.lean	102	139	17	16
+7	The integral for a wire and the cost of adding one row	OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.cost_extrude	proof	RH/Coefficients/Weights/FireExtrusion.lean	138	165	19	16
+7	The integral for a wire and the cost of adding one row	OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.le_add_excess	proof	RH/Coefficients/Weights/FireInsertion.lean	20	42	19	16
+7	Powers of a sum and its reference cost	OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.stationary_lower	proof	RH/Coefficients/Weights/FireLower.lean	106	124	13	11
+7	Powers of a sum and its reference cost	OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.taps	proof	RH/Coefficients/Weights/FireTap.lean	128	154	14	11
+7	Powers of a sum and its reference cost	OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.upper	proof	RH/Coefficients/Weights/FireUpper.lean	35	101	13	10
+7	Powers of a sum and its reference cost	OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Read.frob	proof	RH/Coefficients/Bose/TapPL.lean	93	116	14	11
+7	Powers of a sum and its reference cost	OAI.NumberTheory.ExtendedRiemannHypothesis.Probes.shell_cover	proof	RH/Geometry/Reflection/Probes/ComparisonTaper.lean	111	175	10	7
+7	Powers of a sum and its reference cost	OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.path_bound	proof	RH/Coefficients/Weights/FireTap.lean	21	91	16	13
+7	Powers of a sum and its reference cost	OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.stationary_dummy	proof	RH/Coefficients/Weights/FireLower.lean	100	104	14	12
+7	Recovery on a multiplicative interval	OAI.NumberTheory.ExtendedRiemannHypothesis.Probes.Replay.along	proof	RH/Geometry/Reflection/Probes/Model.lean	207	326	12	9
+7	Recovery on a multiplicative interval	OAI.NumberTheory.ExtendedRiemannHypothesis.Probes.Replay.weighted	proof	RH/Geometry/Reflection/Probes/Model.lean	328	340	11	8
+7	Recovery on a multiplicative interval	OAI.NumberTheory.ExtendedRiemannHypothesis.Probes.stage_spec	proof	RH/Geometry/Reflection/Probes/Implementation.lean	27	39	10	7
+7	Recovery on a multiplicative interval	OAI.NumberTheory.ExtendedRiemannHypothesis.Probes.Reach.frob	proof	RH/Geometry/Reflection/Probes/Reach.lean	99	109	13	10
+7	Recovery on a multiplicative interval	OAI.NumberTheory.ExtendedRiemannHypothesis.Probes.shell_cover	proof	RH/Geometry/Reflection/Probes/ComparisonTaper.lean	111	175	10	7
+8	The input and output for one digit	OAI.NumberTheory.ExtendedRiemannHypothesis.Marginal.maskCost_marginal_paired	proof	RH/Digits/Marginal/PairedThird.lean	54	84	11	8
+8	The input and output for one digit	OAI.NumberTheory.ExtendedRiemannHypothesis.View.Knows.predecessor_paired	proof	RH/Bounds/Cold/PairedTables.lean	113	129	9	6
+8	The input and output for one digit	OAI.NumberTheory.ExtendedRiemannHypothesis.Low.charge	proof	RH/Digits/Comparison/LowSignal.lean	72	74	7	4
+8	The input and output for one digit	OAI.NumberTheory.ExtendedRiemannHypothesis.Low.budget	proof	RH/Digits/Comparison/LowSignal.lean	76	79	8	7
+8	Copying an upper digit over the prime field	OAI.NumberTheory.ExtendedRiemannHypothesis.Marginal.maskCost_marginal_paired	proof	RH/Digits/Marginal/PairedThird.lean	54	84	11	8
+8	Copying an upper digit over the prime field	OAI.NumberTheory.ExtendedRiemannHypothesis.View.Knows.predecessor_paired	proof	RH/Bounds/Cold/PairedTables.lean	113	129	9	6
+8	Copying an upper digit over the prime field	OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.fire_tap	proof	RH/Coefficients/Weights/FireRadius.lean	19	25	13	10
+8	Copying an upper digit over the prime field	OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.local_copy	proof	RH/Digits/Residues/Access/DemandTapCopy.lean	16	45	13	10
+8	Angular decomposition of an integer	OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.split_charge	proof	RH/Bounds/Cold/PairedSplit.lean	18	35	11	8
+8	Angular decomposition of an integer	OAI.NumberTheory.ExtendedRiemannHypothesis.Fan.gap_output	proof	RH/Digits/Recovery/Splitting/Compose.lean	228	251	14	11
+8	Angular decomposition of an integer	OAI.NumberTheory.ExtendedRiemannHypothesis.Fan.fan_output	proof	RH/Digits/Recovery/Splitting/Compose.lean	193	216	14	11
+8	Angular decomposition of an integer	OAI.NumberTheory.ExtendedRiemannHypothesis.Fan.wall_bound	proof	RH/Digits/Recovery/Splitting/Compose.lean	218	226	13	10
+8	Products retained by the slope test	_private.RH.Digits.Recovery.Splitting.Compose.0.OAI.NumberTheory.ExtendedRiemannHypothesis.Fan.assemble	proof	RH/Digits/Recovery/Splitting/Compose.lean	101	185	15	12
+8	Products retained by the slope test	_private.RH.Digits.Recovery.Circuits.Pulse.0.OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Build.Toolkit.iterate	proof	RH/Digits/Recovery/Circuits/Pulse.lean	607	612	12	9
+8	Products retained by the slope test	ExactPrice.Residue.Room.Length.block_ok	proof	RH/Geometry/Reflection/Length/MirrorProgram.lean	53	57	7	4
+8	Products retained by the slope test	OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.paired_pulse	proof	RH/Digits/Recovery/Low/PairedPulse.lean	74	104	10	7
+8	The residue calculation in the first range	OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Propagate.Propagator.propagate_thin	proof	RH/Digits/Recovery/Depth/Engine.lean	257	285	11	8
+8	The residue calculation in the first range	OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.probePropagation	proof	RH/Digits/Recovery/Depth/Probe.lean	98	120	9	6
+8	The residue calculation in the first range	OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Tangent.packet_product	proof	RH/Digits/Recovery/Tangent/Multiply.lean	130	160	16	13
+8	The residue calculation in the first range	OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Tangent.Context.power_model	proof	RH/Digits/Recovery/Tangent/Power.lean	235	241	12	9
+8	The residue calculation in the first range	OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Secant.price_secant	proof	RH/Digits/Recovery/Lower/Accounting.lean	188	203	9	6
+8	The residue calculation in the first range	OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.paired_pulse	proof	RH/Digits/Recovery/Low/PairedPulse.lean	74	104	10	7
+8	The residue calculation in the first range	OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.SeedBank.observed_one_cut	proof	RH/Digits/Recovery/High/TwoSeeds.lean	208	332	13	10
+8	Window coefficients in a product	OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Window.sandwich	proof	RH/Digits/Corrections/Window/Newton.lean	152	171	16	13
+8	Window coefficients in a product	OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Window.inverse_tangent	proof	RH/Digits/Corrections/Window/Cancellation.lean	107	126	21	18
+8	Window coefficients in a product	OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Window.hasTemplate	proof	RH/Digits/Corrections/Window/Template.lean	218	239	9	6
+8	Window coefficients in a product	OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Window.Power.triangular	proof	RH/Digits/Corrections/Polynomial/Packed.lean	195	208	10	7
+8	Corrections at the remaining digit positions	_private.RH.Digits.Corrections.Expansion.Expansion.0.OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Bits.sum_complement	proof	RH/Digits/Corrections/Expansion/Expansion.lean	44	53	11	8
+8	Corrections at the remaining digit positions	OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Arithmetic.evaluate	proof	RH/Digits/Corrections/Evaluate/ClockEvaluate.lean	14	43	15	12
+8	Corrections at the remaining digit positions	OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Window.replace_middle	proof	RH/Digits/Corrections/Window/Credit.lean	257	300	20	17
+8	Corrections at the remaining digit positions	OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.PeelGeom.peel_ends	proof	RH/Digits/Corrections/Geometry/Propagate.lean	174	190	16	13
+8	Corrections at the remaining digit positions	ResidueGrowth.Ordinary.high_run	proof	RH/Digits/Corrections/Terminal/LinkHigh.lean	29	43	7	4
+8	Carries and the total price of the digits	OAI.NumberTheory.ExtendedRiemannHypothesis.DigitSum.split_table_paired	proof	RH/Digits/Sharing/PairedSeq.lean	39	82	10	7
+8	Carries and the total price of the digits	OAI.NumberTheory.ExtendedRiemannHypothesis.DigitSum.carry_one_paired	proof	RH/Digits/Sharing/PairedTri.lean	69	94	11	8
+8	Carries and the total price of the digits	OAI.NumberTheory.ExtendedRiemannHypothesis.DigitSum.collect_each_paired	proof	RH/Digits/Sharing/PairedCollect.lean	39	99	9	6
+8	Carries and the total price of the digits	OAI.NumberTheory.ExtendedRiemannHypothesis.DigitSum.read_one_paired	proof	RH/Digits/Sharing/PairedNext.lean	30	53	8	5
+8	Carries and the total price of the digits	OAI.NumberTheory.ExtendedRiemannHypothesis.apertureMass_lower	proof	RH/Digits/Comparison/ApertureMass.lean	29	46	11	8
+8	Carries and the total price of the digits	OAI.NumberTheory.ExtendedRiemannHypothesis.Thermal.Witness.recover_all	proof	RH/Bounds/Assembly/DirectCollect.lean	94	110	11	8
+8	Carries and the total price of the digits	OAI.NumberTheory.ExtendedRiemannHypothesis.Thermal.Witness.Paired.row_lower	proof	RH/Bounds/Assembly/DirectLower.lean	50	97	10	7
+8	Carries and the total price of the digits	OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.tree	proof	RH/Digits/Corrections/Polynomial/Direct.lean	27	28	7	3
+8	Carries and the total price of the digits	OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.tree_ok	proof	RH/Digits/Corrections/Polynomial/Direct.lean	94	95	7	4
+8	Carries and the total price of the digits	OAI.NumberTheory.ExtendedRiemannHypothesis.DigitSum.Packed.run	proof	RH/Digits/Rows/RowFold.lean	50	51	8	5
+9	The phase coefficient at one prime	CyclotomicDigits.blockPolynomial	proof	RH/Tensor/Blocks/FusionFrobenius.lean	79	83	28	27
+9	The phase coefficient at one prime	Fusion.scaled_coefficient	proof	RH/Tensor/Blocks/FusionCoefficient.lean	49	60	22	21
+9	The phase coefficient at one prime	OAI.NumberTheory.ExtendedRiemannHypothesis.Score.dwork	proof	RH/Coefficients/Score/RawSlope.lean	95	117	21	20
+9	The phase coefficient at one prime	OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Paper.Comparison.integral_phase_frob	proof	RH/Coefficients/Payments/SectorPhase.lean	50	63	20	19
+9	The phase coefficient at one prime	OAI.NumberTheory.ExtendedRiemannHypothesis.LocalData.Scalar.log_coeff_unit	proof	RH/Coefficients/Payments/SectorCharge.lean	105	119	17	16
+9	The phase coefficient at one prime	Fusion.Scaled.exact_factor	proof	RH/Tensor/Blocks/FusionNormalize.lean	84	95	22	21
+9	The phase coefficient at one prime	OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Paper.group_cover	proof	RH/Coefficients/Payments/SectorGroup.lean	27	58	10	9
+9	Multiplicities of products in the coefficient arrays	OAI.NumberTheory.ExtendedRiemannHypothesis.LocalData.cell	proof	RH/Coefficients/Local/KCell.lean	27	46	17	16
+9	Multiplicities of products in the coefficient arrays	OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Exchange.pair_entry	proof	RH/Coefficients/Exchange/Coeff.lean	154	184	19	18
+9	Multiplicities of products in the coefficient arrays	OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Paper.exchange_return	proof	RH/Coefficients/Family/SectorFamilyExchange.lean	34	53	16	15
+9	Multiplicities of products in the coefficient arrays	OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Paper.exchange_perturbed	proof	RH/Coefficients/Family/SectorFamilyExchange.lean	55	79	16	15
+9	Multiplicities of products in the coefficient arrays	OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Paper.Comparison.Rated.product_order	proof	RH/Coefficients/Payments/SectorPair.lean	66	114	19	18
+9	Multiplicities of products in the coefficient arrays	OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Paper.Comparison.compile	proof	RH/Coefficients/Payments/SectorTicket.lean	37	52	18	17
+9	Multiplicities of products in the coefficient arrays	OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Paper.read_sheets	proof	RH/Coefficients/Payments/SectorSheets.lean	26	102	15	14
+9	Multiplicities of products in the coefficient arrays	OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Paper.fixed_plans	proof	RH/Coefficients/Payments/SectorFixed.lean	28	56	14	13
+9	Finite cuts on a prescribed strip	OAI.NumberTheory.ExtendedRiemannHypothesis.Transfer.WallMask.priced	proof	RH/Bounds/PrimePowers/Transfer/Wall.lean	268	286	21	18
+9	Finite cuts on a prescribed strip	OAI.NumberTheory.ExtendedRiemannHypothesis.FiniteCuts.Can.run	proof	RH/Coefficients/FiniteCuts/Products/Compose.lean	33	35	16	13
+9	Finite cuts on a prescribed strip	OAI.NumberTheory.ExtendedRiemannHypothesis.FiniteCuts.Scene.run	proof	RH/Coefficients/FiniteCuts/Splitting/Scene.lean	64	64	18	15
+9	Finite cuts on a prescribed strip	OAI.NumberTheory.ExtendedRiemannHypothesis.FiniteCuts.uniform	proof	RH/Coefficients/FiniteCuts/Elimination/Uniform.lean	25	44	18	15
+9	The test for the actual integer updates	OAI.NumberTheory.ExtendedRiemannHypothesis.AdmissibleOn.tag	proof	RH/Digits/Comparison/GainOn.lean	27	27	6	5
+9	The test for the actual integer updates	OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Window.replace_middle	proof	RH/Digits/Corrections/Window/Credit.lean	257	300	20	17
+9	The test for the actual integer updates	OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.PeelGeom.peel_ends	proof	RH/Digits/Corrections/Geometry/Propagate.lean	174	190	16	13
+9	The test for the actual integer updates	ResidueGrowth.Ordinary.high_run	proof	RH/Digits/Corrections/Terminal/LinkHigh.lean	29	43	7	4
+9	The test for the actual integer updates	OAI.NumberTheory.ExtendedRiemannHypothesis.FiniteCuts.readAt.output	proof	RH/Coefficients/FiniteCuts/Tables/AtPrime.lean	33	35	14	11
+9	The test for the actual integer updates	OAI.NumberTheory.ExtendedRiemannHypothesis.FiniteCuts.Request.output	proof	RH/Coefficients/FiniteCuts/Products/Apply.lean	25	27	19	16
+9	Weight of an additional group of observations	OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Arch.box_weighted	proof	RH/Tensor/Identities/FusionBox.lean	95	135	16	15
+9	Weight of an additional group of observations	OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Arch.finite_table	proof	RH/Tensor/Identities/FusionTable.lean	16	38	16	15
+9	Weight of an additional group of observations	Certified.RationalRead.LocalBound.FiniteDemand.Probe.Column.at_level	proof	RH/Prices/Places/Sampling/JDebit.lean	93	94	17	16
+9	Weight of an additional group of observations	OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Paper.whole_balance	proof	RH/Bounds/PrimePowers/Schedule/SectorBalance.lean	32	43	15	14
+9	Weight of an additional group of observations	OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Gain.grid_perturb	proof	RH/Bounds/PrimePowers/Gain/Perturb.lean	115	222	11	2
+9	Weight of an additional group of observations	OAI.NumberTheory.ExtendedRiemannHypothesis.Costs.walk	proof	RH/Bounds/PrimePowers/Schedule/SectorCaps.lean	22	75	12	11
+9	Weight of an additional group of observations	Certified.RationalRead.LocalBound.FiniteDemand.schedule	proof	RH/Bounds/PrimePowers/Schedule/SectorRun.lean	118	162	9	8
+9	The three ranges of powers	OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.LowSensors.Resolution.covers_near	proof	RH/Bounds/PrimePowers/Low/Reach.lean	66	69	9	6
+9	The three ranges of powers	Certified.RationalRead.LocalBound.FiniteDemand.by_signal	proof	RH/Bounds/PrimePowers/Sector/SectorLow.lean	23	65	8	7
+9	The three ranges of powers	Certified.RationalRead.LocalBound.FiniteDemand.install_three_quarters	proof	RH/Bounds/PrimePowers/Sector/SectorLow.lean	87	100	7	6
+9	The three ranges of powers	Certified.RationalRead.LocalBound.FiniteDemand.shift_shared	proof	RH/Bounds/PrimePowers/Sector/SectorLow.lean	102	142	7	6
+9	The three ranges of powers	OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.LowSensors.start_program	proof	RH/Bounds/PrimePowers/Low/SectorStart.lean	40	70	6	5
+9	The three ranges of powers	OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Sensors.Has.root_at	proof	RH/Bounds/PrimePowers/Low/Frob.lean	54	77	10	9
+9	The three ranges of powers	OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.High.split_primes	proof	RH/Bounds/PrimePowers/High/Places.lean	71	100	10	9
+9	The three ranges of powers	OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.High.priced_centers	proof	RH/Bounds/PrimePowers/High/Install.lean	64	85	10	9
+9	Intervals with a sufficient total prime weight	OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.High.startup	proof	RH/Bounds/PrimePowers/High/Seed.lean	148	248	9	8
+9	Intervals with a sufficient total prime weight	OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.High.Pool.resume	proof	RH/Bounds/PrimePowers/High/Propagate.lean	121	188	9	8
+9	Intervals with a sufficient total prime weight	OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Restart.inner	proof	RH/Primes/Intervals/A40Inner.lean	39	117	8	2
+9	Intervals with a sufficient total prime weight	OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Restart.balanced	proof	RH/Primes/Intervals/A40Price.lean	48	84	8	2
+9	Intervals with a sufficient total prime weight	OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.High.History.Round.covers_period	proof	RH/Bounds/PrimePowers/High/RoofPhases.lean	37	77	9	6
+9	Intervals with a sufficient total prime weight	OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.High.record_schedule	proof	RH/Bounds/PrimePowers/High/ScheduleProof.lean	160	230	7	6
+9	Intervals with a sufficient total prime weight	OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.rational_band	proof	RH/Analysis/Windows/RationalBound.lean	13	15	9	4
+9	Intervals with a sufficient total prime weight	OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Restart.wait_of_length	proof	RH/Primes/Intervals/RationalWindow.lean	102	115	7	2
+9	Intervals with a sufficient total prime weight	OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Restart.shiftAt_spec	proof	RH/Primes/Intervals/RationalWindow.lean	129	136	8	2
+9	Interpolation before reducing the integer	OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.reached	proof	RH/Digits/Residues/Access/DemandReach.lean	24	58	13	10
+9	Interpolation before reducing the integer	OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Extraction.SmallBox.sizes	proof	RH/Bounds/PrimePowers/Readout/SmallBox.lean	49	66	11	8
+9	Interpolation before reducing the integer	OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Extraction.decodeGrid_eq	proof	RH/Bounds/PrimePowers/Readout/Interpolate.lean	39	82	16	13
+9	Interpolation before reducing the integer	OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.fair	proof	RH/Bounds/Lower/DemandFair.lean	32	36	12	9
+9	Interpolation before reducing the integer	OAI.NumberTheory.ExtendedRiemannHypothesis.Thermal.Witness.recover_one	proof	RH/Bounds/Assembly/DirectCollect.lean	73	92	12	9
+9	Interpolation before reducing the integer	OAI.NumberTheory.ExtendedRiemannHypothesis.Thermal.Witness.Paired.direct_rates	proof	RH/Bounds/Assembly/DirectTransfer.lean	54	67	11	8
+9	Interpolation before reducing the integer	OAI.NumberTheory.ExtendedRiemannHypothesis.Thermal.Witness.Paired.row_lower	proof	RH/Bounds/Assembly/DirectLower.lean	50	97	10	7
+9	Interpolation before reducing the integer	ResidueGrowth.Ordinary.readings_for	proof	RH/IntegerTest/Assembly/ResolveSearch.lean	27	33	4	3
+9	Interpolation before reducing the integer	ResidueGrowth.Ordinary.stable_for	supplement	RH/IntegerTest/Assembly/ResolveSearch.lean	23	25		1
+9	Common precision for the finite list	ExactPrice.Temperatures.Peak.certify	proof	RH/Bounds/Choices/PeakJoint.lean	24	25	6	2
+9	Common precision for the finite list	ExactPrice.Temperatures.Peak.fixed_persistent	supplement	RH/Bounds/Choices/RoofPersist.lean	51	63		2
+9	Common precision for the finite list	OAI.NumberTheory.ExtendedRiemannHypothesis.LocalData.Scalar.coeff_price	proof	RH/Coefficients/Payments/SectorCharge.lean	60	63	17	16
+9	Common precision for the finite list	OAI.NumberTheory.ExtendedRiemannHypothesis.LocalData.Scalar.reduced_coeff	proof	RH/Coefficients/Payments/SectorCharge.lean	70	73	17	16
+9	Common precision for the finite list	OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Paper.Comparison.Operations.pair	proof	RH/Coefficients/Payments/SectorTicket.lean	32	32	19	18
+9	Common precision for the finite list	OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Paper.Comparison.compile	proof	RH/Coefficients/Payments/SectorTicket.lean	37	52	18	17
+9	Common precision for the finite list	FiniteSheet.low_input	proof	RH/Bounds/Choices/FiniteOnePrecision.lean	29	32	9	6
+9	Common precision for the finite list	FiniteSheet.high_input	proof	RH/Bounds/Choices/FiniteOnePrecision.lean	34	39	9	6
+9	Finite separation and the search for the exponent	ExactPrice.solve	proof	RH/Certificates/Elimination/LogSolve.lean	60	62	10	3
+9	Finite separation and the search for the exponent	ExactPrice.sound	proof	RH/Certificates/Elimination/LogSolve.lean	64	76	11	3
+9	Finite separation and the search for the exponent	ExactPrice.complete	proof	RH/Certificates/Elimination/LogSolve.lean	78	84	12	4
+9	Finite separation and the search for the exponent	ExactPrice.Test.reject_iff	proof	RH/Certificates/Elimination/CoverTest.lean	63	71	9	5
+9	Finite separation and the search for the exponent	ExactPrice.Temperatures.startAt	proof	RH/Bounds/Choices/StartCeiling.lean	47	48	8	5
+9	Finite separation and the search for the exponent	ExactPrice.Temperatures.Peak.certify	proof	RH/Bounds/Choices/PeakJoint.lean	24	25	6	2
+9	Finite separation and the search for the exponent	ExactPrice.Temperatures.Peak.Fixed	proof	RH/Bounds/Choices/RoofSearch.lean	25	26	5	1
+9	Finite separation and the search for the exponent	ExactPrice.Temperatures.Peak.selected_pair	proof	RH/Bounds/Choices/RoofSearch.lean	86	95	6	3
+9	Finite separation and the search for the exponent	ExactPrice.Temperatures.Peak.exists_pair	proof	RH/Bounds/Choices/RoofSearch.lean	76	81	7	2
+9	Finite separation and the search for the exponent	ExactPrice.Temperatures.Peak.later	supplement	RH/Bounds/Choices/RoofPersist.lean	43	49		3
+9	Finite separation and the search for the exponent	ExactPrice.Temperatures.Peak.selectPair	proof	RH/Bounds/Choices/RoofSearch.lean	83	84	6	1
+9	Finite separation and the search for the exponent	ExactPrice.Temperatures.Peak.contradict	proof	RH/Bounds/Choices/CounterMatch.lean	22	28	5	4
+9	Finite separation and the search for the exponent	ResidueGrowth.Ordinary.single_use	proof	RH/IntegerTest/Assembly/ResolvePlan.lean	31	32	4	3
+9	Finite separation and the search for the exponent	ResidueGrowth.Ordinary.checked_from_tables	proof	RH/IntegerTest/Rows/Checked.lean	11	22	3	2
+9	Finite separation and the search for the exponent	ExactPrice.Temperatures.Peak.inspect	supplement	RH/Bounds/Choices/PeakJoint.lean	30	33		1
+9	Finite separation and the search for the exponent	ResidueGrowth.Ordinary.Request.later	supplement	RH/Supplement/Rows/RowProposal.lean	56	60		1
+9	Finite separation and the search for the exponent	ResidueGrowth.Ordinary.Request.together	supplement	RH/Supplement/Rows/RowShare.lean	42	67		0
+9	Finite separation and the search for the exponent	ExactPrice.Temperatures.Peak.separated	proof	RH/Bounds/Choices/PeakPrice.lean	36	50	9	6
+9	Finite separation and the search for the exponent	ExactPrice.Temperatures.Peak.split_result	supplement	RH/Bounds/Choices/PeakReport.lean	30	45		4
+9	Finite separation and the search for the exponent	ResidueGrowth.Ordinary.Listing.estimate_ok	supplement	RH/Supplement/Rows/UpperQuote.lean	42	53		1
+9	Finite separation and the search for the exponent	FiniteSheet.low_decision	proof	RH/Bounds/Choices/FiniteOnePrecision.lean	52	78	9	6
+9	Finite separation and the search for the exponent	FiniteSheet.high_decision	proof	RH/Bounds/Choices/FiniteOnePrecision.lean	80	97	9	6
+9	Finite separation and the search for the exponent	FiniteSheet.finite_iff	proof	RH/Bounds/Choices/FiniteJoint.lean	64	75	11	8
+10	Prime weights and the generating function	OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Ordinary.weighted	proof	RH/Analysis/Windows/DirectDirichlet.lean	173	198	4	6
+10	Prime weights and the generating function	Disk.primeSum	proof	RH/Analysis/PrimeCounts/PrimeSum.lean	9	10	3	
+10	Prime weights and the generating function	Disk.primeGenerator	proof	RH/Analysis/PrimeCounts/PrimeGenerator.lean	127	135	4	
+10	The choice of a common sample	Fractional.direct	proof	RH/Primes/Rounding/Affine.lean	122	143	12	
+10	The choice of a common sample	OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.fractional_bound_at	proof	RH/Primes/Rounding/WindowBound.lean	152	168	9	
+10	The sampled coefficient estimate	Disk.prime_bound_at	proof	RH/Analysis/PrimeCounts/PrimeBound.lean	141	206	8	
+10	The sampled coefficient estimate	Disk.prime_bound_eventually	proof	RH/Analysis/PrimeCounts/PrimeBound.lean	217	229	7	
+10	The sampled coefficient estimate	Disk.prime_select_sequence	proof	RH/Analysis/Translations/RowSamples.lean	71	100	4	
+10	The selected logarithmic phases	Disk.prime_phase_samples	proof	RH/Analysis/Translations/PhaseSamples.lean	39	92	3	
+10	The selected logarithmic phases	Disk.prime_schedule	proof	RH/Analysis/Translations/RowSamples.lean	16	18	5	
+10	Translation and the radius of convergence	Disk.primeGenerator	proof	RH/Analysis/PrimeCounts/PrimeGenerator.lean	127	135	4	
+10	Translation and the radius of convergence	Disk.PrimePoles.translated_bound	proof	RH/Analysis/Poles/PrimePoleBound.lean	26	40	2	
+10	Translation and the radius of convergence	Disk.NearestBound	proof	RH/Analysis/Poles/NearestInput.lean	6	14	3	
+10	The nearest poles and the functional equation	ResidueGrowth.Grid.AllNatural	proof	RH/IntegerTest/IntegerCut.lean	55	57	2	
+10	The nearest poles and the functional equation	ResidueGrowth.Grid.arithmetic_checks	proof	RH/Theorem.lean	7	9	1	
+10	The nearest poles and the functional equation	ResidueGrowth.Grid.integer_check_suffices	proof	RH/Analysis/FromIntegerTest.lean	9	10	1	
+10	The nearest poles and the functional equation	ResidueGrowth.Grid.via_integer_test	proof	RH/Theorem.lean	11	11	0	
+10	The nearest poles and the functional equation	Disk.nearest_of_wave	proof	RH/Analysis/Translations/SignalBound.lean	44	85	2	
+10	The nearest poles and the functional equation	Disk.no_right_zero	proof	RH/Analysis/Poles/NearestRH.lean	8	66	3	
+10	The nearest poles and the functional equation	Disk.reflected	proof	RH/Analysis/Poles/NearestRH.lean	68	84	3	
+10	The nearest poles and the functional equation	Disk.rh_of_nearest	proof	RH/Analysis/Poles/NearestRH.lean	86	91	2	
+A	Scope of the arithmetic construction	ResidueGrowth.Grid.Good	proof	RH/Primes/Grid/GrowthDeck.lean	23	25	4	2
+A	Scope of the arithmetic construction	ResidueGrowth.Ordinary.start	proof	RH/Primes/Grid/RationalStart.lean	23	26	3	1
+A	Scope of the arithmetic construction	ResidueGrowth.Grid.scale_ready	proof	RH/Bounds/Levels/GrowthScale.lean	11	14	3	2
+A	Scope of the arithmetic construction	ResidueGrowth.Ordinary.checked_from_tables	proof	RH/IntegerTest/Rows/Checked.lean	11	22	3	2
+A	Scope of the arithmetic construction	ResidueGrowth.Grid.from_rows	proof	RH/IntegerTest/Arithmetic.lean	18	25	2	
+A	Scope of the arithmetic construction	ResidueGrowth.Grid.naturalTest	proof	RH/IntegerTest/IntegerCut.lean	36	42	2	
+A	Scope of the arithmetic construction	ResidueGrowth.Grid.integerCut	proof	RH/IntegerTest/IntegerCut.lean	9	13	3	
+A	Scope of the arithmetic construction	ResidueGrowth.Grid.integerCut_iff	proof	RH/IntegerTest/IntegerCut.lean	29	34	3	
+A	Scope of the arithmetic construction	ResidueGrowth.Grid.exact_test	proof	RH/IntegerTest/IntegerCut.lean	44	53	2	
+A	Scope of the arithmetic construction	ResidueGrowth.Grid.arithmetic_checks	proof	RH/Theorem.lean	7	9	1	
+A	Scope of the arithmetic construction	ResidueGrowth.Grid.integer_check_suffices	proof	RH/Analysis/FromIntegerTest.lean	9	10	1	
+A	Scope of the arithmetic construction	ExactPrice.solve	proof	RH/Certificates/Elimination/LogSolve.lean	60	62	10	3
+A	Scope of the arithmetic construction	ExactPrice.sound	proof	RH/Certificates/Elimination/LogSolve.lean	64	76	11	3
+A	Scope of the arithmetic construction	ExactPrice.complete	proof	RH/Certificates/Elimination/LogSolve.lean	78	84	12	4
+A	Scope of the arithmetic construction	ExactPrice.Test.reject_iff	proof	RH/Certificates/Elimination/CoverTest.lean	63	71	9	5
+A	Scope of the arithmetic construction	ExactPrice.Residue.Room.Length.all_sizes	proof	RH/Geometry/Reflection/Length/MirrorCases.lean	64	77	10	6
+A	Scope of the arithmetic construction	ExactPrice.Residue.Room.Length.terminates	proof	RH/Geometry/Reflection/Length/MirrorProgram.lean	25	33	9	5
+A	Scope of the arithmetic construction	ExactPrice.Residue.Room.Length.block_ok	proof	RH/Geometry/Reflection/Length/MirrorProgram.lean	53	57	7	4
+A	Scope of the arithmetic construction	ExactPrice.Temperatures.startAt	proof	RH/Bounds/Choices/StartCeiling.lean	47	48	8	5
+A	Scope of the arithmetic construction	ExactPrice.Temperatures.Peak.certify	proof	RH/Bounds/Choices/PeakJoint.lean	24	25	6	2
+A	Scope of the arithmetic construction	ExactPrice.Temperatures.Peak.Fixed	proof	RH/Bounds/Choices/RoofSearch.lean	25	26	5	1
+A	Scope of the arithmetic construction	ExactPrice.Temperatures.Peak.selected_pair	proof	RH/Bounds/Choices/RoofSearch.lean	86	95	6	3
+A	Scope of the arithmetic construction	ExactPrice.Temperatures.Peak.exists_pair	proof	RH/Bounds/Choices/RoofSearch.lean	76	81	7	2
+A	Scope of the arithmetic construction	ExactPrice.Temperatures.Peak.later	supplement	RH/Bounds/Choices/RoofPersist.lean	43	49		3
+A	Scope of the arithmetic construction	ExactPrice.Temperatures.Peak.selectPair	proof	RH/Bounds/Choices/RoofSearch.lean	83	84	6	1
+A	Scope of the arithmetic construction	ExactPrice.Temperatures.Peak.contradict	proof	RH/Bounds/Choices/CounterMatch.lean	22	28	5	4
+A	Scope of the arithmetic construction	ResidueGrowth.Ordinary.single_use	proof	RH/IntegerTest/Assembly/ResolvePlan.lean	31	32	4	3
+A	Scope of the arithmetic construction	OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.rowDigits	proof	RH/Prices/Height/RowDigits.lean	124	157	27	22
+B	The statement checked in Lean	ResidueGrowth.Grid.arithmetic_checks	proof	RH/Theorem.lean	7	9	1	
+B	The statement checked in Lean	ResidueGrowth.Grid.integer_check_suffices	proof	RH/Analysis/FromIntegerTest.lean	9	10	1	
+B	The statement checked in Lean	ResidueGrowth.Grid.via_integer_test	proof	RH/Theorem.lean	11	11	0	

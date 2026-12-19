@@ -1,0 +1,352 @@
+\sect{Replacement of a network with ordered boundary sites}{sec:patch}
+We now prove Theorem~\ref{th:side-obstruction}. We use
+\(\lgz\) for logarithms to base two. For the duration of the proof
+write \(D_\square,R_\square\) for the constants \(D,R\) in the
+theorem. At a multiple \(k\) of \(D_\square\) the assertion we
+test is exactly \eqref{eq:side-layer}, with at most
+\(2^{2k/D_\square}\) terms. The four tables in each term have
+entries \(0,1,-1\). The exponent of two multiplying the term can be any integer.
+This matters when we apply the assumption twice. An exponent
+useful for the first application might magnify the error in the
+second one.
+
+\head{Successive approximations of a signed sum modulo two}
+Suppose these assertions hold at certain lengths. We will use them
+to shorten the calculation of a signed sum \(F(x)\) on an array
+of input bits \(x\). Write \(u\simeq_\epsilon v\) when
+\(u-v\in 2\Z+[-\epsilon,\epsilon]\). The first reduction gives
+a sum \(A(x)\) with little data shared between groups. Once we have
+summed inside each group we can apply the reduction again, this time
+to a smaller list of exposed data. The resulting sum \(B(x)\)
+uses few enough records to check inside the original calculation.
+Both reductions hold for the same input, so
+\[
+             F(x)\simeq_{1/4}A(x),\qquad
+             A(x)\simeq_{1/4}B(x)\quad\text{for every }x .
+\]
+We will choose \(F\) first so that, given any such description
+of \(B\), one input \(x\) satisfies \(F(x)=1+B(x)\). This puts 1 within \(1/2\) of an even integer and gives
+the contradiction.
+
+The two allowances of \(1/4\) apply to complete sums. Replacing
+one crossing also introduces an error, but we remove it before
+multiplying the parts. We keep the boundary data of each part
+short enough to add two lists of binary digits that restore
+its integer entries exactly.
+
+\head{The precision of one replacement}
+At integer precision \(z\ge0\) we allow an error \(G+L\) with
+\(G\in 2^z\Z\) and \(|L|\le 2^{-z}\). For example \(8+1/8\)
+is allowed at precision 3. An integral linear combination preserves
+the divisibility of the first errors. Its effect on the second
+errors depends on the sum of the absolute coefficients.
+Multiplying by a power \(2^e\) helps one bound and can hurt the other.
+
+\art{fig:binaryband}{\pic{}
+\node[tagx,anchor=west]at(0,139){Allowed errors at precision \(z=3\)};
+\node[anchor=east]at(418,139){\(\lvert L\rvert\le 1/8,\quad G\in8\mathbb Z\)};
+\foreach \k in {-2,-1,0,1,2}{
+ \pgfmathsetmacro{\x}{210+88*\k}
+ \draw[ln](\x,81)--(\x,116);
+ \fill[kept!80](\x-1.375,93)rectangle(\x+1.375,103);
+ \pgfmathtruncatemacro{\val}{8*(\k)}\node at(\x,71){\(\val\)};}
+\draw[graytext,->](4,98)--(416,98);
+\foreach \k in {-2,-1,0,1,2}{\fill[graphite]({210+88*\k},98)circle(1.35);}
+\draw[graytext,densely dotted](296.625,93)--(176,46) (299.375,93)--(356,46);
+\fill[keptfill](176,31)rectangle(356,46);
+\draw[graytext,->](128,38.5)--(401,38.5);
+\draw[kept,very thick](176,33)--(176,44) (356,33)--(356,44);
+\fill[graphite](266,38.5)circle(2.65);
+\fill[accent](356,38.5)circle(2.65);
+\draw[kept,<->](267,55)--(355,55);
+\node[fill=white]at(311,55){\(L=1/8\)};
+\node[lab,anchor=west]at(0,41){Magnified interval};
+\foreach \x/\a in {176/{63/8},266/{G=8},356/{65/8}}{\node at(\x,17){\(\a\)};}
+\stoppic}{At precision \(z\) an error may lie within
+\(2^{-z}\) of any multiple of \(2^z\). The enlargement shows one
+entire interval at \(z=3\). The marked error \(8+1/8\) is allowed.
+Halving gives \(4+1/16\), allowed at precision 2 but too far
+from both 0 and 8 at precision 3.}
+
+To see what we need to shorten, consider matrix multiplication.
+In \(\sum_j A_{ij}B_{jk}\) two tables share the summed index
+\(j\), while \(i,k\) are free. Drawing one edge for each shared
+index gives a network. A free index is called open or exposed.
+Fixing every exposed index gives one entry of the resulting table.
+
+A table with \(b\) open binary indices already has \(2^b\) entries
+even if each entry is a sign. We divide a large calculation into
+bounded parts. We need a replacement with a number of vertices
+linear in the number of exposed indices. For terms in the middle
+of the exponent range, the number of bits needed at a vertex must
+increase by at most a fixed factor independent of the size of the
+part. We allow wider terms only at the two ends of that range.
+
+\head{The local model}
+A vertex has four ports in cyclic order. An involution on ports specifies edges, with a fixed port called a stub. A vertex has a finite list of states, distinguished by their indices even if their data agree. Each state specifies a weight \(0,\pm1\) and an ordered pair of nonnegative integers at each port. An edge requires the reversed pair at its other end. This also applies at stubs, except for the designated open ports where the pairs are prescribed by the argument of the table. The entry is the sum of the products of weights over all compatible states. Width \(w\) means at most \(2^w\) states per vertex and each member of each pair in \([0,2^w)\). We can use an ordinary wire by putting the same label in both coordinates.
+
+\begin{example}
+On one edge\label{ex:stub} with one bit each way, let the left and right counts for the ordered pair be
+\[
+ L=\begin{pmatrix}1&-1\\1&0\end{pmatrix},\qquad
+ R=\begin{pmatrix}1&0\\1&1\end{pmatrix}.
+\]
+The value is \(\sum_{i,j=0}^1 L_{ij}R_{ji}=1-1+0+0=0\). There are four choices. In general, on a set of \(b\) mutually paired ports of width \(w\), specify just one integer \(y_s\) at each port. Its pair is \((y_s,y_{\pi(s)})\) for the pairing \(\pi\). This gives exactly \(2^{bw}\) compatible assignments, also with fixed ports. We use this count before applying any estimate for the number of cut edges.
+\end{example}
+
+A disk network is a connected network drawable in an oriented disk in the prescribed cyclic orders, with its open ports on the rim in the indicated order. Extra unlabelled stubs can end in the interior. The assignments on open ports in the next lemma are arbitrary. The disk condition is imposed on the \emph{output}.
+
+\begin{lemma}[Replacement in a disk]\label{lem:patch}
+Fix an integer \(K\ge1\) and put \(M=12000K+3\).
+Fix integers \(H\ge L>2M\). Set
+\begin{align*}
+ N_0&=4K,\quad F_0=N_0^2+2,\quad
+ \gamma=4N_0^3,\quad d_0=\gamma F_0+1,\\
+ D_\square&=2\gamma+2,\qquad
+ R_\square=2F_0(2K+2H+1+4d_0).
+\end{align*}
+For a prescribed stride \(\sigma\ge1\) and a sufficiently large
+integer width \(w\), put
+\begin{equation}\label{eq:gap-blocks}
+ a(w)=\floor{\frac{w}{F_0D_\square\sigma}},\qquad
+ k=D_\square\sigma\,a(w).
+\end{equation}
+Assume \eqref{eq:side-layer} only at \(n=k\), with these constants.
+Take a network of at most \(K\) vertices, of width \(w\), with
+\(s\ge1\) open ports in any prescribed order. Its table is exactly
+\begin{equation}\label{eq:patch}
+                     \sum_{\nu}2^{e_\nu}U_\nu,\qquad
+              \#\{\nu\}\le 2^{2w},\qquad -Lw\le e_\nu\le (H+M)w .
+\end{equation}
+The \(U_\nu\) are tables of disk networks with the same ordered
+open ports, at most \(3s\) vertices and width at most \(1000(K+1)w\). When \((-L+M)w<e_\nu<Hw\), the width is at most \(1000w\). Every term vanishes on arguments outside the old message range.
+\end{lemma}
+
+\begin{proof}
+\head{Decrease of the chord weight}
+Place \(N_0=4K\) points in cyclic order, numbered from 0. There are \(s\le4K\) exposed arguments, since each vertex has four ports. Put them at the first \(s\) points. Independently place the vertices at distinct points. Express each edge condition by equality of bit strings and concatenate the tests between the same two points. For an internal edge use the two equality tests comparing
+each coordinate with the opposite one at the other end. For an open
+port compare both coordinates with its prescribed pair. A test at
+a single point is local. Unmarked fixed ports check the equality of
+their two coordinates. A vertex has four ports. Even counting both directions, each costs at most \(2\cdot2w\) bits, and a coincident exposed argument costs at most \(2w\) more. Thus the total incident width at a point is at most \(32w\).
+
+Write \(d_{ij}\) for the width of the test between \(i<j\). Each bit has two ends, so \(\sum_{i<j}d_{ij}\le16N_0w\). Cut the circle in two of the \(N_0\) gaps between successive
+points. Count one for each bit whose ends are separated by the
+cuts. A chord spanning \(r\) gaps contributes for exactly
+\(r(N_0-r)\) pairs of cuts, one gap on each side. This is at most
+\(N_0^2/4\) per bit. The total over all pairs is
+\[
+ E=\sum_{i<j}d_{ij}(j-i)(N_0-j+i)\le4N_0^3w.
+\]
+Call a chord large if it carries at least \(k\) bits. When \(a<b<c<d\) and \(ac,bd\) are large, apply \eqref{eq:side-layer} to \(k\) bits of each, using
+\(a,b,c,d\) in order as sites \(0,1,2,3\). In each resulting term, the two ends of a side guess its index separately and test equality. Each matched index is counted once. Each corner loses \(k\) bits and gains \(u+v\le k\), so the incident width bound persists.
+
+For the replacement by \(ab,cd\), two cuts change the count
+only if one lies between \(b,c\) and the other between \(d,a\)
+in cyclic order. Then the two separated diagonal bits are replaced
+by two unseparated bits. Counting these pairs for each replacement
+gives
+\[
+ \begin{array}{c|c}
+      \text{new pairs}&\text{decrease in weight}\\ \hline
+      ab,cd&2(c-b)(N_0-d+a)\\
+      ad,bc&2(b-a)(d-c).
+ \end{array}
+\]
+Both decreases are at least 2. Unused bits decrease the weight by at least as much. Every child therefore has weight at most \(E-2k\).
+
+\art{fig:gap-chords}{\pic{}
+\foreach \x/\which/\name/\total in {64/0/{Crossed}/{16+15=31},219/1/{First pairing}/{7+12=19},376/2/{Second pairing}/{12+15=27}}{
+\begin{scope}[shift={(\x,76)}]
+\draw[hair,line width=.65pt](0,0)circle(40);
+\foreach \i in {0,...,7}{\coordinate(p\i)at({90-45*\i}:40);\fill[hair](p\i)circle(1.55pt);}
+\ifcase\which
+\draw[ink,line width=1.5pt](p0)--(p4);
+\draw[second,dashed,line width=1.5pt,preaction={draw=white,line width=4pt}](p1)--(p6);
+\or
+\draw[ink,line width=1.5pt](p0)--(p1);
+\draw[second,dashed,line width=1.5pt](p4)--(p6);
+\or
+\draw[ink,line width=1.5pt](p0)--(p6);
+\draw[second,dashed,line width=1.5pt](p1)--(p4);
+\fi
+\foreach \i in {0,1,4,6}{\node[lab] at ({90-45*\i}:49){\(\i\)};\fill[ink](p\i)circle(2pt);}
+\node[tagx] at(0,67){\name};
+\node at(0,-66){\(\total\)};
+\ifcase\which
+ \node[lab]at(0,-82){original weight};
+\or \node[lab]at(0,-82){decrease \(12\)};
+\or \node[lab]at(0,-82){decrease \(4\)};\fi
+\end{scope}}
+\draw[ln](141,3)--(141,149) (297,3)--(297,149);
+\stoppic}{For one bit on each of two chords the weight
+is the sum of \(r(8-r)\), where \(r\) counts steps between
+endpoints. For these endpoints the two decreases are 12 and 4.
+The general lower bound is 2. The comparison concerns widths.
+A single new pairing need not give the crossed tensor.}
+
+\head{Depth and number of terms}
+By \eqref{eq:gap-blocks}, as soon as \(w\ge F_0 D_\square\sigma\)
+we have \(a(w)\ge1\) and \(F_0 k\le w<2F_0 k\). Indeed the
+quantity rounded down is less than \(a(w)+1\le2a(w)\).
+The initial weight is less than \(2k\gamma F_0\). Every branch stops before \(d_0\) replacements. By hypothesis each replacement gives at most \(2^{2k/D_{\square}}\) terms. We can allow \(2^{\floor{w/D_{\square}}}\) further terms at each leaf and still have at most \(2^w\) in all, since
+\[
+  2kd_0+w=2\gamma F_0k+2k+w\le(2\gamma+2)w=D_{\square}w .
+\]
+
+\head{Precision at successive depths}
+For a fixed boundary argument \(x\), let \(Z(x)\) be the sum over the internal choices at the current node. Write \(e\) for the sum of the exponents along its path, initially zero. We approximate the whole quantity \(2^e Z(x)\). Precision \(n\) means that the error lies in \(2^n\Z+[-2^{-n},2^{-n}]\).
+
+Suppose there are at most \(2^{Cw}\) choices. Initially \(C=K\)
+since each of at most \(K\) vertices has at most \(2^w\) states. Each summand is \(0\) or \(\pm1\), so \(|Z(x)|\le2^{Cw}\). For \(n=Aw\) we can return zero in two ranges, uniformly in \(x\).
+
+\art{fig:exponentrange}{\pic{}
+\fill[pale] (5,35) rectangle (105,61);
+\fill[keptfill] (105,35) rectangle (325,61);
+\fill[pale] (325,35) rectangle (425,61);
+\node at(55,48){\(|2^eZ|\le 2^{-n}\)};
+\node[lab,align=center] at(215,48){Check for two crossing chords\\of at least \(k\) bits each.};
+\node at(375,48){\(2^eZ\in 2^n\Z\)};
+\foreach \x/\lab/\val in {105/{-Cw-n}/{-12},237/{0}/{0},325/{n}/{8}}{
+\draw[graphite] (\x,29)--(\x,35);
+\node[anchor=north] at(\x,28){\(\lab\)};
+\node[lab,anchor=north] at(\x,13){\(\val\)};}
+\foreach \x/\dx in {105/-1,325/1}{
+\draw[ink,thick](\x,35)--(\x,61);
+\draw[ink,->](\x,35)--({\x+44*\dx},35);
+\fill[ink](\x,35)circle(2pt);}
+\draw[white,line width=.55pt](106,35)--(324,35);
+\node[tagx]at(55,75){return zero};
+\node[tagx,text=kept]at(215,75){retain the scaled table};
+\node[tagx]at(375,75){return zero};
+\node[lab,anchor=west]at(5,21){exponent \(e\)};
+\node[lab,anchor=west]at(5,6){example};
+\stoppic}{The two outer ranges include their endpoints. For
+\(w=4,\ C=1,\ A=2\) the scale gives \(n=8\) and
+\(\lvert Z(x)\rvert\le16\). At \(e=-12\) the bound is
+\(16/4096=1/256\). At \(e=-11\), an entry \(Z=16\)
+would give \(1/128\), already too large to discard. At \(e=8\)
+all entries are multiples of 256. In the middle range replace
+a qualifying pair if one exists. Otherwise the network is terminal.}
+
+For \(-Cw-n<e<n\), if two large chords cross, use
+\eqref{eq:side-layer} on the selected \(k\) bits of each chord. For each old choice the error before scaling is \(2^{R_\square k}z+\eta\) with \(z\in\Z\) and \(|\eta|\le2^{-R_\square k}\). The old weights preserve this error, negate it or set it to zero. Thus after summing and scaling, the two errors belong respectively to
+\[
+         2^{R_\square k+e}\Z,\qquad [-2^{Cw+e-R_\square k},2^{Cw+e-R_\square k}].
+\]
+For precision \(n+1\) it suffices that \(R_\square k\ge Cw+|e|+n+1\). As \(|e|\le Cw+n\), it suffices to require \(R_\square k\ge 2Cw+2n+1\).
+
+Each of the four corners guesses at most \(k\) bits. Since \(4k\le F_0k\le w\), a child has at most \(2^{(C+1)w}\) choices, still with weights \(0,\pm1\). If the new term carries exponent \(f\), approximate \(2^{e+f}Z'\) at precision \((A+1)w\). The divisible errors remain in \(2^{n+1}\Z\). The other errors sum in modulus to at most
+\[
+           2^{2k/D_{\square}-(A+1)w}\le2^{-n-1},
+\]
+since \(2k/D_{\square}+1\le w\) for large \(w\). Adding the error of the crossing itself leaves precision \(n\). The factor \(2^{e+f}\) is already included in the child's estimate.
+
+Start at \(A_0=H\). At depth \(j\) we have \(C=K+j\)
+and \(A=H+j\). At every replacement \(j<d_0\), so
+\[
+ R_\square k
+   =2F_0 k(2K+2H+1+4d_0)\ge(2C+2A+1)w .
+\]
+The same four-site approximation at this one length therefore
+suffices throughout the tree.
+
+\head{Terminal networks}
+All chords carrying at least \(k\) bits are now noncrossing.
+We will give each edge of a binary tree the bits it has to carry.
+A bit tested between two points will travel along the unique
+path between them. The width bound comes from counting the bits
+that cross each cut of this tree.
+
+Start with the interval \([0,N_0)\), treating \(N_0\) as an
+extra boundary mark. To split \([a,b)\) of length at least two,
+take the largest \(j<b\) such that \(j=a+1\) or \(aj\) is large.
+Use \([a,j)\) and \([j,b)\) as children. Inductively no large chord
+crosses the dividing chord \(ab\) properly. This also holds for
+\(aj\) by its choice. A large chord crossing \(jb\) would have to
+cross \(ab\) or \(aj\), or run from \(a\) to a point strictly
+between \(j\) and \(b\), contrary to maximality. Continue down
+to the individual points. A bit going from inside \([a,b)\) to
+outside it either belongs to a chord meeting \(a\) or \(b\), or
+belongs to a chord of width below \(k\). Thus every tree edge
+carries at most
+\[
+                     2\cdot32w+N_0^2k\le65w
+\]
+bits, by the incident width bounds and \eqref{eq:gap-blocks}.
+
+Keep the leaves for the \(s\) exposed arguments in order.
+Contract subtrees containing no such leaf into their parents,
+then contract each node with a single child into that child,
+including at the root. Every old point belongs to exactly one
+resulting vertex. Each surviving edge cuts the same old points
+apart as before, so the \(65w\) bound still holds.
+There are \(s\) leaves and \(s-1\) forks. For \(s=1\) one vertex
+holds all the points.
+
+For every vertex \(v\), tabulate an integer \(A_v\) for each
+choice of its incident strings and, at a leaf, its open argument.
+For a bit passing through \(v\) require the two copies to agree.
+At its ends check the indicated bit against the local value.
+Test both ends locally if they lie at the same vertex. Sum the
+products of the local weights over the choices at the points
+assigned to \(v\) passing these tests. Those choices consist of
+the original states and the guesses made separately at each
+corner in earlier replacements. They are independent before
+testing the equalities. They use at most \(Cw\) bits in all,
+so \(|A_v|\le 2^{Cw}\). A compatible choice fixes every string
+uniquely along its path. Conversely, the vertex tests impose
+every old equality. Hence for each exposed argument \(x\),
+\[
+                Z(x)=\sum_{\text{tree strings}}\prod_v A_v .
+\]
+
+\head{Selecting one binary digit at each vertex}
+Use the signed binary expansion of every entry,
+\[
+ A_v=\sum_{j=0}^{Cw}2^j d_{v,j},\qquad d_{v,j}\in\{0,1,-1\}.
+\]
+For instance \(-9=-1-2^3\). In general use the binary digits of
+\(|A_v|\) with the sign of \(A_v\). For each vertex choose one
+position \(j_v\) for its whole table. Use that digit as the local
+weight and give the resulting tree exponent \(e+\sum_v j_v\).
+Distributing the product of the digit sums recovers \(2^eZ(x)\)
+exactly, with the same list of trees for every \(x\).
+
+Number the possible strings at a cut and send the number \(i\)
+as the pair \((i,i)\). Each vertex has at most three incident
+strings and at most one open pair of \(w\)-bit integers, so
+\((3\cdot65+2)w=197w\) bits suffice to specify its state.
+Leave unused ports at \((0,0)\), and allow only the old range
+at open ports. The ordered tree draws in a disk and has
+\(2s-1\le3s\) vertices. This gives at most
+\[
+ (Cw+1)^{2s-1}\le\big((K+d_0)w+1\big)^{8K}
+                    \le 2^{\floor{w/D_\square}}
+\]
+terms at the current leaf. The last inequality holds for all
+large \(w\), since \(K\) is fixed. An explicit threshold is given
+in \secref{sec:diagonal}. Thus the depth count gives a preliminary
+approximation by at most \(2^w\) disk terms of width \(1000w\).
+
+\keepspace{5}\head{Recovering the exact integers}
+We need equality before multiplying the results for different parts. Even an error \(2^{-m}\) can change parity after multiplication by \(2^m\). Retain just the exponents in \([-\ell,h]\), with \(\ell=Lw,\ h=Hw\), and call their sum \(V\). Each unscaled term is bounded by \(2^b\), where \(b=12000Kw\), by counting states at at most \(3s\le12K\) vertices. For each original entry \(X\), combine the discarded high terms with the divisible error and the low terms with the small error. Since the initial precision is \(Hw=\max(\ell,h)\),
+\[
+ X-V=2^h z+u,\qquad z\in\Z,\qquad
+ |u|\le 2^{w+b-\ell}+2^{-\ell}\le2^{w+b+1-\ell}.
+\]
+Now \(2^\ell(X-V)\) is integral, so \(y=2^\ell u\) is integral. From \(|V|\le2^{w+b+h}\) and \(|X|\le2^{Kw}\) we obtain
+\[
+ 2^\ell(X-V)=y+2^{\ell+h}z,\qquad
+ |y|,|z|\le2^{w+b+2}\le2^{Mw}.
+\]
+Since \(Mw+1<\ell+h\), the least absolute residue gives \(y\) uniquely, then division gives \(z\). For example, the least absolute residue of \(93\) modulo \(32\)
+is \(-3\), so the quotient after subtraction is \((93+3)/32=3\).
+
+Expand \(y,z\) as signed binary digit tables. For each digit use an ordered binary tree with the \(s\) open
+arguments as leaves. Pass a proposed copy of the entire input
+down the tree, requiring the same word on every internal edge.
+Each leaf checks its own coordinate. Thus exactly one word passes
+for each input, and the root gives the digit of the correction
+at that word. For \(s=1\) the leaf does both operations. Its \(2ws\) bits per index require width at most \(3(2ws)+2w\le1000(K+1)w\). The new exponents lie in \([-\ell,-\ell+Mw]\) or \([h,h+Mw]\). Since \(L>2M\), the wider terms all satisfy \(2e\le-Lw\) or \(e\ge Hw\), as required in \secref{sec:compress}. Restrict each exposed pair to the old range at its leaf. The count is at most \(2^w+2(Mw+1)\le2^{2w}\) for large \(w\), proving \eqref{eq:patch}.
+\end{proof}

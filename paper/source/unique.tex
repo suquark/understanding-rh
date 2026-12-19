@@ -1,0 +1,90 @@
+\subsection{Uniqueness of a division point}\label{sec:division}
+
+Continue with a bounded family of prices on finitely many sites.
+On a row let \(d(X,Y)\) be the price of a common bit at \(X,Y\),
+the distance denoted by \(D(X,Y)\) in Section~\ref{sec:cross}.
+We sometimes write \(XY\) for this number. Suppose a site \(P\) satisfies
+\[
+ XP=t\,XY,\qquad PY=(1-t)XY,\qquad 0\le t\le1 .
+\]
+We call this the division condition at \(t\). The insertion lemma produces
+sites satisfying the condition and an upper bound for their mutual
+distances. We will need the same upper bound for sites already present.
+The distinction matters even for four sites. In the plane with distance
+\(|x_1-y_1|+|x_2-y_2|\), both \((1,0)\) and \((0,1)\) divide the
+segment from \((0,0)\) to \((1,1)\) at \(1/2\), yet their distance is 2.
+
+\begin{lemma}\label{lem:equal-site}
+Suppose a bounded family of prices has been corrected for affine tests.
+If two specified sites \(P,Q\) eventually satisfy the same
+division condition on the same segment at a fixed fraction,
+then \(PQ=0\) eventually.
+\end{lemma}
+\begin{proof}
+Fix an integer \(m\ge1\). Subdivide \(PY,QY\) into \(m\)
+equal steps of size \(H=(1-t)XY/m\). Write
+\(P_m=P,\ Q_m=Q,\ P_0=Q_0=Y\). For \(i=m,\ldots,2\)
+insert \(P_{i-1},Q_{i-1}\) a fraction \(1/i\) of the way
+from \(P_i,Q_i\) towards \(Y\). Thus \(P_iY=Q_iY=iH\).
+All these points lie on \(XY\) in the sense of the division
+condition. For instance \(XP_i\le XP+(m-i)H=XY-iH\) and
+the path to \(Y\) forces equality. These affine conditions
+hold together on the extended corrected family.
+
+Put \(d_{ij}=P_i Q_j\). For \(i,j\ge1\) we claim
+\begin{equation}\label{eq:step-unique}
+             2d_{ij}\le d_{i-1,j}+d_{i,j-1}.
+\end{equation}
+In \eqref{eq:two} take the outer pairs \(X,Y\) and \(P_i,Q_j\)
+with weights \(2H,\epsilon\), where \(\epsilon>0\).
+Use inner pairs \(P_i,P_{i-1}\) and \(Q_j,Q_{j-1}\), and
+\(\eta=\epsilon^2/4\). Each route saves \(H\) on \(XY\)
+and has inner length \(H\). The two costs for the other pair
+are the two distances on the right of \eqref{eq:step-unique}.
+Thus
+\[
+ 4H\,XY+2\epsilon d_{ij}
+ \le 4H(XY-H)+\epsilon(d_{i-1,j}+d_{i,j-1})
+        +2H^2+2H^2+\epsilon^2 .
+\]
+Cancel and divide by \(\epsilon\). The remaining error is
+\(\epsilon\), even if \(H=0\). Affine correction gives the claim.
+
+Subtract the square of the difference of the distances to \(Y\),
+\[
+       E_{ij}=d_{ij}^2-(i-j)^2H^2 .
+\]
+This vanishes on the two axes. The square of an average is at
+most the average of the squares. Since the average of
+\((i-j-1)^2,(i-j+1)^2\) is \((i-j)^2+1\),
+\[
+ E_{ij}\le\tfrac12(E_{i-1,j}+E_{i,j-1})+H^2
+             \le(i+j)H^2
+\]
+by induction on \(i+j\). Hence \(PQ^2\le2mH^2\le 2M^2/m\)
+for a fixed eventual bound \(M\) on \(XY\).
+A compatible affine condition \(PQ\ge\delta>0\) on the original
+family would persist through the subdivisions and contradict
+this bound for \(m>2M^2/\delta^2\). Correction gives \(PQ=0\).
+\end{proof}
+
+
+Two consequences will be used repeatedly. On one segment write \(P_s,P_t\)
+for sites at fractions \(s,t\). If \(s<t\), insert a point at \(s/t\) on
+\(XP_t\). Its distance to \(X\) is \(s\,XY\), and the path through
+\(P_t\) bounds its distance to \(Y\) by \((1-s)XY\). Equality follows
+from the triangle inequality. The lemma identifies it with \(P_s\)
+up to zero distance. Thus \(P_sP_t=|s-t|\,XY\), also when \(s=t\).
+Next, if \(P\) divides \(XY\) and \(Q\) divides \(UV\) at the same
+fraction \(t\), insert both points again in one operation.
+The lemma identifies the new points with the prescribed ones. The
+simultaneous insertion bound therefore gives
+\begin{equation}\label{eq:joint}
+ PQ\le(1-t)XU+t\,YV .
+\end{equation}
+For these conclusions on the original sites, carry a weak
+reverse inequality with positive margin through the insertions
+and correction. The estimates just proved exclude it. Thus even
+before correction \eqref{eq:joint} holds eventually with any
+prescribed positive error. We will only use the exact version
+on a corrected family.

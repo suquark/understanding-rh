@@ -1,0 +1,177 @@
+\subsection{Joint convexity and translation of tensor positions}\label{sec:motion}
+
+We will compare a product of translated and dilated copies of an
+array with the original. A separate estimate for each index would
+compare many placements besides the two that occur in the product.
+We need a bound involving just the two given placements.
+
+Use natural logarithms. For an array \(T\ne0\), let
+\(P(T;\mathbf x)\) denote its value when
+its indices are at the points of the list \(\mathbf x\). With this normalization a wire of size \(r\) and length \(d\) costs \(d\log r\).
+We use the following rules on prescribed finite lists. Nonzero
+products add values. Restrictions with entries \(0,1,-1\) do not
+increase value. The sum of two arrays on a fixed set \(S\) costs
+at most the larger value plus \(C(S)\), independent of the index
+sizes. Omit a zero summand. These rules suffice even for values that
+can be negative. We will use this fact at a prime.
+
+The same index can be moved by connecting the two sites with a
+wire of its size and contracting by the equality test. The reverse
+move uses the same wire. Hence
+\begin{equation}\label{eq:move-index}
+               |P_0-P_1|\le d\log r .
+\end{equation}
+Here \(P_0,P_1\) are the two values when just this index moves.
+We assume we may request any finite number of the rules jointly,
+including the rules for larger arrays. Every assertion about an
+exact additional inequality below means joint feasibility on
+each prescribed finite list, after the affine correction of
+Section~\ref{sec:rows}.
+The proof works also when we retain further compatible weak affine
+tests. In particular, a violation by a fixed positive margin, if
+compatible with every enlargement, would survive correction.
+The estimates below exclude such a violation.
+
+\begin{lemma}\label{lem:motion}
+At each prescribed rational fraction \(0\le t\le1\) we may require
+\[
+ P(T;(1-t)\mathbf x+t\mathbf y)
+       \le (1-t)P(T;\mathbf x)+tP(T;\mathbf y).
+\]
+If the value with all indices at a single point is independent of
+that point, we may also require invariance under common translation.
+\end{lemma}
+\begin{proof}
+\head{Displacement of a single index}
+Consider its midpoint. The cases \(d=0\) and \(r=1\) follow from
+\eqref{eq:move-index}. For integer \(n>0\), the corresponding
+index of \(T^n\) has \(Q=r^n\) values. Write \(U_j\) for the array
+left after setting that index to \(j\).
+
+We seek an upper bound \(n(P_0+P_1)/2\) for the midpoint
+price, up to an error independent of \(n\). Append a wire from
+0 to 1 of size \(R\), at cost \(d\log R\). The idea is to split
+its identity matrix into two terms. One will use \(T^n\) at 0,
+the other at 1. By changing the dimension of the wire at the
+midpoint we can offset the difference between \(P_0\) and \(P_1\).
+
+For subsets of
+\(\{1,\ldots,Q\}\), use basis vectors \(e_I\). The map \(L_i\)
+inserts \(i\) if it is absent and gives zero otherwise. The map
+\(D_i\) deletes it if present and gives zero otherwise. In a nonzero
+output multiply the basis vector by
+\((-1)^{|\{a\in I:a<i\}|}\). Thus \(L_2e_{\{1,3\}}=-e_{\{1,2,3\}}\).
+For \(i\ne j\) the two orders of inserting \(i\) and deleting \(j\)
+give opposite signs when both changes are possible. Otherwise both
+orders vanish. For \(i=j\) just one order restores the input with
+sign \(+1\). Thus
+\[
+                   D_jL_i+L_iD_j=\mathbf1_{i=j}I .
+\]
+On subsets of size \(l\), \(1\le l<Q\), put
+\(R=\binom Ql\) and \(R_\pm=\binom Q{l\pm1}\).
+Use the matrix input and output as extra indices at endpoints
+0 and 1. The two arrays with slices
+\[
+       A_i=\sum_j U_j\otimes D_jL_i,\qquad
+       B_i=\sum_j U_j\otimes L_iD_j
+\]
+sum to \(T^n\) times a wire of size \(R\). Both arrays are nonzero.
+Choose \(j\) with \(U_j\ne0\) and read the slice \(i=j\). At a diagonal
+matrix entry indexed by a subset missing \(j\), the first array
+gives \(U_j\). At one containing \(j\), the second does. A change
+of two distinct letters cannot contribute to a diagonal entry.
+Both sorts of subsets exist because \(1\le l<Q\).
+
+Place \(i\) at the midpoint. For \(A\), send a subset of size \(l\)
+from 0 to the midpoint, insert \(i\), then send the result to 1 and
+delete \(j\) using the original index of \(T^n\) at 1. For \(B\),
+start at 0 with the original index there, delete \(j\), insert \(i\)
+at the midpoint, then send the result to 1. The bounds are
+\[
+      nP_1+\tfrac d2\log(RR_+),\qquad
+      nP_0+\tfrac d2\log(R_-R).
+\]
+After subtracting \(d\log R\), both expressions are at most
+\(n(P_0+P_1)/2\) if
+\[
+  R_+/R\le e^{n(P_0-P_1)/d},\qquad
+  R_-/R\le e^{n(P_1-P_0)/d}.
+\]
+The target ratios depend on the prices. We request the tests
+for all \(Q-1\) choices of \(l\) before reading the prices. Given any
+\(|u|\le d\log r\), let \(a=\exp(nu/d)\). Then \(1/Q\le a\le Q\).
+Put \(u_*=(Q-a)/(1+a)\). The bounds on \(a\) give
+\(0\le u_*\le Q-1\). Thus \(l=\max(1,\lceil u_*\rceil)\)
+lies in \([1,Q-1]\) and in \([u_*,u_*+1]\).
+The latter two inequalities give
+\[
+     R_+/R=(Q-l)/(l+1)\le a,\qquad
+     R_-/R=l/(Q-l+1)\le 1/a .
+\]
+Use \(u=P_0-P_1\). Both bounds are at most
+\(n(P_0+P_1)/2+d\log R\). Add the arrays, subtract the price
+\(d\log R\) of the common factor, then divide by \(n\).
+This leaves an error \(C(S)/n\), where \(S\) contains all endpoints,
+midpoints and stationary sites. It works for every prescribed \(n\).
+Affine correction gives the one-index midpoint bound.
+
+\head{Simultaneous displacements}
+By \eqref{eq:move-index}, ignore indices of size one and those
+travelling distance zero. Induct on the number of others, writing
+\(d>0,r>1\) for the distance and size of the first. Use the first endpoint
+choice \(i\) for the first index and choice \(j\) for all remaining
+indices. Denote the resulting values by \(P_{ij}\). Move the first
+index to its midpoint with the others already at theirs. Then
+apply induction to the others with the first at either endpoint.
+This bounds the midpoint value by
+\[
+ B_\theta=\tfrac12(P_{00}+P_{11})+\theta\Gamma,\qquad
+ \Gamma=P_{01}+P_{10}-P_{00}-P_{11},\qquad \theta=\tfrac14.
+\]
+Suppose this bound is available for all arrays with this number
+of moving indices at a given \(0<\theta\le1/4\). Repeat the subset
+construction on the first index with
+\(u=(P_{00}-P_{10}+P_{01}-P_{11})/2\), allowed by
+\eqref{eq:move-index}. The two extra indices stay at the endpoints.
+Apply the current bound to both nonzero arrays \(A,B\).
+
+At corner \(ij\) we may perform both changes at the first index
+and use one wire of size \(R\). Indeed one endpoint can perform
+the two changes locally. The matrix for each fixed pair of letters
+has at most one nonzero entry per column, equal to \(1\) or \(-1\).
+This costs at most
+\(nP_{ij}+d\log R\). At \(01\) for \(A\), we can instead start
+at \(11\) and send a subset of size \(l+1\) the full distance.
+At \(10\) for \(B\), start at \(00\) and send a subset of size
+\(l-1\). After subtracting \(d\log R\) and dividing by \(n\) the
+two alternative bounds are
+\[
+       P_{11}+u=P_{01}-\Gamma/2,\qquad
+       P_{00}-u=P_{10}-\Gamma/2 .
+\]
+Every coefficient in \(B_\theta\) is nonnegative. The changed
+corner in each bound has coefficient \(\theta\). Hence for either
+sign of \(\Gamma\) we get the new estimate
+\(P_{\rm mid}\le B_{\theta/2}+C(S)/n\).
+Correct for this fixed \(\theta/2\), and iterate. Since
+\(|\Gamma|\le2d\log r\), finitely many halvings give any prescribed
+tolerance. At each halving only finitely many instances of the
+previous bound are used. Correction gives the exact midpoint
+inequality on each requested list.
+
+\head{Fractions and translations}
+For \(t=j/m\), include all \(m+1\) equally spaced configurations.
+The midpoint inequalities say that consecutive increments are
+nondecreasing. At \(j=0,m\) the claim is equality. For \(0<j<m\)
+the mean of the first \(j\) increments is at most the
+mean of all \(m\), which proves the assertion for \(t\).
+Moving all indices to the first position changes value by at most
+\(B=\sum_i|x_i-x_1|\log r_i\), independently of a common translation.
+The translated value at displacement \(z\) is bounded by interpolating
+between displacements \(0\) and \(mz\). Its excess over the initial
+value is at most \(2B/m\). Reverse the translation and correct on the
+fixed list.
+\end{proof}
+
+

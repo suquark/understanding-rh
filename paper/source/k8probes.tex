@@ -1,0 +1,107 @@
+\subsection{Recovery from powers on a single shell}\label{sec:probes}
+For the arithmetic upper bound we will read at one point. For the lower bound we need to read at many points with information available in different directions. A homogeneous profile satisfies \(f(q\theta)=q f(\theta)\), so we cannot specify independent requirements at these two radii. A bounded profile of powers can, and the identity \(x^q=x\) then propagates a complete range of radii.
+
+For example, on a single ray every positive radius is \(q^j r\) with \(1\le r<q\). To reach larger radii, the calculation will raise a signal to a power of \(q\) while preserving its values in \(\F_q\). We first describe which inequalities can be derived this way. The proof below then realizes them using the polynomial constructions of \secref{sec:masks}.
+
+Fix a prime \(q\), a centred table \(T\) over \(\F_q\) and its geometric value \(\JJ\). A probe \((x,f)\) requests an \(\F_q\)-valued function of the central label, called an actual signal, on a bounded nonnegative piecewise affine profile vanishing near 0. A list \(\LL\) of probes is finite. The following rules define a certificate that a signal has \emph{depth} at least \(g\) after \(\LL\). Bounds \(g\) may be any nonnegative continuous piecewise affine
+functions with finitely many pieces. A depth is a bound obtained
+by the rules below. In the proof we will realize it, to any
+positive error, by the polynomial decompositions of
+Section~\ref{sec:masks}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A copy on \(K\ni O\) gives \(h_K\), a probe gives its profile, and zero has every depth.
+\item One may lower bounds or take the maximum for a single signal. A linear combination takes the minimum of input bounds.
+\item Products of two signals take \(f*g\), and raising to \(l=q^j\), \(j\ge0\), gives \(l f(P/l)\).
+\item If \(\min(f_1,f_2)\le f\) for a signal \(x\) of depth \(f\), write \(x=u+(x-u)\) with a new indeterminate \(u\) and assign depths \(f_1,f_2\) respectively.
+\end{enumerate}
+For (iii) a different decomposition of the first factor might
+be best at each point of the convolution. The proof will give
+each factor a single new mask valid for all these points before
+multiplying the two decompositions.
+All derivations are finite. The last rule extends the algebra of functions by a polynomial variable. For example \(u^q+(x-u)^q=x\) when \(x\) is actual, although \(u^q-u\) is a nonzero polynomial. This distinction matters for products.
+
+Let \(\rho\) be nonnegative, positively homogeneous and piecewise linear with \(\rho(\theta)\le1\) on the unit circle. Put \(\DD=\{P:1\le\rho(P)\le q\}\). For \(\rho(\theta)>0\) this shell starts at radius \(1/\rho(\theta)\) on the ray through \(\theta\), with logarithmic length \(\log q\).
+
+\head{Upper bounds for a list of probes}
+To estimate the cost of a copy we will give two upper bounds, one from a depth calculation and one from finite shares. We need to interpolate them on the same coefficient array. Fix a list \(\LL\). Say that \(U\) bounds its cost if the following comparison holds. Take any \(t>0\), any finite sequence of requests \((x_i,f_i)\) from \(\LL\), allowing omissions and repetitions, and masks with profiles \(m_i\le f_i-\delta\) everywhere for some \(\delta>0\). Append these masks with separate new rows to \(T\), obtaining \(T_m\). With \(d_i\) their numerical reference costs at scale \(t\), require
+\[
+ R_{\JJ}(T_m)\preceq \JJ(T)+U+\sum_i d_i .
+\]
+Here \(U\) can contain values of specified finite arrays on the same assignment. As in \secref{sec:sectors}, one requests the comparison for one sector and tolerance at a time. In particular zero bounds the empty list.
+
+\begin{theorem}\label{th:probes}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Suppose \(U\) bounds \(\LL\) and each of \(n\) actual signals \(x_i\) has depth \(g\) after \(\LL\). For a probe profile \(f\), the augmented list \(\LL,(x_i,f)_{i=1}^n\) has bound
+\begin{equation}\label{eq:probe}
+ U+n\int(f-g)_+\dd\Lambda .
+\end{equation}
+If \(U_b,U_c\) bound the lists with \(f\) replaced by \(bf,cf\), \(b,c>0\), then \((1-\lambda)U_b+\lambda U_c\) bounds the list with \(((1-\lambda)b+\lambda c)f\), for \(0\le\lambda\le1\).
+\item Suppose \(f\) is at most the profile of a finite read by three shares as in \secref{sec:reads}. For probes \((x_i,f)\) alone a bound is the normalized increment of reading the vector \((x_i)\) with these shares in the additive group of \(\F_q^n\).
+\item With \(U,\LL,x_i,g\) as in (a), append copies of the \(x_i\) at one point \(V\) to \(T\) to obtain \(T'\). Suppose \(V\cdot P\le A\rho(P)\) everywhere with \(A>0\). Put \(D=\int_{\DD}(V\cdot P-g(P))_+\dd\Lambda(P)\). For any \(e,\sigma>0\), finitely many tests give
+\begin{equation}\label{eq:complete}
+ \JJ(T')-\JJ(T)\le U+n(D+e)+\sigma .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{example}\label{ex:shell}
+Take one free label at \(O\), one destination \(V\), no probes and \(g=0\). The shell integral in (c) gives
+\[
+ \int_{\sph}(V\cdot\theta)_+\dd\mu(\theta)
+ \int_1^q\frac{\dd r}{r}=|V|\log q .
+\]
+This is the value of the wire. Indeed each contributing ray has \(\rho(\theta)>0\), and substituting \(r=R\rho(\theta)\) preserves \(\dd R/R\). We will change the starting radius with the direction in the reflection argument.
+\end{example}
+
+\begin{proof}
+Fix a request for the augmented list in (a), including the tolerance and the common margin \(\delta\). We first implement the old list by one mask for each of its entries, within \(\epsilon\) from below and with margin \(\epsilon/2\). These masks meet the hypothesis for the old bound \(U\). We choose \(\epsilon\) below to make every required depth accurate to \(\delta/2\).
+
+\head{Implementing the depth rules}
+Fix \(t\) and a finite derivation. We can implement each assertion \(g\) by a read by decomposition at least \(g-\eta\) for any prescribed \(\eta>0\), using auxiliary masks of zero normalized increase. For initial data use the defining masks and power indices for actual values held at the vertices. A zero polynomial can be used at any pair, since only exponent zero contributes. Linear combinations and maxima preserve the current uniform error. For a split from \(f\) with current error \(\epsilon\), combine the convex clauses of \(f_1,f_2\) in one mask of \(x\), decreasing intercepts by generic amounts between \(2\epsilon\) and \(3\epsilon\). This profile is at most \(f-2\epsilon\), strictly below the available read at zero and below it everywhere. Its normalized increment vanishes by \thref{th:mask}. Sum separately the shares of the two groups of clauses. These two polynomials sum to \(x\) and have reads \(\ge f_i-3\epsilon\). Substituting the first for \(u\) preserves every polynomial identity used in the derivation.
+
+For a product, first make a single decomposition for each factor.
+For instance, write its depth \(f\) as a finite minimum of convex
+profiles by the construction following \eqref{eq:pairmatch}. Use
+these profiles as the clauses of one mask, with the same decreases
+of \(2\epsilon\) to \(3\epsilon\) as in the split. Its profile lies
+below the available read, so its increase above the reference is
+zero. The shares in this one mask sum to the factor. This avoids having to choose an expression before the split \(P=P'+P''\) is known. Every constituent profile is bounded below by \(-3\epsilon\), so all convolutions are finite. Multiply each pair by \eqref{eq:pairmatch}. For the resulting lists \(F_i,G_j\),
+\[
+ \min_{i,j}(F_i*G_j)=(\min_i F_i)*(\min_j G_j)\ge f*g-6\epsilon .
+\]
+For \(l=q^j\) use the Frobenius identity to distribute the power over the sum and raise the polynomial at each power index to the \(l\)-th power. This sends \(V\cdot P+b\) to \(V\cdot P+lb\), hence gives \(lf(P/l)\) up to \(3l\epsilon\). There are only finitely many such losses, so the initial error can be chosen to meet \(\eta\). For instance use the largest input error at each step and multiply it by \(3,6,3l\) respectively. Divide \(\eta\) by the product of these factors over the derivation.
+
+Now use \(\eta=\delta/2\). Append the requested masks to the implementation just constructed. Every requested old mask has profile below its available read. For a new signal all its requested masks lie below \(f-\delta\), while its available read is at least \(g-\delta/2\). Thus their combined excess is at most \((f-g)_+\) by \eqref{eq:envelope}, regardless of repetitions. Each first comparison has a strict gap at zero since \(f(0)=0\) and \(g(0)\ge0\).
+
+The requested signals depend only on the central label, so the requested masks can precede all auxiliary masks used in the derivations. Remove the auxiliary masks in reverse order by \eqref{eq:undo-mask}, with zero excess. Removing the old implementation on the left uses the lower bound in \eqref{eq:mask}. On the right use its bound \(U\). Its reference costs cancel. Apply \(\nu_t\le\Lambda\) from \lemref{lem:radial} to obtain \eqref{eq:probe}.
+
+For interpolation put \(a=(1-\lambda)b+\lambda c\). In a request for \(af\), mark the masks associated with this new profile, leaving all old masks unmarked. For the endpoint \(b\) multiply the positions and intercepts in each marked mask by \(b/a\), and similarly by \(c/a\) for the other endpoint. The endpoint margins are at least \(\min(1,b/a)\delta\) and \(\min(1,c/a)\delta\). The entries and the chosen degree totals stay the same. Positions and scores interpolate exactly, and so do the reference costs by their integral formula. Apply \lemref{lem:sector}(iii) on this sector and use the two bounds.
+
+\head{Comparison with finite shares}
+For (b) append both the finite read and the requested masks. Write \(B\) for the baseline of the finite read. With the read first, the shares are actual signals of the enlarged central label. Their sum gives a decomposition for each \(x_i\) on the read profile. Thus the masks cost at most their reference costs by \eqref{eq:mask}. With the masks first, fix one sector on \(N\) copies. The sequence of central labels is retained. Even with fixed degree totals the remaining tensor depends just on that sequence. Append the shares one copy at a time. The lower comparison of \propref{prop:read} increases the value by at least \(NB\), up to arbitrary accuracy, and leaves the scores unchanged. Divide by \(N\) and subtract \(B\) and the same reference costs. This is exactly the bound in (b).
+
+\head{Recovering the copies from one shell}
+For (c) we give the profile and the scale. Put
+\[
+ L=3(A+1)+2q,\quad h=\min\{1/4,e/(1+4L)\},\quad M=Aq+1,
+\]
+\[
+ d(P)=\max(0,1-\rho(P),\rho(P)-q),\qquad
+ f(P)=\max\{0,\min(M-Md(P)/h,V\cdot P+h)\}.
+\]
+On \(\DD\) this is \((V\cdot P+h)_+\). It vanishes off the enlarged shell \(1-h\le\rho\le q+h\). On this enlarged shell \(h\le2h\rho\). Thus
+\[
+ (f-g)_+\le \ind_{\DD}(V\cdot P-g)_+
+       +(A+2h)\rho\,\ind_{\{1-h\le\rho\le q+h\}}
+       -A\rho\,\ind_{\DD}.
+\]
+On the original shell the last two terms cover the added \(h\). Elsewhere use \(g\ge0\). On each ray with \(\rho(\theta)>0\), the integral of \(\rho\) over \(u\le\rho\le v\) has radial factor \(\rho(\theta)\log(v/u)\). Since \(\int_{\sph}\rho(\theta)\dd\mu(\theta)\le\pi<4\),
+\[
+ \int(f-g)_+\dd\Lambda
+ \le D+4\left((A+2h)\log\frac{q+h}{1-h}-A\log q\right)
+ \le D+4hL .
+\]
+Indeed \(\log(1+h/q)-\log(1-h)\le3h\), \(2h\le1\) and \(\log q\le q\). By (a) the augmented list has bound \(U+n(D+4hL)\).
+
+Use \(t=Aq/h\). For each new signal choose a mask with profile \(m\) satisfying \(f-h\le m\le f-h/2\). If \(V\cdot P>A\), then \(\rho(P)>1\), so some integer \(j\ge0\) satisfies \(1\le\rho(P/q^j)\le q\). Consequently \(q^j m(P/q^j)\ge V\cdot P\). On a disk of radius \(R\ge1\) it suffices to take \(q^j\le R\), since \(\rho(P)\le |P|\). The last assertion of \lemref{lem:frobread} gives each copy for at most \((q-1)A/t\le h\). Apply the lower comparison in \eqref{eq:mask} to remove the masks from the table with the copies. Their reference costs cancel. Since \(4hL+h\le e\), the remaining comparison gives \eqref{eq:complete} with tolerance \(\sigma\).
+\end{proof}

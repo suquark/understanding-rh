@@ -1,0 +1,114 @@
+\subsubsection{Copying a letter by a finite restriction}
+\label{sec:fincopy}
+
+Let \(X\ne0\). Suppose that at each site of a nonempty set \(P\)
+the local index of a nonzero entry of \(X\) determines the same
+letter from \(q\) possibilities.
+Write \(Y\) for \(X\) with a copy of that letter appended at each
+site of a disjoint set \(Q\). Repeated copies at the same site
+can be added and removed locally, so it suffices to give the
+construction for disjoint sets. Put \(U=P\cup Q\). A diagonal
+\(D_U(L)\) gives all these sites one common index with \(L\) choices.
+We want the copies and an \emph{independent} common letter back on
+\(P\). To see why, suppose a common letter costs half the perimeter
+of the convex hull of its sites times \(\log q\), as we prove in
+Section~\ref{sec:finlabels}. For \(P=\{a,b\}\) and \(Q=\{c\}\) the new
+cost after subtracting that of the returned letter would be
+\[
+   \tfrac12(|ab|+|bc|+|ca|)\log q-|ab|\log q.
+\]
+This vanishes whenever \(c\) lies on the segment \(ab\). We seek
+local maps that recover the subtraction.
+
+For every integer \(k\ge1\) we will construct
+\begin{equation}\label{eq:fincopy}
+   Y^{k^2}D_P(q)^{k^2}\le_* X^{k^2}D_U(L),
+   \qquad L\le q^{k^2}C^k ,
+\end{equation}
+with \(C\) depending only on \(q\) and \(r=1+|P|+|Q|\).
+The powers denote tensor products.
+
+\paragraph{Testing the desired indices.}
+Encode a word of \(k^2\) letters as \(k\) integers in
+\(\{0,\ldots,m-1\}\), using blocks of \(k\) letters in base \(q\),
+where \(m=q^k\). The case \(q=1\) is immediate.
+Let \(h\) be the old word. At \(i\in P\) append a candidate word
+\(u_i\) for the independent output. At \(j\in Q\) append a candidate
+\(g_j\) for the copy. Fix \(o\in P\) and put
+\[
+  a=\sum_{i\in P}(u_i-u_o),\qquad b=\sum_{j\in Q}(g_j-h).
+\]
+The equation \(a+b=0\) alone allows cancellation. For instance take
+\(k=1,\ q=2,\ P=\{o,1\},\ Q=\{2\}\).
+Then \(h=1,\ u_o=0,\ u_1=1,\ g_2=0\) gives \(a=1,\ b=-1\).
+In addition require the two integer equalities
+\[
+ \sum_{i\in P}(\|u_i\|^2-\|u_o\|^2)=0,\qquad
+ \sum_{j\in Q}(\|g_j\|^2-\|h\|^2)+2h\cdot a=0 .
+\]
+Substitute \(a=-b\) in the second. Its left side is
+\(\sum_j\|g_j-h\|^2\), so all \(g_j=h\). Now \(a=0\).
+Subtract \(2u_o\cdot a\) in the first equality to get
+\(\sum_i\|u_i-u_o\|^2=0\). Conversely all three tests pass for
+every common choice of the \(u_i\) and \(g_j=h\).
+
+\paragraph{Realizing the tests by local maps.}
+Choose \(\ell=2\) unless the field has characteristic two, in which
+case use \(\ell=3\). For maps required to have coefficients of
+absolute value at most one at a nonarchimedean place, choose
+\(\ell\) from \(2,3\) with \(|\ell|=1\). Such a choice exists since
+\(1=|3-2|\le\max(|3|,|2|)\le1\).
+Let \(N\) be the least power of \(\ell\) above
+\(rm\). Each coordinate of \(z=a+b\) has modulus below \(N\).
+With dot products inside the indicators taken modulo \(N\), we have
+\[
+ \mathbf{1}_{z=0}=N^{-k}
+ \sum_{\lambda\in(\mathbb Z/N\mathbb Z)^k}
+ \bigl(\mathbf{1}_{\lambda\cdot z=0}-\mathbf{1}_{\lambda\cdot z=N/\ell}\bigr).
+\]
+Indeed, for a nonzero coordinate \(z_i\), its gcd with \(N\) divides
+\(N/\ell\). Thus shifting \(\lambda_i\) by a solution of
+\(z_i t=N/\ell\bmod N\) pairs the two sets. For \(z=0\) the sum is
+\(N^k\), invertible in the field.
+
+The shared index specifies \(\lambda\) and, for every word
+\(v=h,u_i,g_j\), a proposed triple
+\[
+    (\lambda\cdot v\bmod N,\ \|v\|^2,\ h\cdot v).
+\]
+For \(g_j\) repeat the second entry in place of the third, since that
+site need not know \(h\). Each site checks its own triple and gives
+coefficient zero on a mismatch. Site \(o\) also checks the triple for
+\(h\). The triples determine the two integer tests and
+\(\lambda\cdot z\bmod N\), so \(o\) can apply both tests and the signed
+coefficient in the sum. For fixed local indices and \(\lambda\) only the
+true triples pass. On local indices that occur in no nonzero
+input entry we may assign the old letter arbitrarily. Summation
+over the shared index gives precisely
+\eqref{eq:fincopy}, with the old tensor indices retained.
+There are \(N^k\) frequencies and \(r\) triples. Since
+\(N\le3rm\le(3rq)^k\) and \(km^2+1\le(k+1)m^2\le(2q^2)^k\),
+we can take
+\[
+ L=N^k\bigl[N(km^2+1)^2\bigr]^r,\qquad
+ C=3r\bigl[3rq(2q^2)^2\bigr]^r.
+\]
+
+\paragraph{The price increment.}
+Use prices \(p\) in natural logarithms, additive on nonzero products
+and nonincreasing under local restriction. Suppose for any chosen
+alphabet we can request the upper estimate
+\(p(D_U(L))\le B\log L+\eta\), with \(B\ge0\), and the lower estimate
+\(p(D_P(q))\ge A\log q-\eta\), to any \(\eta>0\).
+The restriction \eqref{eq:fincopy} gives
+\[
+ k^2(p(Y)-p(X))\le p(D_U(L))-k^2p(D_P(q)).
+\]
+Use errors \(k/2\) and \(1/(2k)\), respectively. The errors add
+to \(k\) on the right. Since \(\log L\le k^2\log q+k\log C\),
+\begin{equation}\label{eq:fincopy-price}
+ p(Y)-p(X)\le (B-A)\log q+\frac{1+B\log C}{k}.
+\end{equation}
+The \(k^2\) returned letters account for the subtraction of
+\(A\log q\). All estimates use a single row for the specified finite
+requests. This calculation needs no addition rule for prices.

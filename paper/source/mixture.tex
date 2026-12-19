@@ -1,0 +1,363 @@
+\clearpage
+\section{From the prime sum to zeros of the zeta function}\label{sec:zeros}
+For each choice of translates, Theorem~\ref{th:moving} gives a
+dilation with a small prime sum. We will use fractional weights in place of
+these choices. Two points matter. The successful dilation can
+depend on the choice, and the bound is only an upper bound.
+We handle the first by averaging an exponential over the cell
+choices and the second by selecting the dilation intervals
+after fixing the degree of a power series.
+
+For each zero \(\rho\) in the strip we will obtain
+\[
+        1-\operatorname{Re}\rho\ \ge\ \frac{J-1}{2J+100}
+                \qquad (J\ge100000).
+\]
+Letting \(J\) increase and applying the same inequality to
+\(1-\rho\) proves Theorem~\ref{th:rh}.
+
+\subsection{Fractional weights on the translates of each cell}\label{sec:mixture}
+
+\head{Intervals of fixed logarithmic length}
+Fix the prime \(q=1\,000\,003\) and put \(c=\log q\).
+Multiplication by \(q\) is translation by \(c\) on the
+logarithmic axis. Write
+\[
+        M(v)=\sum_{v-c<\log p\le v}d_p\log p .
+\]
+For instance \(M(\log 3)=(\log 2)/4+2(\log3)/9\).
+If the mass were uniformly distributed with one unit per unit
+of length, each interval would have mass \(c\). We need an upper
+bound on an average of \(M(v)-c\) near a large \(v\).
+
+\art{fig:mass-window}{\pic{}
+\begin{scope}[x=88pt,y=1pt]
+ \foreach \x in {0,1,2,3,4} {
+   \draw[ln] (\x,0)--(\x,66) (\x,89)--(\x,159);
+   \node[below] at (\x,-2){\(\x\)};}
+ \begin{scope}[y=.75pt]
+ \foreach \y/\v in {0/0,30/0.2,60/0.4} {
+   \draw[ln] (0,\y)--(4,\y);
+   \node[left] at (-.045,\y){\(\v\)};}
+ \end{scope}
+ \node[lab,anchor=east] at (-.055,169){\(p\)};
+ \node[lab,anchor=west] at (0,169){Intervals where \(p\) contributes};
+ \node[lab,anchor=west] at (0,78){Mass of the interval \((2^{t-1},2^t]\)};
+ \node[anchor=west] at (4.16,0){\(t\)};
+ \draw[graphite,->] (0,0)--(4.13,0);
+ \node[anchor=east] at (-.045,154){\(2\)};
+ \draw[kept,line width=1.5pt] (1.0000000,154)--(2.0000000,154);
+ \fill[kept] (1.0000000,154) circle (1.9pt);
+ \draw[draw=kept,fill=white] (2.0000000,154) circle (1.8pt);
+ \node[anchor=east] at (-.045,142){\(3\)};
+ \draw[kept,line width=1.5pt] (1.5849625,142)--(2.5849625,142);
+ \fill[kept] (1.5849625,142) circle (1.9pt);
+ \draw[draw=kept,fill=white] (2.5849625,142) circle (1.8pt);
+ \node[anchor=east] at (-.045,130){\(5\)};
+ \draw[kept,line width=1.5pt] (2.3219281,130)--(3.3219281,130);
+ \fill[kept] (2.3219281,130) circle (1.9pt);
+ \draw[draw=kept,fill=white] (3.3219281,130) circle (1.8pt);
+ \node[anchor=east] at (-.045,118){\(7\)};
+ \draw[kept,line width=1.5pt] (2.8073549,118)--(3.8073549,118);
+ \fill[kept] (2.8073549,118) circle (1.9pt);
+ \draw[draw=kept,fill=white] (3.8073549,118) circle (1.8pt);
+ \node[anchor=east] at (-.045,106){\(11\)};
+ \draw[kept,line width=1.5pt] (3.4594316,106)--(4.0000000,106);
+ \fill[kept] (3.4594316,106) circle (1.9pt);
+ \draw[kept,line width=1pt,->] (3.91,106)--(4.085,106);
+ \node[anchor=east] at (-.045,94){\(13\)};
+ \draw[kept,line width=1.5pt] (3.7004397,94)--(4.0000000,94);
+ \fill[kept] (3.7004397,94) circle (1.9pt);
+ \draw[kept,line width=1pt,->] (3.91,94)--(4.085,94);
+ \begin{scope}[y=.75pt]
+ \draw[outside,line width=1.25pt] (0.0000000,0.000000)--(1.0000000,0.000000);
+ \draw[outside,fill=white] (1.0000000,0.000000) circle (1.5pt);
+ \draw[outside,line width=1.25pt] (1.0000000,25.993019)--(1.5849625,25.993019);
+ \fill[outside] (1.0000000,25.993019) circle (1.6pt);
+ \draw[outside,fill=white] (1.5849625,25.993019) circle (1.5pt);
+ \draw[outside,line width=1.25pt] (1.5849625,62.613429)--(2.0000000,62.613429);
+ \fill[outside] (1.5849625,62.613429) circle (1.6pt);
+ \draw[outside,fill=white] (2.0000000,62.613429) circle (1.5pt);
+ \draw[outside,line width=1.25pt] (2.0000000,36.620410)--(2.3219281,36.620410);
+ \fill[outside] (2.0000000,36.620410) circle (1.6pt);
+ \draw[outside,fill=white] (2.3219281,36.620410) circle (1.5pt);
+ \draw[outside,line width=1.25pt] (2.3219281,75.246920)--(2.5849625,75.246920);
+ \fill[outside] (2.3219281,75.246920) circle (1.6pt);
+ \draw[outside,fill=white] (2.5849625,75.246920) circle (1.5pt);
+ \draw[outside,line width=1.25pt] (2.5849625,38.626510)--(2.8073549,38.626510);
+ \fill[outside] (2.5849625,38.626510) circle (1.6pt);
+ \draw[outside,fill=white] (2.8073549,38.626510) circle (1.5pt);
+ \draw[outside,line width=1.25pt] (2.8073549,74.367717)--(3.3219281,74.367717);
+ \fill[outside] (2.8073549,74.367717) circle (1.6pt);
+ \draw[outside,fill=white] (3.3219281,74.367717) circle (1.5pt);
+ \draw[outside,line width=1.25pt] (3.3219281,35.741207)--(3.4594316,35.741207);
+ \fill[outside] (3.3219281,35.741207) circle (1.6pt);
+ \draw[outside,fill=white] (3.4594316,35.741207) circle (1.5pt);
+ \draw[outside,line width=1.25pt] (3.4594316,65.467181)--(3.7004397,65.467181);
+ \fill[outside] (3.4594316,65.467181) circle (1.6pt);
+ \draw[outside,fill=white] (3.7004397,65.467181) circle (1.5pt);
+ \draw[outside,line width=1.25pt] (3.7004397,92.786169)--(3.8073549,92.786169);
+ \fill[outside] (3.7004397,92.786169) circle (1.6pt);
+ \draw[outside,fill=white] (3.8073549,92.786169) circle (1.5pt);
+ \draw[outside,line width=1.25pt] (3.8073549,57.044962)--(4.0000000,57.044962);
+ \fill[outside] (3.8073549,57.044962) circle (1.6pt);
+ \end{scope}
+ \draw[accent,densely dashed] (2.5849625,0)--(2.5849625,66)
+    (2.5849625,89)--(2.5849625,142);
+ \draw[accent,thick,fill=white] (2.5849625,142) circle (2.35pt);
+ \fill[accent] (2.5849625,130) circle (2.4pt);
+ \draw[accent,thick] (2.5849625,28.9698825)--(2.8073549,28.9698825);
+ \fill[accent] (2.5849625,28.9698825) circle (2.3pt);
+ \draw[accent,fill=white] (2.8073549,28.9698825) circle (1.6pt);
+ \draw[accent,fill=white] (2.5849625,56.43519) circle (1.8pt);
+ \node[below,text=accent] at (2.5849625,-2){\(\log_2 6\)};
+\end{scope}\stoppic}{For this example take \(q=2\) and \(t=v/\log 2\).
+At each \(t\) add \(d_p\log p\) for the segments met by
+a vertical line. A filled endpoint counts and an open one does not.
+At the marked value \(2^t=6\) the interval is \((3,6]\).
+The segment for 3 ends there and only 5 contributes, so the height
+drops to \(4(\log 5)/25\).}
+
+Return to \(q=1\,000\,003\).
+In the prime series, \(s\) denotes a complex variable.
+Weight the mass
+at \(\log p\) by \(p^{1-s}\). This gives
+\begin{equation}\label{eq:prime-transform}
+ P(s)=\sum_p d_p\log p\,p^{1-s}
+     =\sum_p(1-p^{-1})\frac{\log p}{p^s},
+                 \qquad \operatorname{Re}s>1 .
+\end{equation}
+Write \(D(s)=-\zeta'(s)/\zeta(s)\).
+Logarithmic differentiation of the absolutely convergent Euler
+product gives \(\sum_{p,j\ge1}(\log p)p^{-js}\), where \(p\) runs
+over primes. The terms with even \(j\) give \(D(2s)\). At \(j=1\)
+we have removed a fraction \(1/p\) in forming \(P\).
+Summing the remaining odd powers from \(j=3\) gives
+\begin{equation}\label{eq:prime-part}
+ \begin{aligned}
+ D(s)-P(s)&=D(2s)+E(s),\\
+ E(s)&=\sum_p(\log p)\left(p^{-s-1}
+                     +\frac{p^{-3s}}{1-p^{-2s}}\right).
+ \end{aligned}
+\end{equation}
+For \(\operatorname{Re}s\ge\sigma>1/3\) the absolute values in
+\(E\) are bounded by
+\((\log p)(p^{-\sigma-1}+p^{-3\sigma}/(1-2^{-2\sigma}))\),
+summable even over all integers \(p\ge2\).
+Thus \(E\) is holomorphic for \(\operatorname{Re}s>1/3\).
+The Euler product gives \(D(2s)\) holomorphic for
+\(\operatorname{Re}s>1/2\), so in this last region \(P\) has
+precisely the poles and residues of \(D\).
+
+\head{Averages that give the prime series}
+We want positive weights for the arithmetic estimate, but we also
+need to recover the exponential weight \(p^{1-s}\) of
+\eqref{eq:prime-transform}. Write \(x=\log p\) and
+\(s=1+\alpha(1-z)\), with \(\alpha>0\). Then
+\(p^{1-s}=e^{-\alpha x}e^{\alpha xz}\). The coefficient of
+\(z^k\) is nonnegative. Multiplication by \(\alpha\) normalizes
+its integral over \(x\ge0\) to one. This gives the densities
+\[
+       f_{\alpha,k}(x)=\alpha e^{-\alpha x}
+                        \frac{(\alpha x)^k}{k!}\quad (x\ge0)
+\]
+for \(k=0,1,\ldots\), extended by zero for \(x<0\).
+Indeed, integration by parts reduces the integral for \(k>0\)
+to that for \(k-1\), and the integral for \(k=0\) is one. The
+maximum occurs at \(k/\alpha\), so we take \(k\) close to
+\(\alpha\log X\) to study primes near the scale \(X\).
+For a translation \(u\ge0\) form the average
+\begin{align}
+  B_k(u)&=\int_0^\infty M(x-u)f_{\alpha,k}(x)\,dx\notag\\
+        &=\sum_p d_p\log p\, W_k(\log p+u),
+       \qquad W_k(y)=\int_y^{y+c}f_{\alpha,k}(x)\,dx .
+       \label{eq:prime-average}
+\end{align}
+Indeed \(p\) contributes exactly for
+\(\log p+u\le x<\log p+u+c\). All terms are nonnegative.
+In particular \(u=\log s'\) replaces \(p\) by \(s'p\) in
+the interval test, keeping its mass unchanged.
+For \(k=0\) the term at \(3\) is
+\(\frac29(\log3)3^{-\alpha}e^{-\alpha u}(1-q^{-\alpha})\).
+The intervals used by \(W_k(y+jc)\), \(j\in\Z\), partition the
+line up to endpoints, so
+\[
+                  \sum_{j\in\Z} W_k(y+jc)=1 .
+\]
+We can therefore view these numbers as fractions of a single
+unit assigned to the points \(y+jc\). Integrating over one
+period gives \(\int_{\R}W_k(y)\,dy=c\).
+
+
+\head{One choice in each cell}
+For a dilation \(s=e^u\), the weight at the prime \(p\)
+is \(W_k(\log(sp))\). Recall the partition of \((1,q]\) into cells. For a cell
+\((a,b']\), consider all its translates on the logarithmic axis.
+For the \(j\)-th translate we count primes with
+\(q^ja<sp/X\le q^jb'\). The desired weight throughout this cell
+is close to its value at the left end, \(W_k(\log(Xa)+jc)\).
+These values sum to one over \(j\), so we can use them as the
+probabilities of choosing one translate.
+
+For example, take \(q=2,\ X=4,\ s=1,\ \alpha=1,\ k=0\).
+Then \(W_0(\log v)=1/(2v)\) for \(v\ge1\).
+The first two nonnegative translates of \((1,3/2]\) give
+\[
+\begin{array}{c|c|c|c|c}
+ j &\text{range of }p & p &\text{weight at left end}&
+                       \text{weight at }p\\ \hline
+ 0 &(4,6]&5&1/8&1/10\\
+ 1 &(8,12]&11&1/16&1/22 .
+\end{array}
+\]
+Finer cells reduce the error. The proof also restricts the
+range of \(j\) and bounds the omitted part of the sum.
+
+
+Return to the scales and cells of Section~\ref{sec:opening}.
+For a fixed allowed set of dilations we can use the same
+finite sample list for every choice of translates.
+
+The minimum cannot be averaged directly. For example, the
+two choices for a single cell might give the pairs of values
+\((2,0)\) and \((0,2)\) at two possible dilations. In either case
+one value is zero. Their equal mixture gives \((1,1)\). The
+small contribution of each individual cell will let us control
+this loss.
+
+A small sum at one dilation makes its negative exponential
+large there. Summing these exponentials over the dilations gives
+a lower bound independent of the successful dilation. For a
+fixed dilation the exponential factors over cells. We would like
+each factor to depend affinely on the mass in that cell, so that
+averaging one choice just replaces this mass by its average.
+The quadratic error in making the factor affine will be small
+because one translated cell contains at most one prime.
+
+\begin{lemma}\label{lem:affine}
+Let \(Z\) be a nonempty finite set. At \(s\in Z\), choice \(j\)
+in cell \(i\) gives \(g_{ij}(s)\in[0,M]\).
+There are \(C\) cells and a finite nonempty choice set in each.
+Assume that every choice of one \(j_i\) per cell gives
+\(\min_{s\in Z}\sum_i g_{ij_i}(s)\le B\).
+If \(a_{ij}\ge0\) and \(\sum_j a_{ij}\le1\) in each cell, then
+for every \(\theta>0\),
+\[
+  \min_{s\in Z}\sum_{i,j} a_{ij}g_{ij}(s)
+       \le B+\frac{\log|Z|}{\theta}+C\theta M^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Append a choice with value zero to each cell and assign it any
+unused weight. The hypothesis still holds, since making a choice
+zero can only decrease the sum. Put
+\(P(x)=1+(\theta M)^2-\theta x\). For \(0\le x\le M\),
+\[
+    e^{-\theta x}\le P(x)\le e^{(\theta M)^2-\theta x}.
+\]
+For the lower bound use \(e^v\ge1+v\) at \(v=\theta x\),
+and \((1+v)(1-v+v^2)=1+v^3\). The upper bound is \(1+y\le e^y\).
+
+For each choice of the \(j_i\), one summand proves
+\[
+                 \sum_{s\in Z}\prod_i P(g_{ij_i}(s))\ge e^{-\theta B}.
+\]
+All the other summands are positive. Holding the other cells fixed,
+average over the choices in one cell with weights \(a_{ij}\).
+Since \(P\) is affine, its factor becomes
+\(P(\sum_j a_{ij} g_{ij}(s))\). Do this once per cell.
+With \(B_*=\min_s\sum_{i,j}a_{ij}g_{ij}(s)\), the result satisfies
+\[
+  e^{-\theta B}
+   \le\sum_s\prod_i P\Big(\sum_j a_{ij}g_{ij}(s)\Big)
+   \le |Z|\exp\big(C(\theta M)^2-\theta B_*\big).
+\]
+Taking logarithms proves the lemma.
+\end{proof}
+
+The density used below will depend on a fixed parameter
+\(\alpha\). To allow its variation without a separate estimate
+for each degree, we permit any Lipschitz constant up to \(b\).
+A cell has log length at most \(2c/C\), so the contribution
+of this variation per prime is at most \(2bcM/C\)
+when the prime has mass at most \(M\).
+
+\begin{theorem}\label{th:weighted}
+Use the scales and cells of Section~\ref{sec:opening}.
+Let \(B\) bound the minimum in \eqref{eq:prime-minimum} for
+every choice of translates, with \(\mathcal H\) fixed.
+Suppose \(W\ge0\) on \(\R\) satisfies
+\[
+          |W(x)-W(y)|\le b|x-y|,\qquad
+          \sum_{j\in\Z} W(x+jc)\le1 .
+\]
+For large \(t\) there is an \(s\in\Sigma(\mathcal H)\) such that,
+with \(y_p=\log(sp/X)\),
+\begin{equation}\label{eq:window}
+       \sum_{|y_p|\le(\log b)/2}
+           \frac{(p-1)\log p}{p^2}\,W(y_p)
+       \le B+\frac1{2m}.
+\end{equation}
+The size condition on \(t\) can be taken independently of \(W\)
+and of \(A\le b\), for fixed \(J\).
+\end{theorem}
+
+\begin{proof}
+Recall the scales and the trim from Section~\ref{sec:opening},
+\[
+ b=q^t,\quad m=b^J,\quad X=m^2b^{100},\quad
+ C=Xb^4,\quad U_*=Xb^2,\quad r=1+m^{-32}.
+\]
+For fixed \(\mathcal H\) the list of breakpoints uses every
+possible cell endpoint before the shifts are chosen. Hence
+\(Z=\Sigma(\mathcal H)\) is the same nonempty set for all choices.
+Its size is at most \(m^{24}\) by the count in that section.
+
+Use the full cells of \eqref{eq:untrimmed}. For a fixed
+\(i\) and shift \(j\) let
+\[
+ g_{ij}(s)=
+ \sum_{\substack{p\ \mathrm{prime}\\
+          q^j z_i<sp/X\le q^j z_{i+1}}}d_p\log p .
+\]
+For one shift per cell these intervals are disjoint.
+Restoring all the ends costs less than \(1/(8m)\), so
+\(\min_{s\in Z}\sum_i g_{i,e_i}(s)\le B+1/(8m)\) for
+every choice of the \(e_i\). This is where it matters that
+the estimate for the ends is uniform in the shifts.
+
+All the primes counted are at most \(U_*=Xb^2\).
+The logs of distinct integers up to \(U_*\) differ by at
+least \(1/U_*\). For large \(t\) the log width of a cell is
+at most \(2c/C<1/U_*\), since \(2c<b^2\). Thus each
+\(g_{ij}(s)\) counts at most one prime. Its mass is at most
+\(M=b^3/X\) as in Section~\ref{sec:opening}.
+In Lemma~\ref{lem:affine} take
+\[
+        a_{ij}=W(\log z_i+jc),\qquad -t\le j<t .
+\]
+For each \(i\) the sum of these weights is at most one by
+the translate hypothesis at \(\log z_i\). With
+\(\theta=2bm\), the lemma gives a single \(s\in Z\) at which
+the sum \(\sum_{i,j}a_{ij}g_{ij}(s)\) is at most \(B+1/(8m)\) plus
+\[
+     \frac{24\log m+4b^{-88}}{2bm}\le\frac1{4m},
+     \qquad C(\theta M)^2=4b^{-88}.
+\]
+Indeed \(C(\theta M)^2=4m^2 b^{12}/X\), and
+\(\log m=J\log b\) with \(J\) fixed.
+
+Keep this \(s\). The full cells partition \((-tc,tc]\) in
+log coordinates. Each prime in \eqref{eq:window} belongs to one cell.
+Replacing its weight by \(a_{ij}\) loses at most \(b(2c/C)\),
+since \(\log z_i+jc\) is the left endpoint.
+There are at most \(U_*\) such primes and the contributions
+outside the window are nonnegative. Hence the replacement costs
+at most
+\[
+  \frac{2bc}{C}\,U_*M=2c m^{-2}b^{-98}\le\frac1{8m}.
+\]
+Adding \(1/(8m)\) for the ends and \(1/(4m)\) for the
+averaging proves \eqref{eq:window}.
+\end{proof}

@@ -1,0 +1,128 @@
+\usepackage{array,tabularx}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing}
+\definecolor{ink}{gray}{0.08}
+\definecolor{graphite}{gray}{0.20}
+\definecolor{graytext}{gray}{0.22}
+\definecolor{second}{gray}{0.355}
+\definecolor{hair}{gray}{0.77}
+\definecolor{pale}{gray}{0.94}
+\definecolor{midfill}{gray}{0.84}
+% Use the accent only for a quantity traced across the drawing.
+\definecolor{accent}{HTML}{00635F}
+\colorlet{kept}{ink}
+\colorlet{outside}{second}
+\colorlet{keptfill}{midfill}
+\colorlet{outfill}{pale}
+\providecommand{\su}[1]{{\sffamily\bfseries #1}}
+\providecommand{\casehead}[1]{\par\smallskip\noindent{\itshape#1.}\enspace\ignorespaces}
+\providecommand{\keepspace}[1]{\par
+  \vskip 0pt plus #1\baselineskip
+  \penalty-200
+  \vskip 0pt plus -#1\baselineskip
+  \vskip #1\baselineskip
+  \penalty9999
+  \vskip -#1\baselineskip
+  \nobreak}
+\providecommand{\sect}[2]{\keepspace{5}\subsection{#1}\label{#2}}
+\providecommand{\secref}[1]{\S\ref{#1}}
+\providecommand{\figref}[1]{Figure~\ref{#1}}
+\providecommand{\thref}[1]{Theorem~\ref{#1}}
+\providecommand{\lemref}[1]{Lemma~\ref{#1}}
+\providecommand{\propref}[1]{Proposition~\ref{#1}}
+\providecommand{\corref}[1]{Corollary~\ref{#1}}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{construction}[theorem]{Construction}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\providecommand{\pic}[1]{\begin{tikzpicture}[x=1pt,y=1pt,>=Stealth, every node/.style={font=\small,inner sep=1.5pt,text=ink},arr/.style={->,line width=.75pt,draw=graphite},ln/.style={draw=hair,line width=.45pt},lab/.style={font=\footnotesize\sffamily,text=graytext},tagx/.style={font=\footnotesize\sffamily\bfseries,text=ink},#1]}
+\providecommand{\stoppic}{\end{tikzpicture}}
+\providecommand{\art}[3]{\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\refstepcounter{figure}\label{#1}%
+#2\par\vspace{3pt}
+\begin{minipage}{.962\linewidth}\small\color{graytext}\textbf{\color{ink}Figure \thefigure.}\ #3\end{minipage}
+\end{minipage}\par\medskip}
+\providecommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\providecommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\providecommand{\abs}[1]{\lvert#1\rvert}
+\providecommand{\set}[1]{\{#1\}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\dd}{\,\mathrm d}
+\providecommand{\R}{\mathbb R}
+\providecommand{\Q}{\mathbb Q}
+\providecommand{\Z}{\mathbb Z}
+\providecommand{\N}{\mathbb N}
+\providecommand{\F}{\mathbb F}
+\providecommand{\C}{\mathbb C}
+\providecommand{\E}{\mathbb E}
+\providecommand{\Pp}{\mathbb P}
+\providecommand{\ind}{\mathbf1}
+\providecommand{\HH}{\mathsf H}
+\providecommand{\JJ}{\mathsf J}
+\providecommand{\PP}{\mathsf P}
+\providecommand{\WW}{\mathcal W}
+\providecommand{\BB}{\mathcal B}
+\providecommand{\CC}{\mathcal C}
+\providecommand{\GG}{\mathcal G}
+\providecommand{\MM}{\mathcal M}
+\providecommand{\AAa}{\mathcal A}
+\providecommand{\OO}{\mathcal O}
+\providecommand{\TT}{\mathcal T}
+\providecommand{\UU}{\mathcal U}
+\providecommand{\VV}{\mathcal V}
+\providecommand{\II}{\mathcal I}
+\providecommand{\LL}{\mathcal L}
+\providecommand{\DD}{\mathcal D}
+\providecommand{\SSS}{\mathcal S}
+\providecommand{\cH}{\mathcal H}
+\providecommand{\cP}{\mathcal P}
+\providecommand{\cK}{\mathcal K}
+\providecommand{\cE}{\mathcal E}
+\providecommand{\sph}{\mathbb S^1}
+\providecommand{\Real}{\operatorname{\mathbf{Re}}}
+\providecommand{\Imag}{\operatorname{\mathbf{Im}}}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\soft}{soft}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\ord}{ord}
+\providecommand{\pl}[1]{\left(#1\right)_+}
+\providecommand{\brac}[1]{\left\langle #1\right\rangle}
+\providecommand{\wgt}{\frac{p-1}{p^2}}
+\providecommand{\dagtag}{\mathfrak t}
+\providecommand{\Alg}{\overline{\Q}}
+\providecommand{\SH}{\mathfrak S}
+\providecommand{\PC}{\mathcal P}
+\providecommand{\conf}{\mathcal C}
+\providecommand{\idx}{\mathcal I}
+\providecommand{\Aper}{\Omega}
+\providecommand{\meas}{\,d\mu}
+\providecommand{\Axis}{(1,0)}
+\providecommand{\scal}[2]{\langle #1,#2\rangle}
+\providecommand{\wD}{\Delta}
+\providecommand{\wide}{\mathrm{wd}}
+\providecommand{\aaa}{\alpha}
+\providecommand{\lex}{\preccurlyeq}
+\providecommand{\tagg}{\tau}
+\providecommand{\aval}{\mathcal A}
+\providecommand{\indica}[1]{\mathbf 1_{\{#1\}}}
+\providecommand{\ddt}{\,dt}
+\providecommand{\ad}{\mathsf A}
+\providecommand{\pr}{\mathsf p}
+\providecommand{\op}{\mathrm{op}}
+\providecommand{\kT}{\widehat T}
+\providecommand{\sign}{\operatorname{sgn}}
+\providecommand{\mi}{\mathbin{\mathord-}}
+\providecommand{\fref}[1]{\textsf{\small\detokenize{#1}}}

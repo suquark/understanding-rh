@@ -1,0 +1,87 @@
+\subsection{A bound for the cost of paired identity matrices}\label{sec:cross}
+
+Each of the two inner indices in Lemma~\ref{lem:finite-crossing}
+will now be shared between a different pair of sites. The cost of
+doing this depends on the two distances between those sites.
+
+We return to the bounded families of Section~\ref{sec:rows}.
+All estimates below are eventual, with the specified sites and
+tolerance fixed. Write \(J_0\) for the row of prices in bits,
+so \(D(x,y)=J_0(E_{xy}(2))\).
+It is a pseudometric. Indeed, a wire at one site costs zero,
+exchanging its ends is reversible, and two wires through \(z\)
+supply one by matching the indices at \(z\).
+Fix finitely many sites and upper bounds \(H,C\ge0\)
+on their distances and the price of their shared bit.
+
+For the four outside indices at \(x,y,z,w\) and nonnegative
+weights \(t,u\), put
+\[
+\begin{aligned}
+ W&=tD(x,y)+uD(z,w),\\
+ R_1&=t[D(x,p)+D(y,q)]+u[D(z,p)+D(w,q)],&l_1&=D(p,q),\\
+ R_2&=t[D(x,m)+D(y,n)]+u[D(w,m)+D(z,n)],&l_2&=D(m,n).
+\end{aligned}
+\]
+Here \(p,q,m,n\) are intermediate sites. \(W\) is the weighted
+cost of the two desired wires. Each \(R_i\) pays for carrying the
+four outside indices to the chosen pair of intermediate sites.
+The distance \(l_i\) is the additional cost per bit of the
+inner index joining that pair. For the first sum in
+Lemma~\ref{lem:finite-crossing}, send \(i,k\) to \(p\) and
+\(j,l\) to \(q\). Put the arrays \(F,G\) there and match
+their \(\alpha\)'s by a wire. The second sum uses \(m,n\) in the
+other pairing. The two sums are added by \eqref{eq:binsum}.
+
+Projection to and from the nearest powers of two bounds the
+price of an \(r\)-letter wire by \((\lg r\pm1)\) times its
+one-bit distance. Dividing by \(L\ge1\), the left side therefore
+costs at least \(W\) at weights \(a-1,b-1\), and at most
+\(\max(R_1+(c+2)l_1,R_2+(d+2)l_2)+C\) at weights \(a+2,b+2\)
+in the two \(R_i\).
+
+Real weights may depend on the row. To allow this, fix
+\(\eta>0\) and a positive integer \(J\) with \(19H+C\le J\eta\).
+Request every preceding comparison for all indicated sites and all
+admissible integer weights up to \(\lfloor4JH\rfloor+3\).
+Then whenever \(t,u\in[0,2H]\), \(v_i\in[0,4H]\)
+and \(2(t^2+u^2)\le v_1^2+v_2^2\), we have
+\[
+          W\le\max_i(R_i+v_i l_i)+\eta .
+\]
+Indeed use \(a,b=\lfloor Jt\rfloor+1,\lfloor Ju\rfloor+1\)
+and \(c,d=\lfloor Jv_1\rfloor+3,\lfloor Jv_2\rfloor+3\)
+respectively. The integer square constraint follows by expanding
+\(2((Jt+1)^2+(Ju+1)^2)\le\sum_i(Jv_i+2)^2\),
+since \(t+u\le v_1+v_2\).
+The losses before dividing by \(J\) are at most \(2H\) on
+the left and \(4\cdot3H+5H+C\) on the right.
+
+We next remove the maximum. The two ways to supply the
+indices can have very different costs. We are free to apportion
+\(v_1^2+v_2^2=2(t^2+u^2)\) between them. The inequality
+\(v_i l_i\le l_i^2+v_i^2/4\) reduces the question to dividing a
+fixed sum between two numbers \(v_i^2/4\).
+Put \(T=(t^2+u^2)/2\) and \(Z_i=W-R_i-l_i^2\). If the two
+\(Z_i\) together exceed \(T\) by enough, we can choose each
+\(v_i^2/4\) below the corresponding \(Z_i\), contradicting
+the bound for \(W\).
+By the triangle inequality \(W-R_i\le(t+u)l_i\), hence
+\(Z_i\le (t+u)l_i-l_i^2\le (t+u)^2/4\le T\).
+If \(Z_1+Z_2>T+2\eta\), put
+\(\delta=(Z_1+Z_2-T)/2>\eta\).
+Then \(2\delta\le Z_i\le T\).
+The weights \(v_i=2\sqrt{Z_i-\delta}\) are at most \(4H\),
+and \(v_1^2+v_2^2=4T\). Yet on both routes
+\(W-R_i-v_i l_i=\delta+(l_i-v_i/2)^2>\eta\).
+This contradiction gives
+\begin{equation}\label{eq:two}
+       2W\le R_1+R_2+l_1^2+l_2^2+(t^2+u^2)/2+2\eta.
+\end{equation}
+It holds for all \(t,u\ge0\). In the difference of the two
+sides each weight \(s\) contributes \(bs-s^2/2\) for some
+\(b\le2H\), so clipping \(s\) to \(2H\) can only increase
+the difference when \(s>2H\).
+
+In later uses with a given error allowance, take \(\eta\)
+to be half that allowance.

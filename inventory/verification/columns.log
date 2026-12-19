@@ -1,0 +1,12 @@
+'HeightAudit.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Search.covers_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.PowerBound.explicit_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Spool.first_table' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiniteStock.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteStock.of_grid' depends on axioms: [propext, Classical.choice, Quot.sound]

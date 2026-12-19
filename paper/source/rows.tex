@@ -1,0 +1,88 @@
+\subsubsection{Simultaneous tests on a finite set of prices}\label{sec:rows}
+
+For one calculation we may need to test two different placements
+of a tensor and then take the larger price. The two tests must refer
+to the same prices wherever they have variables in common.
+For example, the two inequalities \(s\le1/3\) and \(s\ge2/3\)
+each have solutions. A calculation using both on the same \(s\)
+would have no justification.
+
+A \emph{row} is an assignment of numbers to the price variables.
+Unused coordinates have no significance. A \emph{family} specifies
+requirements on the rows such that every finite collection has a
+common solution. We say a test holds \emph{eventually} if some
+finite collection of requirements implies it. Taking a union of
+finite lists lets us use any finite number of eventual tests on a
+single row. We may refine a family by adding a requirement if it
+is compatible with every finite collection. If it cannot be added,
+its negation holds eventually. In particular, if a finite disjunction
+holds eventually, some one of its alternatives can be added. Otherwise
+the obstructions to the alternatives, taken together, give a contradiction.
+
+In a \emph{family of prices} the nonnegativity and product
+rules and every available comparison hold eventually, each for
+its specified tensors. A \emph{bounded} family has for each tensor
+\(T\) an eventual upper bound \(C_T\) on \(p(T)\). The finite
+requests giving these bounds may depend on \(T\). For example,
+if the bit on the whole set costs at most \(C\), a tensor with
+\(d\) entries costs at most \(C\ceil{\lgz d}\), by the common
+index construction. The product rule for the unit gives
+\(p(1)=2p(1)\), hence \(p(1)=0\).
+
+Here is how the argument treats precision. We use weak affine
+inequalities, combined by finite conjunctions and disjunctions.
+For example \(p(T)\le\max(p(U),p(V))\) is a disjunction of two such
+inequalities. The relaxation by \(\epsilon>0\) adds \(\epsilon\)
+to each right-hand side. Suppose every such relaxation of a given
+test holds eventually. Collect \emph{all} tests with this property
+as the requirements of a new family. To check this definition,
+fix a finite sublist first. At each tolerance unite the finite
+requests forcing its relaxed inequalities and take one solution.
+Eliminate only the coordinates of the fixed sublist, keeping the
+tolerance as a variable, as in Lemma~\ref{lem:fees}. These coordinates
+therefore admit an exact solution. Other coordinates can be
+filled arbitrarily for this sublist. We call this a \emph{corrected family}.
+It retains the old affine tests and it is closed under this rule.
+Indeed, if a finite list of old tests, now made exact, forces a
+further affine test, we may include that conclusion on the new rows.
+More generally a further correction preserves everything already
+made exact.
+
+\head{The size of a correction}
+For a fixed finite list and any \(\epsilon>0\), sufficiently accurate
+solutions can be moved by at most \(\epsilon\) in each coordinate
+to exact solutions of that list. To verify this, fix a branch of
+each disjunction. Eliminate the last variable as before. Each new
+inequality has error bounded by a fixed multiple of the original
+error, because it is a fixed nonnegative linear combination.
+By induction choose the tolerance so that correcting all the
+remaining coordinates moves each endpoint for the last variable
+by at most \(\epsilon/2\), and moves the coordinates themselves
+by at most \(\epsilon\). Before correction the last coordinate violated
+each bound by at most \(\epsilon/2\) if the initial tolerance was
+small enough. Clip it to the corrected interval. This works for
+one-sided intervals too. With no variables the assertion follows
+by inspecting constants. Take the minimum positive tolerance over
+the finitely many branches.
+
+This also proves closure. If every relaxation of a new test is
+eventual on the corrected family, fix an error \(\epsilon\) and
+take the list forcing its relaxation by \(\epsilon/2\). On the
+original family this list can be met eventually to any tolerance.
+A correction small enough changes every affine difference in the
+new test by at most \(\epsilon/2\). Hence its relaxation by
+\(\epsilon\) already held eventually on the original family.
+The exact test belongs to the corrected requirements.
+
+We do not carry arbitrary nonlinear conclusions through this operation.
+For squared distances we approximate each square by the maximum
+of finitely many affine functions in
+Section~\ref{sec:transfer-square}.
+
+\head{Preserving a strict inequality under refinement}
+To prove \(p(B)\le h(p)\) on corrected rows, with \(h\) affine, it
+suffices to exclude, for each \(\delta>0\), a compatible refinement
+on which \(p(B)\ge h(p)+\delta\).
+Indeed, failure at tolerance \(\delta\) would let us retain this weak
+reverse inequality through all further corrections. This is how we
+will use an estimate proved after adding new sites.

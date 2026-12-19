@@ -1,0 +1,124 @@
+\subsection{The weighted prime average at a selected dilation}
+\label{sec:moments}
+
+The union of all available translates covers
+\((-\log b,\log b]\) in logarithmic coordinates. We retain half
+this distance on each side of zero. Recalling that
+\(\log b=\nu\log X\), with \(\nu=1/(2J+100)\), put
+\[
+           T=\log X,\qquad \delta=\frac\nu2=\frac1{4J+200},
+           \qquad \delta T=\tfrac12\log b .
+\]
+We take \(\alpha\delta^2\ge 256\), fix \(\alpha\), and let
+\(k=\floor{\alpha T}\). We will show that for at least one of
+the permitted \(s\ge1\),
+\[
+                 B_k(\log s)-c\le 2X^{-\kappa_J}.
+\]
+Here we consider a choice \(\mathcal H\subset[1,b]\) of dilation
+intervals. We must check that \(W_k(T+x)\) meets the two
+hypotheses of Theorem~\ref{th:weighted} and bound the primes
+omitted by the cutoff in \eqref{eq:window}.
+
+\head{The translated density integral}
+Recall that \(W_k(x)\) integrates the density \(f_{\alpha,k}\)
+from \(x\) to \(x+c\). The density vanishes for negative
+arguments, so a window starting to the left of zero can still
+meet the positive half-line. Substitution of \(y=\alpha v\)
+in the integral gives
+\[
+ W_k(x)=\int_{\alpha x_+}^{\alpha(x+c)_+}
+                e^{-y}\frac{y^k}{k!}\,dy,\qquad x_+=\max(x,0).
+\]
+Write \(P_k(y)=e^{-y}\sum_{i=0}^k y^i/i!\) for \(y\ge0\). Since
+\(P_k'(y)=-e^{-y}y^k/k!\), we have
+\begin{equation}\label{eq:two-cuts}
+       W_k(x)=P_k(\alpha x_+)-P_k(\alpha(x+c)_+).
+\end{equation}
+Section~\ref{sec:mixture} gives
+\(\sum_{j\in\Z}W_k(x+jc)=1\) by adjoining the intervals of integration.
+To control a change of endpoint, keep the \(k\)-th term in
+the exponential series. This gives \(0\le f_{\alpha,k}\le\alpha\)
+everywhere. If \(x\le y\), then
+\[
+ W_k(y)-W_k(x)
+  =\int_{x+c}^{y+c}f_{\alpha,k}(v)\,dv
+                 -\int_x^y f_{\alpha,k}(v)\,dv .
+\]
+Both integrals lie in \([0,\alpha(y-x)]\).
+For fixed \(\alpha\) we eventually have \(b\ge\alpha\).
+We may therefore apply Theorem~\ref{th:weighted}
+to \(W(x)=W_k(T+x)\).
+
+At a prime the shift by \(T\) cancels the scale in \(y_p\),
+\[
+ T+y_p=\log X+\log(sp/X)=\log p+\log s .
+\]
+
+Set \(u=\log s\), so \(0\le u\le\log b\).
+Since \(\delta T=(\log b)/2\), the left side of
+\eqref{eq:window} is the part of \(B_k(u)\) with
+\(|\log p+u-T|\le\delta T\).
+
+\head{A bound outside the central interval}
+For any real \(v\) and \(x\ge0\), keeping the \(k\)-th term of
+\(\exp(\alpha x e^v)\) gives
+\[
+ e^{-\alpha x}\frac{(\alpha x)^k}{k!}
+       \le \exp\big(\alpha x(e^v-1)-kv\big).
+\]
+If \(|\log p+u-T|>\delta T\), every \(x\) between
+\(\log p+u\) and \(\log p+u+c\) satisfies
+\(|x-T|\ge(\delta/4)(x+T)\) for large \(T\).
+Indeed \(c\le\delta T/2\), so either \(x\le(1-\delta/2)T\)
+or \(x\ge(1+\delta)T\). In the first case
+\(T-x\ge\delta T/2\) and \(x+T\le2T\).
+In the second case \((x-T)/(x+T)\ge\delta/(2+\delta)\).
+
+Choose \(v\) of magnitude \(\delta/8\) opposite in sign to
+\(x-T\). For \(|v|\le1\) the exponential series gives
+\(e^v\le1+v+v^2\). The rounding term
+\((\alpha T-k)v\) is at most one. Thus
+\[
+ \begin{aligned}
+  \alpha x(e^v-1)-kv
+   &\le 1+\alpha\big((x-T)v+xv^2\big)\\
+   &\le 1-\alpha\delta^2(x+T)/32+\alpha\delta^2 x/64\\
+   &\le 1-\alpha\delta^2(x+T)/64\le1-2(x+T).
+ \end{aligned}
+\]
+Here \(\alpha\delta^2\ge256\). Throughout the window
+\(x\ge\log p+u\ge\log p\), so integrating over length \(c\)
+gives \(W_k(\log p+u)\le e\alpha c e^{-2T}p^{-2}\).
+Multiplying by \(d_p\log p\le(\log p)/p\) and summing
+over both tails bounds the total omitted mass by
+\(e\alpha c e^{-2T}\sum_{n\ge2}(\log n)/n^3=o(1/m)\). Indeed
+\(e^{-2T}=X^{-2}=m^{-4}b^{-200}\), and the remaining sum
+converges by integral comparison.
+
+\begin{corollary}\label{cor:translated}
+At any sufficiently large scale where \eqref{eq:integer} has a
+successful sample for each interval choice, each admissible
+\(\mathcal H\subset[1,b]\) contains a sample \(s\) with
+\[
+                 B_k(\log s)-c\le 2e^{-\kappa_J T}.
+\]
+\end{corollary}
+\begin{proof}
+Use the same \(\mathcal H\) in every estimate.
+The integer test allows \(B=c+b/m+1/(2m)\) in
+Theorem~\ref{th:weighted}. That theorem adds \(1/(2m)\)
+and selects one sample \(s\). At the same \(s\), the primes outside
+the central interval contribute at most \(1/m\) for sufficiently
+large \(b\). Both estimates are uniform in \(A\le b\) and \(\mathcal H\) for
+fixed \(J,\alpha\). Thus
+\[
+ \begin{aligned}
+ B_k(\log s)-c
+   &\le \frac bm+\frac1{2m}+\frac1{2m}+\frac1m\\
+   &=\frac{b+2}{m}\le\frac{2b}{m}=2e^{-\kappa_J T}.
+ \end{aligned}
+\]
+The last equality uses \(T=(2J+100)\log b\) and
+\(\kappa_J=(J-1)/(2J+100)\).
+\end{proof}

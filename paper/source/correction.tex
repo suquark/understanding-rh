@@ -1,0 +1,445 @@
+\sect{Correcting the products for the late digits}{sec:clock}
+Fix a late position \(2j\ge N\), \(j<N\). The data of
+Definition~\ref{def:seed}, constructed in
+Sections~\ref{sec:filter}--\ref{sec:increment}, already give
+\eqref{eq:balance} with \(3n/R_j\) in place of \(4n/R_j\).
+Keep the vector \(o_j\) giving that inequality. We will change
+each summand \(q^jw\) of \(q^jo_j\) before restoring its sign
+and permutation. The integer subtracted must satisfy three
+conditions. It should be \(o(q^j)\) in ordinary size. Its
+residue modulo \(q^{j+1}\) must be readable on \([O,D]\).
+Finally, at each \(p>m\) the subtraction should remove the
+terms in \(xy\) that have too few contributions. This subsection
+constructs the correction and checks its size, price and residue.
+Section~\ref{sec:k9-input} checks the last condition on these
+same integers.
+
+We need one group of factors per interval \([\delta,16\delta]\)
+covering the possible scales \([1/b,b]\). Take any positive
+integer \(H\) of polylogarithmic size in \(m\) with \(16^H>b^2\).
+For example, multiply by 16 from 1 until first exceeding \(b^2\).
+This takes \(H=1+\floor{\log_{16}(b^2)}\) steps.
+In particular \(\log m=J\log b<(JH/2)\log16\).
+Set \(r_\Gamma=H^{400}\).
+This exponent must dominate the cost of splitting the factors
+but leave \(2mH r_\Gamma=o(N)\). We check both requirements below.
+
+For a bit \(d\) of the first factor, take an independent digit \(A'\in\{0,\ldots,q-1\}\), called a pad. Put
+\begin{equation}\label{eq:pad}
+            \Gamma=q^{r_\Gamma},\qquad L_{A'}=\Gamma d+A'.
+\end{equation}
+At \(p\ne q\) expand \(d=L_{A'}/\Gamma-A'/\Gamma\).
+Each occurrence of \(L_{A'}\) can supply one contribution.
+Each occurrence of \(A'\) saves a factor of order \(\Gamma\)
+in ordinary size. At \(q\), revealing \(L_{A'}\bmod q\)
+discloses \(A'\) exactly. We will specify a single multiplication
+by this disclosed digit in each correction. For example, with
+\(q=5,\ \Gamma=25,\ d=1,\ A'=3\), we have
+\((28-3)/25=1\) and \(28\bmod 5=3\).
+The calculation of this example only uses \(q\mid\Gamma\).
+The interval bounds below use the larger base in
+Section~\ref{sec:opening}.
+
+\subsubsection{Assigning a time to each angular sector}
+Work in one lane before the sign and permutation. Put \(a=\max I_x,\ g=\min I_y-a,\ \ell(P)=(r-as)/g\) for \(P=(s,r)\). Then \(\|\ell\|\le 2M^2\). Taking \(a_x=a,\ a_y=a+g\) in Definition~\ref{def:seed}(ii) gives
+\begin{equation}\label{eq:angularratios}
+\begin{array}{c|ccc}
+ & I_x&I_y&I_w\\ \hline
+ \ell/s&[-q^{-2},0]&[1,1+q^{-2}]&[1-2/q,1-1/(2q)] .
+\end{array}
+\end{equation}
+Adding a point from \(I_x\) to one from \(I_y\) increases \(s\) and barely changes \(\ell\). Thus the ratio \(s/\ell\), constant on rays, measures the change in \(s\) near \(\ell=1\).
+
+Use the \(H\) intervals \([\delta,16\delta]\), \(\delta=16^i/b\)
+for \(0\le i<H\). Their union contains \([1/b,b]\).
+We need \(2m\) occurrences for each interval. If fewer than
+\(m\) pads are used in total, each interval still has at least
+\(m\) factors of type \(L_{A'}\). Set
+\[
+ d_*=2mH,\qquad K=2d_*,\qquad u=\frac1{10qK},\qquad v=100u .
+\]
+For \(\ell>0\) let \(t(P)\) be \(s/\ell\) clipped to \([1-1/q,1+3/q]\). We want the two boundary rays of \(I_w\) to be cuts, with the same list of cell times for every product. Start with
+\[
+ t_i^0=1-1/q+i\Delta,\qquad \Delta=u/100,\qquad 0\le i\le4000K .
+\]
+By \eqref{eq:angularratios} the ratios \(s/\ell\) of the two rays, in increasing order \(z_-<z_+\), belong to \([1+1/(2q),1+5/(2q)]\). Put
+\[
+ i_\pm=\floor{(z_\pm-t_0^0)/\Delta-1/2} .
+\]
+Then \(0<i_-\le i_+\), \(i_++2<4000K\) and
+\(t^0_{i_\pm}\le z_\pm\le t^0_{i_\pm+2}\).
+Set \(a_-=i_-\), \(a_+=i_++2\) for the indices of the required
+cuts. Use this list of ratios in the given order,
+\[
+ c_i=\begin{cases}
+ z_-& i\in\{a_-,a_-+1\},\\
+ z_+& i\in\{a_+-1,a_+\}\text{ and }i>a_-+1,\\
+ t_i^0&\text{otherwise}.
+ \end{cases}
+\]
+In the closest case \(a_+=a_-+2\) the three entries are
+\(z_-,z_-,z_+\). The list is nondecreasing. Indeed the opening
+pair replaces indices \(a_-,a_-+1\) by a point between
+\(t_{a_-}^0\) and \(t_{a_-+2}^0\). The closing pair uses a point
+between \(t_{a_+-2}^0\) and \(t_{a_+}^0\). Where the pairs meet,
+use \(z_-<z_+\). Thus every cut moves by at most \(2\Delta\).
+
+Keep the closed cell between \(c_i,c_{i+1}\) at every index,
+also when the two ratios coincide. Such a cell has empty interior.
+Its integer component can still be nonzero and is held with the
+large support in every direction by Lemma~\ref{lem:fan}.
+Assign time \(t(C)=t^0_{\max(i-2,0)}\). The end cells are those
+with \(a_-\le i<a_+\). Adjoin the closures of the two outer
+sectors in \(\ell>0\), with their constant clipped times, and
+the half-plane \(\ell\le0\) with time \(1-1/q\).
+There are \(4000K+3\) cells. We have
+\(t(C)\le c_i\le c_{i+1}\le t_i^0+3\Delta\le t(C)+5\Delta\).
+Thus
+\begin{equation}\label{eq:sample}
+ 0\le t(P)-t(C)\le u/20\quad(P\in C,\ \ell(P)>0),\qquad
+ \max t(C)-\min t(C)\le4/q<d_*v .
+\end{equation}
+
+We can now compare the displacement of a whole path and that of
+one step. In the application a path from \(I_y\) to \(I_w\)
+has displacement at least \(1/(3q)\), whereas a slow path has
+displacement less than \(2Ku\). For an individual multiplier at
+\(Q_i\), Section~\ref{sec:k9-input} bounds its displacement between
+\(s(Q_i)/2-u/10\) and \(2s(Q_i)+u/10\). For a small step use the
+lower test of Lemma~\ref{lem:ordered}, for a large step the upper
+test. Example~\ref{ex:window} shows why these are separate choices.
+
+\art{fig:clock}{\pic{}
+\node[tagx,anchor=west]at(0,167){Total displacement of a path};
+\node[lab,anchor=east]at(430,167){in units of \(1/q\)};
+\begin{scope}[shift={(50,0)},x=870pt]
+\draw[graphite,->](-.025,140)--(.415,140);
+\draw[graphite,thick,<-](-.02,140)--(.2,140);
+\draw[graphite,fill=white](.2,140)circle(2.6pt);
+\draw[accent,very thick,->]({1/3},140)--(.41,140);
+\fill[accent]({1/3},140)circle(2.6pt);
+\node[anchor=west]at(-.018,151){slow sum};
+\node[anchor=east,text=accent]at(.41,151){required};
+\node[below=2pt]at(.2,140){\(2qKu=1/5\)};
+\node[below=2pt]at({1/3},140){\(1/3\)};
+\end{scope}
+\draw[ln](0,113)--(432,113);
+\node[tagx,anchor=west]at(0,100){Alternative tests at one occurrence};
+\node[lab,anchor=east]at(430,100){\(d=\Delta t/u,\quad v/u=100\)};
+\foreach \y/\lo/\hi/\a/\b/\t in {
+ 70/147/364/{d\le 2/3+1/10}/{d\ge 1}/{s(Q_i)\le u/3},
+ 23/147/364/{d<100}/{d\ge 350-1/10}/{s(Q_i)\ge7v}}{
+ \node[anchor=west]at(0,\y){\(\t\)};
+ \draw[ln](135,\y)--(424,\y);
+ \ifnum\y=70
+ \draw[graphite,thick,<-](135,\y)--(230,\y);
+ \fill[graphite](230,\y)circle(2.3pt);
+ \draw[accent,very thick,->](299,\y)--(424,\y);
+ \fill[accent](299,\y)circle(2.3pt);
+ \node[anchor=south]at(194,\y+2){\(\a\)};
+ \node[anchor=south,text=accent]at(351,\y+2){\(\b\)};
+ \node[lab,text=accent]at(351,\y-12){lower test};
+ \else
+ \draw[accent,very thick,<-](135,\y)--(230,\y);
+ \draw[accent,fill=white](230,\y)circle(2.3pt);
+ \draw[graphite,thick,->](299,\y)--(424,\y);
+ \fill[graphite](299,\y)circle(2.3pt);
+ \node[anchor=south,text=accent]at(194,\y+2){\(\a\)};
+ \node[anchor=south]at(351,\y+2){\(\b\)};
+ \node[lab,text=accent]at(194,\y-12){upper test};
+ \fi}
+\stoppic}{The total displacement falls short for every slow
+path. The bottom two rows are separate applications of
+Lemma~\ref{lem:ordered} in Section~\ref{sec:k9-input}.
+In each row the possible displacements of the indicated step
+are disjoint from those allowed by the chosen test, even with
+a sampling error of \(u/10\). The rows use different scales.
+Only one restriction is imposed in each application.}
+
+\subsubsection{Choosing the auxiliary signals}
+Put \(V=(mM)^{40},\ Z=(mM)^{60}\). For each entry \(x\) of the shared list and each lane, split once at the endpoints of \(I_x\) and their antipodes, with strength \(Z\) in \lemref{lem:fan}. Keep the piece \(x^+\) held on \(U\) with
+\begin{equation}\label{eq:letter}
+       h_U(P)\ge Z|P|\quad\text{off the open sector of }I_x .
+\end{equation}
+Each discarded piece has support at least \(M^{10}|P|\) everywhere, using the inherited bound inside its own sector. If there are \(D_x\) such splits in all, use tolerance \(nm^{-200}/\max(n,D_x)\) for each. The total is at most \(nm^{-200}\), and \(D_x/n\) is at most the number of summands in Definition~\ref{def:seed}(i), since we split only the entries used. The log heights remain polylogarithmic in \(m\). Take \(h\ge 2H\) least with \(|x^+|<2^h\) over this finite list and all assignments. Use the sign bit \(d_-=\ind_{\{x^+<0\}}\) and the \(h\) binary digits of \(x^++2^hd_-\). The latter integer lies between 0 and \(2^h-1\). Thus \(x^+=\sum_\nu c_\nu d_\nu\) with coefficients \(-2^h,1,2,\ldots,2^{h-1}\) and polylogarithmically many bits, all held on \(U\).
+
+For each bit and each \(\delta\) take a separate pad on \(U\). Supply \(L_{A'}\) of \eqref{eq:pad} on \(U\) with residue copy at \(VD\) and band \(S_i=[s_i,qs_i]\), \(s_i=\delta u/8\). With \(l\in[\delta,16\delta]\),
+\begin{equation}\label{eq:padsband}
+ l[u/4,8v]\subseteq[2s_i,102400s_i]\subset\operatorname{int}S_i .
+\end{equation}
+Indeed the two extreme products are \(\delta u/4=2s_i\) and
+\(16\delta\cdot8v=102400s_i\), and \(q>102400\).
+The intervals \(q^k S_i\) for \(k\in\Z\) thus cover the positive
+axis, and \(|S_i|_{\log}=c\). All choices precede the test.
+Since \(Z>2V\), only \(I_x\) contributes to the angular
+integral in \eqref{eq:k8-single-budget}. We have
+\(\sum_\delta 1/s_i=(8b/u)\sum_{i'=0}^{H-1}16^{-i'}
+\le16b/u=O(bK)\) per bit. The log height of \(L_{A'}\)
+is at most \(r_\Gamma c+\log 2=O(b)\). Here \(b=m^{1/J}\)
+and \(H\) is polylogarithmic in \(m\).
+Counting each \(x\) once by Definition~\ref{def:seed}(iv)
+and multiplying by the number of bits and lanes gives
+\[
+ O\big(n K b^2(1+\log m)^C\big)\le nmb^{10},
+ \qquad K=4mH .
+\]
+The number of signals per lane, the speeds and the reciprocal
+lower endpoints are polynomially bounded in \(m\).
+
+\subsubsection{The integer to subtract}
+Fix a bit \(d=d_\nu\). We need an integer \(R_\nu\) for which
+\(\Gamma^{-d_*}R_\nu\) is small in ordinary size and
+\(\Gamma^{d_*}d_\nu y-R_\nu\) has \(m\) contributions in the
+required sector at each tested prime. To decide what to subtract,
+first consider a linear splitting \(\mathbf D\) of a polynomial
+into cell components. Write \(\Sigma\) for summing the components,
+so \(\Sigma\mathbf D=1\). On a cell vector \(v'\) set
+\(T_fv'=\mathbf D(f\,\Sigma v')\). Then \(T_fT_g=T_{fg}\).
+Hence these matrices commute, depend linearly on \(f\), and
+\(T_d^2=T_d\). Section~\ref{sec:k9-input} constructs these maps
+and controls the error when the actual integer splits differ
+from the linear ones.
+
+Use Section~\ref{sec:factorization} on these matrices. In \eqref{eq:bit}
+take \(k=K-1\) and expand \(U_u\) by \eqref{eq:fast}, using
+the span bound in \eqref{eq:sample}. Each resulting \(W\) has
+at least \(d_*\) occurrences. In order from the left assign
+its first \(d_*\) occurrences in consecutive groups of \(2m\)
+to the scales in increasing order. Replace each occurrence
+in such a group by \(T_{L_{A'}/\Gamma}-T_{A'/\Gamma}\)
+using the same pad for that entire group.
+
+Here is the choice for two groups of four slots (\(m=H=2\)),
+just to count factors. Choosing \(A'\) once in the first group
+and never in the second leaves three and four \(L_{A'}\)'s.
+Either group still supplies two. We leave this term in the
+difference. Choosing \(A'\) twice already saves two powers of
+\(\Gamma\) in the numerator, since \(A'<q\) while \(L_{A'}\)
+can exceed \(\Gamma\). We include this term in the integer to
+be subtracted. Below we check that the saving survives summation
+and all the splits.
+
+Group the expansion by \(i,j'\) in \eqref{eq:fast}, the choice of \(T_d\) or the identity on the right in \eqref{eq:bit}, and the number of pads chosen from each group of \(2m\). All terms in a group agree by symmetry before any projection of an individual multiplier. Including the signs and binomial multiplicities in \(C_e\), write
+\begin{equation}\label{eq:packetexpansion}
+ T_d=\sum_n a_n(S_u)_n+\sum_{e\notin\mathcal R}C_e\Phi_e
+                           +\sum_{e\in\mathcal R}C_e\Phi_e .
+\end{equation}
+For clarity, let \(r_\delta\) count the choices of \(A'/\Gamma\) at scale \(\delta\) and \(r_*=\sum_\delta r_\delta\). With \(\epsilon=0,1\), a representative and its coefficient are
+\[
+ \Phi_e=W_{i-j'}^{(e)}(U_v)_{j'}T_d^\epsilon,\qquad
+ C_e=a_i\binom i{j'}b_\epsilon(-1)^{r_*}
+                   \prod_\delta\binom{2m}{r_\delta},
+\]
+where \(b_0=-1,\ b_1=1+(-1)^i\), and \(W^{(e)}\) uses the specified replacements. Omit zero coefficients. Put \(e\in\mathcal R\) if \(r_*\ge m\). Otherwise \emph{every} scale has at least \(m\) occurrences of \(L_{A'}/\Gamma\). Only the last sum will be computed in integers. We mark
+a pad \(A'\) in each of its groups before choosing any prime.
+Section~\ref{sec:k9-input} will single out a factor
+\(L_{A'}\) in an omitted group for a separate divisibility test.
+This later choice can depend on the scale being tested.
+There are \(O(K^2)(2m+1)^H\) groups and \(\sum_e|C_e|\le\exp(O(K))\) by \secref{sec:factorization} and the \(2^{d_*}\) choices.
+
+For \(e\in\mathcal R\), use the first \(r_\delta\) slots at each
+scale for the pad \(A'/\Gamma\). Mark the last pad occurrence
+in this order. Compute \(W^{(e)}\) by \eqref{eq:markslot}.
+Each contributing product uses this marked occurrence exactly
+once and only for displacement at least \(u\). Other occurrences
+of the same pad remain in their own slots.
+Use \lemref{lem:windowcircuit} to write \(\Phi_e\) as an
+expression in individual blocks. Clear the denominators by using
+\(L_{A'}\) and \(A'\) in place of their fractions. Call these
+the scaled letters. The remaining occurrences of \(d\) stay
+unchanged. Multilinearity gives the overall factor
+\(\Gamma^{d_*}\) for the linear expression.
+
+For this bit in this lane split \(y\) once into the cells with strength \(Z\). Give all retained terms this same vector as input. In this and the following splits use \lemref{lem:fan}. The proof there also allows repeated cuts. Divide the ordered list of sectors by the same binary subdivisions, retaining a repeated separating ray whenever prescribed. For a sector with empty interior the two opposing constraints, or a boundary constraint, give the holding bound \(Z|P|\) in every direction. The estimates count all leaves.
+\begin{enumerate}
+\item For a block from \(C\) to \(C'\), multiply just the component in \(C\) by \(d,L_{A'}\) or \(A'\). Split the product afresh into the full list and retain its component in \(C'\), with zero in all other positions. Even on input zero we use the prescribed split.
+\item At a sum give both expressions the same input and add within each cell. At a product apply the right expression first. Integer scalings and coordinate projections act within cells. Use fresh auxiliary choices at each call to split a product, retaining the same bit and the same pad for each of their occurrences.
+\item Sum the end components to obtain \(R_e\).
+\end{enumerate}
+Every required input is available at \(O\). Each contributing path to \(R_e\) uses exactly \(d_*\) scaled letters. In this lane replace \(q^jw\) by
+\begin{equation}\label{eq:correction}
+             q^jw-\sum_\nu c_\nu\sum_{e\in\mathcal R_\nu}
+                              C_e\,q^{j-r_\Gamma d_*}R_e ,
+\end{equation}
+where the inner sum uses the bit \(d_\nu\). This is integral since \(r_\Gamma d_*=2mH^{401}=o(mb^2)=o(N)\) and \(j\ge N/2\). Restore the signs and permutations and add to obtain \(z_j\).
+
+\head{Bounds for the number of splits and their total error}
+There are \(4000K+3\) cells and at most \(2H+2\) letter types,
+including the marked occurrence as a type of its own. In
+\lemref{lem:windowcircuit} we may take
+\(l=\ceil{\log_2(2K+1)}=O(H)\) and
+\[
+ \log D_0
+  \le \log 100+2\log(4000K+3)+(2H+4)\log(2K+1)=O(H^2).
+\]
+For \(\Phi_e\) compose the three factors displayed after
+\eqref{eq:packetexpansion}, so their letter counts add and
+their masses multiply. The path length \(i+\epsilon\) is at
+most \(2K\). The number of blocks is at most
+\(2K D_0^{7l+11}\), and the log mass is \(O(KH^3)\).
+The number of groups is \(O(K^2)(2m+1)^H=\exp(O(H^2))\).
+The bits and summands have counts at most polynomial in \(m\)
+per lane. Including their initial splits of \(y\), at most
+\(n\exp(O(H^3))\) splits are needed. Give each of these
+tolerance \(\eta=2^{-H^4}\). Their total error divided by
+\(nm^{-200}\) is at most
+\[
+ \exp\big(O(H^3)-(\log 2)H^4+200\log m\big)=o(1).
+\]
+The earlier splits of the first factors had their own combined
+allowance \(nm^{-200}\).
+
+Up to any first log height exceeding \(m^4\) in these expressions, a split adds at most \(O(H^5)\) to log height, even on input zero. Indeed in \lemref{lem:fan} the log of the number of cells is \(O(H)\) and \(\log Q=O(H^4)\). To bound \(\max(1,|\cdot|)\), multiply by the expression's mass and allow a factor \(\exp(O(H^5))\) per block on a path in addition to the multiplier itself. This follows by induction, using the triangle inequality at sums and successive bounds at products. The bound also covers intermediate results, since all masses are at least 1. A multiplier costs at most \(r_\Gamma c+O(1)\) in log height. Allowing a polylogarithmic term for the seed and the initial split gives
+\[
+        O(Kr_\Gamma+KH^5)+(1+\log m)^{O(1)}=o(m^4),
+\]
+excluding a first violation.
+
+Only \(L_{A'}\) can cost \(r_\Gamma c+O(1)\), and there are at most \(d_*-m\) such occurrences on any path. The other multipliers cost \(O(1)\). Including all outside weights, bits, signs and permutations, the sum of the absolute corrections to \(q^jo_j\) per output is bounded by
+\[
+ \exp\{(j-r_\Gamma d_*)c+(d_*-m)r_\Gamma c+O(KH^5)+(1+\log m)^{O(1)}\}.
+\]
+Here \(\sum_e|C_e|\le\exp(O(K))\), and a permutation selects just one lane per output. Since \(KH^5=4mH^6=o(mr_\Gamma)\), this is \(o(q^j)\). Hence \(\log\max(1,|z_j|)\le jc+\log 2+\log\max(1,|o_j|)\) for all large \(m\), uniformly in the digit. The seed bound \(\log\max(1,|o_j|)\le(\log R_j)^5\) and \(\log R_j\ge2\) give the sixth-power bound in \thref{th:digit}(i).
+
+\head{The effect of the splits on the digit increment}
+The split errors total \(\epsilon_0=O(nm^{-200})=o(n/R_j)\)
+because \(R_j\le m^{100}\). Denote the values before the
+extensions by \(L_j^{\,0},\mathcal R_j^{\,0}\).
+Insert each independent pad before the splits depending on it.
+Its increments are \(cW(U)\) in \(\HH\) and \(cW(U\vee\{VD\})\)
+in \(\JJ\) with the copy, since the latter is a copy of
+\(A'=L_{A'}\bmod q\). The differences in the order \(\JJ-\HH\)
+sum to the allowance \(\BB_j\) of \eqref{eq:budget}.
+Thus they cancel in \(L_j\). Only the differences of the two
+split costs remain, at most \(\epsilon_0\) in all.
+
+In \(\JJ\) compare making the read of \(o_j\bmod q\) before
+and after the extensions. Its baseline is fixed, and the
+increments for the pads agree in both orders. The two orders
+for each split again put the costs in the same interval.
+Consequently the finite comparisons give
+\[
+ L_j\preceq L_j^{\,0}+\epsilon_0,\qquad
+ \mathcal R_j^{\,0}(\tau_j F)
+        \preceq\mathcal R_j(\tau_j F)+\epsilon_0.
+\]
+All these comparisons can be required together, dividing any
+additional tolerance among the finitely many splits. Substituting
+both estimates into Definition~\ref{def:seed} gives
+\[
+ n\tau_j\Delta c+\tau_jL_j
+  \preceq \mathcal R_j(\tau_jF)+3n/R_j+(1+\tau_j)\epsilon_0.
+\]
+The last term is smaller than \(n/R_j\) for all sufficiently
+large \(m\). This proves \eqref{eq:balance}.
+
+
+\subsubsection{The selected multiplication modulo \texorpdfstring{\(q^{j+1}\)}{q to the power j+1}}
+Work in \(\Z/q^{j+1}\Z\). Put \(\Psi(P)=10\ell(P)_+\), the support of a segment. By \eqref{eq:letter} every multiplier is readable on this segment. Indeed \(\ell\le0\) inside the \(x\)-sector, and outside it \(10\|\ell\|\le Z\).
+
+Whenever a sum is readable on a segment of support \(f\le Z|P|\), every component of its fresh split is readable there. In each direction all but at most one component have holding support at least \(Z|P|\). Apply the one-group case of \propref{prop:partition}. For a particular component in cell \(C'\), it therefore suffices to have \(f\ge\Psi\) on the interior of \(C'\). Its holding support suffices elsewhere. The convex hull of these two sets contains the segment for \(\Psi\), by \propref{prop:knowledge}.
+
+\begin{lemma}\label{lem:pad}
+At the selected multiplication every retained component is readable on \(\Psi\).
+\end{lemma}
+\begin{proof}
+The residue of \(L_{A'}\) determines \(A'\) at \(VD\). The same digit is held on \(U\). It follows that \(A'\) is readable on the hull, with support \(\max(h_U,Vs)\ge(mM)^{35}|P|\). Inside the \(x\)-sector use \(s\ge|P|/\sqrt{1+M^2}\) and outside it use \eqref{eq:letter}.
+
+A component in a cell \(C\) may be a sum. At every stage it is an
+integer linear combination of pieces from splits into these cells.
+A letter block creates a fresh piece, and projection, scaling and
+addition preserve this description. If a segment has support at most
+\(Z|P|\) everywhere and zero in the interior of \(C\), it lies in
+the holding polytope of each such piece in \(C\). Read each piece
+there and form the combination locally.
+
+Fix a source cell \(C\). If its interior is empty or lies in \(\ell<0\), the source component is already readable on \(\Psi\), which vanishes there. Multiply on that segment and apply the preceding split argument. Otherwise suppose \(C\) has a retained destination. Set \(\lambda=t(C)+u/2\) and take the segment of support
+\begin{equation}\label{eq:separatecell}
+                  G_C(P)=\frac{20}{u}\,(s-\lambda\ell(P))_+ .
+\end{equation}
+For \(\ell>0\) in the interior of \(C\), \(s/\ell\le t(C)+u/20<\lambda\) by \eqref{eq:sample}. Clipping at the upper endpoint is impossible since a retained destination has time at least \(t(C)+u\). Thus \(G_C\) vanishes there. Everywhere
+\[
+ G_C(P)\le (20/u)(1+2\|\ell\|)|P|\le (mM)^{35}|P|
+\]
+by the choices of \(u,K,M\) and \(|\lambda|\le2\). The segment is contained in the holding polytope of the source component and in the hull just found for \(A'\). We can multiply at its endpoint.
+
+In a retained destination \(C'\) with \(\ell>0\) the lower clipping is impossible, so \(s/\ell\ge t(C')\ge\lambda+u/2\). Hence \(G_C\ge10\ell=\Psi\) there, and the comparison is automatic for \(\ell\le0\). Apply the split argument with \(f=G_C\) before omitting any destinations. Summing at the vertices of \(\Psi\) proves the assertion.
+\end{proof}
+
+\art{fig:profile}{\pic{}
+\begin{scope}[shift={(13,14)}]
+\node[tagx,anchor=west] at(-5,119){The line separating the source and its images};
+\draw[graytext,->](0,0)--(179,0)node[below right]{\(s\)};
+\draw[graytext,->](0,0)--(0,98)node[left]{\(\ell\)};
+\foreach \lo/\hi/\c in {35/50/graphite,109/127/kept,139/158/kept}{
+ \fill[\c!14](0,0)--(\lo,85)--(\hi,85)--cycle;
+ \draw[\c](\lo,85)--(0,0)--(\hi,85);}
+\draw[second,densely dashed,line width=.9pt](0,0)--(83,85);
+\node at(80,98){\(s=\lambda\ell\)};
+\draw[hair](0,76)--(169,76);
+ \draw[graphite,fill=white](74.21,76)circle(1.6pt);
+\node[text=graphite] at(41,96){\(C\)};
+\node[text=kept] at(121,96){\(C'\)};
+\node[text=kept] at(150,96){\(C''\)};
+\end{scope}
+\draw[ln](215,2)--(215,135);
+\begin{scope}[shift={(233,29)}]
+\node[tagx,anchor=west] at(-3,103){\(x=(s/\ell-t(C))/u,\quad\ell>0\)};
+\fill[keptfill](152,0)rectangle(198,83);
+\draw[graytext,->](0,0)--(205,0);
+\draw[graytext,->](16,-7)--(16,89);
+\draw[ln](16,48)--(198,48);
+\node[lab,anchor=east]at(14,48){\(1\)};
+\draw[second,densely dashed](84,0)--(84,83);
+\draw[ink,thick](16,0)--(84,0)--(152,48);
+\draw[accent,line width=2.4pt](152,48)--(198,80.47);
+\fill[accent](152,48)circle(2.5);
+\foreach \x/\lbl in {16/0,84/{1/2},152/1}{\node[lab,anchor=north]at(\x,-3){\(\lbl\)};}
+\node at(60,67){\(G_C/\Psi\)};
+\node[lab,anchor=east]at(199,-24){\(x\)};
+ \node[lab,fill=white]at(45,18){\(C\)};
+ \draw[graphite,->](35,13)--(21,3);
+ \node[lab,fill=white]at(176,15){\(C',C''\)};
+\end{scope}
+\stoppic}{The separating line on the left, drawn schematically,
+has \(\lambda=t(C)+u/2\). It gives \(x=1/2\), where
+\(G_C/\Psi=2(x-1/2)_+\) starts to rise.
+On \(C\), \(x\le1/20\) gives \(G_C=0\).
+At \(x=3/4\) we would have only half the required support.
+The destination cells \(C',C''\) satisfy \(x\ge1\), so the
+segment supplies at least \(\Psi\) there.}
+
+Each path uses the selected occurrence once. At sums both inputs
+have the same count of that occurrence. From that multiplication
+onwards each retained piece is readable on \(\Psi\). Indeed, all
+later letters are readable there, so multiply locally and apply
+the one-group case to each subsequent split. This works also on
+zero input. In an end cell \(\Psi\ge s_+\) by \eqref{eq:angularratios}.
+For each final piece separately, its own holding support dominates
+\(s_+\) off that cell. The convex hull with the segment for \(\Psi\)
+therefore contains \([O,D]\). At \(D\) we can sum them and apply the permutation recorded there. This gives \(z_j-q^jo_j\bmod q^{j+1}\) at \(D\), proving \thref{th:digit}(iii).
+
+\head{A common length for the digit vectors}
+The estimates in Sections~\ref{sec:filter}--\ref{sec:increment}
+use \(q\le k\le R_j\), with constants independent of the digit.
+The lower bound \(R_j\ge P_0^{20}\) from \eqref{eq:precision}
+supplies the range used there. In the late construction
+\(R_j\le m^{100}\) made the size estimates and the comparison
+of \(\epsilon_0\) with \(n/R_j\) uniform. A common multiple of
+the finitely many periods in Lemma~\ref{lem:rows-prefix} guarantees
+a successful search. Use the single length \(n\) returned by the
+search before the construction in Section~\ref{sec:filter}. The
+subsequent splits add assignments to the table. Each vector
+still has exactly one coordinate for each of these \(n\) lanes.
+This gives parts (i), (iii) and (iv) of \thref{th:digit} at
+the same length.
+
+\head{Independence of the test prime}
+For each term in \eqref{eq:packetexpansion}, the choice to
+retain it depends only on the counts of the pad letters.
+Every omitted term outside the slow sum has more than \(m\)
+occurrences of \(L_{A'}\) in \emph{each} group of \(2m\).
+Thus we first fix the correction and then choose a group
+for the scale under consideration. The finite deduction in
+Section~\ref{sec:k9-input} uses these groups to verify part (ii)
+of \thref{th:digit} for all allowed intervals.

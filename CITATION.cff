@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript and identify tag v1 when referring to the Lean proofs or verification logs."
+title: "Understanding the Riemann hypothesis: Lean proofs and verification records"
+authors:
+  - family-names: Zhuang
+    given-names: Siyuan
+version: "v1"
+license: Apache-2.0
+repository-code: "https://github.com/suquark/understanding-rh"
+url: "https://github.com/suquark/understanding-rh/tree/v1"
+preferred-citation:
+  type: unpublished
+  title: "An elementary bound for weighted prime sums in the tensor proof of the Riemann hypothesis"
+  authors:
+    - family-names: Zhuang
+      given-names: Siyuan
+  year: 2026
+  version: "v1"
+  url: "https://github.com/suquark/understanding-rh/blob/v1/paper/ordinary-rh.pdf"
+  notes: "Manuscript and Lean formalization, tag v1."

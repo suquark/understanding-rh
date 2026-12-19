@@ -1,0 +1,61 @@
+\section{Formal verification in Lean}\label{sec:verification}
+
+\head{The statement}
+The theorem
+\href{https://github.com/suquark/understanding-rh/blob/v1/RH/Theorem.lean}{\texttt{via\_integer\_test}}
+has type \texttt{RiemannHypothesis} with no hypotheses.
+In the
+\href{https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/NumberTheory/LSeries/RiemannZeta.lean#L185-L186}{version of Mathlib used here},
+this proposition says that if \(s\in\mathbb C\) satisfies
+\[
+   \zeta(s)=0,\qquad s\ne1,\qquad
+   s\ne-2(n+1)\quad\text{for every }n\in\mathbb N,
+\]
+then \(\operatorname{Re}s=1/2\).
+The excluded values have real part \(1\) or at most \(-2\).
+We checked the
+\href{https://github.com/suquark/understanding-rh/blob/v1/tools/Verification/Target.lean}{unfolded definition}
+and the resulting
+\href{https://github.com/suquark/understanding-rh/blob/v1/tools/comparison/PrintedStatement.lean}{implication for the open strip}
+(Theorem~\ref{th:rh})
+in Lean.
+
+\head{The integer inequalities}
+The theorem \texttt{arithmetic\_checks} proves that the integer
+test returns true for every \(J\ge100000\) and \(A\ge1\).
+These tests supply the only hypothesis of
+\texttt{integer\_check\_suffices}, which gives the result on zeros.
+For each \(J,A\), Lean uses one computed
+exponent, fixed before the intervals are chosen.
+The proof in Section~\ref{sec:finite-test} also permits a search
+over exponents.
+The separate check
+\href{https://github.com/suquark/understanding-rh/blob/v1/tools/Verification/Manuscript.lean}{\texttt{Manuscript.prescribed\_intervals}}
+verifies Corollary~\ref{cor:prime-bins} at the computed exponent.
+It counts the union of closed cells. Removing left endpoints
+cannot increase the sum.
+
+\head{Checks on the proof}
+After a clean build with Lean 4.34.1, the kernel replayed
+the project declarations starting from the external libraries.
+We exported the proof and a separate statement built with
+Mathlib alone. We \href{https://github.com/suquark/understanding-rh/blob/v1/tools/comparison/CompareExports.lean}{compared}
+the statements and their dependencies with
+\texttt{Lake.Check.compareAt} from Lean 4.35.0.
+The definitions of \texttt{riemannZeta} and
+\texttt{RiemannHypothesis} agreed exactly. Adding an extra
+hypothesis to the target made the comparison fail.
+The proof uses only propositional extensionality, classical
+choice and the quotient axiom. We rechecked the exported proof,
+including its library dependencies, with \texttt{leanchecker},
+Lean4Lean, Nanoda, \texttt{con-leche} and \texttt{con-ron}.
+
+\head{Reproduction and scope}
+The \href{https://github.com/suquark/understanding-rh/tree/v1}{repository at tag \texttt{v1}}
+contains the \href{https://github.com/suquark/understanding-rh/blob/v1/docs/verification.md}{commands and library versions},
+the \href{https://github.com/suquark/understanding-rh/tree/v1/inventory/verification}{verification logs}
+and a \href{https://github.com/suquark/understanding-rh/blob/v1/paper/CORRESPONDENCE.md}{guide from the paper to the Lean declarations}.
+For 64 construction routines we checked the compiled call graph
+for missing implementations and listed the external calls.
+We did not run the construction at full scale. The exposition and the numerical
+examples in Section~\ref{sec:recovery} require separate checks.

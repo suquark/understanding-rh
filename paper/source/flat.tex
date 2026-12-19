@@ -1,0 +1,182 @@
+\subsection{A triangle with proportional parallel segments}\label{sec:flat}
+
+We now allow the numerical distances to change. This will let us recover
+a quadratic inequality on the original rows. Consider sites
+\(A,B,O,Z\) where \(O\) divides \(AB\) at a fixed fraction \(t\).
+For example, if \(O\) is the midpoint, the inequality we seek is
+\[
+       OZ^2+\tfrac14 AB^2\le\tfrac12(AZ^2+BZ^2)+\varepsilon .
+\]
+The argument uses the two triangles \(OAZ\) and \(OBZ\). We first
+explain a change of distances that can only make the inequality harder.
+
+\subsubsection{Two chords at half the radius}
+
+Work on a corrected family. Introduce a separate new site
+\(X'\) at the midpoint of \(OX\) for every old site \(X\), including
+\(O\) itself. Use one simultaneous insertion and correct again. Read the new sites in place of the old
+ones, multiplying all tensor prices there by 2. This gives another bounded family of prices. Indeed a finite
+request on the old labels pulls back to the midpoint labels by
+the fixed map \(X\mapsto X'\). Grouping preserves comparisons,
+and multiplication by 2 preserves the homogeneous price rules.
+The bound on each new price is twice the corresponding bound
+at the midpoint labels. If \(d\) is the
+distance on the old sites of the extended row and \(d'\) the rescaled
+distance on their midpoints, \eqref{eq:joint} gives
+\[
+       d'(X,Y)\le d(X,Y),\qquad d'(O,X)=d(O,X).
+\]
+The second identity uses \(d(O,O')=0\). The two distances \(AZ,BZ\)
+may decrease. We must check that \(AB\) stays fixed.
+
+\head{A segment through the centre}
+On the original segment \(AB\), the sites \(A'\) and \(B'\)
+divide it at \(t/2\) and \((1+t)/2\), respectively.
+For example \(AA'=t\,AB/2\) and the path through \(O\) gives
+\(A'B\le t\,AB/2+(1-t)AB\). The opposite bound follows from \(AB\).
+The distance formula for two sites on a segment now gives
+\(A'B'=AB/2\). Thus the division condition at \(O\) persists after
+the rescaling, as do the three lengths \(AB,OA,OB\).
+
+Fix a bound \(M>0\) for the old distances. Any specified weak affine conditions that hold eventually
+on those distances and are preserved under \(d\mapsto d'\)
+can be retained in this procedure. In particular these may include lower
+bounds on \(AB,OZ\) and upper bounds on \(AZ,BZ\).
+We claim that after passing to a suitable family and making one simultaneous
+insertion, we can require
+\begin{equation}\label{eq:two-chords}
+        2A'Z'=AZ,\qquad 2B'Z'=BZ .
+\end{equation}
+The right sides refer to the old sites on that family.
+
+To see why, put \(S(d)=d(A,Z)+d(B,Z)\). At each insertion the two
+differences on the right minus the left of \eqref{eq:two-chords}
+are nonnegative. Fix \(\delta>0\). If the condition
+\(S(d)-S(d')\le\delta\) is compatible with every further finite test,
+retain it and stop. Otherwise we can require \(S(d')<S(d)-\delta\).
+Read the midpoint sites with twice their prices and repeat,
+correcting before the next insertion. What is
+carried from step to step is the upper bound on \(S\), initially
+\(2M\). At each unsuccessful step this upper bound decreases by
+\(\delta\), including when a later insertion changes the old prices.
+As \(S\ge0\), fewer than \(1+2M/\delta\) unsuccessful steps are possible.
+
+Only the last insertion is needed to impose the equalities.
+For every \(\delta\) it uses the same two copies of the old set
+of sites. On these sites request the price rules, the midpoint
+relations, the retained affine conditions and nonnegativity of
+the two differences in \eqref{eq:two-chords}. Require also
+that their sum be at most zero.
+
+Fix any finite list of these requests. The procedure just given
+meets the list with only the last right side changed to
+\(\delta\), for every \(\delta>0\). Eliminate the finitely many
+variables as in Section~\ref{sec:rows}. The remaining weak affine
+conditions admit \(\delta=0\). Thus each finite list is feasible,
+as required for a family. Both nonnegative differences now
+vanish. All distances are bounded by \(2M\) via \(O\). A star of
+wires bounds a shared bit, and a shared index bounds each tensor
+by its number of entries. Hence we can correct the family before
+continuing.
+
+\subsubsection{Coordinates in the parameter triangle}
+
+Fix either \(X=A\) or \(X=B\). For \(0\le r\le1\) write \(X_r,Z_r\)
+for the divisions of \(OX,OZ\) at \(r\). We claim
+\begin{equation}\label{eq:homothety}
+             X_r Z_r=r\,XZ .
+\end{equation}
+The upper bound follows from \eqref{eq:joint}. Insert the points at
+\(1-r\) also. The midpoints of \(X_rX_{1-r}\) and \(Z_rZ_{1-r}\)
+are the points at \(1/2\), up to distance zero. Consequently
+\[
+ XZ=2X'Z'\le X_r Z_r+X_{1-r} Z_{1-r}\le X_r Z_r+(1-r)XZ.
+\]
+This proves the lower bound. All fractions requested in a calculation
+refer to finitely many points.
+
+Use the parameter triangle \(\tr=\{(s,t):s,t\ge0,\ s+t\le1\}\).
+For \(u=(s,t)\) set \(r=s+t\) and mark the point \(P(u)\) at fraction
+\(t/r\) along \(X_r Z_r\). At \(r=0\) take \(O\).
+For \(r>0\) the chord has length \(r\,XZ\). Thus
+\(X_rP(u)=(t/r)r\,XZ=t\,XZ\) and \(P(u)Z_r=s\,XZ\). The two triangles use the same sites on \(OZ\)
+up to distance zero.
+
+\art{fig:chords}{\pic{}
+\begin{scope}[shift={(30,22)},x=128pt,y=112pt]
+ \fill[pale] (0,0)--(1,0)--(0,1)--cycle;
+ \draw[ink,thick] (0,0)--(1,0)--(0,1)--cycle;
+ \draw[accent,very thick] (.75,0)--(0,.75);
+ \draw[graphite,densely dashed] (.5,0)--(0,.5);
+ \fill[accent] (.5,.25)circle(2.4pt);
+ \draw[accent,thin] (.5,.25)--(.62,.44)--(.73,.44);
+ \node[anchor=west] at(.73,.44){\(P(u)\)};
+ \node[below left] at(0,0){\(O\)};
+ \foreach \a/\p/\z in {1/X/Z,.75/{X_{3/4}}/{Z_{3/4}},.5/{X'}/{Z'}}{
+  \node[below=2pt] at(\a,0){\(\p\)};
+  \node[left=2pt] at(0,\a){\(\z\)};}
+ \node at(.68,.88){\(u=(1/2,1/4)\)};
+\end{scope}
+\draw[ln](189,2)--(189,138);
+\node[tagx]at(317,130){Lengths as multiples of \(XZ\)};
+\begin{scope}[shift={(231,16)},x=174pt]
+ \foreach \a/\y/\p/\z in {1/87/X/Z,.75/47/{X_{3/4}}/{Z_{3/4}},.5/7/{X'}/{Z'}}{
+   \node[left=2pt] at(0,\y){\(\p\)};
+   \node[right=2pt] at(\a,\y){\(\z\)};
+   \fill(0,\y)circle(1.6pt)(\a,\y)circle(1.6pt);}
+ \draw[ink,thick](0,87)--node[above]{\(1\)}(1,87);
+ \draw[accent,very thick](0,47)--node[above]{\(1/4\)}(.25,47)--node[above]{\(1/2\)}(.75,47);
+ \fill[accent](.25,47)circle(2.4pt)node[below=3pt]{\(P(u)\)};
+ \draw[graphite,densely dashed](0,7)--node[above]{\(1/2\)}(.5,7);
+\end{scope}
+\stoppic}{At left the parameter triangle locates the sites. At
+right each segment starts at its \(X\)-end and has its length in the
+price distance. Here \(r=1/2+1/4=3/4\). The point \(P(u)\) is
+\((1/4)/(3/4)=1/3\) of the way from \(X_{3/4}\) to \(Z_{3/4}\).
+The dashed segment is the one in \eqref{eq:two-chords}.}
+
+\head{Lines in the parameter triangle}
+Write \([u,v]_a=(1-a)u+av\), \(0\le a\le1\), and
+\(D(u,v)=d(P(u),P(v))\). Let \(w=[u,v]_a\). Divide \(P(u)P(v)\)
+at \(a\), obtaining \(Q\). The \(X\)-ends of the chords for \(u,v\)
+divide \(OX\) at their respective coordinate sums.
+Since addition of coordinates is linear, dividing the segment between
+these two ends at \(a\) gives the \(X\)-end for \(w\).
+Apply \eqref{eq:joint} to the two \(X\)-ends and the marked points.
+Writing \(w=(w_1,w_2)\), we get \(d(X_{w_1+w_2},Q)\le w_2\,XZ\).
+The \(Z\)-ends give \(d(Q,Z_{w_1+w_2})\le w_1\,XZ\).
+The bounds add up to the whole chord, so both are equalities.
+Lemma~\ref{lem:equal-site} identifies \(Q\) with \(P(w)\) up to zero
+distance. In particular
+\[
+           D(u,w)=a D(u,v),\qquad D(w,v)=(1-a)D(u,v).
+\]
+
+\head{Parallel segments}
+For \(v-u=a(l-r)\), \(0\le a\le1\), we need
+\(D(u,v)\le aD(r,l)\). Choose \(0<\theta\le1/2\) and set
+\[
+ i=[u,r]_{\theta a},\quad j=[v,r]_{\theta a},\quad k=[u,l]_{\theta a}.
+\]
+Since \(j-i=(1-\theta a)(v-u)\) and \(k-i=\theta(v-u)\), the point
+\(k\) divides \(ij\) at \(\theta/(1-\theta a)\in[0,1]\). Hence
+\[
+ \theta D(i,j)\le D(i,k)\le\theta aD(r,l)
+\]
+by the preceding distance formula and \eqref{eq:joint}.
+If \(M_1\) bounds the distances among the four original points,
+the two short pieces from \(u\) to \(i\) and from \(j\) to \(v\)
+cost at most \(2\theta M_1\) together. The triangle inequality gives
+\(D(u,v)\le aD(r,l)+2\theta M_1\). For each positive tolerance choose
+one \(\theta\) with \(2\theta M_1\) below the tolerance.
+Affine correction gives the requested bound.
+For a finite list of segments first insert the required
+points on the two radii, then the marks on the corresponding
+chords. For the auxiliary points use the same two stages.
+Within a stage use successive batches for different fractions,
+as in Theorem~\ref{th:insert}. To justify an affine inequality
+about earlier marks, carry a compatible reverse inequality with
+positive margin through these insertions. The calculation excludes
+it, so the bound holds eventually on the earlier corrected family.
+This justifies all the parallel comparisons on the same finite
+list of marks.

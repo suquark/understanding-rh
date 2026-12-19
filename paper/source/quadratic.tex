@@ -1,0 +1,213 @@
+\subsection{The parallelogram inequality}\label{sec:parallelogram}
+The parallel comparisons control distances in each direction.
+To recover distances in all directions from the three sides, we
+first bound the difference between the sum of the squared diagonals
+of a parallelogram and the sum of its four squared sides.
+Keep the parameter triangle
+\(\tr=\{(s,t):s,t\ge0,\ s+t\le1\}\). Write \(D(x,y)\) for the measured
+distance and \(a,b,c\) for the lengths of \(0\) to \((1,0)\),
+\(0\) to \((0,1)\) and \((1,0)\) to \((0,1)\), respectively.
+Fix \(M\ge1\) bounding the pair distances. It suffices to bound
+the sides by one constant and use their sum as \(M\).
+We need only the finite lists of points specified in each calculation.
+If \(y-x=\lambda(v-u)\), \(0\le\lambda\le1\), the parallel test from
+Section~\ref{sec:flat} gives \(D(x,y)\le\lambda D(u,v)\). In fact we have equality
+\(D(x,y)=\lambda D(u,v)\) on any requested list. Let
+\(p=(1-\lambda)u+\lambda v\). Compare \(up\) to \(xy\) with factor one
+and \(pv\) to \(uv\) with factor \(1-\lambda\). Then
+\(D(u,v)\le D(x,y)+(1-\lambda)D(u,v)\).
+
+For \(x,y,z,w\in\tr\) with \(x+y=z+w\), put
+\[
+ X=D(x,y),\quad Z=D(z,w),\quad S=X^2+Z^2,\quad
+ T=D(x,w)^2+D(x,z)^2,\quad \Phi=S-2T .
+\]
+The two routes of \eqref{eq:two} pair \(x\) first with \(z\),
+then with \(w\). We will keep the vector \(x-w\) fixed
+and shorten \(x-z\) by the same factor at every step.
+Then the two costs involve the previous and the next steps.
+
+\head{Three consecutive samples}
+Translate the coordinate origin to \(o=(x+y)/2\) for this
+calculation. Now \(y=-x,\ w=-z\). Put \(u=x+z=x-w,\ v=x-z\).
+For an integer \(n\ge1\) choose
+\[
+ h=\frac{1}{8n^2},\quad \beta=1-2h,\qquad
+ x_i=\frac{u+\beta^i v}{2},\quad z_i=\frac{u-\beta^i v}{2}
+         \quad(0\le i\le n+1).
+\]
+Both are convex combinations of \(x,z\), and
+\(y_i=-x_i,\ w_i=-z_i\) are the corresponding combinations
+of \(y,w\). Use the four outside sites \(x_i,y_i,z_i,w_i\)
+at step \(1\le i\le n\). The two inner pairs are
+\(\pm hu,\ \pm h\beta^i v\), in that order.
+They lie on the segments from \(o\) to the four side midpoints,
+at fractions \(2h\) and \(2h\beta^i\). In particular all the
+sites lie in the triangle and are fixed before the row is read.
+
+Subtract the assigned inner vectors from the two outside vectors
+\(x_i,z_i\). We obtain
+\[
+ \begin{array}{ll}
+ x_i-hu=\beta x_{i-1}, & z_i-hu=\beta z_{i-1},\\
+ x_i-h\beta^i v=x_{i+1}, & z_i+h\beta^i v=z_{i+1}.
+ \end{array}
+\]
+The first row multiplies \(u\) by \(1-2h\) in the numerators.
+The second multiplies \(\beta^i v\) by the same factor.
+The other two sites give the negatives of these vectors.
+
+Put \(F_i=XD(x_i,y_i)+ZD(z_i,w_i)\), so \(F_0=S\).
+In \eqref{eq:two} take weights \(2hX,2hZ\) and
+\(2\eta=2h^2\kappa\), where \(\kappa>0\).
+The parallel rule gives
+\[
+ \begin{aligned}
+ W&=2h F_i,& R_1&=2h\beta F_{i-1},& R_2&=2h F_{i+1},\\
+ &&l_1&=2hD(x,w), & l_2&=2h\beta^i D(x,z).
+ \end{aligned}
+\]
+For instance the two first-route segments at \(x_i,y_i\)
+each have length \(\beta D(x_{i-1},y_{i-1})/2\).
+The squared inner lengths sum to at most \(4h^2T\)
+and the two weights cost \(2h^2S\). Dividing by \(2h\) gives
+\[
+       2F_i\le \beta F_{i-1}+F_{i+1}+h(2T+S+\kappa).
+\]
+
+\head{Summing the differences}
+Write \(\Delta_i=F_i-F_{i-1}\). At step \(i\) each site moves
+by \(\pm h\beta^{i-1}v\), of measured length at most \(hM\).
+A diagonal therefore changes by at most \(2hM\). Since \(X+Z\le2M\),
+\[
+ |\Delta_i|\le4hM^2,\qquad F_{i-1}\ge S-4nhM^2 .
+\]
+Using \(1-\beta=2h\) we find
+\[
+ \Delta_{i+1}-\Delta_i
+ \ge h(2F_{i-1}-2T-S-\kappa)
+ \ge h(\Phi-8nh M^2-\kappa).
+\]
+Sum over \(i=1,\ldots,n\). The left side telescopes to
+\(\Delta_{n+1}-\Delta_1\le8hM^2\). Thus
+\[
+       \Phi\le 8M^2/n+8nh M^2+\kappa=9M^2/n+\kappa .
+\]
+
+\subsection{The quadratic form on the triangle}\label{sec:quadratic-form}
+The opposite inequality uses the side midpoints. Write \(m_{pq}=(p+q)/2\).
+In the drawing \(A=m_{xz}, B'=m_{wy}, C'=m_{xw}, E=m_{zy}\).
+We have \(A+B'=C'+E=(x+y+z+w)/2\). Thus we can apply the
+preceding calculation with \(A,B',C',E\) in place of \(x,y,z,w\).
+\begin{center}
+\phantomsection\label{pic:midpoints}
+\begin{tikzpicture}[scale=.95,>=Stealth,every node/.style={font=\small,inner sep=2pt}]
+\foreach \dx/\case in {0/1,7.8/2}{
+ \begin{scope}[xshift=\dx cm]
+ \coordinate (x) at (0,0); \coordinate (z) at (3.4,0);
+ \coordinate (y) at (4.3,2.2); \coordinate (w) at (.9,2.2);
+ \coordinate (A) at (1.7,0); \coordinate (E) at (3.85,1.1);
+ \coordinate (B) at (2.6,2.2); \coordinate (C) at (.45,1.1);
+ \draw[graphite] (x)--(z)--(y)--(w)--cycle;
+ \draw[graphite] (A)--(C)--(B)--(E)--cycle;
+ \ifnum\case=1
+  \draw[accent,line width=1.35pt,->](x)--(w);
+  \draw[accent,line width=1.35pt,->](A)--(B);
+  \node at (2.15,-.95){\(B'-A=w-x\)};
+ \else
+  \draw[accent,line width=1.35pt,->](x)--(y);
+  \draw[accent,line width=1.35pt,->](A)--(E);
+  \node at (2.15,-.95){\(E-A=(y-x)/2\)};
+ \fi
+ \foreach \p/\pos/\lab in {x/below/x,y/above/y,z/below/z,w/above/w,A/below/A,B/above/B',E/right/E,C/left/C'}
+  \fill[ink](\p)circle(1.2pt)node[\pos]{\(\lab\)};
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+The other two differences are
+\(E-C'=z-x\) and \(C'-A=(w-z)/2\), using \(x+y=z+w\).
+Thus the inner diagonals have the vectors of the outer sides,
+and the inner sides have half the vectors of the outer diagonals.
+Applying the parallel comparisons gives the inner defect
+\[
+ D(x,w)^2+D(x,z)^2
+   -2\big(D(x,y)/2\big)^2-2\big(D(z,w)/2\big)^2=-\Phi/2 .
+\]
+For any \(\rho>0\), request upper bounds \(\rho\) for the outer defect and
+\(\rho/2\) for the inner one. For a bound \(\xi\), take \(\kappa=\xi/2\)
+and \(n\ge18M^2/\xi\). This proves \(|\Phi|\le\rho\) eventually on the family
+with the required auxiliary points. For several uses of the
+bound we first put all their points in place, then impose both
+inequalities for each use. This order avoids moving a squared
+distance estimate through an insertion.
+
+\head{Arbitrary subdivisions}
+Given \(a_0,b_0,c_0\in\tr\), take the four points
+\[
+  (x,y,z,w)=(a_0,m_{b_0 c_0},m_{a_0 b_0},m_{a_0 c_0}).
+\]
+Here \(D(z,w)=D(b_0,c_0)/2\) and the two sides at \(x\) have lengths
+\(D(a_0,b_0)/2\) and \(D(a_0,c_0)/2\). Consequently
+\[
+ E(t)=D(a_0,[b_0,c_0]_t)^2-(1-t)D(a_0,b_0)^2-tD(a_0,c_0)^2
+             +t(1-t)D(b_0,c_0)^2
+\]
+satisfies \(|E(1/2)|\le\rho\).
+Write \(t=(s+r)/2\). For \(t\le1/2\) take
+\((s,r)=(0,2t)\). Otherwise take \((s,r)=(2t-1,1)\).
+Call the new parameter \(t'\), respectively \(2t\) or \(2t-1\).
+The segment from parameter \(s\) to \(r\) has length \(|r-s|D(b_0,c_0)\).
+Apply the midpoint estimate to this shorter segment.
+Since \(t(1-t)-(s(1-s)+r(1-r))/2=(r-s)^2/4\), this gives
+\(\lvert E(t)-(E(s)+E(r))/2\rvert\le\rho\).
+One endpoint has error zero, so \(|E(t)-E(t')/2|\le\rho\). After \(j\) tests, \(|E(t)|\le2\rho+2M^2/2^j\)
+by the bound \(D\le M\) on the final four distances.
+
+\head{One segment from a vertex}
+For \(p,q\in\tr\) put \((u,v)=q-p\) and
+\[
+              G(p,q)=a^2u^2+b^2v^2+(a^2+b^2-c^2)uv .
+\]
+We only need the subdivision estimate with three vertices.
+The barycentric coordinates of \((s,t)\) are the weights
+\(1-s-t,s,t\) expressing it as a convex combination of
+\((0,0),(1,0),(0,1)\), respectively.
+For \(p=(1/4,1/2)\), \(q=(1/2,1/8)\) their differences are
+\((1/8,1/4,-3/8)\). Thus
+\[
+            q-p=\tfrac38\big((2/3,0)-(0,1)\big).
+\]
+The negative entry picks out the vertex \((0,1)\).
+Dividing the positive entries by \(3/8\) gives the weights
+\(1/3,2/3\) of the other vertices.
+
+In general \(p=q\) gives zero on both sides. Otherwise the three
+differences sum to zero. After interchanging \(p,q\) if necessary,
+there is just one negative entry, say \(-\lambda\) at vertex \(A\).
+Since the coordinates lie in \([0,1]\), \(0<\lambda\le1\).
+At the other vertices \(B,C\) the entries are nonnegative and
+sum to \(\lambda\). Dividing them by \(\lambda\) gives
+\(1-t,t\), allowing either weight to vanish. Consequently
+\[
+ q-p=\lambda([B,C]_t-A),\qquad
+ D(p,q)=\lambda D(A,[B,C]_t),\qquad
+ G(p,q)=\lambda^2G(A,[B,C]_t)
+\]
+by parallel comparison and homogeneity. The form \(G\) agrees
+with \(D^2\) on the three vertex pairs. Expanding the quadratic
+form on \((1-t)(B-A)+t(C-A)\) therefore gives
+\[
+ G(A,[B,C]_t)=(1-t)D(A,B)^2+tD(A,C)^2-t(1-t)D(B,C)^2 .
+\]
+So \(D(p,q)^2-G(p,q)=\lambda^2 E(t)\) with
+\((a_0,b_0,c_0)=(A,B,C)\).
+For error \(\xi>0\) take \(\rho=\xi/4\) and double \(2^j\)
+from \(1\) until \(2^j\xi\ge4M^2\). Then
+\[
+        |D(p,q)^2-G(p,q)|\le\lambda^2(2\rho+2M^2/2^j)\le\xi .
+\]
+The choice of \(A,t,\lambda\) uses only the parameter coordinates.
+For a finite list make all these choices first and insert the
+marks for all \(j\) steps before requesting any squared estimates.
+On the two triangles of Section~\ref{sec:flat} we can now use
+the common side \(OZ\) to return to the original distances.

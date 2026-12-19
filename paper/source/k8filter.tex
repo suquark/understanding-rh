@@ -1,0 +1,168 @@
+\sect{A product selected by its slope}{sec:filter}
+The reflection inequality \eqref{eq:rows-finite} bounds the increment for a permuted digit from below. The multiplicity estimate requires a product in which every factor contributes. We use the slope identity of \secref{sec:angles} to select terms of a power of the digit so that both bounds apply to the same expression.
+
+Fix \(j\) in \thref{th:digit}. Write \(B=R_j,\ \tau=B^{-1/2}\), and take \(k=m\) for an early digit and \(k=q\) for a late digit. Both are powers of \(q\), with \(k\le B\) for the parameters in \eqref{eq:precision}. We want a product of degree \(k\) whose normalized increment is nearly that of an independent digit. An ordinary power has the right residue since \(u^k=u\) in \(\F_q\). But in the product test one factor could supply all of \(s\), the horizontal coordinate. We keep only those parts for which each factor must supply nearly the same amount per degree.
+
+\subsubsection{The slope interval for a prescribed factor proportion}
+Suppose the factors have degrees \(1,i-1\). The first should supply \(1/i\) of the total. For instance, at degree three with input slopes \(-1,2\), an output of slope \(1\) gives exactly \(1/3\) by \eqref{eq:divslope}. Changing the output slope by \(e\) changes the fraction by \(-e/3\). Equal input slopes give no information.
+
+Let \(x,y\) be packets with slope intervals \(I_x=[a_-,a_+]\), \(I_y=[b_-,b_+]\) separated by \(d=b_- -a_+>0\). Fix \(\chi=B^{-12}\) and put \(\lambda_\pm=1/i\pm\chi\), for \(2\le i\le k\). The possible slopes of the sum when the fraction is in \([\lambda_-,\lambda_+]\) form exactly the interval
+\begin{equation}\label{eq:retain}
+ I_{xy}=\big[\lambda_+a_-+(1-\lambda_+)b_-,
+               \ \lambda_-a_++(1-\lambda_-)b_+\big].
+\end{equation}
+Indeed the output slope \(\lambda a+(1-\lambda)b\) increases in \(a,b\) and decreases in \(\lambda\). Travelling on the segment between the two extremal choices gives every intermediate value by continuity. Cut at the two endpoint rays and their antipodes by \lemref{lem:fan}. Of the four integer summands of \(xy\), use only the one
+in this sector, denoted by \(x\diamond_i y\), as input to the
+next operation. Keep all four in the table. The sites holding
+the other three will let us bound the difference
+\(xy-x\diamond_i y\) in both calculations. Each call makes a fresh split.
+\art{fig:fork}{\pic{}
+\begin{scope}[shift={(15,49)}]
+\draw[graytext,->](-6,0)--(172,0)node[right]{\(s\)};
+\draw[graytext,->](0,-31)--(0,106)node[above]{\(r\)};
+\draw[graphite,line width=1pt,->](0,0)--(49,-22);
+\draw[second,line width=1pt,->](0,0)--(98,88);
+\draw[ln,densely dashed](49,-22)--(147,66)--(98,88);
+\draw[accent,line width=1.5pt,->](0,0)--(147,66);
+\node[text=accent,anchor=west]at(148,66){\(P_w\)};
+\node[lab]at(92,112){\(P_x+P_y=P_w\)};
+\node[text=second]at(57,87){\(P_y\), slope \(2\)};
+\node[anchor=west,text=graphite]at(55,-19){\(P_x\), slope \(-1\)};
+\draw[ln](49,-23)--(49,-37) (147,65)--(147,-37);
+\draw[graytext,<->](0,-34)--(49,-34)node[midway,fill=white]{\(1\)};
+\draw[graytext,<->](49,-34)--(147,-34)node[midway,fill=white]{\(2\)};
+\end{scope}
+\draw[ln](209,5)--(209,157);
+\begin{scope}[shift={(234,27)}]
+\fill[keptfill](110,0)rectangle(130,84);
+\draw[graytext,->](0,0)--(187,0);
+\draw[graytext,->](0,0)--(0,103);
+\draw[ln,densely dashed](0,28)--(120,28);
+\draw[graphite,thick](0,84)--(180,0);
+\draw[accent,line width=2pt](110,32.6667)--(130,23.3333);
+\fill[accent](120,28)circle(2.7);
+\foreach \x/\v in {0/{-1},60/0,120/1,180/2}{\node[lab,anchor=north]at(\x,-2){\(\v\)};}
+\node[lab,anchor=east]at(-2,28){\(1/3\)};
+\node[lab,anchor=east]at(-2,84){\(1\)};
+\node[tagx,anchor=west]at(0,120){Horizontal fraction \(s_x/s_w\)};
+\node[lab,fill=white]at(129,88){\(5/18\le s_x/s_w\le7/18\)};
+\draw[accent,->](120,80)--(120,41);
+\node[lab,anchor=east]at(184,-19){output slope \(a_w\)};
+\end{scope}
+\stoppic}{Here \((1,-1)+(2,4)=(3,3)\) with unequal axis
+scales. The first vector supplies \(1/(1+2)=1/3\) of the
+horizontal coordinate. With slopes \(-1,2\) that fraction is
+\((2-a_w)/3\). Allowing \(1/3\pm1/18\) for illustration selects
+\(5/6\le a_w\le7/6\). At the left end \(a_w=5/6\)
+the fraction is \((2-5/6)/3=7/18\).}
+
+If the two input intervals have length at most \(w\), any \(a_x\in I_x,a_y\in I_y\) and \(a_z\in I_{xy}\) satisfy
+\[
+  |I_{xy}|\le w+2\chi(d+2w),\qquad
+  \left|\frac{a_y-a_z}{a_y-a_x}-\frac1i\right|\le\chi+w/d .
+\]
+Indeed for a fraction realizing \(a_z\), varying both input slopes changes their weighted mean by at most \(w\). We shall have \(w/d\le B^{-50}\).
+
+\subsubsection{Separating the factors}
+Use a vector \(Y\) of \(n\) independent digits in \(\{0,\ldots,q-1\}\)
+and an independent permutation \(\pi\) of the coordinates. Their table
+sums over every word and every permutation, keeping both at the centre.
+We use \((\pi Y)_i=Y_{\pi^{-1}(i)}\), so the entry at
+position \(i\) moves to position \(\pi(i)\). Split \(b_\pi=\pi Y=u+a'\), with \(u\) on the upper side and \(a'\) on the lower side as specified below. For example \(u^2\) could involve two
+identical slopes. We need a separation to recover a proportion
+from the slope. For any vector \(v\), insert \(u=\pi Y-a'\)
+in the product \(uv\). Permuting both factors permutes their
+coordinatewise product, so
+\begin{equation}\label{eq:fork}
+ uv=\pi\big(Y(\pi^{-1}v)\big)-a'v .
+\end{equation}
+Even for \(v=u\) we can arrange for the two factors on each right-hand branch to have separated slopes. We use \eqref{eq:retain} on these two branches.
+
+In an early digit also take an independent vector \(A_1\) of digits. Start with the pair \((Y,A_1+qY)\) and do every operation in both entries, with identical holding sets and independent choices at splits. In a late digit use \(Y\) alone. Input degree is one. Products add degrees and all other operations preserve them. Write \(\widetilde x\) for a second entry.
+
+Set \(T_0=B^{120}\), \(H_0=B^{5000}\) and \(E=B^{6000}\) in Lemma~\ref{lem:rows-prefix}. Extend the input grid to \(U_0=B^{130}\), leave a gap of radius \(g=B^{-200}\) about zero and use width \(w=B^{-250}\). With \(L_*=(-H_0T_0,-H_0)\) and \(U_*=(H_0,H_0)\) the word and subsequent signals use the respective triangles
+\[
+ K_1=\conv\{L_*,O,U_*\},\qquad K_c=\conv\{O,(-H_0,0),L_*\}.
+\]
+Record \(Y\) and, when present, \(A_1\) at the vertices of \(K_1\). Record \(\pi\) at \((-3E,0),(3E,0),(0,-4E)\). Write \(S\) also for their convex hull.
+
+All three records extend to \(K_c\) at zero increment by \eqref{eq:k8copy}. Indeed the midpoint of \(L_*U_*\) has abscissa \(-H_0(T_0-1)/2\le-H_0\) on the axis. Thus \(K_c\subset K_1\). Also \(K_c\subset[-E,E]\times[-E,0]\subset S\), since the horizontal half-width of \(S\) at height \(-E\) is \(9E/4\). Include these records on \(K_c\) explicitly. Whenever we add, multiply, or permute integers held there, the site can record the result by applying the corresponding function to its existing basis indices. Each later split retains \(K_c\). This makes all the required holdings part of the integer table itself. To split about zero, use \lemref{lem:split} with the two added points \(B^{210}(3g,\mp1)\). For \(s>0\), the upper output (minus sign) has support at least \(B^{10}s\) for \(r/s\le 2g\), and the lower for \(r/s\ge-2g\). The upper point lies in \(S\) since \(B^{210}\le E\) and \(3gB^{210}\le E\). Include the permutation there by \eqref{eq:k8copy}, so the support is retained under \(\pi^{-1}\).
+
+Call the partition into angular sectors and their boundary rays a fan. Apply the splitting construction of \secref{sec:angles} to each fan, producing a summand for each piece. Use strength \(H_0\) for all fans in this subsection. Scan across both entries and all lanes to choose the common geometry of each fan by Lemma~\ref{lem:fan}, with fresh independent choices in the integer splits. In a fan take the rays in order of increasing angle, beginning at the lower vertical ray when present, otherwise at the smallest angle in \([0,2\pi)\) from the positive horizontal ray. Order sums over pairs of sectors lexicographically in those lists. Keep the records at their specified sites, including those for summands that do not enter the next multiplication. Keep the split choices at the centre. An input fan has the two vertical cuts and the rays of slopes \(-U_0+j'w\), \(0\le j'\le 2B^{380}\), in \(s>0\). All rays are rational. Indeed \(2U_0/w=2B^{380}\). Call a packet negative or positive if its entire closed slope interval lies in \([-U_0,-g]\) or \([g,U_0]\), respectively. For a left and a right input define
+\[
+ G_i(X,Y')=\sum_{\substack{x\ {\rm negative\ in}\ X\\y\ {\rm positive\ in}\ Y'}}x\diamond_i y .
+\]
+Here \(x,y\) run over their input fans. Thus \(d\ge 2g\). Split each fixed left input \(Y,a'\) once. In each call split the right input afresh. Starting at \(v_1=u\), form successively
+\[
+ U_i=\pi G_i(Y,\pi^{-1}v_{i-1})-G_i(a',v_{i-1}),\qquad 2\le i\le k.
+\]
+This is \eqref{eq:fork} with selection in each product. For \(i<k\) take the upper part of \(U_i\) for \(v_i\). Set \(v_k=U_k\) and \(o_j=v_k\) in the first entry. For early digits put \(z_j=q^{j-k}\widetilde v_k\). Use \(A_1+qY\) as auxiliary signals on \(K_1\) with bands \(S_i=L/k\) and destination \(10kD\), where \(L\) is the outer set in \eqref{eq:bands}. These bands cover one logarithmic period and have minimum at least \(1/(bk)\). The heights are bounded in terms of \(q\), so the sum \eqref{eq:k8-single-budget} is at most \(n(1+2c)bk\le nmb^{10}\) since \(\int_{\sph}s_+\dd\mu=1\) and \(k=m\). There are \(n\) signals, each with at most \(Xb^4\) component intervals. This proves the early auxiliary size bounds in Theorem~\ref{th:digit}(i).
+
+For late digits each selected pair at \(i=q\) in the final sum gives a triple \(x,y,x\diamond_q y\) for Definition~\ref{def:seed}. The branch sign and the outer permutation in \(U_q\) give (i), with the permutation held on \(S\supset[-1000D,1000D]\). The fraction differs from \(1/q\) by at most \(2\chi<1/(2q)\), and \(w+2\chi(d+2w)\le d/q^2\) since \(w/d\le B^{-50}\) and \(\chi=B^{-12}\). All endpoints are rational. We may take \(M=B^{210}\) since the slopes have magnitude at most \(U_0\) and \(d\ge2g\). The bound \(H_0>M^{10}\) holds off each open sector. On the closed output sector the three discarded packets have this bound times \(|P|\). The left factors belong to two fans whose open sectors are disjoint within each fan, giving a total integral at most \(2\int s_+\,d\mu=2\) in (iv).
+
+\subsubsection{Size and initial increment}
+The last digit can have \(B\) independent of \(m\), so we give bounds valid down to \(B=P_0^{20}\). Write \(L_B=\log B>10^8\). An input fan has at most \(4B^{380}\) pieces. Give every fan tolerance \(B^{-900}\) and take \(N_{\rm split}=B^{500}\) as the parameter \(N\) in Lemma~\ref{lem:split} for every split about zero.
+
+First bound the maximum height along a path. Until the first log height above \(B^4\), the upper bound \(Q_1\) of \lemref{lem:fan} satisfies
+\[
+ Q_1\le 2(2+B^4)\,4B^{380}B^{5000}B^{900}\le B^{6286}.
+\]
+The depth of the splitting tree is at most \(1+\ceil{\log_2(4B^{380})}\le1000L_B\). The increase in log height per fan is therefore at most \(1000 L_B\cdot500\log Q_1\le2^{32}L_B^2\). A split about zero adds at most \(501 L_B\).
+
+A product adds the height of one degree-one factor. That factor starts at height at most \(2c\) and uses at most one split about zero and one input fan. The preceding product passes through one input fan and one four-piece fan. The sum over both branches has at most \(2(4B^{380})^2\) terms, adding at most \(800L_B\), before a possible split about zero. Thus the height through degree \(i\) is at most \(2^{40}iL_B^2\). This also bounds the intermediate heights and stays below \(B^4\) since \(i\le B\), ruling out a first violation. At \(i=m\) this is at most \(mL_B^5\), and at \(i=q<2^{20}\) at most \(L_B^5\). Since \(z_j=q^{j-m}\widetilde v_m\) in an early position, this gives the claimed \(jc+m(\log R_j)^6\) bound. In a late position it is the bound for the uncorrected vector and all its summands. Position sizes and vertex counts are polynomially bounded in \(B\).
+
+Now sum costs over all branches. In each of at most \(B\) stages, two products in at most two entries use one four-piece fan per pair, besides the input fans. This gives at most \(256B^{761}\) fans and \(4B\) splits about zero per lane. For a split at zero the two new segments lie in the two
+triangles following \eqref{eq:fanoverlap}, with axes
+\(n_0=(0,1),\ t_0=(-1,0)\), lengths \(L=B^{210},\ R=3B^{10}\).
+Since \(\log M\le2B^4\), \eqref{eq:splitcost} gives at most
+\[
+ 2B^4\cdot9B^{-190}+4B^{210-500}\le25B^{-186}.
+\]
+
+The sum including the fans is at most \(2^{10}B^{-139}\) per lane. In \(T_{j*}\) insert the early copies of \(A_1\) at \(10kD\) before the splits. The values agree on independent labels and the copies contribute exactly \(\BB_j\). Comparing the two orders as in \secref{sec:angles} gives
+\begin{equation}\label{eq:initial}
+ |L_j|=|\HH(T_j)+\BB_j-\JJ(T_{j*})|\le 2^{11}nB^{-139}.
+\end{equation}
+To bound the increment from adjoining \(b_\pi\) at \(V=(-1,1)\), compare the two orders again. The independent \(A_1\) cancels. For \(m\le j<N\) use \(B=R_j\) from \eqref{eq:precision}. Use Lemma~\ref{lem:rows-prefix} for the finitely many triangles with respective tolerances \(1/T_0\). All sites are rational. The triangle for the word is \(K_1\). The three permutation sites lie in the closed lower half-plane, and their convex hull \(S\) contains both \(O\) and the shared point \((-1/2,0)\). Thus the two vertex sets meet the hypotheses of the lemma. The configurations here are those in the digit test of Section~\ref{sec:mirror-prefix}.
+
+A common multiple of the periods guarantees that the search terminates. Fix the positive length \(n\) returned by the search. At the returned length use the successful test
+\(y(X_n)>B_n(y)\) of Section~\ref{sec:mirror-prefix}.
+The search may first succeed at a length outside the multiples
+used to prove termination. On the finite list include the wire
+values occurring in \(B_n\). Their prescribed values make
+\(B_n(y)=D_n(1/T_0)\). Consequently the successful test gives
+the required strict lower bound at this \(n\). For approximate
+values use the same finite list. Adjoining
+\(y(X_n)\le D_n(1/T_0)\) makes every branch inconsistent at zero
+error. The strictly false numerical inequalities obtained by
+elimination remain false for sufficiently small positive errors.
+
+Before the splits the word and permutation cost
+\(ncW(K_1)+W(S)\log(n!)\) by \eqref{eq:finlabels}.
+Appending \(b_\pi\) at \(V\) replaces \(W(K_1)\) by at least
+\(W(K_1\vee\{(-1,-1)\})-1/T_0\) by \eqref{eq:rows-finite}.
+We need the gain in the same directions as the read in
+Section~\ref{sec:increment}. Put
+\(\Gamma_+=\{(s,r)\in\sph:s>0,\ r>s\}\).
+In the width integral from Section~\ref{sec:reads}, reflect
+\((s,r)\) to \((s,-r)\). For \(s>0,\ s<r\le T_0s\) we have
+\[
+ h_{K_1}(s,-r)=H_0\max(0,r-T_0s,s-r)=0,\qquad
+ (-1,-1)\cdot(s,-r)=r-s .
+\]
+The gain is nonnegative in every other direction. The omitted
+arc of \(\Gamma_+\) has length \(\arctan(1/T_0)\le1/T_0\)
+and \(r-s\le1\) there. Since \(\dd\mu=\dd\theta/2\),
+\[
+ W(K_1\vee\{(-1,-1)\})-W(K_1)
+ \ge\int_{\Gamma_+}(r-s)\,\dd\mu-\frac1{2T_0}.
+\]
+Together the arc and the search tolerance cost at most
+\(2c/T_0\) per lane. Including the two split errors still
+costs at most \(4cB^{-120}\). Thus the increment over
+\(T_{j*}\) is at least
+
+\begin{equation}\label{eq:copylower}
+ n\left(c\int_{\Gamma_+}(r-s)\,d\mu-4c B^{-120}\right),
+ \qquad 1/T_0=B^{-120}.
+\end{equation}

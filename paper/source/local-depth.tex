@@ -1,0 +1,121 @@
+\subsection{Constructing the lists of local approximations}\label{sec:depth}
+
+The height comparison applies to a finite list of proposed
+decompositions. There are infinitely many rational approximations
+to a large power \(A^N\). We will specify a finite list before
+asking for any prices. The largest available local price will determine how
+accurate an approximation we can obtain from this list.
+
+Use natural logarithms and put \(\mathcal H=(\log 2)p\), where
+\(p\) is a geometric price in bits. A task specifies a positive
+rational \(\lambda\), a nonzero rational array \(A\) at rational sites
+and a finite set \(V\) of primes containing the denominator primes of
+its entries. At \(v\in V\) let \(F_v(X)\) be the maximum \(v\)-adic
+absolute value of the entries and \(b_v(X)=\lambda\log F_v(X)\).
+A matrix integral at \(v\) has all its entries of absolute value at
+most 1 there. For example at \(v=3\) an entry \(3/2\) has norm
+\(1/3\) and its inverse has norm \(3\). At infinity \(F_\infty\) is the Euclidean norm of the
+entries. The unknown local values \(P_v\) are specific to the task.
+The geometric values must agree for all tasks. Omit zero terms in
+a sum. In inequalities involving maxima or upper bounds, the
+convention \(-\infty\) for the price or log norm of zero simply
+deletes such a term. Product tests use nonzero factors only.
+
+\begin{theorem}\label{th:rough}
+Fix finitely many tasks. For each task take a nonempty finite set
+\(D\) of rational sites containing all positions of its target
+and local tests. The arrays and the local matrices are rational.
+Write \(w=W(D)\) for half its perimeter. For any finite list of
+instances of the following inequalities there is a common solution,
+including any prescribed geometric tests of Lemma~\ref{lem:regular}.
+\begin{align}
+ b_v(X)\le P_v(X)&\le\mathcal H(X)+b_v(X),\qquad
+ P_v(XY)=P_v(X)+P_v(Y),\label{eq:rough}\\
+ P_v(X)&\le\max_{1\le j\le t}P_v(Y_j)+w\log t
+    \quad\left(X=\sum_{j=1}^t L_jY_j,\ \ t=1,2\right),\label{eq:rsum}\\
+ \sum_{v\in V}(\mathcal H(A)-P_v(A))&\le\lambda\log F_\infty(A).
+ \label{eq:rheight}
+\end{align}
+Each \(L_j\) is a restriction integral at the corresponding prime.
+\end{theorem}
+
+
+
+\head{Normalization}
+It suffices to prove the assertion for \(\lambda=1\).
+For a general task divide all its positions by \(\lambda\).
+Multiply the resulting local values by \(\lambda\). Since widths
+and geometric prices scale by this factor, all three lines follow.
+Include the geometric dilation tests for every task together.
+Add 2 to \(V\) if absent. Its extra term on the left of
+\eqref{eq:rheight} is nonnegative by integrality and
+\eqref{eq:rough}, so we may later drop it.
+Clear denominators of \(A\) with a positive integer \(c\) supported
+on \(V\). Scalar geometric prices are zero. The scalar rule
+\(P_v(c)=b_v(c)\) follows from \eqref{eq:rough}, so the two sides
+of \eqref{eq:rheight} increase by the same \(\log c\), using
+\(-\sum_{v\in V}\log |c|_v=\log c\). Include these product tests.
+We may now take \(A\) integral.
+
+\subsubsection{The largest local price on a finite list}
+Take \(Q\ge1\) integral, put \(h=1/Q\), and list the nonzero
+arrays in the tests as \(U_1=A,\ldots,U_r\), once per distinct
+array at its stated positions. Write \(H_i=\mathcal H(U_i)\).
+Moving the indices to one point gives integer bounds
+\(L_i\ge H_i\) before any solution is chosen.
+
+At a prime \(v\), write \(b_i=\log F_v(U_i)\). We seek local prices
+\(P_i\) on this list. The product rule holds exactly for the \(b_i\).
+Subtracting \(b_i\) from \(P_i\) therefore leaves the product tests
+unchanged and makes the lower bounds zero. For the sum test
+\(U_i=\sum_\nu\Lambda_\nu U_{i_\nu}\), the new branch costs are
+\[
+                 c_\nu=w\log t+b_{i_\nu}-b_i .
+\]
+At least one \(c_\nu\) is nonnegative, since the integral maps and
+addition cannot increase the maximum input norm.
+
+Use Lemma~\ref{lem:replacement} for the shifted prices
+\(P_i-b_i\) with \(u_i=H_i\) and \(m=\max(1,QL_1)\).
+Thus \(mh\ge L_1\). We will specify \(N\) below.
+The candidate rows are \(P_i=b_i+2h(a_i-2)\) from that lemma
+and the row \(P_i=b_i\). Once the geometric prices are given,
+keep the rows satisfying
+\begin{align*}
+ b_i\le P_i&\le H_i+b_i+2h,\qquad
+ |P_i-P_\alpha-P_\beta|\le6h\quad(U_i=U_\alpha U_\beta),\\
+ P_i&\le\max_\nu P_{i_\nu}+w\log t+3h .
+\end{align*}
+The row of \(b_i\)'s qualifies. Let \(p_v^*\) be the largest
+\(P_1\) among the retained rows. Our aim is
+\[
+ d_v=(H_1-p_v^*-3h)_+,\qquad
+ \sum_{v\in V}d_v<\log F_\infty(A)+h .
+\]
+We will use the same tree that bounds the cost in the lemma
+to turn a large \(d_v\) into an accurate approximation at \(v\).
+
+To bound all parameters in advance put
+\[
+ M=\sum_x A(x)^2,\quad B=L_1+1+\floor{\lgz M},\quad
+ H=1+\sum_{v\in V}\ceil{\lgz v},\quad
+ C_h=\sum_i\frac{(L_i+4h)^2}{4h}.
+\]
+The integral target has a nonzero entry \(c\), and
+\(1/F_v(A)\le1/|c|_v\le |c|\le\sqrt M\).
+Since \(p_v^*\ge b_1\), this gives \(0\le d_v<B\).
+The integer logarithms in \(B,H\) are found by comparing
+powers of 2. For an integer \(L\ge6\) set
+\[
+               N=2QHL,\qquad C=4QHB,\qquad 2NB=CL.
+\]
+Require \(Nh\ge C_h\), or equivalently
+\(4N\ge\sum_i(L_iQ+4)^2\). A second condition on \(L\) will come from the price loss in
+Theorem~\ref{th:height}.
+
+At each prime we construct a finite list
+before choosing any prices. For the eventual geometric row,
+some member \(Z_v\) will satisfy
+\begin{equation}\label{eq:passing}
+ \mathcal H(Z_v)\le N(H_1-h),\qquad F_v(A^N-Z_v)\le e^{-Nd_v}.
+\end{equation}

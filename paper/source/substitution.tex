@@ -1,0 +1,137 @@
+\subsection{Replacing a finite list of products}\label{sec:substitution}
+
+Fix a nonempty finite set of sites. We identify two presentations
+when they differ by bijections of the index sets at the individual
+sites. This only permutes coordinates, so it preserves the bound on
+the coefficients of a linear form. Arbitrary changes of basis would
+require a further estimate.
+
+\begin{lemma}\label{lem:substitution}
+Let \(V\) have a nonzero member. Suppose that for each \(c,e\ge1\)
+the test for \(z\) can be made with finitely many types of factors
+\(y\), each assigned a positive integral length \(l_y\).
+At total length \(M\) use the same vanishing test as before, with
+height \(cM\) and at most \(2^{M/(3e)}\) products. Each product has
+total length \(M\), for all sufficiently large multiples of one
+fixed block length. Assume that each type satisfies
+\(y\trianglelefteq V^{l_y}\). Then \(z\trianglelefteq V\).
+\end{lemma}
+
+In this statement a height \(b\) permits integer coefficients of
+absolute value at most \(2^b\) over \(\Q\). For a nonempty list of products, the size in bits means the
+base-two logarithm of its cardinality. Over a finite field we
+count the products in the same way and admit all linear forms.
+
+\begin{proof}
+Consider one product. If a type occurs many times, group its copies
+into the blocks for its own test. A type used just once may never
+reach its first available block. There we use the individual
+coordinate vectors, one for each entry. For example a type of
+length two with eight entries can always be replaced by its
+eight coordinate vectors, at a cost of three bits per copy. A
+nonzero member of \(V\), squared, supplies any one of these
+vectors by selecting a nonzero entry and locally mapping it to the
+specified coordinate. In general use \(l_y\) copies. Any linear
+form vanishing on all the coordinate vectors vanishes on \(y\).
+
+Write \(d_y\) for the number of entries of \(y\). Ignore a zero
+product, on which every linear form vanishes. Choose
+\[
+              K>6e\big(1+\sum_y\ceil{\lgz d_y}\big)
+\]
+integral. Order the types. At the step for \(y\) we already know the
+packet lists chosen for all earlier types, as well as every original
+type. For each tensor on these lists, clear its denominators. Choose
+an integer \(C\ge0\) such that the sum of the absolute values of the
+cleared entries of each is at most \(2^C\). Include the original
+types in this bound. Over a finite field put \(C=0\).
+
+Choose the test for \(y\trianglelefteq V^{l_y}\) with height
+parameter \(K(c+C)\) and precision parameter \(3e\). Count a
+packet of length \(j\) for this test as a packet of length \(jl_y\)
+over \(V\). This fixes its alphabet, block length and starting
+length in copies before we proceed to the next type. In particular,
+the choice of \(C\) never depends on the alphabet it is about to
+determine.
+
+Now take \(M\) large enough for the outer test and with \(M/K\)
+larger than all the inner block lengths and starting lengths.
+For every type round its number of copies down to a multiple \(n_y\)
+of its block length. If \(n_y\ge M/K\), use its test on these
+\(n_y\) copies. Use coordinate vectors for the remainder. When
+\(n_y<M/K\), use coordinate vectors for all copies of the type.
+This spends fewer than \(2M/K\) coordinate expansions per type.
+The total number of bits per resulting list is bounded by
+\[
+ \frac{M}{3e}
+    +\sum_{n_y\ge M/K} \frac{n_y}{3e}
+    +\frac{2M}{K}\sum_y\ceil{\lgz d_y}
+ \ \le\ \frac M e ,
+\]
+since \(\sum_y n_y l_y\le M\). The first term counts the original
+products. Within each product the list sizes multiply.
+Here \(\log_2\) of the list size is a real upper bound used in
+counting. No fixed-length code for a fractional number of bits is
+required.
+
+It remains to check vanishing. Undo the replacements in reverse
+order. To undo the test on \(n_y\) copies, fix the other factors
+and evaluate the linear form against them. Each fixed factor is an
+earlier replacement, a restored original type, or a coordinate
+vector. There are at most \(M\) such factors because every length
+is positive. After clearing the denominators of these factors,
+each coefficient in the resulting linear form is bounded by
+\[
+ 2^{cM}\prod_{\text{fixed factors }v}
+        \sum_i |v_i^{\rm cleared}|
+        \le 2^{(c+C)M}\le 2^{K(c+C)n_y}.
+\]
+Clearing multiplies the whole form by a common nonzero scalar.
+The inner test therefore gives vanishing on the corresponding
+power of \(y\). The coordinate expansions give vanishing on the
+remaining copies by linearity. This works for each outer product,
+so the outer test gives vanishing on \(z^M\). The initial block
+length still works, with the enlarged starting index just chosen.
+\end{proof}
+
+\head{Composition of comparisons}
+If every requested member is a restriction of a member of
+the supply list, apply those maps to all \(m\) copies and then
+apply the maps giving \(z\). This gives \eqref{eq:comp-rule} with
+a single packet of length one. In particular we can enlarge
+the list on the right. Regrouping sites just
+composes the two maps of sites. Multiplying both sides by another
+list is allowed since the selected factor from that list can be
+included, with its full exponent, in \(s\). Taking the union of
+two output lists for the same supply uses the comparison for the
+requested member.
+
+To check transitivity we need the intermediate list to have a
+nonzero member, as do all supply lists below. If
+\(U\sqsubseteq V\), we may use a product \(u_1\cdots u_a\) of
+members of \(U\) in place of \(x\) in \eqref{eq:comp-rule},
+replacing \(f(V)^m\) by \(f(V)^{am}\). We can assume the
+target is nonzero, so every factor in its source is nonzero.
+Prove this by induction
+on \(a\) for all \(m,s,z\). When \(a=0\), the requested \(z\)
+is a restriction of \(s\) and the supply list is \(\{s\}\).
+For \(a>0\) first apply
+\eqref{eq:comp-rule} to \(u_a\), putting the first \(a-1\)
+factors to power \(m\) into the auxiliary tensor. A packet of
+length \(l\) in its certificate is then a restriction of
+\[
+          s^l\, f(u_1\cdots u_{a-1})^{ml}\,v,
+                    \qquad v\in f(V)^{ml}.
+\]
+Apply the induction hypothesis with exponent \(ml\) and auxiliary
+tensor \(s^l v\). This gives the test for the packet from
+\(\big(\{s\} f(V)^{am}\big)^l\). Use
+Lemma~\ref{lem:substitution} with the original test at precision
+\(3e\). If \(s=0\), the target is zero and the empty list of
+products suffices.
+
+Finally suppose \(W\sqsubseteq U\sqsubseteq V\). An outer packet of
+length \(l\) for \(W\sqsubseteq U\) is a restriction of \(s^l\)
+times a word of length \(ml\) in \(f(U)\). Apply the word result
+to that word with exponent 1 and apply the lemma again. This proves
+\(W\sqsubseteq V\).

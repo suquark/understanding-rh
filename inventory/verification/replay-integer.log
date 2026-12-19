@@ -1,0 +1,10 @@
+project modules 1621, external boundary 279
+roots 1
+axiom propext
+axiom Classical.choice
+axiom Quot.sound
+reachable 93236 bodies 89457
+checked the path through the tensor certificates and integer comparison
+reachable project declarations 22363, replay input 33434, unreachable unsafe or partial entries 143
+kernel replay ResidueGrowth.Grid.via_integer_test : RiemannHypothesis
+EXIT 0
