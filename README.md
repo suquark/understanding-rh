@@ -10,11 +10,11 @@ The [Lean 4 proof](RH/Theorem.lean) establishes Mathlib's `RiemannHypothesis` wi
 
 ## The arithmetic result
 
-Fix $q=1\,000\,003$. Given a rational $0<\epsilon<1/2$ and an integer $N\ge 1$, the [algorithm](docs/construction.md) computes an integer $X>N$. Let $\tau=1+\epsilon$. For an explicit $\nu>0$ depending only on $\epsilon$, consider the intervals $[\tau^j,\tau^{j+1}]$ contained in $[1,X^\nu]$, with $j=0,1,\ldots$. In all but an $\epsilon$-fraction of them the algorithm finds a rational $s$ satisfying
+Fix $q=1{,}000{,}003$. Given a rational $0 \lt \epsilon \lt 1/2$ and an integer $N\ge 1$, the [algorithm](docs/construction.md) computes an integer $X \gt N$. Let $\tau=1+\epsilon$. For an explicit $\nu \gt 0$ depending only on $\epsilon$, consider the intervals $[\tau^j,\tau^{j+1}]$ contained in $[1,X^\nu]$, with $j=0,1,\ldots$. In all but an $\epsilon$-fraction of them the algorithm finds a rational $s$ satisfying
 
-$$
-\sum_{X<sp\le qX}\frac{(p-1)\log p}{p^2}<\log q+X^{-1/2+\epsilon},
-$$
+```math
+\sum_{X \lt sp \le qX} \frac{(p-1)\log p}{p^2} \lt \log q + X^{-1/2+\epsilon},
+```
 
 where $p$ runs over primes. The same $X$ works when the interval $(1,q]$ for $sp/X$ is partitioned and the pieces are rescaled independently as in [Section 1](paper/CORRESPONDENCE.md#section-1). The successful choices of $s$ can change. Averaging over these rescalings gives the smoothed estimate used in [Section 10](paper/CORRESPONDENCE.md#section-10).
 
