@@ -7,47 +7,41 @@ in the tensor proof of the Riemann hypothesis\par}
 {\large Siyuan Zhuang\par}
 \end{center}
 \begin{abstract}
-Let \(p\) run over primes and fix \(q=1\,000\,003\).
-Given a rational \(0<\epsilon<1/2\)
-and an integer \(N\ge1\), we construct an integer \(X>N\)
-with the following property. Put \(\tau=1+\epsilon\).
-For an explicit exponent \(\nu>0\) depending only on \(\epsilon\),
+Fix the prime \(q=1\,000\,003\). Given a rational
+\(0<\epsilon<1/2\) and an integer \(N\ge1\), we construct an integer
+\(X>N\). Put \(\tau=1+\epsilon\). For an explicit \(\nu>0\)
+depending only on \(\epsilon\),
 all but an \(\epsilon\)-fraction of the intervals
 \([\tau^j,\tau^{j+1}]\subset[1,X^\nu]\), \(j=0,1,\ldots\),
-contain a rational \(s\) for which
+contain a rational \(s\) for which the sum over primes \(p\) satisfies
 \[
    \sum_{X<sp\le qX}\frac{(p-1)\log p}{p^2}
       <\log q+X^{-1/2+\epsilon}.
 \]
-We compute these dilations by integer arithmetic.
-For the same \(X\) we construct a partition of \((1,q]\) into
-half-open intervals with rational endpoints. We can multiply
-each cell independently by an integral power of \(q\) in
-\([X^{-\nu},X^\nu)\) and count primes with \(sp/X\) in the
-resulting union. The same bound holds, with dilations and exceptional
-intervals that may depend on these choices.
+We compute the dilations by integer arithmetic. For this \(X\) we
+also partition \((1,q]\) into half-open cells with rational endpoints.
+Multiply each cell independently by a power \(q^i\in[X^{-\nu},X^\nu)\),
+\(i\in\Z\). The same bound holds for primes with \(sp/X\) in the
+resulting union. The dilations and exceptions may depend on the shifts.
 
 We give an elementary proof of this estimate%
-\footnote{Appendix~\ref{sec:scope} specifies the elementary tools,
-the use of the prime number theorem and the scope of the analytic
-deduction.}
+\footnote{Appendix~\ref{sec:scope} specifies the tools, including Selberg's elementary proof of the prime number theorem.}
 by specializing OpenAI's arithmetic tensor argument.
-We place the indices of finite arrays at points of the plane.
-For each finite list of comparisons we assign costs so that
-sharing a binary index between two points costs their Euclidean
-distance in bits, to any prescribed accuracy.
-We compare two ways of recording an integer in such an array.
-Recovering its digits gives a lower bound on the cost.
-Divisibility of power series coefficients gives an upper bound
-that decreases as the prime sum increases.
+The height comparison uses rational arrays. All finite-field
+calculations take place in prime fields.
+We place array indices at points of the plane. For each finite
+list of comparisons we assign costs in bits so that sharing a bit
+between two sites costs their Euclidean distance to any prescribed accuracy.
+Recovering the digits of an integer gives a lower bound on the
+cost of recording it. Divisibility of power series coefficients
+gives an upper bound that decreases as the prime sum increases.
 
-Averaging over the cell choices gives a one-sided bound for
-smoothed prime sums. For each fixed translation these sums are
-coefficients of a power series. Translation multiplies the residues
-at poles arising from zeros of \(\zeta\) by known exponentials.
-By choosing the intervals as a function of the degree,
-we make the leading conjugate pair contribute positively.
-The upper bound then gives a lower bound for the radius of convergence.
+Averaging over the shifts bounds smoothed prime sums from above.
+These sums are coefficients of a power series whose poles reflect
+zeros of \(\zeta\). Translation changes the residues by explicit
+exponential factors. Choosing the intervals for each degree makes
+the leading conjugate pair contribute positively. The coefficient
+bound then gives a lower bound for the radius of convergence.
 We deduce the Riemann hypothesis by classical complex analysis.
 Lean verifies that one computed scale works for each input
 and that the resulting integer inequalities imply the hypothesis.

@@ -1,6 +1,7 @@
 module
 public import RH.Prices.Program.H17Descent
 public import RH.Prices.Program.H17Depth
+public import RH.Prices.Program.H17Cut
 
 @[expose] public noncomputable section
 open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
@@ -66,7 +67,7 @@ theorem alternatives (Z : Kit K) (ops : Finset (Instruction Z x.S))
       Finset.min'_le _ _ ((finite p).mem_toFinset.mpr (Or.inr ⟨j,ok,rfl⟩))
     linarith only [u]
   have pay := upper_price ops le_rfl hp live small target T _ ceiling all x.power
-  obtain ⟨C,ok⟩ := pay _ _ _ (Plan.powered x x.power)
+  obtain ⟨C,ok⟩ := LeafCut.offer v.val _ (G:=paper Z) le_rfl (pay _ _ _ (Plan.powered x x.power))
   refine ⟨insert 0 C,?_⟩
   filter_upwards [ok] with p pricesAt
   have low (j : ℕ) (lt : j < x.limit) (fail : ¬openRow x F Z ops v j h p) :

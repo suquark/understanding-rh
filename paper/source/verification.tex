@@ -51,10 +51,12 @@ including its library dependencies, with \texttt{leanchecker},
 Lean4Lean, Nanoda, \texttt{con-leche} and \texttt{con-ron}.
 
 \head{Reproduction and scope}
-The \href{https://github.com/suquark/understanding-rh/tree/v1}{repository at tag \texttt{v1}}
-contains the \href{https://github.com/suquark/understanding-rh/blob/v1/docs/verification.md}{commands and library versions},
-the \href{https://github.com/suquark/understanding-rh/tree/v1/inventory/verification}{verification logs}
-and a \href{https://github.com/suquark/understanding-rh/blob/v1/paper/CORRESPONDENCE.md}{guide from the paper to the Lean declarations}.
+The \href{https://github.com/suquark/understanding-rh}{project repository}
+lists the source files and their hashes in \texttt{inventory/sources.tsv}.
+For the proof used here the SHA-256 digest of this list starts with
+\texttt{b0a4d75c383beb6f}. The commands are in \texttt{docs/verification.md},
+the logs in \texttt{inventory/verification/} and the section index
+in \texttt{paper/CORRESPONDENCE.md}.
 For 64 construction routines we checked the compiled call graph
 for missing implementations and listed the external calls.
 We did not run the construction at full scale. The exposition and the numerical

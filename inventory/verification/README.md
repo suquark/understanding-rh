@@ -1,25 +1,26 @@
 # Verification record
 
-These results refer to the sources in this release. The [verification guide](../../docs/verification.md) gives the commands and the [library comparison](library-sources.log) covers nine packages and 9,816 files. The [export comparison](comparison/README.md) independently checks the target against Mathlib and the proof against several kernels.
+The [verification guide](../../docs/verification.md) gives the commands. The [library comparison](library-sources.log) covers nine packages and 9,816 files. The [export comparison](comparison/README.md) checks the target against a statement built with Mathlib alone.
 
-## Clean build and replay
+## Build and replay
 
-We built all 1,719 project modules with Lean 4.34.1 on macOS on Apple silicon. The [build](compile.log) started with no cached project modules. The external libraries were already compiled. The [compiler messages](warnings.log) cover the 11 modules with output.
+The [build](compile.log) started with an empty project cache and compiled libraries. It used Lean 4.34.1 on macOS on Apple silicon. An interruption left 994 complete module receipts. The second run checked the sources, import hashes and compiled outputs for all 994 before compiling the remaining 726 modules. It compiled the five interrupted modules again. All 1,720 project modules were built from source. The [compiler messages](warnings.log) cover the 11 modules with output.
 
-The first program inventory check found an obsolete private name for `ExactPrice.Offset.Roster.ordered` after the module move. We corrected its entry in [roots.tsv](../roots.tsv) and regenerated the dependency indexes. The Lean sources did not change. We then ran `JOBS=5 sh verify.sh` with the distributed files. The [full run](verify.log) verified the receipts of all 1,719 modules, checked the indexes and replayed the theorem and the combined set of statements. See [verify.sh](../../verify.sh) for the order of the checks.
+We regenerated the declaration index and ran `JOBS=5 sh verify.sh`. The [full run](verify.log) checked all 1,720 receipts, the dependency indexes, the individual theorem and the combined set of 48 statements. In particular, the arithmetic proof reaches `LeafCut.cuts` via `alternatives` and `LeafCut.offer` in [Section 6.3.2](../../paper/ordinary-rh.pdf#page=111).
 
 | Quantity | Observation |
 |---|---:|
-| Project modules built with one Lean thread per worker | 1,719 |
+| Project modules built with one Lean thread per worker | 1,720 |
 | Maximum concurrent compilers | 5 |
-| Version check to last project module exit | 15 min 7 s |
-| Verification with existing receipts, including both kernel replays | 3 min 11 s |
-| Largest individual compiler footprint | 0.62 GiB |
-| Largest simultaneous compiler footprint | 2.27 GiB |
-| Largest sampled sum of compiler resident set sizes | 14.65 GiB |
-| Largest physical footprint of a subsequent Lean check | 1.05 GiB |
+| Wall time including the interruption and long gaps between compiler events | 2 h 31 min 56 s |
+| Resumed build, including the 994 receipt checks | 6 min 48 s |
+| Verification with existing receipts, including both kernel replays | 3 min 42 s |
+| Largest individual compiler footprint | 0.61 GiB |
+| Largest simultaneous compiler footprint | 2.29 GiB |
+| Largest sampled sum of compiler resident set sizes | 14.48 GiB |
+| Largest physical footprint of a subsequent Lean check | 1.04 GiB |
 
-The [module measurements](build.tsv) and [check measurements](checks.tsv) refer to the clean compilation and the final verification run respectively. The compiler pool excludes concurrent experiments and the separate export checkers. Shared mappings may be counted more than once in resident memory. These measurements exclude library compilation. Compiler times overlap. The two entries for `Replay.lean` refer to the theorem alone and to all registered roots, in that order.
+The [module measurements](build.tsv) and [check measurements](checks.tsv) cover the successful compilations and the final verification run. Start times are wall-clock offsets from the first version check, including long gaps. Worker durations are measured by the monitor. The interrupted run is unsuitable for a benchmark. The compiler pool excludes concurrent experiments and the separate export checkers. Shared mappings may be counted more than once in resident memory. These measurements exclude library compilation. Compiler times overlap. The two entries for `Replay.lean` refer to the theorem alone and to all registered roots, in that order.
 
 ## Results
 

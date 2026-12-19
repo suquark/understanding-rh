@@ -8,8 +8,8 @@ The target is [ResidueGrowth.Grid.via_integer_test](../RH/Theorem.lean). It has 
 
 | Check | Project modules under `RH/` | Physical lines | Reachable project declarations |
 |---|---:|---:|---:|
-| Theorem | 1,621 | 166,960 | 22,363 |
-| Theorem and construction checks | 1,719 | 173,923 | 23,492 |
+| Theorem | 1,622 | 167,151 | 22,403 |
+| Theorem and construction checks | 1,720 | 174,114 | 23,532 |
 
 Module counts follow imports. Physical lines include comments, blank lines and other declarations in those modules. The last column follows individual references in types and bodies. It includes generated declarations. The counts exclude Mathlib, the scripts in [tools](../tools) and the paper. The 98 additional modules in [Supplement](../RH/Supplement) let readers check further properties of the construction. [The import check](../tools/entrypoints.py) verifies that the main theorem imports no module from that directory and that every other module under `RH/` belongs to its import graph.
 
@@ -40,7 +40,9 @@ The [comparison driver](../tools/comparison/CompareExports.lean) calls the compa
 
 [Declarations.lean](../tools/Declarations.lean) extracts references from the compiled files. [index.py](../tools/index.py) checks that both branches use the same integer test and that the arithmetic branch reaches the tensor construction, search and contradiction. It also checks source digests and compares the regenerated records with [modules.tsv](../inventory/modules.tsv) and [declarations.tsv](../inventory/declarations.tsv). A module import alone does not show that the theorem uses a particular lemma.
 
-The exporter sees 35,280 records in the module data. When a declaration occurs in a module other than its recorded owner, the index counts it only at its owner. This leaves 35,068 local declarations. Of these, 22,363 occur in the theorem's dependency graph and another 1,129 occur in the graph for the additional checks. The remaining 11,576 include generated declarations and other results in the imported modules. The `scope` column distinguishes these three cases.
+For [Section 6.3.2](../paper/ordinary-rh.pdf#page=111), the index checks that the construction of a local approximation uses [LeafCut.offer](../RH/Prices/Program/H17Cut.lean#L164) and [LeafCut.cuts](../RH/Prices/Program/H17Cut.lean#L146) in the proof bodies. It also checks the use of the rational coefficient field and the prime-field factorization. These links locate the relevant steps. Classifying the mathematical tools of the written proof requires a separate reading of the argument.
+
+The exporter sees 35,370 records in the module data. When a declaration occurs in a module other than its recorded owner, the index counts it only at its owner. This leaves 35,157 local declarations. Of these, 22,403 occur in the theorem's dependency graph and another 1,129 occur in the graph for the additional checks. The remaining 11,625 include generated declarations and other results in the imported modules. The `scope` column distinguishes these three cases.
 
 The full command checks [48 statements](../inventory/roots.tsv), including the final theorem. Separately, [Runtime.lean](../tools/Verification/Runtime.lean) follows the compiled intermediate representation of [64 named programs](../inventory/programs.tsv). It checks for missing code, calls with the prefixes `Classical` and `Real`, and external calls outside the [recorded list](../inventory/externals.tsv). This examines the compiled call graph. The mathematical proof of termination and the kernel check have different roles. No computation at the full parameter sizes is claimed.
 

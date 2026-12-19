@@ -33,96 +33,90 @@ lemma highest (v : FinPlace K) (L : Layout S A) (T : A → K) (a : A)
   exact congrArg WithZero.log (le_antisymm (Finset.sup_le fun i _ => top i)
     (Finset.le_sup (f:=fun j => v.reading (T j)) (Finset.mem_univ a)))
 
+lemma reading_le (v : FinPlace K) (L : Layout S A) {U : A → K} (nz : U ≠ 0) (i : A) :
+    v.reading (U i) ≤ WithZero.exp (topOrder v (Raw.of L U).obj) := by
+  obtain ⟨a,ha,top⟩ := largest v U nz
+  rw [highest v L U a top,WithZero.exp_log (by simpa using ha)]
+  exact top i
+
+lemma signed_le (v : FinPlace K) (L : Layout S A) {U : A → K} (nz : U ≠ 0) {j : ℤ}
+    (bound : ∀ i, v.reading (U i) ≤ WithZero.exp j) :
+    signed v (Raw.of L U).obj ≤ (j:ℝ) * log v.step := by
+  obtain ⟨a,ha,top⟩ := largest v U nz
+  rw [signed,highest v L U a top]
+  apply mul_le_mul_of_nonneg_right _ (log_nonneg v.one_lt_step.le)
+  apply Int.cast_le.mpr
+  apply WithZero.exp_le_exp.mp
+  rw [WithZero.exp_log (by simpa using ha)]
+  exact bound a
+
+/-- Restore the removed factor on every leaf. Its geometric price and
+log norm are added to the path bound. -/
 theorem Credit.enter (base : G ≤ paper Z) (hx : x ≠ 0) (h : Credit G v y r) :
     Credit G v (x*y) (fun p => r p + (height x p + signed v x)) := by
   obtain ⟨@⟨A,_,L,T⟩,rfl⟩ := x.exists_rep
   obtain ⟨@⟨B,_,M,V⟩,rfl⟩ := y.exists_rep
-  obtain ⟨a,ha,top⟩ := largest v T (Raw.obj_ne.mp hx)
-  let d := WithZero.log (v.reading (T a))
   apply adapt (L:=L.prod M) (T:=tmul T V)
-  obtain ⟨C,hC⟩ := h _ M V rfl
-  have valid (U : C) : ∀ᶠ p in G, U.val ≠ 0 →
-      height (Raw.of (L.prod M) (tmul T U.val)).obj p =
-        height (Raw.of L T).obj p + height (Raw.of M U.val).obj p := by
-    by_cases e : U.val = 0
-    · exact Eventually.of_forall fun _ n => (n e).elim
-    let f := (Subtype.val : S → Plane)
-    filter_upwards [(paper_mul Z ((Obj.map_eq_zero f _).not.mpr hx)
-      ((Obj.map_eq_zero f (Raw.of M U.val).obj).not.mpr (Raw.obj_ne.mpr e))).filter_mono base] with p h
-    intro _
-    unfold height
-    rw [show (Raw.of (L.prod M) (tmul T U.val)).obj =
-      (Raw.of L T).obj * (Raw.of M U.val).obj from rfl, map_mul,h,add_mul]
-  refine ⟨C.image (tmul T),?_⟩
-  filter_upwards [hC,eventually_all.mpr valid] with p hp all q
-  obtain ⟨U,hU,err,cost⟩ := hp (q-d)
-  refine ⟨_,Finset.mem_image_of_mem _ hU,?_,?_⟩
-  · intro i
-    change v.reading (T i.1 * V i.2 - T i.1 * U i.2) ≤ _
-    rw [← mul_sub,map_mul]
-    have e : v.reading (T a) = WithZero.exp d :=
-      (WithZero.exp_log (by simpa using ha)).symm
-    exact (mul_le_mul' ((top i.1).trans_eq e) (err i.2)).trans_eq (by
-      rw [← WithZero.exp_add]
-      congr 1; omega)
-  · intro nz
-    have live : U ≠ 0 := by
-      intro e
-      apply nz
-      funext i
-      change T i.1 * U i.2 = 0
-      rw [e,Pi.zero_apply,mul_zero]
-    rw [all ⟨U,hU⟩ live]
-    unfold signed
-    rw [highest v L T a top]
-    have c := cost live
-    rw [Int.cast_sub] at c
-    unfold d at c
-    linarith only [c]
+  refine (h _ M V rfl).map (tmul T) ?_ _ ?_
+  · intro U W
+    funext i
+    exact mul_add (T i.1) (U i.2) (W i.2)
+  intro U
+  by_cases e : U = 0
+  · exact Eventually.of_forall fun _ n => (n (by funext i; simp [e])).elim
+  let f := (Subtype.val : S → Plane)
+  filter_upwards [(paper_mul Z ((Obj.map_eq_zero f _).not.mpr hx)
+    ((Obj.map_eq_zero f (Raw.of M U).obj).not.mpr (Raw.obj_ne.mpr e))).filter_mono base] with p mul nz
+  refine ⟨e,?_⟩
+  have norm := signed_le v (L.prod M) nz
+    (j:=topOrder v (Raw.of L T).obj + topOrder v (Raw.of M U).obj) (fun i => by
+      change v.reading (T i.1 * U i.2) ≤ _
+      rw [map_mul,WithZero.exp_add]
+      exact mul_le_mul' (reading_le v L (Raw.obj_ne.mp hx) _) (reading_le v M e _))
+  rw [Int.cast_add] at norm
+  unfold height signed at *
+  rw [show (Raw.of (L.prod M) (tmul T U)).obj =
+    (Raw.of L T).obj * (Raw.of M U).obj from rfl, map_mul,mul,add_mul]
+  linarith! only [norm]
 
+/-- Invert an insertion by evaluating at a largest entry. The division
+subtracts its log norm from the path bound. -/
 theorem Credit.leave (base : G ≤ paper Z) (hx : x ≠ 0) (h : Credit G v (x*y) r) :
     Credit G v y (fun p => r p - signed v x) := by
   obtain ⟨@⟨A,_,L,T⟩,rfl⟩ := x.exists_rep
   obtain ⟨a,ha,top⟩ := largest v T (Raw.obj_ne.mp hx)
-  let d := WithZero.log (v.reading (T a))
   intro B _ M V ey
   subst y
-  obtain ⟨C,hC⟩ := h _ (L.prod M) (tmul T V) rfl
   let atA (U : A × B → K) (i : B) := U (a,i) * (T a)⁻¹
-  have valid (U : C) : ∀ᶠ p in G,
-      height (Raw.of M (atA U)).obj p ≤ height (Raw.of (L.prod M) U.val).obj p := by
-    have res : (Raw.of (L.prod M) U.val).obj.Res (Raw.of M (atA U)).obj := by
-      apply Obj.res_obj.mpr
-      exact Layout.res_pull_mul U.val (f:=fun i => (a,i))
-        (fun _ _ _ h => ⟨L.refl _ _,h⟩) (M.pure_const _)
-    filter_upwards [(paper_res Z (res.map Subtype.val)).filter_mono base] with p h
-    exact mul_le_mul_of_nonneg_right h HeightCount.log_pos.le
-  refine ⟨C.image atA,?_⟩
-  filter_upwards [hC,eventually_all.mpr valid] with p hp all q
-  obtain ⟨U,hU,err,cost⟩ := hp (q+d)
-  refine ⟨_,Finset.mem_image_of_mem _ hU,?_,?_⟩
-  · intro i
-    rw [show V i - atA U i = (tmul T V (a,i) - U (a,i)) * (T a)⁻¹ by
-      unfold atA; change _ = (T a*V i - U (a,i)) * _; field_simp,map_mul,map_inv₀]
-    have e : v.reading (T a) = WithZero.exp d :=
-      (WithZero.exp_log (by simpa using ha)).symm
-    rw [e,← WithZero.exp_neg]
-    exact (mul_le_mul' (err (a,i)) le_rfl).trans_eq (by
-      rw [← WithZero.exp_add]
-      congr 1; omega)
-  · intro nz
-    have live : U ≠ 0 := by
-      intro e
-      apply nz
-      funext i
-      simp [atA,e]
-    have b := all ⟨U,hU⟩
-    unfold signed
-    rw [highest v L T a top]
-    have c := cost live
-    rw [Int.cast_add] at c
-    unfold d at c
-    linarith only [b,c]
+  have recovers : atA (tmul T V) = V := by
+    funext i
+    change T a * V i * (T a)⁻¹ = V i
+    field_simp
+  rw [← recovers,show (fun p => r p - signed v (Raw.of L T).obj) =
+      (fun p => r p + -signed v (Raw.of L T).obj) by rfl]
+  refine (h _ (L.prod M) (tmul T V) rfl).map atA ?_ _ ?_
+  · intro U W
+    funext i
+    exact add_mul (U (a,i)) (W (a,i)) _
+  intro U
+  have res : (Raw.of (L.prod M) U).obj.Res (Raw.of M (atA U)).obj := by
+    apply Obj.res_obj.mpr
+    exact Layout.res_pull_mul U (f:=fun i => (a,i))
+      (fun _ _ _ h => ⟨L.refl _ _,h⟩) (M.pure_const _)
+  filter_upwards [(paper_res Z (res.map Subtype.val)).filter_mono base] with p sub nz
+  have live : U ≠ 0 := fun e => nz (by funext i; simp [atA,e])
+  refine ⟨live,?_⟩
+  have norm := signed_le v M nz
+    (j:=topOrder v (Raw.of (L.prod M) U).obj - topOrder v (Raw.of L T).obj) (fun i => by
+      rw [highest v L T a top,sub_eq_add_neg,WithZero.exp_add,WithZero.exp_neg,
+        WithZero.exp_log (by simpa using ha)]
+      unfold atA
+      rw [map_mul,map_inv₀]
+      exact mul_le_mul' (reading_le v (L.prod M) live _) le_rfl)
+  rw [Int.cast_sub] at norm
+  have le := mul_le_mul_of_nonneg_right sub HeightCount.log_pos.le
+  unfold height signed at *
+  linarith only [norm,le]
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth
 end

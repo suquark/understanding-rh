@@ -4,13 +4,13 @@ The [formal theorem](../RH/Theorem.lean) combines a proof of all the integer com
 
 The [dependency diagram](ordinary-rh.pdf#page=4) connects the main results in the paper. The links below identify mathematical counterparts in Lean. A checked dependency path establishes the use of a declaration. The guide records separately where the formal and written arguments differ.
 
-13 headings, 69 topics, 396 labels, 327 distinct project declarations. The paper links lead to the corresponding TeX source lines. Page links refer to the [PDF](ordinary-rh.pdf). The [label index](landmarks.tsv) gives the full coordinates of each reference. The [declaration index](anchors.tsv) lists full names and distances.
+13 headings, 70 topics, 397 labels, 338 distinct project declarations. The paper links lead to the corresponding TeX source lines. Page links refer to the [PDF](ordinary-rh.pdf). The [label index](landmarks.tsv) gives the full coordinates of each reference. The [declaration index](anchors.tsv) lists full names and distances.
 
 ## Reachability in the Lean proof
 
 | Mark | Distinct declarations | Reachability in this selection |
 |---|---:|---|
-| proof | 314 | Used by the final theorem, possibly also by other checks |
+| proof | 325 | Used by the final theorem, possibly also by other checks |
 | supplement | 13 | Used only by [supplementary construction checks](../inventory/roots.tsv) |
 
 Each edge is a reference in a type or a body. A distance of zero identifies a root. An empty distance means that this declaration is unreachable from those roots. The three checks noted in Section 1 and the scalar example in Section 9 are separate checks. Section 11 contains further arguments in the paper only.
@@ -26,7 +26,7 @@ For a shortest path run `python3 -B paper/correspondence.py --trace Disk.primeGe
 | [3](#section-3) | A squared distance inequality for tensor prices | [p. 27](ordinary-rh.pdf#page=27) | 7 |
 | [4](#section-4) | The four-point inequality and Euclidean distances | [p. 39](ordinary-rh.pdf#page=39) | 8 |
 | [5](#section-5) | The cost of sharing and permuting indices | [p. 70](ordinary-rh.pdf#page=70) | 7 |
-| [6](#section-6) | Tensor heights and reduction modulo primes | [p. 92](ordinary-rh.pdf#page=92) | 6 |
+| [6](#section-6) | Tensor heights and reduction modulo primes | [p. 92](ordinary-rh.pdf#page=92) | 7 |
 | [7](#section-7) | Recovering field elements from their powers | [p. 119](ordinary-rh.pdf#page=119) | 5 |
 | [8](#section-8) | A lower bound for the cost of recording digits | [p. 143](ordinary-rh.pdf#page=143) | 8 |
 | [9](#section-9) | Divisibility of coefficients and the prime sum | [p. 181](ordinary-rh.pdf#page=181) | 10 |
@@ -45,7 +45,7 @@ The final Lean declaration has the type RiemannHypothesis in Mathlib. Both stage
 
 The paper states the assertion for the open strip. Lean excludes the trivial zeros and the exceptional argument 1 explicitly.
 
-Paper · [p. 2](source/lead.tex#L65) · [Theorem 1](source/lead.tex#L68)
+Paper · [p. 2](source/lead.tex#L59) · [Theorem 1](source/lead.tex#L62)
 
 Lean · [`Grid.AllNatural`](../RH/IntegerTest/IntegerCut.lean#L55) (proof) · [`Grid.arithmetic_checks`](../RH/Theorem.lean#L7) (proof) · [`Grid.integer_check_suffices`](../RH/Analysis/FromIntegerTest.lean#L9) (proof) · [`Grid.via_integer_test`](../RH/Theorem.lean#L11) (proof)
 
@@ -415,15 +415,25 @@ Paper · [Lemma 28](source/grid-height.tex#L266) · [(81)](source/grid-height.te
 
 Lean · [`Batch.combine_succ`](../RH/Prices/Purchases/BuyDifference.lean#L38) (proof) · [`Batch.combine_pick`](../RH/Prices/Purchases/BuyDifference.lean#L14) (proof) · [`FiniteStock.buy`](../RH/Prices/Market/RowBuy.lean#L29) (proof) · [`FiniteStock.accepted`](../RH/Prices/Market/RowStage.lean#L58) (proof)
 
-### Choosing simultaneous local approximations
+### Local prices and the height bound
 
-At each prime, maximize the local price of the specified tensor over the finite list. A shortfall gives an approximation whose depth measures that shortfall. The height comparison controls the sum over the primes.
+At each prime maximize the price of the prescribed tensor over the admissible rows. A shortfall gives the accuracy of a local approximation. The height bound controls the sum of the shortfalls.
 
-The paper selects the best admissible row. Lean uses the least deficit, capped by the largest depth needed in the comparison.
+The paper selects a row of largest price. Lean takes the least shortfall and caps it at the largest precision used by the height bound.
 
-Paper · [p. 109](source/local-depth.tex#L1) · [Theorem 29](source/local-depth.tex#L24) · [(86)](source/local-depth.tex#L33) · [(87)](source/local-depth.tex#L35) · [(88)](source/local-depth.tex#L37) · [(89)](source/local-depth.tex#L119)
+Paper · [p. 109](source/local-depth.tex#L1) · [Theorem 29](source/local-depth.tex#L24) · [(86)](source/local-depth.tex#L33) · [(87)](source/local-depth.tex#L35) · [(88)](source/local-depth.tex#L37)
 
-Lean · [`Depth.Credit`](../RH/Prices/Program/H17Credit.lean#L30) (proof) · [`Depth.inspect`](../RH/Prices/Program/H17Local.lean#L26) (proof) · [`Depth.alternatives`](../RH/Prices/Program/H17Threshold.lean#L32) (proof) · [`Depth.same`](../RH/Prices/Program/H17Board.lean#L16) (proof) · [`Depth.payment`](../RH/Prices/Program/H17Board.lean#L37) (proof) · [`Depth.cover`](../RH/Prices/Program/H17Cover.lean#L63) (proof) · [`Depth.settle`](../RH/Prices/Program/H17Demand.lean#L48) (proof)
+Lean · [`Depth.Credit`](../RH/Prices/Program/H17Credit.lean#L89) (proof) · [`Depth.inspect`](../RH/Prices/Program/H17Local.lean#L26) (proof) · [`Depth.settle`](../RH/Prices/Program/H17Demand.lean#L48) (proof) · [`Depth.upper_price`](../RH/Prices/Program/H17Descent.lean#L65) (proof) · [`Depth.same`](../RH/Prices/Program/H17Board.lean#L16) (proof) · [`Depth.payment`](../RH/Prices/Program/H17Board.lean#L37) (proof) · [`Depth.cover`](../RH/Prices/Program/H17Cover.lean#L63) (proof)
+
+### Selecting summands by their local norm
+
+Apply the maps before measuring the summands at the root. Group the summands by their nonzero norms. A tree with $s$ distinct positive norms gives at most $s+1$ sums, including zero. The tree may depend on the price row, but the finite list precedes it.
+
+Lean uses integer orders. At a prime $v$, the threshold $e^{-Nd_v}$ keeps exactly the terms of norm at least $v^j$ for $j=-\lfloor Nd_v/\log v\rfloor$. The omitted sum has norm at most $v^{j-1}$. The proof also allows any maximizing entry when undoing an insertion.
+
+Paper · [(89)](source/local-depth.tex#L119) · [p. 111](source/catalogue.tex#L1)
+
+Lean · [`Family.map`](../RH/Prices/Program/H17Credit.lean#L59) (proof) · [`Depth.binary`](../RH/Prices/Program/H17Debit.lean#L21) (proof) · [`LeafCut.levels`](../RH/Prices/Program/H17Cut.lean#L27) (proof) · [`LeafCut.takeAt`](../RH/Prices/Program/H17Cut.lean#L32) (proof) · [`LeafCut.err`](../RH/Prices/Program/H17Cut.lean#L79) (proof) · [`LeafCut.cuts`](../RH/Prices/Program/H17Cut.lean#L146) (proof) · [`LeafCut.offer`](../RH/Prices/Program/H17Cut.lean#L164) (proof) · [`Depth.alternatives`](../RH/Prices/Program/H17Threshold.lean#L33) (proof)
 
 ### Rational and residue comparisons on one list
 
@@ -509,7 +519,7 @@ After subtracting common lower residues, the required digit is a sum in the prim
 
 Both constructions use the given prime field. The estimate bounds the cost for each requested vertex before taking the union of the finite tests.
 
-Paper · [p. 146](source/k8layout.tex#L213) · [Example 44](source/k8layout.tex#L216) · [Fig. 18](source/k8layout.tex#L244) · [Proposition 45](source/k8layout.tex#L272) · [p. 147](source/k8layout.tex#L279) · [Proposition 46](source/k8layout.tex#L319) · [(115)](source/k8layout.tex#L321)
+Paper · [p. 146](source/k8layout.tex#L213) · [Example 44](source/k8layout.tex#L216) · [Fig. 18](source/k8layout.tex#L244) · [Proposition 45](source/k8layout.tex#L272) · [p. 147](source/k8layout.tex#L279) · [Proposition 46](source/k8layout.tex#L318) · [(115)](source/k8layout.tex#L320)
 
 Lean · [`Marginal.maskCost_marginal_paired`](../RH/Digits/Marginal/PairedThird.lean#L54) (proof) · [`Knows.predecessor_paired`](../RH/Bounds/Cold/PairedTables.lean#L113) (proof) · [`Bose.fire_tap`](../RH/Coefficients/Weights/FireRadius.lean#L19) (proof) · [`Family.local_copy`](../RH/Digits/Residues/Access/DemandTapCopy.lean#L16) (proof)
 
@@ -763,11 +773,11 @@ Paper · [p. 231](source/recovery.tex#L3) · [p. 231](source/recovery.tex#L13) �
 
 The program takes the two integer inputs, fixes an exponent and finds a successful sample for each interval choice. Finite certificates explain why the search terminates.
 
-Classification of the mathematical tools is a statement about the written argument. The executable inventory and the audit of axioms answer different questions.
+The tensor height calculation uses the image of the rationals, of degree one. The polynomial factorization is checked over `ZMod p` for prime $p$. These checks identify the coefficient fields in the cited steps. The classification of the proof as elementary concerns the written arithmetic argument.
 
 Paper · [p. 238](source/scope.tex#L3)
 
-Lean · [`Grid.Good`](../RH/Primes/Grid/GrowthDeck.lean#L23) (proof) · [`Ordinary.start`](../RH/Primes/Grid/RationalStart.lean#L23) (proof) · [`Grid.scale_ready`](../RH/Bounds/Levels/GrowthScale.lean#L11) (proof) · [`Ordinary.checked_from_tables`](../RH/IntegerTest/Rows/Checked.lean#L11) (proof) · [`Grid.from_rows`](../RH/IntegerTest/Arithmetic.lean#L18) (proof) · [`Grid.naturalTest`](../RH/IntegerTest/IntegerCut.lean#L36) (proof) · [`Grid.integerCut`](../RH/IntegerTest/IntegerCut.lean#L9) (proof) · [`Grid.integerCut_iff`](../RH/IntegerTest/IntegerCut.lean#L29) (proof) · [`Grid.exact_test`](../RH/IntegerTest/IntegerCut.lean#L44) (proof) · [`Grid.arithmetic_checks`](../RH/Theorem.lean#L7) (proof) · [`Grid.integer_check_suffices`](../RH/Analysis/FromIntegerTest.lean#L9) (proof) · [`ExactPrice.solve`](../RH/Certificates/Elimination/LogSolve.lean#L60) (proof) · [`ExactPrice.sound`](../RH/Certificates/Elimination/LogSolve.lean#L64) (proof) · [`ExactPrice.complete`](../RH/Certificates/Elimination/LogSolve.lean#L78) (proof) · [`Test.reject_iff`](../RH/Certificates/Elimination/CoverTest.lean#L63) (proof) · [`Length.all_sizes`](../RH/Geometry/Reflection/Length/MirrorCases.lean#L64) (proof) · [`Length.terminates`](../RH/Geometry/Reflection/Length/MirrorProgram.lean#L25) (proof) · [`Length.block_ok`](../RH/Geometry/Reflection/Length/MirrorProgram.lean#L53) (proof) · [`Temperatures.startAt`](../RH/Bounds/Choices/StartCeiling.lean#L47) (proof) · [`Peak.certify`](../RH/Bounds/Choices/PeakJoint.lean#L24) (proof) · [`Peak.Fixed`](../RH/Bounds/Choices/RoofSearch.lean#L25) (proof) · [`Peak.selected_pair`](../RH/Bounds/Choices/RoofSearch.lean#L86) (proof) · [`Peak.exists_pair`](../RH/Bounds/Choices/RoofSearch.lean#L76) (proof) · [`Peak.later`](../RH/Bounds/Choices/RoofPersist.lean#L43) (supplement) · [`Peak.selectPair`](../RH/Bounds/Choices/RoofSearch.lean#L83) (proof) · [`Peak.contradict`](../RH/Bounds/Choices/CounterMatch.lean#L22) (proof) · [`Ordinary.single_use`](../RH/IntegerTest/Assembly/ResolvePlan.lean#L31) (proof) · [`TensorHeight.rowDigits`](../RH/Prices/Height/RowDigits.lean#L124) (proof)
+Lean · [`Grid.Good`](../RH/Primes/Grid/GrowthDeck.lean#L23) (proof) · [`Ordinary.start`](../RH/Primes/Grid/RationalStart.lean#L23) (proof) · [`Grid.scale_ready`](../RH/Bounds/Levels/GrowthScale.lean#L11) (proof) · [`Ordinary.checked_from_tables`](../RH/IntegerTest/Rows/Checked.lean#L11) (proof) · [`Grid.from_rows`](../RH/IntegerTest/Arithmetic.lean#L18) (proof) · [`Grid.naturalTest`](../RH/IntegerTest/IntegerCut.lean#L36) (proof) · [`Grid.integerCut`](../RH/IntegerTest/IntegerCut.lean#L9) (proof) · [`Grid.integerCut_iff`](../RH/IntegerTest/IntegerCut.lean#L29) (proof) · [`Grid.exact_test`](../RH/IntegerTest/IntegerCut.lean#L44) (proof) · [`Grid.arithmetic_checks`](../RH/Theorem.lean#L7) (proof) · [`Grid.integer_check_suffices`](../RH/Analysis/FromIntegerTest.lean#L9) (proof) · [`ExactPrice.solve`](../RH/Certificates/Elimination/LogSolve.lean#L60) (proof) · [`ExactPrice.sound`](../RH/Certificates/Elimination/LogSolve.lean#L64) (proof) · [`ExactPrice.complete`](../RH/Certificates/Elimination/LogSolve.lean#L78) (proof) · [`Test.reject_iff`](../RH/Certificates/Elimination/CoverTest.lean#L63) (proof) · [`Length.all_sizes`](../RH/Geometry/Reflection/Length/MirrorCases.lean#L64) (proof) · [`Length.terminates`](../RH/Geometry/Reflection/Length/MirrorProgram.lean#L25) (proof) · [`Length.block_ok`](../RH/Geometry/Reflection/Length/MirrorProgram.lean#L53) (proof) · [`Temperatures.startAt`](../RH/Bounds/Choices/StartCeiling.lean#L47) (proof) · [`Peak.certify`](../RH/Bounds/Choices/PeakJoint.lean#L24) (proof) · [`Peak.Fixed`](../RH/Bounds/Choices/RoofSearch.lean#L25) (proof) · [`Peak.selected_pair`](../RH/Bounds/Choices/RoofSearch.lean#L86) (proof) · [`Peak.exists_pair`](../RH/Bounds/Choices/RoofSearch.lean#L76) (proof) · [`Peak.later`](../RH/Bounds/Choices/RoofPersist.lean#L43) (supplement) · [`Peak.selectPair`](../RH/Bounds/Choices/RoofSearch.lean#L83) (proof) · [`Peak.contradict`](../RH/Bounds/Choices/CounterMatch.lean#L22) (proof) · [`Ordinary.single_use`](../RH/IntegerTest/Assembly/ResolvePlan.lean#L31) (proof) · [`TensorHeight.rowDigits`](../RH/Prices/Height/RowDigits.lean#L124) (proof) · [`ExtendedRiemannHypothesis.identify`](../RH/Bounds/PrimePowers/Sector/SectorActual.lean#L17) (proof) · [`PrimeBase.rank`](../RH/Prices/Places/Extension/PrimeBase.lean#L24) (proof) · [`CyclotomicDigits.primeFieldFactors`](../RH/Tensor/Blocks/FusionFrobenius.lean#L17) (proof)
 
 <a id="section-b"></a>
 

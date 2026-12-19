@@ -1,62 +1,62 @@
-\subsubsection{Constructing the approximations}
+\subsubsection{Selecting summands by their local norm}\label{sub:local-cut}
 
-Fix a prime \(v\). For a nonzero tensor \(X\) write
-\(b(X)=\log F_v(X)\). We measure an approximation \(Z\) by
-its geometric price and the size of \(X-Z\) at this prime.
-Say that a finite list for \(X\) has bound \(R\) if, for
-every real \(z\), some member \(Z\) satisfies
+At a prime \(v\), dropping terms of norm below \(\tau>0\) gives
+error below \(\tau\), since \(F_v(X+Y)\le\max\{F_v(X),F_v(Y)\}\).
+In \((16,9)=(16,0)+(0,9)\) the norms are \(1/16,1\) at 2 and
+\(1,1/9\) at 3. Thus \(\tau=1\) keeps \((0,9)\) at 2 and
+\((16,0)\) at 3. For \eqref{eq:passing} we must control the
+price of the sum retained at \(\tau=e^{-Nd_v}\).
+
+Enumerate the trees of Lemma~\ref{lem:replacement} up to depth
+\(N(m+1)\) in the order of the tests. Include the separate copies
+of \(A\) in the product at each node. Starting with one summand
+at each leaf, work back to the root. To undo an insertion of
+\(U_i\), evaluate its indices at the first entry of maximum
+\(v\)-adic norm and divide by that entry. To undo a removal,
+multiply by \(U_i\). Product identities and transfers only
+reorder indices. At a sum apply the indicated maps to the
+summands of each child, leaving the other factors unchanged.
+These operations distribute over sums. Thus at the root
+\(A^N=\sum_\pi X_\pi\), with one term per path \(\pi\).
+
+We do not yet know \(d_v\). Sort the nonzero \(X_\pi\) at the
+root by decreasing norm. Start with zero and record the running
+sum after each group of equal norms. With \(s_v\) distinct norms
+this gives at most \(s_v+1\) candidates, including
+\(\sum_{F_v(X_\pi)\ge\tau}X_\pi\) for every \(\tau>0\).
+Take the union over the trees. Request the geometric tests for
+the products, maps and partial sums on each tree at these cuts.
+All lists are fixed by rational calculations before choosing prices.
+
+For a nonzero summand \(X\) at a node with product \(U\),
+let \(\ell\) count the binary additions between the node and its
+leaf. The cost \(R\) of this path, including the final payment, satisfies
 \[
-      \mathcal H(Z)\le z,\qquad b(X-Z)\le b(X)+R-z .
+       \mathcal H(X)+\ell w\log 2+b_v(X)-b_v(U)\le R .
 \]
-We use the convention for zero in both inequalities.
-The two choices \(0,X\) give bound \(\mathcal H(X)\).
-Take zero for \(z<\mathcal H(X)\) and \(X\) otherwise.
-The subtraction of \(b(X)\) in measuring the error makes the
-operations of Lemma~\ref{lem:replacement} apply directly.
+At a leaf \(X=U\) and the payment is \(\mathcal H(U)\).
+Undoing an insertion changes \(b_v(U)\) by \(-b_i\)
+and \(b_v(X)\) by at most \(-b_i\), without raising the price.
+Restoring a factor adds \(b_i\) to both log norms and costs
+\(H_i\). On branch \(\nu\) of a sum the integral map cannot
+increase the norm or price of the term. The product changes
+from \(YU_{i_\nu}\) to \(YU_i\) with the same other factors \(Y\).
+Thus the left side increases by at most
+\(w\log t+b_{i_\nu}-b_i=c_\nu\).
 
-Use the two choices at each leaf and work
-backwards. The bounds for the lists follow the same arithmetic as
-the branch costs.
-\begin{itemize}[nosep]
-\item To undo an insertion of \(U_i\), evaluate its extra indices at
-the first entry of maximum \(v\)-adic norm and divide by that entry.
-The price cannot increase. Both the bound on the log error and the
-target log norm decrease by \(b_i\), so \(R\) is unchanged.
-\item To restore a removed factor \(U_i\), ask at \(z-H_i\) and
-multiply by \(U_i\). The bound increases by \(H_i\).
-A product identity merely reorders indices.
-\item For \(U_i=\sum_\nu\Lambda_\nu U_{i_\nu}\), take the Cartesian
-product of the lists, apply the maps and add. Request
-\(z-w\log t\) on each branch. For \(t=2\) a common bit on \(D\)
-costs \(w\log 2\), so the price is at most \(z\). The maps act as
-the identity on unchanged factors. Writing \(Y\) for the product of the unchanged factors,
-the log error is at most
-\[
- \max_\nu \big(b(Y)+b_{i_\nu}+R_\nu-z+w\log t\big)
- =b(YU_i)-z+\max_\nu(R_\nu+c_\nu).
-\]
-This uses integrality at \(v\) and works also when \(t=1\).
-\end{itemize}
-
-Enumerate all the trees up to depth \(N(m+1)\) in the order of
-the tests, and take the union of their lists at the root, adding
-zero. Include the geometric tests for every intermediate nonzero
-array, product, restriction and sum. All arrays are rational,
-so neither their enumeration nor the requests use the prices.
-
-For any row satisfying these geometric tests, the bound at the
-root of each tree is at most the largest complete branch cost,
-by the three operations above. The row recorded in
+At the root \(b_v(A^N)=Nb_1\). The shifted row of
 Lemma~\ref{lem:replacement} has first entry at most \(p_v^*-b_1\).
-Thus \eqref{eq:energy} gives one tree of bound at most
-\(C_h+N(p_v^*-b_1+h)\) for \(A^N\).
-If \(d_v>0\), take \(z=N(H_1-h)\). As \(C_h\le Nh\),
+Thus \eqref{eq:energy} and \(C_h\le Nh\) give
 \[
- b(A^N-Z_v)\le Nb_1+C_h+N(p_v^*-b_1+h)-z
-       \le N(p_v^*-H_1+3h)=-Nd_v .
+ \mathcal H(X_\pi)+\ell_\pi w\log 2+b_v(X_\pi)
+ \le N(p_v^*-b_1+h)+C_h+Nb_1\le N(p_v^*+2h).
 \]
-This proves \eqref{eq:passing}. For \(d_v=0\) use zero,
-since \(A\) is integral.
+If \(d_v>0\), each retained term has \(b_v(X_\pi)\ge-Nd_v\).
+Its price including additions is at most \(N(p_v^*+2h+d_v)=N(H_1-h)\).
+Add in tree order by \eqref{eq:binsum}, omitting zero partial sums.
+Each \(w\log2\) has already been counted on each path.
+The resulting \(Z_v\) satisfies \eqref{eq:passing}.
+For \(d_v=0\) take zero, since \(A\) is integral.
 
 \head{One scaling factor for each tuple}
 Before choosing a geometric row, form the following proposals

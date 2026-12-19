@@ -141,8 +141,18 @@ intervals or rays bounded below by zero. The least endpoint is
 Choose \(\epsilon\) small enough to keep every branch inconsistent,
 and smaller than \(\delta/2\). As
 \(q(B_{\rm all})\le p(B_{\rm all})+\epsilon\), the basic enlargement used above
-forces \eqref{eq:minlower}. All the endpoint comparisons use real
-algebraic numbers. The comparison rules here are given with their
-derivations. We have not assumed a decision procedure for all
-tensor comparisons.
+forces \eqref{eq:minlower}. The comparison rules come with their derivations.
+We need no decision procedure for arbitrary tensor comparisons.
+
+The endpoint comparisons here reduce to rational arithmetic.
+The coefficients of the price variables are rational. Distances
+between rational sites introduce square roots of nonnegative
+rationals in the constant terms. Elimination can use positive
+rational multiples and addition. To find the sign of a difference,
+write it as \(a+b\sqrt d\), where \(d>0\) is rational and
+\(a,b\) involve only the remaining square roots. First determine
+the signs of \(a,b\). If they are opposite, the sign is that of
+\(a\) times the sign of \(a^2-db^2\). Otherwise the two terms
+already determine it. This recursion removes one square root at
+a time, even when the difference is zero.
 \end{proof}

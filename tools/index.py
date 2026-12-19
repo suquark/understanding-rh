@@ -85,6 +85,16 @@ def verify(g, owner, edges, val, main):
     check({ORD+'checked_from_tables', ORD+'readings_for', ORD+'single_use',
            GRID+'from_rows', PEAK+'certify', PEAK+'contradict', LENGTH+'block',
            LENGTH+'terminates', ORD+'table'} <= arith, 'missing tensor or certificate step')
+    erh = 'OAI.NumberTheory.ExtendedRiemannHypothesis.'
+    depth = erh+'Envelope.FiniteRows.Depth.'
+    cut = depth+'LeafCut.'
+    check({cut+'Family.map',cut+'bound',cut+'err',cut+'cuts',cut+'offer'} <= arith,
+          'missing exact summands or local norm selection')
+    check(cut+'offer' in val[depth+'alternatives'] and cut+'cuts' in val[cut+'offer'],
+          'the local approximation must use the finite norm thresholds')
+    check({erh+'identify', 'OAI.NumberTheory.Transcendence.Arith.PrimeBase.rank',
+           'CyclotomicDigits.primeFieldFactors'} <= arith, 'missing coefficient specialization')
+    print('Checked the use of the local norm cuts, the rational field and prime-field factorization.')
     check({'Disk.PrimePoles.translated_bound', 'Disk.nearest_of_wave', 'Disk.rh_of_nearest',
            'Disk.primeGenerator', 'Disk.prime_phase_samples', 'Fractional.direct'} <= analytic, 'missing zero exclusion')
     check({small,ORD+'checked_from_tables',ORD+'readings_for', TARGET}.isdisjoint(analytic),

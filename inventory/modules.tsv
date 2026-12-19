@@ -1333,8 +1333,9 @@ RH.Prices.Program.FusionLocal	RH/Prices/Program/FusionLocal.lean	1	75	RH.Prices.
 RH.Prices.Program.H17Board	RH/Prices/Program/H17Board.lean	1	72	RH.Prices.Program.H17Threshold	
 RH.Prices.Program.H17Closed	RH/Prices/Program/H17Closed.lean	1	207	RH.Prices.Program.H17Prices	
 RH.Prices.Program.H17Cover	RH/Prices/Program/H17Cover.lean	1	86	RH.Prices.Program.H17Board RH.Prices.Profiles.H17Pick	
-RH.Prices.Program.H17Credit	RH/Prices/Program/H17Credit.lean	1	88	RH.Prices.Profiles.CodeCheck RH.Geometry.Sharing.Bounds.PaperTests	
-RH.Prices.Program.H17Debit	RH/Prices/Program/H17Debit.lean	1	113	RH.Prices.Program.H17Push RH.Geometry.Sharing.Bounds.PaperBinary	
+RH.Prices.Program.H17Credit	RH/Prices/Program/H17Credit.lean	1	137	RH.Prices.Profiles.CodeCheck RH.Geometry.Sharing.Bounds.PaperBinary	
+RH.Prices.Program.H17Cut	RH/Prices/Program/H17Cut.lean	1	177	RH.Prices.Program.H17Push	
+RH.Prices.Program.H17Debit	RH/Prices/Program/H17Debit.lean	1	83	RH.Prices.Program.H17Push	
 RH.Prices.Program.H17Demand	RH/Prices/Program/H17Demand.lean	1	90	RH.Prices.Program.H17Debit	
 RH.Prices.Program.H17Depth	RH/Prices/Program/H17Depth.lean	1	97	RH.Geometry.Sharing.Lanes.PaperDemand RH.Prices.Program.H17Levels	Mathlib.Data.Nat.Find
 RH.Prices.Program.H17Descent	RH/Prices/Program/H17Descent.lean	1	112	RH.Prices.Program.H17Local	
@@ -1343,8 +1344,8 @@ RH.Prices.Program.H17Local	RH/Prices/Program/H17Local.lean	1	145	RH.Prices.Progr
 RH.Prices.Program.H17Passage	RH/Prices/Program/H17Passage.lean	1	169	RH.Prices.Program.H17Plan RH.Prices.Supply.Supply	
 RH.Prices.Program.H17Plan	RH/Prices/Program/H17Plan.lean	1	171	RH.Prices.Requests.MultiHalf RH.Bounds.Reading.Pages RH.Prices.Supply.Supply RH.Prices.Supply.Registered RH.Prices.Derivation.Joint	
 RH.Prices.Program.H17Prices	RH/Prices/Program/H17Prices.lean	1	197	RH.Prices.Program.H17Passage	
-RH.Prices.Program.H17Push	RH/Prices/Program/H17Push.lean	1	128	RH.Prices.Program.H17Credit	
-RH.Prices.Program.H17Threshold	RH/Prices/Program/H17Threshold.lean	1	114	RH.Prices.Program.H17Descent RH.Prices.Program.H17Depth	
+RH.Prices.Program.H17Push	RH/Prices/Program/H17Push.lean	1	122	RH.Prices.Program.H17Credit	
+RH.Prices.Program.H17Threshold	RH/Prices/Program/H17Threshold.lean	1	115	RH.Prices.Program.H17Descent RH.Prices.Program.H17Depth RH.Prices.Program.H17Cut	
 RH.Prices.Program.IntegralMass	RH/Prices/Program/IntegralMass.lean	1	45	RH.Prices.Height.Spec RH.Prices.Rules.Arch RH.Tensor.Scalars.Value	
 RH.Prices.Purchases.BuyBlock	RH/Prices/Purchases/BuyBlock.lean	1	36	RH.Prices.Purchases.BuyReject RH.Prices.Sampling.FitPull RH.Tensor.Comparison.ProofTree RH.Prices.Fit.ReceiptRows RH.Prices.Sampling.FitBook RH.Prices.Fit.FitFace RH.Prices.Sampling.FitDraft RH.Tensor.Edges.Realize RH.Prices.Local.ApproxChart RH.Geometry.Reflection.Separation.StickCross RH.Geometry.Grid.Finite RH.Prices.Height.Request RH.Prices.Height.Reserve RH.Prices.Height.Boundary	Mathlib.Data.Fin.Tuple.Sort Mathlib.Tactic.Linarith Mathlib.Tactic.Module Mathlib.Tactic.Ring Mathlib.Tactic.FieldSimp Mathlib.Tactic.NormNum Mathlib.Tactic.LinearCombination Mathlib.Data.Nat.Log
 RH.Prices.Purchases.BuyDifference	RH/Prices/Purchases/BuyDifference.lean	1	53	RH.Prices.Purchases.BuyOffer	

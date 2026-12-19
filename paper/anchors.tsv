@@ -156,13 +156,21 @@ section	topic	declaration	used_by	file	first	last	proof_edges	supplement_edges
 6	Assembly of the finite height bound	ShortFit.Batch.combine_pick	proof	RH/Prices/Purchases/BuyDifference.lean	14	26	19	14
 6	Assembly of the finite height bound	FiniteStock.buy	proof	RH/Prices/Market/RowBuy.lean	29	69	19	14
 6	Assembly of the finite height bound	FiniteStock.accepted	proof	RH/Prices/Market/RowStage.lean	58	83	19	14
-6	Choosing simultaneous local approximations	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.Credit	proof	RH/Prices/Program/H17Credit.lean	30	34	11	6
-6	Choosing simultaneous local approximations	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.inspect	proof	RH/Prices/Program/H17Local.lean	26	141	12	7
-6	Choosing simultaneous local approximations	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.alternatives	proof	RH/Prices/Program/H17Threshold.lean	32	111	10	5
-6	Choosing simultaneous local approximations	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.same	proof	RH/Prices/Program/H17Board.lean	16	35	9	4
-6	Choosing simultaneous local approximations	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.payment	proof	RH/Prices/Program/H17Board.lean	37	69	8	3
-6	Choosing simultaneous local approximations	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.cover	proof	RH/Prices/Program/H17Cover.lean	63	83	7	2
-6	Choosing simultaneous local approximations	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.settle	proof	RH/Prices/Program/H17Demand.lean	48	51	12	7
+6	Local prices and the height bound	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.Credit	proof	RH/Prices/Program/H17Credit.lean	89	91	11	6
+6	Local prices and the height bound	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.inspect	proof	RH/Prices/Program/H17Local.lean	26	141	12	7
+6	Local prices and the height bound	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.settle	proof	RH/Prices/Program/H17Demand.lean	48	51	12	7
+6	Local prices and the height bound	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.upper_price	proof	RH/Prices/Program/H17Descent.lean	65	109	11	6
+6	Local prices and the height bound	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.same	proof	RH/Prices/Program/H17Board.lean	16	35	9	4
+6	Local prices and the height bound	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.payment	proof	RH/Prices/Program/H17Board.lean	37	69	8	3
+6	Local prices and the height bound	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.cover	proof	RH/Prices/Program/H17Cover.lean	63	83	7	2
+6	Selecting summands by their local norm	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.LeafCut.Family.map	proof	RH/Prices/Program/H17Credit.lean	59	85	13	7
+6	Selecting summands by their local norm	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.binary	proof	RH/Prices/Program/H17Debit.lean	21	38	16	8
+6	Selecting summands by their local norm	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.LeafCut.levels	proof	RH/Prices/Program/H17Cut.lean	27	30	12	7
+6	Selecting summands by their local norm	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.LeafCut.takeAt	proof	RH/Prices/Program/H17Cut.lean	32	34	12	7
+6	Selecting summands by their local norm	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.LeafCut.err	proof	RH/Prices/Program/H17Cut.lean	79	96	12	7
+6	Selecting summands by their local norm	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.LeafCut.cuts	proof	RH/Prices/Program/H17Cut.lean	146	162	12	7
+6	Selecting summands by their local norm	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.LeafCut.offer	proof	RH/Prices/Program/H17Cut.lean	164	173	11	6
+6	Selecting summands by their local norm	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.alternatives	proof	RH/Prices/Program/H17Threshold.lean	33	112	10	5
 6	Rational and residue comparisons on one list	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Words.collect	proof	RH/Prices/Compatibility/H17Bundle.lean	64	77	12	4
 6	Rational and residue comparisons on one list	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Words.setup	proof	RH/Prices/Compatibility/H17Wires.lean	34	51	12	4
 6	Rational and residue comparisons on one list	OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Words.victory	proof	RH/Prices/Compatibility/H17Choose.lean	70	85	12	4
@@ -384,6 +392,9 @@ A	Scope of the arithmetic construction	ExactPrice.Temperatures.Peak.selectPair	p
 A	Scope of the arithmetic construction	ExactPrice.Temperatures.Peak.contradict	proof	RH/Bounds/Choices/CounterMatch.lean	22	28	5	4
 A	Scope of the arithmetic construction	ResidueGrowth.Ordinary.single_use	proof	RH/IntegerTest/Assembly/ResolvePlan.lean	31	32	4	3
 A	Scope of the arithmetic construction	OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.rowDigits	proof	RH/Prices/Height/RowDigits.lean	124	157	27	22
+A	Scope of the arithmetic construction	OAI.NumberTheory.ExtendedRiemannHypothesis.identify	proof	RH/Bounds/PrimePowers/Sector/SectorActual.lean	17	17	5	1
+A	Scope of the arithmetic construction	OAI.NumberTheory.Transcendence.Arith.PrimeBase.rank	proof	RH/Prices/Places/Extension/PrimeBase.lean	24	27	17	12
+A	Scope of the arithmetic construction	CyclotomicDigits.primeFieldFactors	proof	RH/Tensor/Blocks/FusionFrobenius.lean	17	31	31	30
 B	The statement checked in Lean	ResidueGrowth.Grid.arithmetic_checks	proof	RH/Theorem.lean	7	9	1	
 B	The statement checked in Lean	ResidueGrowth.Grid.integer_check_suffices	proof	RH/Analysis/FromIntegerTest.lean	9	10	1	
 B	The statement checked in Lean	ResidueGrowth.Grid.via_integer_test	proof	RH/Theorem.lean	11	11	0	

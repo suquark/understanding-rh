@@ -98,3 +98,48 @@ def test_profile():
     print(n,"finite profiles checked with both threshold conventions.")
 
 test_profile()
+
+
+def prime_norm(x, p):
+    if x == 0:
+        return F(0)
+    x = F(x)
+    norm = F(1)
+    while x.numerator % p == 0:
+        x /= p
+        norm /= p
+    while x.denominator % p == 0:
+        x *= p
+        norm *= p
+    return norm
+
+
+def test_norm_cuts():
+    """Check the finite list against direct truncation, including ties and cancellation."""
+    x, y = (16, 0), (0, 9)
+    for p, expected in ((2, y), (3, x)):
+        assert [u for u in (x, y) if max(prime_norm(a,p) for a in u) >= 1] == [expected]
+    count = 0
+    for p in (2, 3, 5):
+        values = (0, 1, -1, p, -p, p**2, F(1,p), -F(1,p))
+        norms = {a:prime_norm(a,p) for a in values}
+        for terms in product(values, repeat=4):
+            groups = {}
+            for a in terms:
+                if a:
+                    groups[norms[a]] = groups.get(norms[a], 0) + a
+            total, candidates = 0, {0}
+            for level in sorted(groups, reverse=True):
+                total += groups[level]
+                candidates.add(total)
+            assert total == sum(terms) and len(candidates) <= len(groups) + 1
+            for j in range(-4, 4):
+                threshold = F(p)**j
+                kept = sum(a for a in terms if norms[a] >= threshold)
+                assert kept in candidates
+                assert prime_norm(total - kept, p) <= threshold / p
+                count += 1
+    print('Local norm cuts for (16, 9) and', count, 'scalar threshold checks passed.')
+
+
+test_norm_cuts()

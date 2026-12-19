@@ -1,13 +1,13 @@
 Python 3.12.13 pypdf 6.14.2
-Output written on build/paper.pdf (240 pages, 1999698 bytes).
+Output written on build/paper.pdf (240 pages, 2003770 bytes).
 Verified printed contents and all numbered bookmark levels 157
 Running heads on all pages following the title 239
 Pages 240 abstract and contents 1 end of proof 230 first appendix page 238
-TeX files 73 sections 13 labels 396 source reference calls 1104
+TeX files 73 sections 13 labels 397 source reference calls 1110
 Statement and example counts {'Theorem': 19, 'Proposition': 7, 'Lemma': 39, 'Corollary': 5, 'Remark': 0, 'Construction': 0, 'Example': 10, 'Definition': 1}
 Named destinations 844 bookmarks 195 figure bookmarks 34 embedded fonts 41
-Internal links 1167 external annotations 27 distinct URLs 22 (syntax checked offline)
-PDF SHA256 e77c7ae2a7e26c19851525f54daa1f0a1f7dc282c4152d5bb20c6b3c32b76a5b
+Internal links 1173 external annotations 23 distinct URLs 19 (syntax checked offline)
+PDF SHA256 38a1695d4ca7d543d1d8c3b492ab781ebf242f89a2df0fa85fb1671975e674f3
 --- check_arithmetic.py
 The same prime count at the individual and common periods verified.
 Integer ties and the affine mixture identity verified.
@@ -30,7 +30,7 @@ projected nonzero pad terms = 18
 far block (cleared denominators) = 49
 OK
 --- check_endpoints.py
-Proof order, pressure margins, 396 labels and 240 pages checked.
+Proof order, pressure margins, 397 labels and 240 pages checked.
 --- check_examples.py
 Residual at the sample point and 3,600 profile comparisons passed.
 --- check_factorials.py
@@ -62,9 +62,10 @@ Signed digits reconstructed 5324 rows with ties, zeros and negative entries.
 rational scaling bounds 9180
 multi-indices and no permissible decrease 19683 218
 400 finite profiles checked with both threshold conventions.
+Local norm cuts for (16, 9) and 98304 scalar threshold checks passed.
 --- check_palette.py
 Checked inks outside 35 diagrams in the loaded TeX files.
-Visible blue text in all 1194 link regions on the 240 rendered pages.
+Visible blue text in all 1196 link regions on the 240 rendered pages.
 --- check_partitions.py
 N=0, E=0, H=0: 1 nonzero coefficients, 1 threshold(s), I_1 x I_1
 N=1, E=0, H=0: 1 nonzero coefficients, 1 threshold(s), I_1 x I_1
@@ -116,6 +117,6 @@ Multinomial multiplicities and group counts verified for m ≤ 4, n ≤ 6
 Renumbering at two sites OK
 Translated wire counts, repeated positions and long-wire endpoints agree.
 Completed 20 scripts and checked the page allocation.
-13 headings, 69 topics, 396 labels, 327 distinct project declarations
-Reachability among selected declarations {'proof': 314, 'supplement': 13}
+13 headings, 70 topics, 397 labels, 338 distinct project declarations
+Reachability among selected declarations {'proof': 325, 'supplement': 13}
 The PDF and the section report are byte-identical to the distributed files.

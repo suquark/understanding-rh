@@ -20,7 +20,7 @@ where $p$ runs over primes. The same $X$ works when the interval $(1,q]$ for $sp
 
 The scale and the dilations are selected by exact integer comparisons. The proof of termination applies to every input in the stated range. The paper gives no practical running time for the full construction.
 
-The arithmetic proof uses finite counting, finite fields, linear algebra, polynomials, Euclidean geometry and elementary real analysis. It uses the prime number theorem in a form covered by Selberg's elementary proof. [Appendix A](paper/ordinary-rh.pdf#page=238) specifies the scope of this claim. The formalization uses classical logic and Mathlib.
+The height comparison uses tensors over the rationals. All finite-field calculations take place in prime fields. The arithmetic proof also uses finite counting, finite-dimensional linear algebra, polynomials, Euclidean geometry and elementary real calculus. Its input from the prime number theorem is covered by Selberg's elementary proof. [Appendix A](paper/ordinary-rh.pdf#page=238) specifies the scope of this claim. The formalization uses classical logic and Mathlib.
 
 ## Reproduce the checks
 
@@ -38,7 +38,7 @@ The [verification guide](docs/verification.md) covers existing Mathlib installat
 
 ## Citation
 
-Siyuan Zhuang, [*An elementary bound for weighted prime sums in the tensor proof of the Riemann hypothesis*](paper/ordinary-rh.pdf), manuscript and Lean formalization, 2026, [v1](https://github.com/suquark/understanding-rh/tree/v1). See [CITATION.cff](CITATION.cff) for machine-readable metadata.
+Siyuan Zhuang, [*An elementary bound for weighted prime sums in the tensor proof of the Riemann hypothesis*](paper/ordinary-rh.pdf), manuscript and Lean formalization, 2026. See [CITATION.cff](CITATION.cff) for machine-readable metadata. For the Lean proof, include the Git commit. Appendix B identifies the matching [source ledger](inventory/sources.tsv) by the SHA-256 prefix `b0a4d75c383beb6f`.
 
 ## License and attribution
 

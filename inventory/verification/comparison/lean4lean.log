@@ -1,4 +1,4 @@
-CheckExport:thmDecl Certified.RationalRead.LocalBound.FiniteDemand.sector_pay: lean4lean took 3318
-CheckExport:thmDecl OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.fire_mix: lean4lean took 2502
-Lean4Lean replayed 91029 declarations, including all 94420 exported constants
+CheckExport:thmDecl Certified.RationalRead.LocalBound.FiniteDemand.sector_pay: lean4lean took 3381
+CheckExport:thmDecl OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.fire_mix: lean4lean took 2717
+Lean4Lean replayed 91066 declarations, including all 94460 exported constants
 Accepted ResidueGrowth.Grid.via_integer_test : RiemannHypothesis

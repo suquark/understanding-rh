@@ -12,13 +12,13 @@ variable {K : Subfield ℂ} [NumberField K] {S : Finset Plane}
 
 variable {v : FinPlace K} {G : Filter (Money K)} {x : Obj K S} {r s : Cost K}
 
-/-- Intersecting two conditions concatenates two finite price lists.
-Failure even on the empty condition is exactly a usable credit. -/
+/-- For each excluded price we have an exact tree with the stated path bound.
+Intersecting two conditions takes the union of the two finite families. -/
 def unpaid (G : Filter (Money K)) (v : FinPlace K) (x : Obj K S) (r : Cost K) : Filter (Money K) where
   sets := {A | ∀ (I : Type) [Finite I] (L : Layout S I) (T : I → K),
     x = (Raw.of L T).obj →
-    ∃ C : Finset (I → K), ∀ᶠ p in G, p ∈ A ∨ ∀ q : ℤ, ∃ U ∈ C, above v q T U ∧
-        (U ≠ 0 → height (Raw.of L U).obj p + q * log v.step ≤ r p)}
+    ∃ C : Finset (LeafCut.Tree (I → K)), ∀ᶠ p in G, p ∈ A ∨
+        ∃ a ∈ C, LeafCut.value a = T ∧ LeafCut.paid v L p (r p) a}
   univ_sets := fun _ _ _ _ _ => ⟨∅,Eventually.of_forall fun p => Or.inl (Set.mem_univ p)⟩
   sets_of_superset := by
     intro A B h sub I _ L T e
@@ -33,11 +33,11 @@ def unpaid (G : Filter (Money K)) (v : FinPlace K) (x : Obj K S) (r : Cost K) : 
     rcases l with l|paid
     · rcases m with m|paid
       · exact Or.inl ⟨l,m⟩
-      refine Or.inr fun q => ?_
-      obtain ⟨U,h,r⟩ := paid q
+      refine Or.inr ?_
+      obtain ⟨U,h,r⟩ := paid
       exact ⟨U,Finset.mem_union_right _ h,r⟩
-    refine Or.inr fun q => ?_
-    obtain ⟨U,h,r⟩ := paid q
+    refine Or.inr ?_
+    obtain ⟨U,h,r⟩ := paid
     exact ⟨U,Finset.mem_union_left _ h,r⟩
 
 lemma unpaid_le (G : Filter (Money K)) (v : FinPlace K) (x : Obj K S) (r : Cost K) :
@@ -56,9 +56,9 @@ lemma under (r : Cost K) (paid : Credit G v x s) :
   obtain ⟨C,u⟩ := paid _ L T e
   refine ⟨C,u.mono ?_⟩
   intro p ok
-  refine Or.imp_right (fun h q => ?_) (lt_or_ge (r p) (s p))
-  obtain ⟨U,m,w,b⟩ := ok q
-  exact ⟨U,m,w,fun n => (b n).trans h⟩
+  refine Or.imp_right (fun h => ?_) (lt_or_ge (r p) (s p))
+  obtain ⟨U,m,w,b⟩ := ok
+  exact ⟨U,m,w,b.mono h⟩
 
 /-- The unknown part of a local price is a nonnegative integer
 in units of 2h. The local order is fixed before any choices. -/

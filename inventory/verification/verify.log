@@ -1,8 +1,8 @@
-integer 1621 modules 166960 physical lines, depth 186
-union 1719 modules 173923 physical lines, depth 187
-project modules 1719 physical lines 173923 height 187
-verified previous receipts 1719 to compile 0 workers 5
-verified 1719 failed 0 blocked 0
+integer 1622 modules 167151 physical lines, depth 187
+union 1720 modules 174114 physical lines, depth 188
+project modules 1720 physical lines 174114 height 188
+verified previous receipts 1720 to compile 0 workers 5
+verified 1720 failed 0 blocked 0
 EXIT 0
 ResidueGrowth.Grid.arithmetic_checks : AllNatural
 ResidueGrowth.Grid.integer_check_suffices (test : AllNatural) : RiemannHypothesis
@@ -15,9 +15,9 @@ def RiemannHypothesis : Prop :=
 axiom propext
 axiom Classical.choice
 axiom Quot.sound
-reachable 93236 bodies 89457
+reachable 93276 bodies 89493
 checked the path through the tensor certificates and integer comparison
-reachable project declarations 22363, replay input 33434, unreachable unsafe or partial entries 143
+reachable project declarations 22403, replay input 33518, unreachable unsafe or partial entries 148
 kernel replay ResidueGrowth.Grid.via_integer_test : RiemannHypothesis
 EXIT 0
 'Manuscript.arithmetic_family' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -42,19 +42,20 @@ crossing-rows [[[1,0,0,-2,0,0,4,0,0,1,0,0],[0,-2,0,1,4,0,-4,-8,0,-2,-2,0],[0,2,0
 'FiniteStock.of_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
 All 192 Lean entries agree with the independent polynomial expansion.
 Programs 64, registered roots 48, IR closure 5523, externals 42
-modules 1719 declarations 35280 with ranges 18952
+modules 1720 declarations 35370 with ranges 18974
 Verified 64 programs and the absence of both retired procedures.
+Checked the use of the local norm cuts, the rational field and prime-field factorization.
 Checked the two branches, the integer interface and the use of finite certificates.
-Local declarations reached by the theorem 22363
+Local declarations reached by the theorem 22403
 Additional declarations reached by construction checks 1129
-All imported local declarations 35068
-Verified the source digests of 1719 modules.
+All imported local declarations 35157
+Verified the source digests of 1720 modules.
 roots 48
 axiom propext
 axiom Quot.sound
 axiom Classical.choice
-reachable 94435 bodies 90602
-reachable project declarations 23492, replay input 34911, unreachable unsafe or partial entries 157
+reachable 94475 bodies 90638
+reachable project declarations 23532, replay input 34995, unreachable unsafe or partial entries 162
 kernel replay ResidueGrowth.Grid.via_integer_test : RiemannHypothesis
 EXIT 0
 Verified the theorem, the supplementary declarations and the construction inventory.

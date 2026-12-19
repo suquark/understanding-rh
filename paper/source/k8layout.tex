@@ -302,12 +302,11 @@ for \(z\), with profile \(f(P)=V\cdot P-\delta\), \(\delta>0\).
 This mask has no new rows, so its reference cost is zero. Also
 \(f(0)<g(0)=0\) and \(f\le h\le g\). Both extra terms in
 \eqref{eq:mask} vanish.
-To turn powers into a copy, for each \(a\in\F_q\) use the polynomial
-\[
-            1-(z-a)^{q-1}=\mathbf 1_{\{z=a\}} .
-\]
-Its coefficients give a local map from powers \(0,\ldots,q-1\)
-to the basis vector \(e_z\). On \(N\) copies, group terms by total
+For each \(a\in\F_q\) use the polynomial \(1-(t-a)^{q-1}\).
+At \(t=z\) it equals 1 if \(z=a\). Otherwise
+\((z-a)^{q-1}=1\) by Fermat's theorem, so the value is 0.
+The coefficient rows of these \(q\) polynomials therefore send
+\((1,z,\ldots,z^{q-1})\) to \(e_z\) over \(\F_q\). On \(N\) copies, group terms by total
 degree. There are at most \(N(q-1)+1\) totals and the score loss
 is at most \(N(q-1)\delta\). Lemma~\ref{lem:sector}(ii),(iv)
 therefore bounds the price increase by \((q-1)\delta\) per copy.

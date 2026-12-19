@@ -29,6 +29,6 @@ The last implication uses the integer inequalities as its only hypothesis. The p
 
 ## Supplementary checks
 
-The theorem imports 1,621 project modules, counting its own file. [Supplement](Supplement) contains 98 further modules used to check properties of the construction. None of these is imported by [Theorem.lean](Theorem.lean). The [import check](../tools/entrypoints.py) verifies this division.
+The theorem imports 1,622 project modules, counting its own file. [Supplement](Supplement) contains 98 further modules used to check properties of the construction. None of these is imported by [Theorem.lean](Theorem.lean). The [import check](../tools/entrypoints.py) verifies this division.
 
 The [verification instructions](../docs/verification.md) describe how to check either the theorem alone or all 48 registered statements. The scripts in [tools/Verification](../tools/Verification) check the statement, the programs and selected calculations independently of the theorem build.

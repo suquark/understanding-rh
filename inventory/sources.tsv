@@ -1333,9 +1333,10 @@ src/FusionLocal.lean	RH/Prices/Program/FusionLocal.lean	converted		other_path	ch
 	RH/Prices/Program/H17Board.lean	added		other_path	added	other_path		72			fadf0356f87ad53499fe6c4a6281aa8a9983d4acfc589afee146c725bcfd26dd
 src/H17Closed.lean	RH/Prices/Program/H17Closed.lean	converted		other_path	changed	other_path	229	207		3f4dbc55d322175da068653cff13f2d4e01ff809d9baea3d24b449d1b5cc7530	015255a16ed7f58ce3dead021388c81bbd57502f7b121e3b89049c026efb3903
 	RH/Prices/Program/H17Cover.lean	added		other_path	added	other_path		86			219b158b62704c50c7b33ffe21b4c14c436133d62fab35fdcc06b29a90d98bd0
-	RH/Prices/Program/H17Credit.lean	added		other_path	added	other_path		88			f48fab726105e373b7857de6e7176c3a2c7e242ab0ac810ddbf76a414ffefb57
-	RH/Prices/Program/H17Debit.lean	added		other_path	added	other_path		113			5b4a53e341f1f593abda8b216a08ae5a5a34fd4ac457a8dda00254fe3ff066c4
-	RH/Prices/Program/H17Demand.lean	added		other_path	added	other_path		90			eed4255d7246423416f8d68027ff1f8d4e65f88a00deb777bb533533a78d2373
+	RH/Prices/Program/H17Credit.lean	added		other_path	added	other_path		137			1099767a0215ba6b28084d6a2050053bd5fe33c6bc5c2cfb808abfd1bd07430c
+	RH/Prices/Program/H17Cut.lean	added		other_path	added	other_path		177			74e818556c769dbd1c16b7662746d891d3b1316fcdecdc3ca1b3850a0087bf5d
+	RH/Prices/Program/H17Debit.lean	added		other_path	added	other_path		83			763312a838e377f0cbdfbbdfaa33e6c5b419b4b5bdcde8b80c23441dff84805e
+	RH/Prices/Program/H17Demand.lean	added		other_path	added	other_path		90			cb9e6b396952e3c7f8cb1e27c04ecb48cbee25372b6f56468da5a4107b801fd9
 	RH/Prices/Program/H17Depth.lean	added		other_path	added	other_path		97			7719ce700e4ff6cc83f08f2681047151e501a6849967a3f4437dc79a834ecfb7
 	RH/Prices/Program/H17Descent.lean	added		other_path	added	other_path		112			bff35346c456789b89dc84d4ec600eaeb444069e0fd36a6e6371a1cf711796e6
 src/H17Levels.lean	RH/Prices/Program/H17Levels.lean	converted		other_path	changed	other_path	178	102		9b4c9dcf582e9c04fd5658eef7b362795e3d1e0e1b1b1ae8496b177ef47ac024	2962b7f65c403db973bdaaf966ce9efa6e5d8fe59b460413ec6d8b76f929c9bc
@@ -1343,8 +1344,8 @@ src/H17Levels.lean	RH/Prices/Program/H17Levels.lean	converted		other_path	change
 src/H17Passage.lean	RH/Prices/Program/H17Passage.lean	converted		other_path	changed	other_path	178	169		61fd78af1e9a6e6dadd28531a952a2bb1e3b36bbd1f484604d59d80d37e607ce	fac0db00ac5277edcb41ee3c0f881c9dac44d73873b13e8098d6af45f88d2975
 src/H17Plan.lean	RH/Prices/Program/H17Plan.lean	converted		other_path	changed	other_path	260	171		4be83970a7e6eecf32f0ab1e0bdaadf48111cdd8903e7dd2fba59bec2cb21d1e	c0f66caff39a35b15dc18715f43a2addff72139568db79a5f726f2d8cd231b35
 src/H17Prices.lean	RH/Prices/Program/H17Prices.lean	converted		other_path	changed	other_path	290	197		a05df21ca02de26ef48d8e14d5d7510aaa6e2695136444c375ceb48414d6f7ac	225cb401f272c5698df86043aa742485c0f1c9652ea389b207fb49598cd3674e
-	RH/Prices/Program/H17Push.lean	added		other_path	added	other_path		128			8b300c73d151d45ecfa4389725c27d8ce5161ac2c586ccdb77df3354ad82472d
-	RH/Prices/Program/H17Threshold.lean	added		other_path	added	other_path		114			fff09adb2a42029496d44d63857e547c45b3fd6a97225d3290b4e5e786364a2d
+	RH/Prices/Program/H17Push.lean	added		other_path	added	other_path		122			f2de47a488ac814313bc4938faaa09a7dba61a87e54ef11ca32f0c4efadacb17
+	RH/Prices/Program/H17Threshold.lean	added		other_path	added	other_path		115			b0cd99f1516110ded5b7fc7ae3d62a4d68cc5bbc82d5b38ab4900688c264c856
 src/IntegralMass.lean	RH/Prices/Program/IntegralMass.lean	converted		other_path	changed	other_path	67	45		2c8118610ab491a18b117d6d1c2e073a5536d7e95d97443a9a9335b0160c8c74	8e7e04742cee58e705eadc21e70f3d34cb16f6ab17e31457231ccb4aacc75847
 src/BuyBlock.lean	RH/Prices/Purchases/BuyBlock.lean	converted		other_path	changed	other_path	69	36		f1d39dd07c326999f818f61648a75248d92ea6517e7cb47029a1e4299137ee75	e4f3b13ef499cd2105596aa54af299fa2f2237b8eb0773e4383591c5dfa66e12
 	RH/Prices/Purchases/BuyDifference.lean	added		other_path	added	other_path		53			a2a2b4de09be16616039804af763a0739bd9504f9558d96dab3094dc9d47c4bb

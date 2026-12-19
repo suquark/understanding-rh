@@ -1,8 +1,8 @@
 label	section	source	line	number	page	destination
-toc:main	Contents	lead.tex	58		1	section*.2
-sec:series-start	1	lead.tex	65	1	2	section.1
-th:rh	1	lead.tex	68	1	2	theorem.1
-toc:outline	1	lead.tex	73	1.1	2	subsection.1.1
+toc:main	Contents	lead.tex	52		1	section*.2
+sec:series-start	1	lead.tex	59	1	2	section.1
+th:rh	1	lead.tex	62	1	2	theorem.1
+toc:outline	1	lead.tex	67	1.1	2	subsection.1.1
 fig:proofmap	1	overview.tex	2	1	3	figure.1
 fig:dependencies	1	dependencies.tex	1	2	4	figure.2
 sec:opening	1	opening.tex	1	1.2	5	subsection.1.2
@@ -178,6 +178,7 @@ eq:rough	6	local-depth.tex	33	86	110	equation.86
 eq:rsum	6	local-depth.tex	35	87	110	equation.87
 eq:rheight	6	local-depth.tex	37	88	110	equation.88
 eq:passing	6	local-depth.tex	119	89	111	equation.89
+sub:local-cut	6	catalogue.tex	1	6.3.2	111	subsubsection.6.3.2
 sec:wires	6	calibrate.tex	1	6.4	113	subsection.6.4
 th:prefix	6	residues.tex	72	30	115	theorem.30
 cor:prefix	6	prefix.tex	40	31	117	theorem.31
@@ -232,8 +233,8 @@ ex:twodigit	8	k8layout.tex	216	44	146	theorem.44
 fig:topdigit	8	k8layout.tex	244	18	146	figure.18
 prop:knowledge	8	k8layout.tex	272	45	147	theorem.45
 sub:digitcopy	8	k8layout.tex	279	8.1.3	147	subsubsection.8.1.3
-prop:partition	8	k8layout.tex	319	46	147	theorem.46
-eq:digitroom	8	k8layout.tex	321	115	147	equation.115
+prop:partition	8	k8layout.tex	318	46	147	theorem.46
+eq:digitroom	8	k8layout.tex	320	115	147	equation.115
 sec:angles	8	k8angles.tex	1	8.2	148	subsection.8.2
 eq:divslope	8	k8angles.tex	5	116	148	equation.116
 lem:split	8	k8angles.tex	20	47	149	theorem.47
@@ -393,5 +394,5 @@ eq:unwindowed	11	recovery.tex	230	196	234	equation.196
 eq:estimatezero	11	recovery.tex	259	197	234	equation.197
 sec:scope	A	scope.tex	3	A	238	appendix.A
 sec:verification	B	verification.tex	1	B	239	appendix.B
-author:note	Provenance	literature.tex	2	B	240	section*.37
+author:note	Provenance	literature.tex	2	B	239	section*.37
 refs:page	References	literature.tex	29	B	240	section*.39

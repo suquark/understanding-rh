@@ -15,13 +15,13 @@ We invoked the Lake comparator functions directly in the local environment, outs
 | [Lean kernel](kernel.log) | Accepted the exported solution |
 | [Paranoid Lean kernel](paranoid.log) | Accepted the exported solution |
 | [Nanoda](nanoda.log) | Exited successfully without diagnostics. See [exit codes](runs.tsv). |
-| [Lean4Lean](lean4lean.log) | Replayed 91,029 declarations and found all 94,420 exported constants, including the theorem with the expected type |
-| [con-leche](con-leche.log) | Accepted 91,029 declarations |
-| [con-ron](con-ron.log) | Accepted 91,029 declarations |
+| [Lean4Lean](lean4lean.log) | Replayed 91,066 declarations and found all 94,460 exported constants, including the theorem with the expected type |
+| [con-leche](con-leche.log) | Accepted 91,066 declarations |
+| [con-ron](con-ron.log) | Accepted 91,066 declarations |
 
 A single declaration can introduce several constants, as happens for inductive types. The project [dependency counts](../README.md) follow references from the registered statements in the original environment. They count a different set of objects.
 
-The reference export is 347,134,644 bytes. The proof export is 954,239,691 bytes. The [SHA-256 digests](SHA256SUMS) identify the two files generated after the clean build. All six checkers read the same proof export. We ran the additional checks in parallel with the default checks, so the times in the table overlap. The exports can be regenerated locally.
+The reference export is 347,134,644 bytes. The proof export is 954,342,269 bytes. The [SHA-256 digests](SHA256SUMS) identify the two files generated after the clean build. All six checkers read the same proof export. Some checks ran concurrently, so the times overlap. The local driver initially stopped before starting Nanoda and con-leche because of a missing Python import. After fixing the driver, we ran those two checks against the same file and verified both export digests again. The exports can be regenerated locally.
 
 ## Lean4Lean compatibility
 

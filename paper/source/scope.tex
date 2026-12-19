@@ -28,53 +28,52 @@ the number of coefficients depends on a previously chosen exponent.
 We give no practical running time for the full search.
 
 \head{Elementary tools in the arithmetic argument}
-Selberg's elementary proof of the prime number theorem
-\cite[p.~305]{selberg} provides the number-theoretic input used
-here. We specify the following extension of this convention.
-For the arithmetic implication through Section~\ref{sec:finite-test}
-we allow integer and rational arithmetic, elementary divisibility,
-finite fields given by residue tables, finite-dimensional linear
-algebra, polynomial and formal series calculations that use only
-finitely many coefficients at each degree, and finite counting.
-We also allow Euclidean geometry, inequalities of real numbers,
-real sequences, elementary functions and single-variable real
-calculus. This convention concerns the tools used to prove the
-estimates. It places no small bound on the size of the arrays,
-the depth of the argument or the number of inequalities.
+We use \emph{elementary} for the proof of the prime sum estimate
+through Section~\ref{sec:finite-test}. Its tools are integer and
+rational arithmetic, divisibility,
+finite counting, finite-dimensional linear algebra, polynomials
+and formal series with finite calculations at each degree.
+For estimates we use Euclidean geometry, real inequalities,
+sequences, elementary functions and one-variable real calculus,
+including iterated integrals.
 
-Several distinctions affect this convention.
-\begin{itemize}[leftmargin=1.6em]
-\item A tensor here is an array with local linear maps.
-The comparison argument is in the tradition of the asymptotic
-spectrum of tensors \cite{strassen,wz}. Its use of large powers
-requires proof. For a fixed finite list of weak affine conditions we prove feasibility
-at every positive tolerance, allowing the auxiliary requests
-to depend on that tolerance. We then eliminate the variables
-of the fixed list. The integer search need not decide whether
-a proposed tensor comparison holds at all powers. In particular the estimates
-for a new point must hold together with the old tests that a
-subsequent comparison will use. We do not infer the existence of a
-single assignment to an infinite set of tensor prices from the
-solvability of all finite subsystems.
-\item A real distance, a logarithm or a real angle in an estimate
-need not have a finite representation. The integer algorithm never
-decides the equality of two arbitrary real numbers. Where a
-strict margin is available the intermediate tests use rational
-enclosures inside that margin. The finite solvability arguments
-distinguish equality from strict separation.
-\item Section~\ref{sec:sensors} uses the prime number theorem for
-fixed endpoints. With
-\(\vartheta(x)=\sum_{p\le x}\log p\), the needed input is
-\(\vartheta(x)=x+o(x)\). Applied after the endpoints are fixed,
-it supplies no uniform error rate in those endpoints.
-The fixed-interval limit as the horizontal coordinate tends to zero
-guarantees that repeated interval tests terminate. The same theorem
-gives \(\vartheta(2x)-\vartheta(x)>0\) for large \(x=q^{5m}\).
-This bounds the interpolation prime by \(2q^{5m}\).
-The formal proof is free to use an analytic proof of this same
-standard input. The elementary classification refers to the
-written dependency on the stated theorem with Selberg's proof.
-\end{itemize}
+\head{Coefficients}
+The height comparison in Section~\ref{sec:height} uses rational
+tensors. At a prime \(p\) the norm of each nonzero entry is
+determined by the exponent of \(p\) in that rational number.
+The only finite fields needed are prime fields \(\F_p=\Z/p\Z\).
+Section~\ref{sub:digitcopy} recovers a digit \(z\) by evaluating
+\(1-(z-a)^{q-1}\) for each \(a\in\F_q\). For \(e\) digits we use
+the residue ring \(\Z/q^e\Z\). In Section~\ref{sec:extraction}
+the prime \(\ell>q^{5m}\) separates the integer labels
+\(0,\ldots,q^{5m}-1\) by reduction modulo \(\ell\).
+The interpolation takes place over \(\Q\).
+
+\head{Finite comparisons}
+The argument uses ideas from the asymptotic spectrum of
+tensors \cite{strassen,wz}. For a fixed finite list of weak
+affine inequalities with alternatives, we prove feasibility
+to every positive tolerance. The auxiliary tests can depend
+on the tolerance. They include the old tests needed after a
+new site is added. Eliminating the variables of the fixed list
+gives exact feasibility. This requires neither a price assignment
+on an infinite set of tensors nor an algorithm deciding a comparison
+at all powers. Section~\ref{sec:minimum} gives an exact sign
+test for the geometric endpoints. With a strict margin we use
+rational enclosures. The search never decides equality of
+arbitrary real numbers.
+
+\head{Prime number theorem}
+The input in Section~\ref{sec:sensors} is
+\(\vartheta(x)=\sum_{p\le x}\log p=x+o(x)\), which has
+Selberg's elementary proof \cite[p.~305, (1.1)]{selberg}.
+We fix the interval endpoints before taking the limit.
+This suffices for the repeated interval tests to terminate
+as the horizontal coordinate tends to zero. We need no error
+rate uniform in the endpoints. At \(x=q^{5m}\), the same
+estimate gives \(\vartheta(2x)-\vartheta(x)>0\) for large \(m\),
+so \(\ell\le 2q^{5m}\). This use of the prime number theorem is elementary
+in the written proof. Lean can use a different proof of the same estimate.
 
 \head{Complex analysis in the deduction about the zeros}
 In the series \eqref{eq:radius-series}, the displacement
