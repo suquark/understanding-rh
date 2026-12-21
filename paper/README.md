@@ -2,6 +2,8 @@
 
 [Manuscript](ordinary-rh.pdf) · [Section and theorem index](CORRESPONDENCE.md) · [Pages by section](source/SECTIONS.md) · [TeX sources and checks](source/README.md) · [Lean verification](../docs/verification.md)
 
+The manuscript, TeX sources and original figures are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [License and attribution](../README.md#license-and-attribution) for the scope and a suggested credit.
+
 ## Reading the argument
 
 For a prime $p$, the proportion of integers divisible by $p$ exactly once is $d_p=(p-1)/p^2$. The manuscript bounds sums of $d_p\log p$ over sets of primes that depend on a dilation. [Figure 1](ordinary-rh.pdf#page=3) outlines the proof. [Figure 2](ordinary-rh.pdf#page=4) traces the dependence of the main theorems. [Figure 3](ordinary-rh.pdf#page=6) gives the order of the choices.

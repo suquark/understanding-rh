@@ -35,8 +35,11 @@ to retained and adapted material.
 
 The Lean formalization and verification software in this distribution
 are licensed under Apache-2.0. See LICENSE. LICENSE-OpenAI preserves the
-upstream license text. The software license does not extend to the
-manuscript, its TeX sources or its figures.
+upstream license text. Siyuan Zhuang licenses the manuscript,
+its TeX sources and original figures on main and in v1 under Creative
+Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+Third-party material retains its own terms.
 
 The file notices identify changes to the corresponding source files.
 The stage1 and cache paths in inventory/sources.tsv refer to different

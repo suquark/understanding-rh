@@ -44,4 +44,10 @@ Siyuan Zhuang, [*An elementary bound for weighted prime sums in the tensor proof
 
 The Lean sources and verification software are licensed under the [Apache License, Version 2.0](LICENSE). This includes the Lean, Python and shell programs that build and check the proof and manuscript. It also includes the comparison tools and the test statement template. The [source record](docs/sources.md), [notices](NOTICE) and [original license text](LICENSE-OpenAI) describe upstream and adapted material. Third-party dependencies retain their own licenses.
 
-The code license does not cover the manuscript, its TeX sources or its figures. No separate publication license for them is granted here. The paper includes the sources of the argument, an account of the author's contribution and a disclosure of AI assistance.
+Siyuan Zhuang licenses the manuscript, its TeX sources and original figures under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). This grant covers both the version on `main` and [v1](https://github.com/suquark/understanding-rh/tree/cc3b0aa327e5ecb519720dcbf24da012e59f9a26). It supersedes the earlier statement in the v1 README. Third-party material remains subject to its own terms.
+
+You may share and adapt the material, including for exercise sheets. Please credit the author, link to the source and license, and indicate any changes. For example,
+
+> Adapted into exercises from Siyuan Zhuang, [*An elementary bound for weighted prime sums in the tensor proof of the Riemann hypothesis*](https://github.com/suquark/understanding-rh), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The paper documents the sources of the argument, the author's contribution and the use of AI.
