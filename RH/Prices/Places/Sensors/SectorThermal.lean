@@ -1,14 +1,14 @@
+-- Modified for the binary proof. See NOTICE.
 module
-public import RH.Bounds.PrimePowers.Sector.SectorFloor
-public import RH.Bounds.PrimePowers.Gain.Thermal
+public import RH.Bounds.PrimePowers.Sector.SectorLow
+public import RH.Bounds.PrimePowers.Gain.Statement
 public import RH.Bounds.PrimePowers.Gain.Path
 public import RH.Bounds.PrimePowers.Sensors.ProductFormula
-public import RH.Coefficients.Exchange.Defs
 public import RH.Coefficients.Masks.Defs
 public import RH.Coefficients.Phase.Defs
 
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope Unified Setting FiniteRows
 open Certified Certified.Watch OneTarget Filter Topology Real
 open Envelope.Unified.Ceiling
@@ -21,7 +21,7 @@ variable {L : Type} [Fintype L]
 variable (i : ℚ →+* K) {s : Finset Nat.Primes}
 variable (V : View Plane L) (S : Sensors (𝓞 ℚ) L)
 
-open Gain Primes Run
+open Gain Primes
 
 /-- Exact form of the old path and tag certificate for one finite
 place of the rational field. -/

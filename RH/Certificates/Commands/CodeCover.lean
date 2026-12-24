@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Certificates.Commands.CodeEqual
 
 /-! Coverage is a mathematical statement about arbitrary finite types.
@@ -22,16 +22,6 @@ theorem colors {n : ℕ} {S : Type} (L : Layout S (Fin n)) :
     have e := congrArg (L.coord s) (Fin.ext h : (L.coord s x).out = (L.coord s y).out)
     rwa [L.coord_out,L.coord_out] at e
   · exact fun e => congrArg (fun i : L.Leg s => i.out.val) e
-
-theorem colors_on {m n : ℕ} (L : Layout (Fin m) (Fin n)) :
-    ∃ a : Fin m → Fin n → ℕ, ColorLaw a ∧ (∀ i x, a i x < n) ∧
-      ∀ i x y, a i x = a i y ↔ L.rel i x y := by
-  obtain ⟨a,cap,h⟩ := colors L
-  refine ⟨a,⟨?_,?_⟩,cap,h⟩
-  · exact fun _ _ good => L.separate fun i => (h i _ _).mp (good i)
-  · intro x f
-    obtain ⟨y,hg⟩ := L.glue x f
-    exact ⟨y,fun i => (h i _ _).mpr (hg i)⟩
 
 theorem onFin (w : ℚ ≃+* K) {n : ℕ} (L : Layout Grid (Fin n)) (T : Fin n → K) :
     ∃ (c : RawCode) (e : Fin c.n ≃ Fin n),

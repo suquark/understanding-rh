@@ -1,6 +1,9 @@
+-- Modified for the binary proof. See NOTICE.
 module
 public import RH.Bounds.Lower.DemandCenter
-public import RH.Digits.Residues.Access.DemandReach
+public import RH.Bounds.PrimePowers.Readout.Read
+public import RH.Bounds.PrimePowers.Readout.Change
+public import RH.Coefficients.Weights.FireRadius
 public import RH.Bounds.PrimePowers.Balance.SectorDominance
 import RH.Coefficients.Bose.Basic
 @[expose] public noncomputable section
@@ -17,9 +20,9 @@ variable {R : Type} [CommRing R] (ρ : R →+* k) {t : ℝ} [Nonempty E]
 attribute [local implicit_reducible] Bose.empty Bose.map
 
 lemma under_empty (V : View Plane E) :
-    showRows G (fun (_ : Unit) => b.center V) ≤ b.toFamily.bose ρ t (Bose.empty R V) 1 := by
+    showRows G (fun (_ : Unit) => b.center V) ≤ b.toFamily.bose ρ t (Bose.empty R V) := by
   let p := b.toFamily
-  let A : Graded k E Empty Empty := ((Bose.empty R V).map ρ).graded t 1
+  let A : Graded k E Empty Empty := ((Bose.empty R V).map ρ).graded t
   let d : Deg Empty Empty := 0
   let : Unique (Word 1 d) :=
     ⟨⟨⟨fun _ => 0,Subsingleton.elim ..⟩⟩,fun _ => Word.ext fun _ => Subsingleton.elim ..⟩
@@ -54,10 +57,10 @@ lemma under_empty (V : View Plane E) :
 lemma under_masks {α : Type} [Finite α] (V : View Plane E) (M : α → Mask)
     (x : α → E → R) (ht : 0 < t) :
     showRows G (fun (_ : Unit) => b.center V) + value G (Bose.Paper.bill M t) ≤
-      b.toFamily.bose ρ t (V.maskBose M x) 1 := by
+      b.toFamily.bose ρ t (V.maskBose M x) := by
   let p := b.toFamily
-  have lo : Lower (p.readout ρ t (trivAV_ultra _) (L:=E)).plain t := Comparison.WeightLower.plain (p.readout ρ t (trivAV_ultra _) (L:=E))
-    (weight_lower p ρ (trivAV_ultra _) (fun _ => trivAV_le_one _) ht E)
+  have lo : Lower (p.readout ρ t (trivAV_ultra _) (L:=E)) t :=
+    finite_lower p ρ (trivAV_ultra _) b.calibrated (fun _ => trivAV_le_one _) ht E
   exact (add_le_add_left (b.under_empty (t:=t) ρ V) (value G (Bose.Paper.bill M t))).trans
     (family_lower _ (Bose.empty R V) M (fun i => Signal.C (x i)) lo)
 

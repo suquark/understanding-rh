@@ -1,121 +1,125 @@
-\subsection{Constructing the lists of local approximations}\label{sec:depth}
+\subsection{An integer test using fixed supplies}
+\label{sec:retained-comparison}
 
-The height comparison applies to a finite list of proposed
-decompositions. There are infinitely many rational approximations
-to a large power \(A^N\). We will specify a finite list before
-asking for any prices. The largest available local price will determine how
-accurate an approximation we can obtain from this list.
+To test the saving of one bit per copy of \(X\), fix the
+output and supplies before \eqref{eq:comp-rule} specifies a
+height \(c\). After learning \(c\), join \(N\) copies of each
+wire. The saving grows with \(N\) while each line still
+transmits one bit between two ends.
 
-Use natural logarithms and put \(\mathcal H=(\log 2)p\), where
-\(p\) is a geometric price in bits. A task specifies a positive
-rational \(\lambda\), a nonzero rational array \(A\) at rational sites
-and a finite set \(V\) of primes containing the denominator primes of
-its entries. At \(v\in V\) let \(F_v(X)\) be the maximum \(v\)-adic
-absolute value of the entries and \(b_v(X)=\lambda\log F_v(X)\).
-A matrix integral at \(v\) has all its entries of absolute value at
-most 1 there. For example at \(v=3\) an entry \(3/2\) has norm
-\(1/3\) and its inverse has norm \(3\). At infinity \(F_\infty\) is the Euclidean norm of the
-entries. The unknown local values \(P_v\) are specific to the task.
-The geometric values must agree for all tasks. Omit zero terms in
-a sum. In inequalities involving maxima or upper bounds, the
-convention \(-\infty\) for the price or log norm of zero simply
-deletes such a term. Product tests use nonzero factors only.
-
-\begin{theorem}\label{th:rough}
-Fix finitely many tasks. For each task take a nonempty finite set
-\(D\) of rational sites containing all positions of its target
-and local tests. The arrays and the local matrices are rational.
-Write \(w=W(D)\) for half its perimeter. For any finite list of
-instances of the following inequalities there is a common solution,
-including any prescribed geometric tests of Lemma~\ref{lem:regular}.
-\begin{align}
- b_v(X)\le P_v(X)&\le\mathcal H(X)+b_v(X),\qquad
- P_v(XY)=P_v(X)+P_v(Y),\label{eq:rough}\\
- P_v(X)&\le\max_{1\le j\le t}P_v(Y_j)+w\log t
-    \quad\left(X=\sum_{j=1}^t L_jY_j,\ \ t=1,2\right),\label{eq:rsum}\\
- \sum_{v\in V}(\mathcal H(A)-P_v(A))&\le\lambda\log F_\infty(A).
- \label{eq:rheight}
-\end{align}
-Each \(L_j\) is a restriction integral at the corresponding prime.
-\end{theorem}
-
-
-
-\head{Normalization}
-It suffices to prove the assertion for \(\lambda=1\).
-For a general task divide all its positions by \(\lambda\).
-Multiply the resulting local values by \(\lambda\). Since widths
-and geometric prices scale by this factor, all three lines follow.
-Include the geometric dilation tests for every task together.
-Add 2 to \(V\) if absent. Its extra term on the left of
-\eqref{eq:rheight} is nonnegative by integrality and
-\eqref{eq:rough}, so we may later drop it.
-Clear denominators of \(A\) with a positive integer \(c\) supported
-on \(V\). Scalar geometric prices are zero. The scalar rule
-\(P_v(c)=b_v(c)\) follows from \eqref{eq:rough}, so the two sides
-of \eqref{eq:rheight} increase by the same \(\log c\), using
-\(-\sum_{v\in V}\log |c|_v=\log c\). Include these product tests.
-We may now take \(A\) integral.
-
-\subsubsection{The largest local price on a finite list}
-Take \(Q\ge1\) integral, put \(h=1/Q\), and list the nonzero
-arrays in the tests as \(U_1=A,\ldots,U_r\), once per distinct
-array at its stated positions. Write \(H_i=\mathcal H(U_i)\).
-Moving the indices to one point gives integer bounds
-\(L_i\ge H_i\) before any solution is chosen.
-
-At a prime \(v\), write \(b_i=\log F_v(U_i)\). We seek local prices
-\(P_i\) on this list. The product rule holds exactly for the \(b_i\).
-Subtracting \(b_i\) from \(P_i\) therefore leaves the product tests
-unchanged and makes the lower bounds zero. For the sum test
-\(U_i=\sum_\nu\Lambda_\nu U_{i_\nu}\), the new branch costs are
+\head{Rational bounds for the supply prices}
+Scale the internal positions by \(1/s\) and keep the output
+ends fixed. Choose rational \(\sigma>0\) with \((F+2a^2)\sigma<1/4\).
+At an integer scale \(s>b_0\) use the following supplies
+\(B_i\), with rational bounds \(t_i\) in units of \(1/s\) bit.
+\begin{itemize}[nosep]
+\item For each paid factor of charge \(\rho\) divide all its
+positions by \(s\), with \(\rho<t_i\le\rho+\sigma\).
+\item For each end \(\omega=\pm\omega_d\) and \(z\) among
+the ends and \(0\), take a bit between \(\omega\) and \(z/s\),
+with
 \[
-                 c_\nu=w\log t+b_{i_\nu}-b_i .
+ s|\omega-z/s|<t_i\le sR_d-\omega\cdot z/R_d+\sigma .
 \]
-At least one \(c_\nu\) is nonnegative, since the integral maps and
-addition cannot increase the maximum input norm.
-
-Use Lemma~\ref{lem:replacement} for the shifted prices
-\(P_i-b_i\) with \(u_i=H_i\) and \(m=\max(1,QL_1)\).
-Thus \(mh\ge L_1\). We will specify \(N\) below.
-The candidate rows are \(P_i=b_i+2h(a_i-2)\) from that lemma
-and the row \(P_i=b_i\). Once the geometric prices are given,
-keep the rows satisfying
-\begin{align*}
- b_i\le P_i&\le H_i+b_i+2h,\qquad
- |P_i-P_\alpha-P_\beta|\le6h\quad(U_i=U_\alpha U_\beta),\\
- P_i&\le\max_\nu P_{i_\nu}+w\log t+3h .
-\end{align*}
-The row of \(b_i\)'s qualifies. Let \(p_v^*\) be the largest
-\(P_1\) among the retained rows. Our aim is
+\end{itemize}
+Take \(s\) large enough for these intervals to have positive
+length, since the quadratic error is at most \(|z|^2/(2sR_d)\).
+The original input bounds allow \(p(B_i)\le t_i/s\) together.
+The price of a list is the maximum over its alternatives.
+Take more copies of the cheaper supplies to equalize their
+bounds. Choose a rational \(Q\)
+and an integer \(r\ge1\) such that
 \[
- d_v=(H_1-p_v^*-3h)_+,\qquad
- \sum_{v\in V}d_v<\log F_\infty(A)+h .
+ asD-1/4<Q<asD,\qquad m_i=\frac{rQ}{a t_i}\in\NN .
 \]
-We will use the same tree that bounds the cost in the lemma
-to turn a large \(d_v\) into an accurate approximation at \(v\).
-
-To bound all parameters in advance put
+Choose \(r\) to clear the denominators of \(Q/(a t_i)\).
+The bound for \(B_i^{m_i}\) is now independent of \(i\),
+namely \(m_i t_i/s=rQ/(as)<rD\).
+It suffices to prove
 \[
- M=\sum_x A(x)^2,\quad B=L_1+1+\floor{\lgz M},\quad
- H=1+\sum_{v\in V}\ceil{\lgz v},\quad
- C_h=\sum_i\frac{(L_i+4h)^2}{4h}.
+ x_*\sqsubseteq V,\qquad x_*=X^r,\qquad V=\{B_i^{m_i}\}_i ,
 \]
-The integral target has a nonzero entry \(c\), and
-\(1/F_v(A)\le1/|c|_v\le |c|\le\sqrt M\).
-Since \(p_v^*\ge b_1\), this gives \(0\le d_v<B\).
-The integer logarithms in \(B,H\) are found by comparing
-powers of 2. For an integer \(L\ge6\) set
-\[
-               N=2QHL,\qquad C=4QHB,\qquad 2NB=CL.
-\]
-Require \(Nh\ge C_h\), or equivalently
-\(4N\ge\sum_i(L_iQ+4)^2\). A second condition on \(L\) will come from the price loss in
-Theorem~\ref{th:height}.
+since the old bounds give \(p(x_*)=rD>rQ/(as)\ge p(V)\).
 
-At each prime we construct a finite list
-before choosing any prices. For the eventual geometric row,
-some member \(Z_v\) will satisfy
-\begin{equation}\label{eq:passing}
- \mathcal H(Z_v)\le N(H_1-h),\qquad F_v(A^N-Z_v)\le e^{-Nd_v}.
-\end{equation}
+\head{Joining the copies}
+Given \(c,e\ge1\) in \eqref{eq:comp-rule}, choose \(N\ge2\)
+with \(4\lambda(c+4ar+3)<rN\).
+This reserves less than a quarter of the saving \(rN\)
+for the test height, the output dimension and rounding.
+
+List \(aN\) possible positions for each internal site in
+columns. We will select one column for a whole product
+after expanding it. Sites to be joined must therefore agree
+in \emph{every} column.
+
+Form all arrays of \(a\) rows of \(N\) column numbers from
+\(1,\ldots,aN\). Mark one entry in each row. The marked
+number is the same throughout the array. All unmarked
+entries are distinct and different from it. Keep the unused
+numbers in an ordered list. The order remains fixed when a mark moves. Use one copy of
+the comparison per array, with fresh site names. Before
+division by \(s\), put \(z\) in the marked column. In row
+\(d\), assign \(+\omega_d\) to the columns before the mark
+and \(-\omega_d\) to those after it. Give the \(a-1\)
+unused columns zero. Divide the resulting list by \(s\).
+
+In row \(d\) advance the mark one place when possible,
+replacing the marked number in every other row by the new one.
+Only two columns change. If the old and new marked numbers
+are \(i,i'\), the entries in these columns are \(z,-\omega_d\)
+before the move and \(+\omega_d,z\) after it. Hence the old
+copy at \(z=+\omega_d\) agrees in every column with the new
+one at \(z=-\omega_d\).
+Moving the mark back inverts this step. Thus in each direction
+the copies form disjoint lines of length \(N\). Write \(M\)
+for the number of lines, the number of copies divided by \(N\).
+The end names distinguish the directions.
+
+\keepspace{18}
+\begin{example}[Aligning two rows at a common column]\label{ex:junction}
+To check the column rule with \(a=N=2\), take these two arrays.
+The underlines mark the common column. Entries at right give
+the four positions before division by \(s\).
+\[
+ \begin{array}{c@{\quad}c@{\qquad}cccc}
+  \text{row 1}&\text{row 2}&1&2&3&4\\
+  (\underline{1},2)&(\underline{1},3)&z&-\omega_1&-\omega_2&0\\
+  (1,\underline{2})&(\underline{2},3)&+\omega_1&z&-\omega_2&0
+ \end{array}
+\]
+At \(z=+\omega_1\) the first array gives
+\((\omega_1,-\omega_1,-\omega_2,0)\), exactly the list for
+the second array at \(z=-\omega_1\).
+
+The two outer ends of the line in direction 1 give the lists
+\[
+ (-\omega_1,-\omega_1,-\omega_2,0)
+ \quad\hbox{and}\quad
+ (\omega_1,\omega_1,-\omega_2,0).
+\]
+In the bounds \(sR_1-\omega\cdot z/R_1+\sigma\) the scalar
+products cancel in columns 3 and 4. In columns 1 and 2
+each end saves \(R_1\). The total for both ends is at most
+\(8(sR_1+\sigma)-4R_1\). Here \(N=2\) checks the join and
+the cost formula only.
+\end{example}
+
+Connect both ends of each line to the corresponding fixed ends
+with \(h\) bits apiece. Call this product of \(2aM\) groups
+of bits \(C_N\). Tensor the comparisons with these bits,
+test equality at each joint and sum out the shared index.
+Taking the \(r\)-th power gives
+\[
+ x_*^{hM}\sqsubseteq\left\{C_N\prod_i w_i\right\}^{r},
+\]
+where the copies \(i\) can use different words.
+Only the fixed ends have nonsingleton output indices.
+
+Fix \(c,e\ge1\). Use the last assertion of
+Lemma~\ref{lem:all-lengths} at \(chM,16e\).
+For some \(L\ge1\) we have a finite alphabet of binary images
+of length \(hML\). At every multiple \(\ell\) of this length,
+at most \(2^{\ell/(16e)}\) products of these images test
+\(x_*^\ell\) at height \(c\ell\).
+Each such product uses \(H/h\) words, where
+\(H=rN\ell\), and \(2ar\ell\) connecting bits.

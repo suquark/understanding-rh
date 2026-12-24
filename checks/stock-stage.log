@@ -1,0 +1,22 @@
+'OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.CertifiedSpan.payment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiniteStock.Direct.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Ready.recode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.common_bits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.CertifiedSpan.of_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Request.needed_dim' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShortFit.Direct.first_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortFit.Direct.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteStock.Direct.purchase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteStock.Direct.redeem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteStock.Direct.funded_print' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteStock.Direct.applyOrder' depends on axioms: [propext, Classical.choice, Quot.sound]

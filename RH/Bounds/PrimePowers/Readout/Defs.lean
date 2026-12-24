@@ -3,7 +3,7 @@ module
 public import RH.Coefficients.Masks.Defs
 
 /-!
-# Normalized pressure over centered labels
+# Applying masks to centered labels
 
 For applications of the mask bounds to classical data (sensors, probes).
 The input of each mask is a genuine signal on labels; all rows are those

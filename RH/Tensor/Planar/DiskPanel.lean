@@ -6,8 +6,9 @@ import RH.Tensor.Separation.SeparatorTree
 /-!
 # Panel checker
 
-Use canonical names (rooted at terminal zero), the Euler certificate, and
-one subtree sum for the Euler relation. All the checks are radius-one.
+Use canonical names (rooted at terminal zero), the closed Euler certificate, and
+one subtree sum for the Euler relation. The terminal order uses just
+the two horizontal neighbours.
 -/
 
 noncomputable section
@@ -20,84 +21,6 @@ namespace PanelChecker
 open scoped Classical
 variable {M b : ℕ} {V : Type}
 
-def mark (t : Option (Fin b)) (p : Port) := if p = 0 then t else none
-
-def key (n : Fin M) (t : Option (Fin b)) (p : Port) : Fin (8*M) :=
-  ⟨4*n.val + p.val + (if mark t p = none then 4*M else 0), by
-    have : p.val < 4 := p.isLt; split <;> omega⟩
-
-def runs (G : Map V) (t : V → Option (Fin b)) (name : V → Fin M) (hi : Injective name) :
-    Runs (Dart V) (8*M) b where
-  perm := face G
-  mark d := mark (t d.1) d.2
-  key d := key (name d.1) (t d.1) d.2
-  inj := by
-    rintro ⟨v,p⟩ ⟨w,q⟩ e
-    have h := congrArg Fin.val e
-    simp only [key] at h
-    have : p.val < 4 := p.isLt
-    have : q.val < 4 := q.isLt
-    obtain ⟨h₁,h₂⟩ : name v = name w ∧ p.val = q.val := by split_ifs at h <;> omega
-    exact Prod.ext (hi h₁) (Fin.ext h₂)
-  priority := by
-    intro d e hd he
-    rw [Fin.le_def]
-    simp [key,hd,he]
-    have : d.2.val < 4 := d.2.isLt; omega
-
-section Criterion
-
-variable (G : Map V) (t : V → Option (Fin b)) (name : V → Fin M) (hi : Injective name)
-local notation "R" => runs G t name hi
-
-theorem mark_eq (v : V) (p : Port) (i : Fin b) :
-    (R).mark (v,p) = some i ↔ p = 0 ∧ t v = some i := by
-  simp [runs,mark]
-
-theorem each_iff (i : Fin b) :
-    (∃! d, (R).mark d = some i) ↔ ∃! v, t v = some i := by
-  simp [ExistsUnique, mark_eq]
-
-def CountEq (r : Runs (Dart V) (8*M) b) :=
-  Nat.card {d // r.root d = d} + Nat.card V =
-    Nat.card {d // r.mark d ≠ none ∨ r.key d < r.key (G.flip d)} + 1
-
-theorem criterion [NeZero b] [Fintype V] (hr : ∃! v, t v = some 0)
-    {p : V → Separator.Parent.Label M}
-    (tree : Separator.Parent.Valid G (fun v => decide (t v = some 0)) p) :
-    G.Panel t ↔
-      (∀ v, t v ≠ none → G.flip (v,0) = (v,0)) ∧
-      CountEq G R ∧ (R).Ordered := by
-  have conn : G.Preconn := tree.preconn (by simpa using hr)
-  have aux (each : ∀ i, ∃! v, t v = some i)
-      (stub : ∀ v, t v ≠ none → G.flip (v,0) = (v,0))
-      (f : Fin b → V) (hf : ∀ i, t (f i) = some i) :
-      G.Disk (List.ofFn fun i => (f i,0)) ↔ CountEq G R ∧ (R).Ordered := by
-    have inj : Injective f :=
-      fun i j e => Option.some.inj (by rw [← hf i, ← hf j, e])
-    let n : Net V b := {
-      g := G, conn := conn
-      t i := (f i,0)
-      inj := fun _ _ e => inj (congrArg Prod.fst e)
-      fixed i := stub _ (by simp [hf])
-    }
-    have paths := n.routes (p := p) tree (fun v h => (each 0).unique (by simpa using h) (hf 0))
-    apply n.criterion_runs R rfl _ paths
-    rintro ⟨v,p⟩ i
-    rw [mark_eq]
-    change _ ↔ (v,p) = (f i,(0 : Port))
-    rw [Prod.mk.injEq]
-    exact ⟨fun ⟨h,k⟩ => ⟨(each i).unique k (hf i),h⟩, by rintro ⟨rfl,rfl⟩; exact ⟨rfl,hf i⟩⟩
-  constructor
-  · intro h
-    exact ⟨h.stub, (aux h.each h.stub _ h.terminal_root).mp h.disk⟩
-  · rintro ⟨stub,num,ord⟩
-    have each (i) : ∃! v, t v = some i :=
-      (each_iff G t name hi i).mp (ord.each ((each_iff ..).mpr hr) i)
-    exact ⟨conn, each, stub, fun f hf => (aux each stub f hf).mpr ⟨num,ord⟩⟩
-
-end Criterion
-
 def count (P : Port → Prop) := Nat.card (Subtype P)
 
 theorem count_le (P : Port → Prop) : count P ≤ 4 := by
@@ -108,78 +31,96 @@ theorem sum_count [Fintype V] (P : Dart V → Prop) :
   simp only [count, Nat.card_eq_fintype_card, Fintype.card_subtype]
   simp only [Finset.card_filter, Fintype.sum_prod_type]
 
-abbrev Tags (M b : ℕ) := Port → Runs.Label (8*M) b
-abbrev Data (M b : ℕ) := Option (Fin b) × Fin M × Tags M b
+def key (n : Fin M) (p : Port) : ℕ := 4*n.val + p.val
 
-def code (d : Dart (Data M b)) := key d.1.2.1 d.1.1 d.2
+abbrev Tags (M : ℕ) := Port → Fin (4*M) × Fin (4*M)
+abbrev Data (M b : ℕ) := Option (Fin b) × Fin M × Tags M
 
-def nextLabel (e : Env (Data M b)) (p : Port) :=
-  (e.nbr p).1.2.2 ((e.nbr p).2+1)
+def code (d : Dart (Data M b)) := key d.1.2.1 d.2
 
 def Generate (e : Env (Data M b)) :=
-  ∀ p, Runs.Check (code (e.self,p)) (mark e.self.1 p) (e.self.2.2 p) (nextLabel e p)
+  ∀ p, let j := (e.nbr p).1.2.2 ((e.nbr p).2+1)
+       let i := e.self.2.2 p
+       Walk.Check (code (e.self,p)) i.1 i.2 [(j.1.val,j.2.val)]
 
-def left (e : Env (Data M b)) :=
-  count (fun p => (e.self.2.2 p).1 = code (e.self,p)) + 1
+/-- One face leader, one vertex and one representative of each edge
+or fixed port. The full sum is four times the vertex count plus two. -/
+def weight (e : Env (Data M b)) :=
+  count (fun p => code (e.self,p) = (e.self.2.2 p).1.val) + 1 +
+  count (fun p => code (e.self,p) ≤ code (e.nbr p))
 
-def right (e : Env (Data M b)) :=
-  count fun p => mark e.self.1 p ≠ none ∨ code (e.self,p) < code (e.nbr p)
-
-def Verify [NeZero b] (e : Env (Data M b)) :=
-  (e.self.1 ≠ none → code (e.nbr 0) = code (e.self,0)) ∧
-  (∀ p i, mark e.self.1 p = some i → (nextLabel e p).2.2 = some (i+1))
+theorem weight_le (e : Env (Data M b)) : weight e ≤ 9 :=
+  Nat.add_le_add (Nat.succ_le_succ (count_le _)) (count_le _)
 
 section Data
+variable [Fintype V] (G : Map V) (t : V → Option (Fin b))
+    (name : V → Fin M) (hi : Injective name)
 
-variable (G : Map V) (t : V → Option (Fin b)) (name : V → Fin M)
-
-def view (c : V → Tags M b) (v : V) : Env (Data M b) :=
+def view (c : V → Tags M) (v : V) : Env (Data M b) :=
   G.env (fun x => (t x,name x,c x)) v
 
-variable (hi : Injective name)
-local notation "R" => runs G t name hi
+def serial (d : Dart V) := key (name d.1) d.2
+local notation "k" => serial name
 local notation "E" => view G t name
+local notation "L" => leader G k
 
 include hi
 
-theorem generate_iff (c : V → Tags M b) :
-    (∀ v, Generate (E c v)) ↔ c = fun v p => (R).label (v,p) := by
-  constructor
-  · intro h
-    exact funext fun v => funext fun p =>
-      congrFun ((R).unique (fun d => c d.1 d.2) (fun d => h d.1 d.2)) (v,p)
-  · rintro rfl v p; exact (R).valid (v,p)
+omit [Fintype V] in
+theorem key_inj : Injective k := by
+  rintro ⟨v,p⟩ ⟨w,q⟩ h
+  have hp : p.val < 4 := p.isLt
+  have hq : q.val < 4 := q.isLt
+  simp only [serial,key] at h
+  have : name v = name w ∧ p.val = q.val := ⟨Fin.ext (by omega),by omega⟩
+  exact Prod.ext (hi this.1) (Fin.ext this.2)
 
 theorem gen_unique : ∃! c, ∀ v, Generate (E c v) := by
-  simp [generate_iff G t name hi]
+  let F := Walk.run k (nextFace G) (Nat.card (Dart V))
+  have ok (d) : Walk.Correct k (nextFace G) (Nat.card (Dart V)) d := Walk.correct _ _ le_rfl d
+  have bound : Nat.card (Dart V) ≤ 4*M := by
+    have h := Nat.card_le_card_of_injective name hi
+    rw [Nat.card_fin] at h
+    rw [Nat.card_prod, Nat.card_fin]
+    omega
+  have ht (d : Dart V) : (k) d < 4*M := by
+    have : d.2.val < 4 := d.2.isLt
+    unfold serial key
+    omega
+  refine ⟨fun v p => (⟨_,ht (F (v,p)).1⟩,⟨_,(ok (v,p)).short.trans_le bound⟩),
+    fun v p => (ok (v,p)).toCheck, ?_⟩
+  intro c hc
+  have h (d : Dart V) : Walk.Local k (nextFace G) (fun x => (c x.1 x.2).1.val)
+       (fun x => (c x.1 x.2).2.val) d := hc d.1 d.2
+  funext v p
+  have e := Walk.unique h (fun d => (ok d).toCheck) (v,p)
+  exact Prod.ext (Fin.ext e.1) (Fin.ext e.2)
 
-theorem verify [Fintype V] [NeZero b] (hr : ∃! v, t v = some 0)
+variable [NeZero b]
+theorem verify (hr : ∃! v, t v = some 0)
     {p : V → Separator.Parent.Label M}
     (tree : Separator.Parent.Valid G (fun v => decide (t v = some 0)) p)
-    (c : V → Tags M b) (hc : ∀ v, Generate (E c v)) :
-    G.Panel t ↔
-      (∀ v, Verify (E c v)) ∧
-      ∑ v, left (E c v) = ∑ v, right (E c v) + 1 := by
-  obtain rfl := (generate_iff G t name hi _).mp hc
-  let e := E (fun v p => (R).label (v,p))
-  have test :
-      (∀ v, Verify (e v)) ↔
-        (∀ v, t v ≠ none → G.flip (v,0) = (v,0)) ∧ (R).Ordered := by
-    constructor
-    · intro h
-      exact ⟨fun v hv => (R).inj ((h v).1 hv), fun d => (h d.1).2 d.2⟩
-    · rintro ⟨hs,ho⟩ v
-      exact ⟨fun hv => congrArg (R).key (hs v hv), fun p => ho (v,p)⟩
-  have cnt : (∑ v, left (e v) = ∑ v, right (e v) + 1) ↔ CountEq G R := by
-    rw [CountEq, ← sum_count, ← sum_count]
-    have L (v) : left (e v) = count (fun p => (R).root (v,p) = (v,p)) + 1 := by
-      simp_rw [← (R).at_root]
-      rfl
-    simp only [L, Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ,
-      smul_eq_mul,mul_one,Nat.card_eq_fintype_card]
+    (c : V → Tags M) (hc : ∀ v, Generate (E c v)) :
+    G.Panel t ↔ G.PathOK t ∧ ∑ v, weight (E c v) = Fintype.card V*4+2 := by
+  have conn := tree.preconn (by simpa using hr)
+  have h (d : Dart V) : Walk.Local k (nextFace G) (fun x => (c x.1 x.2).1.val)
+       (fun x => (c x.1 x.2).2.val) d := hc d.1 d.2
+  have hit (d : Dart V) :
+      code ((E c d.1).self,d.2) = ((E c d.1).self.2.2 d.2).1.val ↔ (L) d = d := by
+    have e := Walk.unique h (fun d => (Walk.correct k (nextFace G) (le_refl _) d).toCheck) d
+    change (k) d = (c d.1 d.2).1.val ↔ _
+    rw [e.1]
+    exact (key_inj name hi).eq_iff.trans eq_comm
+  have num : ∑ v, weight (E c v) = Nat.card (Head G k) + Nat.card V + Nat.card (Position k G) := by
+    unfold Head Position
+    rw [← sum_count,← sum_count,Nat.card_eq_fintype_card (α:=V)]
+    simp_rw [← hit]
+    simp only [weight,Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,smul_eq_mul,mul_one]
     rfl
-  rw [criterion G t name hi hr tree, test, cnt]
-  tauto
+  obtain ⟨r,hr'⟩ := hr.exists
+  rw [num, show Fintype.card V * 4 = Nat.card (Dart V) by
+    rw [Nat.card_prod,Nat.card_fin,Nat.card_eq_fintype_card], ← Map.Euler.criterion G k r (key_inj name hi) conn]
+  exact ⟨fun h => ⟨h.path,h.closed⟩,fun ⟨u,g⟩ => ⟨conn,u.each hr,u,g⟩⟩
 
 end Data
 
@@ -227,7 +168,7 @@ theorem names [Fintype V] (hm : Nat.card V ≤ M) (hr : ∃! v, r v = true) (hg 
 end Names
 
 abbrev Total (M : ℕ) := Fin (M*9+1)
-abbrev Packed (M b : ℕ) := Row M × Tags M b × Total M
+abbrev Packed (M _b : ℕ) := Row M × Tags M × Total M
 
 /-- One extra natural number per vertex, with no copy of the global sum. -/
 theorem packed_bound [NeZero b] : Nat.card (Packed M b) ≤ (M+b+2)^45 := by
@@ -236,20 +177,18 @@ theorem packed_bound [NeZero b] : Nat.card (Packed M b) ≤ (M+b+2)^45 := by
   have h10 : 10*u ≤ u^4 := by
     rw [pow_succ]
     exact Nat.mul_le_mul_right _ ((by decide : 10 ≤ 3^3).trans (Nat.pow_le_pow_left hu _))
-  have hM : 8*M ≤ u^4 := by omega
+  have hM : 4*M ≤ u^4 := by omega
   have ht : M*9+1 ≤ u^4 := by omega
-  have hb : b+1 ≤ u^1 := by rw [pow_one]; omega
   have hN : Nat.card (Row M) ≤ u^5 := by
     simp only [Row, Parent.Label, Port, Nat.card_prod, Nat.card_fin]
     rw [show 5 = 1+2+(1+1) by rfl, pow_add, pow_add, pow_add, pow_one]
     exact Nat.mul_le_mul (Nat.mul_le_mul (by omega) ((by decide : 4 ≤ 3^2).trans (Nat.pow_le_pow_left hu _)))
       (Nat.mul_le_mul (by omega) (by omega))
-  simp only [Packed, Tags, Total, Runs.Label, Nat.card_prod, Nat.card_fun, Nat.card_fin,
-    show Nat.card (Option (Fin b)) = b+1 by simp [Nat.card_eq_fintype_card], Port] at hN ⊢
+  simp only [Packed, Tags, Total, Nat.card_prod, Nat.card_fun, Nat.card_fin, Port] at hN ⊢
   apply (Nat.mul_le_mul hN (Nat.mul_le_mul
-    (Nat.pow_le_pow_left (Nat.mul_le_mul hM (Nat.mul_le_mul hM hb)) 4) ht)).trans
+    (Nat.pow_le_pow_left (Nat.mul_le_mul hM hM) 4) ht)).trans
   simp only [← pow_add, ← pow_mul]
-  exact le_rfl
+  exact Nat.pow_le_pow_right (by omega : 0 < u) (by decide)
 
 variable [NeZero b]
 def root (t : Option (Fin b)) := decide (t = some 0)
@@ -258,19 +197,6 @@ local notation "Local" => Env (Option (Fin b) × Packed M b)
 
 def project (e : Local) : Env (Data M b) :=
   e.map fun x => (x.1,x.2.1.2.2,x.2.2.1)
-
-/-- Euler count shifted to a nonnegative weight at each vertex. -/
-def weight (e : Env (Data M b)) : ℕ := left e + (4 - right e)
-
-omit [NeZero b] in
-theorem weight_exact (e : Env (Data M b)) : weight e + right e = left e + 4 := by
-  exact (Nat.add_assoc ..).trans (congrArg _ (Nat.sub_add_cancel (count_le _)))
-
-omit [NeZero b] in
-theorem weight_le (e : Env (Data M b)) : weight e ≤ 9 := by
-  have h : left e ≤ 5 := Nat.succ_le_succ (count_le _)
-  unfold weight
-  omega
 
 def balance (e : Local) :=
   e.self.2.2.2.val = weight (project e) + ∑ i,
@@ -282,7 +208,7 @@ structure FillTree (e : Local) : Prop where
   subtotal : balance e
 
 def AcceptTree (e : Local) :=
-  Verify (project e) ∧ (root e.self.1 = true → e.self.2.2.2.val = e.self.2.1.2.1.val * 4 + 1)
+  Map.PathTest (e.map Prod.fst) ∧ (root e.self.1 = true → e.self.2.2.2.val = e.self.2.1.2.1.val * 4 + 2)
 
 section Proof
 variable [Fintype V] (G : Map V) (t : V → Option (Fin b)) (hr : ∃! v, t v = some 0)
@@ -331,15 +257,12 @@ theorem sound_tree (c : V → Packed M b) (hc : ∀ v, FillTree (loc G t c v)) :
   have subtot : Parent.Totals G (fun v => (n v).1) (weight ∘ e)
       (fun v => (c v).2.2.val) := fun v => (hc v).subtotal
   have eq (v : V) (h : root (t v) = true) :
-      (c v).2.2.val = (n v).2.1.val * 4 + 1 ↔
-        ∑ w, left (e w) = ∑ w, right (e w) + 1 := by
+      (c v).2.2.val = (n v).2.1.val * 4 + 2 ↔
+        ∑ w, weight (e w) = Fintype.card V * 4 + 2 := by
     have h1 : (n v).2.1.val = Fintype.card V := by
       simpa using size.root_val htr hu v h
     have h2 : (c v).2.2.val = ∑ w, weight (e w) := subtot.root_val htr hu v h
-    have hv := Finset.sum_congr (s₁ := Finset.univ) rfl (fun i _ => weight_exact (e i))
-    rw [Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_const,
-      Finset.card_univ, smul_eq_mul] at hv
-    omega
+    rw [h1,h2]
   rw [verify G t name hi hr htr p (fun v => (hc v).tags)]
   constructor
   · exact fun h v => ⟨h.1 v,fun hv => (eq v hv).mpr h.2⟩
@@ -349,7 +272,7 @@ theorem sound_tree (c : V → Packed M b) (hc : ∀ v, FillTree (loc G t c v)) :
 
 end Proof
 
-/-- Each vertex reports a name, the face marks and a subtree sum. -/
+/-- Each vertex reports a name, its face labels and a subtree sum. -/
 public def Label (M b : ℕ) : Type := Packed M b
 
 public instance {M b : ℕ} : Finite (Label M b) := by unfold Label; infer_instance

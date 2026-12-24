@@ -1,8 +1,8 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Bounds.Upper.BillRows
 
 @[expose] public section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope Unified Setting FiniteRows
 open Certified Certified.Watch OneTarget Filter Topology Real
 open Envelope.Unified.Ceiling
@@ -25,16 +25,6 @@ lemma product (x y : Ceiling.Entry K) :
     simp only [hits,LocalTest.map,show Obj.map snap x.val = _ from shown x,
       show Obj.map snap y.val = _ from shown y, show Obj.map snap (x*y).val = _ from shown (x*y)])
   simpa only [LocalTest.loss,abs_nonpos_iff,sub_eq_zero] using p
-
-lemma power (x : Ceiling.Entry K) (n : ℕ) :
-    ∀ᶠ u in demand Z, u.P d v (x^n).val = (n:ℝ) * u.P d v x.val := by
-  induction n with
-  | zero =>
-    rw [pow_zero]
-    simpa only [Nat.cast_zero,zero_mul,show (1 : Ceiling.Entry K).val = 1 from rfl] using zero Z d v
-  | succ n ih =>
-    filter_upwards [ih,product Z d v (x^n) x] with u r p
-    rw [pow_succ,p,r,Nat.cast_add,Nat.cast_one,add_mul,one_mul]
 
 end FiniteDemand
 

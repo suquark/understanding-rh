@@ -1,0 +1,82 @@
+OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Net.Derivation.joint {R L X : Type} [CommRing R] {T : Bose R L X}
+  {p : ℕ} {allow : Bose.Net.Seed T p → Prop} {a b : ℕ} {x y : Signal R L X} {f g w k h : PL}
+  (hx : Bose.Net.Derivation T p allow a x f) (hy : Bose.Net.Derivation T p allow b y g) (wx : Bose.Net.Soft T x w)
+  (zy : Bose.Net.Soft T y k) (left : ∀ (P Q : OAI.NumberTheory.Transcendence.Tensor.Plane), h (P + Q) ≤ f P + k Q)
+  (right : ∀ (P Q : OAI.NumberTheory.Transcendence.Tensor.Plane), h (P + Q) ≤ w P + g Q) :
+  Bose.Net.Derivation T p allow (a + b) (x * y) h
+OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Tag.mul_add {R L X : Type} [CommRing R] {T : Bose R L X} {p : ℕ}
+  {x y : Signal R L X} {c : ℝ} {a b : ℕ} (hx : T.Tag p a x (PL.const c)) (hy : T.Tag p b y (PL.const c))
+  (xt : T.Taps x 0) (yt : T.Taps y 0) : T.Tag p (a + b) (x * y) (PL.const c)
+OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Tag.mul_profile {R L X : Type} [CommRing R] {p : ℕ} {T : Bose R L X}
+  {n : ℕ} {x y : Signal R L X} {f g h : PL} (hx : T.Tag p n x f) (hy : Bose.Net.Soft T y g)
+  (split : ∀ (P Q : OAI.NumberTheory.Transcendence.Tensor.Plane), h (P + Q) ≤ f P + g Q) : T.Tag p n (x * y) h
+OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Tag.joint {R L X : Type} [CommRing R] {p : ℕ} {T : Bose R L X}
+  {x y : Signal R L X} {f g : PL} {a b : ℕ} {w k h : PL} (hx : T.Tag p a x f) (hy : T.Tag p b y g)
+  (wx : Bose.Net.Soft T x w) (zy : Bose.Net.Soft T y k)
+  (left : ∀ (P Q : OAI.NumberTheory.Transcendence.Tensor.Plane), h (P + Q) ≤ f P + k Q)
+  (right : ∀ (P Q : OAI.NumberTheory.Transcendence.Tensor.Plane), h (P + Q) ≤ w P + g Q) : T.Tag p (a + b) (x * y) h
+OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Embeds.tag {R L X Y : Type} [CommRing R] {T : Bose R L X}
+  {U : Bose R L Y} {x : Signal R L X} {p n : ℕ} {f : PL} {e : X → Y} (h : T.Embeds U e) (hx : T.Tag p n x f) :
+  U.Tag p n ((Signal.rename e) x) f
+structure OAI.NumberTheory.ExtendedRiemannHypothesis.FiniteCuts.Halves {R L X : Type} [CommRing R] (T : Bose R L X)
+  (p : ℕ) (G : ℝ) (d : Transfer.Cut) (x u v : Signal R L X) : Prop
+number of parameters: 11
+fields:
+  OAI.NumberTheory.ExtendedRiemannHypothesis.FiniteCuts.Halves.sum : u + v = x
+  OAI.NumberTheory.ExtendedRiemannHypothesis.FiniteCuts.Halves.lo : FiniteCuts.On T p 0 G (FiniteCuts.left d)ᶜ u
+  OAI.NumberTheory.ExtendedRiemannHypothesis.FiniteCuts.Halves.hi : FiniteCuts.On T p 0 G (FiniteCuts.right d)ᶜ v
+constructor:
+  OAI.NumberTheory.ExtendedRiemannHypothesis.FiniteCuts.Halves.mk {R L X : Type} [CommRing R] {T : Bose R L X} {p : ℕ}
+    {G : ℝ} {d : Transfer.Cut} {x u v : Signal R L X} (sum : u + v = x)
+    (lo : FiniteCuts.On T p 0 G (FiniteCuts.left d)ᶜ u) (hi : FiniteCuts.On T p 0 G (FiniteCuts.right d)ᶜ v) :
+    FiniteCuts.Halves T p G d x u v
+structure OAI.NumberTheory.ExtendedRiemannHypothesis.FiniteCuts.Tables.Ready {R L M Y : Type} [CommRing R]
+  (U : Bose R M Y) (c : M → L) (p : ℕ) (d : ℕ → FiniteCuts.Scene.Line) {t : ℝ} (h : 0 < t)
+  (z : FiniteCuts.Tables.Key R L → Signal R M Y) (S : Finset (FiniteCuts.Tables.Key R L)) : Prop
+number of parameters: 13
+fields:
+  OAI.NumberTheory.ExtendedRiemannHypothesis.FiniteCuts.Tables.Ready.centered : ∀ (k : FiniteCuts.Tables.Key R L),
+      U.Taps (z k) 0
+  OAI.NumberTheory.ExtendedRiemannHypothesis.FiniteCuts.Tables.Ready.query : ∀ k ∈ S,
+      FiniteCuts.Halves U p (7 * t / 8) (FiniteCuts.Scene.line h (d k.1)) (Signal.C (k.2 ∘ c))
+        (Signal.C (k.2 ∘ c) - z k) (z k)
+constructor:
+  OAI.NumberTheory.ExtendedRiemannHypothesis.FiniteCuts.Tables.Ready.mk {R L M Y : Type} [CommRing R] {U : Bose R M Y}
+    {c : M → L} {p : ℕ} {d : ℕ → FiniteCuts.Scene.Line} {t : ℝ} {h : 0 < t}
+    {z : FiniteCuts.Tables.Key R L → Signal R M Y} {S : Finset (FiniteCuts.Tables.Key R L)}
+    (centered : ∀ (k : FiniteCuts.Tables.Key R L), U.Taps (z k) 0)
+    (query :
+      ∀ k ∈ S,
+        FiniteCuts.Halves U p (7 * t / 8) (FiniteCuts.Scene.line h (d k.1)) (Signal.C (k.2 ∘ c))
+          (Signal.C (k.2 ∘ c) - z k) (z k)) :
+    FiniteCuts.Tables.Ready U c p d h z S
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Tag.mul_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Tag.mul_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Tag.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Embeds.tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Tag.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Transfer.Cut.priced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Tag.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.FiniteCuts.bisect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.FiniteCuts.Tables.supply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.FiniteCuts.Direct.step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.FiniteCuts.Direct.Test.product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Net.Board.works' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Net.Board.price' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Net.middle' depends on axioms: [propext, Classical.choice, Quot.sound]

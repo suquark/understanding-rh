@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Fractions.ParallelMarks
 
 @[expose] public section
@@ -9,14 +9,14 @@ noncomputable section
 namespace InsertRows
 variable {K I J L : Type} [Field K] {F : Filter (Obj K I → ℝ)} {G : Filter (Obj K J → ℝ)}
 
-open CatLocal.Approx FiniteRoutes
+open CatLocal.Approx
 variable {A : Rows K I} {B : Rows K J} {o z : I} {x : L → I} {p : L → I} {q : I}
 
 abbrev Board (I L : Type) := I ⊕ (L × V)
 abbrev src (i : I) : Board I L := .inl i
 
-/-- For each actual triangle request one copy of the marks. The square
-estimate uses Bool, whereas a single predetermined triangle uses Unit. -/
+/-- For each actual triangle request one copy of the marks. The present
+placement uses a single prescribed triangle. -/
 def site (o z : I) (x : L → I) (i : L) (u : V) : Board I L :=
   if u = (0,0) then src o else if u = (1,0) then src (x i) else
     if u = (0,1) then src z else .inr (i,u)
@@ -59,9 +59,5 @@ theorem Rows.draw [Fintype I] [Fintype L] (A : Rows K I) (o z : I) (x : L → I)
   rw [show atU (i,⟨u,hu⟩) = u from ite_eq_left hv] at hv'
   exact hv'
 
-lemma pulledRoutes {d : Distance I} {ε : ℝ} (h : Routes d ε) (f : J → I) :
-    Routes (d.pull f) ε :=
-  ⟨onList h.toIsPseudo _,fun ht hu a b c e k l m n =>
-    h.two_routes ht hu (f a) (f b) (f c) (f e) (f k) (f l) (f m) (f n)⟩
-
 end InsertRows
+end

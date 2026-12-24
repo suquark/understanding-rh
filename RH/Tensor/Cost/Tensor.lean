@@ -340,15 +340,6 @@ lemma Res.pow (h : x.Res y) (n : ℕ) : (x^n).Res (y^n) := by
   | zero => rw [pow_zero,pow_zero]
   | succ n ih => rw [pow_succ,pow_succ]; exact ih.mul h
 
-lemma Res.prod {J : Type*} {s : Finset J} {f g : J → Obj K S}
-    (h : ∀ i ∈ s, (f i).Res (g i)) :
-    (∏ i ∈ s, f i).Res (∏ i ∈ s, g i) := by
-  induction s using Finset.induction_on with
-  | empty => simp only [Finset.prod_empty]; rfl
-  | insert i s hi ih =>
-    rw [Finset.prod_insert hi, Finset.prod_insert hi]
-    exact (h i (Finset.mem_insert_self ..)).mul (ih fun j hj => h _ (Finset.mem_insert_of_mem hj))
-
 /-! ### Supports -/
 
 def supp (x : Obj K S) : Set S := if x = 0 then ∅ else (Quotient.out x).lay.supp

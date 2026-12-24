@@ -150,17 +150,6 @@ namespace Refines
     L.weight (m.map p.forget) = U.weight m := by
   simp [weight, p.wt]
 
-variable {I : Type} [Fintype I] {b : I → ℕ} {U L : ∀ i, Kit (b i) D}
-
-theorem value (p : ∀ i, (U i).Refines (L i)) (C : CostGate D)
-    (x : ∀ i, Fin (b i) → Bool) (j : ℤ) :
-    bundleValue U C x j = bundleValue L C x j := by
-  classical
-  unfold bundleValue
-  refine Fintype.sum_equiv (Equiv.piCongrRight fun i =>
-    Equiv.ofBijective _ ((p i).bijective (x i))) _ _ (fun c => ?_)
-  simp
-
 end Refines
 
 end Kit
@@ -387,23 +376,5 @@ theorem Grammar.sum_pi_fiber {R : Type*} [AddCommMonoid R]
 
 def CostGate.coeff (C : CostGate D) (j : ℤ) (q : D → ℤ) : ℝ :=
   if C.Accept j q then 2 ^ (C.exponent j q) else 0
-
-/-- Regroup the bundle value by structural configurations. -/
-theorem Deck.bundle_eq {b : I → ℕ} (L : ∀ i, Deck (b i) D) (C : CostGate D)
-    (x : ∀ i, Fin (b i) → Bool) (j : ℤ) :
-    bundleValue (fun i => (L i).full) C x j =
-      ∑ c : ∀ i, (L i).Cfg (x i),
-        C.coeff j (∑ i, (L i).cost (c i).rows) * ((∏ i, (L i).weight (c i) : ℤ) : ℝ) := by
-  unfold bundleValue
-  rw [Grammar.sum_pi_fiber (π := fun i => (L i).proj.cfg)]
-  apply Finset.sum_congr rfl
-  intro c _
-  simp_rw [Deck.weight, finsum_eq_sum_of_fintype]
-  rw [Fintype.prod_sum, Int.cast_sum, Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro u _
-  have hc (i : I) : (L i).cost (c i).rows = (L i).full.cost (u i).1.rows := by
-    simpa using (congrArg (fun c => (L i).cost c.rows) (u i).2.symm)
-  simp only [hc, CostGate.coeff, ite_mul, zero_mul]
 
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal

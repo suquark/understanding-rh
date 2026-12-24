@@ -1,3 +1,0 @@
-'Manuscript.arithmetic_family' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Manuscript.prescribed_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Manuscript.bound_on_nearest_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

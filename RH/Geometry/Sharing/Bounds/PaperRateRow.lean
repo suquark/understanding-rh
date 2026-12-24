@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Geometry.Sharing.Lanes.PaperView
 public import RH.Coefficients.Sectors.Basic
 
@@ -17,10 +17,6 @@ abbrev LiveTest (A : Graded K L X I) :=
 def evaluation (A : Graded K L X I) (r : A.LiveTest) (p : Obj K Plane → ℝ) : ℝ :=
   (p (seen (A.sectorView r.val.1 r.val.2) (A.sector r.val.1 r.val.2)) +
     A.score r.val.2) / r.val.1
-
-lemma test_ne (A : Graded K L X I) {n : ℕ} {d : Deg X I} :
-    seen (A.sectorView n d) (A.sector n d) ≠ 0 ↔ A.sector n d ≠ 0 :=
-  Raw.obj_ne.trans (not_congr ((A.sectorView_separates n d).expand_eq_zero _))
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Graded
 end

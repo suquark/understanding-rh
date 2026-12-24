@@ -1,0 +1,5 @@
+'UniformDigits.Whole.End.Single.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.BinomialRead.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalEstimate.extra_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalEstimate.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalEstimate.below' depends on axioms: [propext, Classical.choice, Quot.sound]

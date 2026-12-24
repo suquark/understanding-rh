@@ -1,13 +1,13 @@
 module
 -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
-public import RH.Tensor.Cost.Labels
-public import RH.Prices.Height.Powers
+public import RH.Tensor.Comparison.Duality
+public import RH.Prices.Height.Masks
 
 /-!
 # Zero-one restrictions at the original sites
 
-For a word of length n and a fixed packet alphabet, the number of
-masks is at most (n+1)^d. The integer test keeps its original precision.
+Classifying the coordinate pairs by their counts writes a power of a fixed
+restriction as a linear combination of polynomially many binary masks.
 -/
 
 @[expose] public section
@@ -63,31 +63,27 @@ lemma Mask.tensor (h : Mask r s) (g : Mask t u) : Mask (r.prod t) (s.prod u) := 
 
 end
 
-/-- All the columns are zero-one restrictions of the same input r.
-Keep the exact scalar coefficients until the entire word is expanded. -/
-def MaskSum (V : Set (Obj K S)) (n : ℕ) (y : Obj K S) (N : ℕ) : Prop :=
-  ∃ r : Raw K S, r.obj ∈ V^n ∧ LinearRows (Mask r) y N
-
 variable {V : Set (Obj K S)}
 
 open TensorHeight
 
-lemma MaskSum.times {i j a b N : ℕ} {x y : Obj K S}
-    (h : MaskSum V i x a) (g : MaskSum V j y b) (bound : a*b ≤ N) :
-    MaskSum V (i+j) (x*y) N := by
-  obtain ⟨r,hr,u⟩ := h
-  obtain ⟨s,hs,v⟩ := g
-  refine ⟨r.prod s, ?_, u.times v (fun _ _ f g => f.tensor g) (by exact_mod_cast bound)⟩
-  rw [Raw.prod_obj,pow_add]; exact Set.mul_mem_mul hr hs
-
 def images (V : Set (Obj K S)) (n : ℕ) : Set (Obj K S) :=
   {x | ∃ a b : Raw K S, a.obj ∈ V^n ∧ b.obj = x ∧ Mask a b}
 
+/-- A positive length and the actual output of one binary mask. -/
+def Ready (V : Set (Obj K S)) : Alpha K S :=
+  {p | 0 < p.1 ∧ p.2 ∈ images V p.1}
+
+lemma Ready.packets : Ready V ⊆ Packets V := by
+  rintro ⟨m,y⟩ ⟨_,r,s,hr,e,h⟩
+  exact ⟨r.obj,hr,by rw [← e]; exact h.res⟩
+
 variable [Finite S]
 
-lemma mask_block {m : ℕ} (r s : Raw K S) (h : r.obj.Res s.obj)
-    (mem : r.obj ∈ V^m) (n : ℕ) :
-    MaskSum V (m*n) (s.obj^n) ((n+1)^maskDegree (r.lay.prod s.lay)) := by
+lemma mask_block (r s : Raw K S) (h : r.obj.Res s.obj) (mem : r.obj ∈ V)
+    {n : ℕ} (hn : 0 < n) {p : ℝ}
+    (fee : (((n+1)^maskDegree (r.lay.prod s.lay):ℕ):ℝ) ≤ 2^p) :
+    Single (Ready V) n (s.obj^n) p := by
   let := Fintype.ofFinite S
   let := Fintype.ofFinite r.X
   let := Fintype.ofFinite s.X
@@ -110,41 +106,12 @@ lemma mask_block {m : ℕ} (r s : Raw K S) (h : r.obj.Res s.obj)
     refine ⟨mask b,(pure b).pull (fun _ _ _ h i => ⟨h.1 i,h.2 i⟩),fun _ => zeroone b _,?_⟩
     intro y
     rw [finsum_eq_sum_of_fintype]
-  have source : (r.power n).obj ∈ V^(m*n) := by
-    rw [Raw.power_obj,pow_mul]
-    exact Set.pow_mem_pow mem
-  exact ⟨r.power n,source,s.power n,B,inferInstance,t,c,Raw.power_obj ..,Nat.cast_le.mpr hB,sum,masks⟩
-
-/-- Expand each distinct packet just once, at its multiplicity in the word.
-The total degree depends only on the finite alphabet. -/
-lemma mask_words {A : Alpha K S} (fa : A.Finite) (sub : A ⊆ Packets V) :
-    ∃ d : ℕ, ∀ {n : ℕ} {y}, y ∈ Words A n → MaskSum V n y ((n+1)^d) := by
-  induction A,fa using Set.Finite.induction_on with
-  | empty =>
-    refine ⟨0,?_⟩
-    intro n y h
-    rcases Nat.eq_zero_or_pos n with rfl|hn
-    · rw [words_zero,Set.mem_singleton_iff] at h
-      subst y
-      have eq := mask_block (V:=V) (m:=0) (Raw.one K S) (Raw.one K S) (.refl _) (by simp) 0
-      simpa using eq
-    · rw [words_empty hn] at h; exact h.elim
-  | @insert p A _ _ ih =>
-    obtain ⟨l,y⟩ := p
-    obtain ⟨d,rest⟩ := ih ((Set.subset_insert ..).trans sub)
-    obtain ⟨u,src,res⟩ := sub (Set.mem_insert (l,y) A)
-    change u ∈ V^l at src
-    change u.Res y at res
-    obtain ⟨r,rfl⟩ := u.exists_rep
-    obtain ⟨s,rfl⟩ := y.exists_rep
-    let a := maskDegree (r.lay.prod s.lay)
-    refine ⟨a+d,?_⟩
-    intro n z hz
-    rw [← Set.singleton_union] at hz
-    obtain ⟨i,j,rfl,v,hv,w,hw,rfl⟩ := word_union hz
-    obtain ⟨k,hk,rfl,rfl⟩ := word_singleton hv
-    apply (mask_block r s res src k).times (rest hw)
-    rw [pow_add]
-    exact Nat.mul_le_mul (Nat.pow_le_pow_left (by omega) _) (Nat.pow_le_pow_left (by omega) _)
+  rw [← Raw.power_obj]
+  refine Single.of_columns hn (s.lay.pow n) (tpow s.val n) t c sum ?_
+    ((Nat.cast_le.mpr hB).trans fee)
+  exact fun b => ⟨hn,r.power n,_,by rw [Raw.power_obj]; exact Set.pow_mem_pow mem,
+    rfl,masks b⟩
 
 end OAI.NumberTheory.Transcendence.Schanuel.TensorPrice
+end
+end

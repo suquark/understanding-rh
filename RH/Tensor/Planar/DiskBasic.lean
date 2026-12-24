@@ -89,9 +89,6 @@ section Flow
 
 variable {V A : Type} [AddCommGroup A] {G : Map V} {b : List (Dart V)} {u : Dart V → A}
 
-theorem Flow.mono (h : G.Flow b u) {b' : List (Dart V)} (hsub : b ⊆ b') :
-    G.Flow b' u := ⟨h.sum, fun d hd => h.neg d (mt (@hsub d) hd)⟩
-
 variable [IsAddTorsionFree A]
 
 theorem Flow.zero (h : G.Flow b u) (d : Dart V) (hd : d ∉ b) (hs : G.flip d = d) :
@@ -125,25 +122,9 @@ theorem Flow.boundary_sum [Finite V] (h : G.Flow b u) (hb : b.Nodup)
   let := Fintype.ofFinite V
   simp [sum_boundary_eq hb hs h.neg, h.sum]
 
-theorem Disk.closed (h : G.Disk b) (hs : ∀ d ∈ b, G.flip d = d) : G.Disk [] := by
-  intro u hu
-  have hb : b.map u = List.replicate b.length 0 := by
-    rw [List.eq_replicate_iff]
-    refine ⟨List.length_map .., ?_⟩
-    intro x hx
-    obtain ⟨d, hd, rfl⟩ := List.mem_map.mp hx
-    exact hu.zero _ (by simp) (hs d hd)
-  rw [h u (hu.mono (by simp)), hb, area_replicate_zero]
-  rfl
-
-theorem Disk.limited (h : G.Disk b) (hs : ∀ d ∈ b, G.flip d = d) (k : ℕ) :
-    G.Limited k :=
-  ⟨0, fun u hu _ => h.closed hs u hu⟩
-
 theorem Panel.limited {n : ℕ} {terminal : V → Option (Fin n)}
-    (h : G.Panel terminal) : G.Limited 0 := by
-  apply h.disk.limited
-  simp
+    (h : G.Panel terminal) : G.Limited 0 :=
+  ⟨0, fun u hu _ => h.closed u hu⟩
 
 end Flow
 
@@ -189,16 +170,15 @@ theorem Disk.rename (h : G.Disk b) : (G.rename e).Disk (b.map (onDart e)) := by
 
 theorem Panel.rename {n : ℕ} {terminal : V → Option (Fin n)}
     (h : G.Panel terminal) : (G.rename e).Panel (terminal ∘ e.symm) := by
-  refine ⟨h.preconn.rename e, fun i => ⟨e (h.root i), ?_, ?_⟩, ?_, ?_⟩
+  refine ⟨h.preconn.rename e, fun i => ⟨e (h.root i), ?_, ?_⟩, ?_, by simpa using h.closed.rename e⟩
   · simpa using h.terminal_root i
   · intro w hw
     rw [← h.eq_root hw, e.apply_symm_apply]
-  · intro w hw
-    rw [rename_flip]
-    simp [onDart, h.stub (e.symm w) hw]
-  · intro r hr
-    have := (h.disk_of (e.symm ∘ r) hr).rename e
-    simpa [List.map_ofFn, Function.comp_def, onDart] using this
+  · intro w
+    have eq : (G.rename e).env (terminal ∘ e.symm) w = G.env terminal (e.symm w) := by
+      ext i <;> simp [rename_flip, onDart]
+    rw [eq]
+    exact h.path _
 
 end Rename
 

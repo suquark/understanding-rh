@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Bounds.Cold.IceProbe
 public import RH.Geometry.Width.Width
 public import RH.Bounds.Demand.DemandArray
@@ -11,23 +11,26 @@ namespace OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice
 open Flat.Cap
 variable {k E F : Type} [Field k] [Finite E] [Finite F]
     {Ω : Type*} {G : Filter Ω} (b : Ice G k)
+/-- Specialize the triangle comparison to the residue-field prices. -/
+theorem copying : Width.Exposure (G.map b.score) := by
+  apply Width.exposure_of_copy b.toFamily b.calibrated b.score
+  intro u x
+  rw [b.score_pos u (nonZeroDivisors.ne_zero x.property), div_mul_cancel₀ _ logTwo.ne']
+
 variable (A : Type) [Finite A] [Nonempty A]
 
 theorem exact_header (s : Finset Plane) (hs : s.Nonempty) :
     ∀ᶠ u in G, b.val u (header k s A) = Flat.width s * log (Nat.card A) := by
-  refine (b.header_bound A s hs).and ?_ |>.mono fun _ h => le_antisymm h.1 h.2
-  apply b.closed.le (f:=.fixed (Flat.width s * log (Nat.card A))) (g:=.var (header k s A))
+  have gain : Width.Gain (G.map b.score) A := Width.gain_of_exposure b.copying A
+  apply b.closed.coe
   intro δ hd
-  have lower := eventually_map.mp (Width.lower A b.width_reading s hs hd)
-  filter_upwards [lower] with u hu
-  rw [b.score_pos u (Raw.label_ne k _ A), div_mul_cancel₀ _ logTwo.ne'] at hu
-  exact hu
-
-lemma score_price (L : Layout Plane E) (T : E → k) (nz : T ≠ 0) (u : Ω) :
-    b.score u (Raw.of L T).obj * log 2 = b.toFamily.real L T u := by
-  rw [b.score_pos u (Raw.obj_ne.mpr nz),div_mul_cancel₀ _ logTwo.ne',
-    b.toFamily.on_live _ _ nz]
-  rfl
+  filter_upwards [eventually_map.mp (Width.upper A b.width_reading gain s hs hd),
+    eventually_map.mp (Width.lower A b.width_reading gain s hs hd)] with u hi lo
+  have eq : b.score u (Width.tag k s A) * log 2 = b.val u (header k s A) := by
+    rw [b.score_pos u (Raw.label_ne k _ A),div_mul_cancel₀ _ logTwo.ne']
+    rfl
+  rw [← eq,abs_le]
+  constructor <;> linarith only [hi,lo]
 
 lemma score_center [Nonempty E] (V : View Plane E) (u : Ω) :
     Direct.valueAt (b.score u) V = b.center V u :=
@@ -48,28 +51,13 @@ lemma score_shared {I : Type} [Fintype I] [Nonempty I] (a : I → Plane)
 /-- The same four finite comparisons suffice in the residue field.
 No new optimization or enlargement of the price filter is used. -/
 theorem table : Direct.Table (G.map b.score) where
-  res := b.width_reading.res
-  mul := b.width_reading.mul
+  expose := b.copying
+  toReading := b.width_reading
   label a X _ _ _ hd := by
     apply eventually_map.mpr
     filter_upwards [b.score_shared a X] with u eq
     rw [eq,sub_self,abs_zero]
     exact hd.le
-  mix x f g α β a' b' hab δ hd := by
-    apply eventually_map.mpr
-    by_cases h : x = 0
-    · simp [h,hd.le]
-    obtain ⟨r,rfl⟩ := x.exists_rep
-    have nr := Raw.obj_ne.mp h
-    have ln : 0 < log 2 := logTwo
-    have ht : β ∈ Set.Icc (0:ℝ) 1 := ⟨b',by linarith only [a',hab]⟩
-    filter_upwards [b.toFamily.convexWithin r.lay r.val nr f g ht (mul_pos hd ln)] with u e
-    apply le_of_mul_le_mul_right _ ln
-    rw [add_mul,add_mul,mul_assoc α,mul_assoc β,
-      ← Raw.map_obj,← Raw.map_obj,← Raw.map_obj]
-    simp only [Raw.map,b.score_price _ _ nr]
-    rw [show α = 1 - β from eq_sub_of_add_eq hab]
-    exact e
 
 theorem center_copies_width (s : Finset Plane) :
     ∀ᶠ u in G, b.center (View.copies s (id : A → A)) u =

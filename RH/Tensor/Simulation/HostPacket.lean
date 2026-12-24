@@ -184,17 +184,23 @@ def weight (u : Plan s) : ℤ :=
 def weights (v : Plans s) : ℤ :=
   ∏ p, weight (v p)
 
-def Permitted (x : s.Input) (i : s.Pin) (v : Plans s) : Prop :=
-  ∀ p a, Allowed x (tag (header x i p) a) (v p a)
+/-- The permitted addresses u are fixed by a listing. The bits in
+the exterior headers still vary with the argument x. -/
+def PermittedAt (u x : s.Input) (i : s.Pin) (v : Plans s) : Prop :=
+  ∀ p a, Allowed u (tag (header x i p) a) (v p a)
 
-structure Admissible (x : s.Input) (i : s.Pin) (v : Plans s) : Prop where
-  permitted : Permitted x i v
+structure AdmissibleAt (u x : s.Input) (i : s.Pin) (v : Plans s) : Prop where
+  permitted : PermittedAt u x i v
   sorted : Monotone (queue v)
   box (b) : ∑ p, ∑ a, notesAmt (v p a).body.notes b ≤ b.1.toNat
 
-/-- Our universal signed count. -/
-def score (x : s.Input) (i : s.Pin) : ℤ :=
-  ∑ᶠ v : {v // Admissible x i v}, weights v.val
+def scoreAt (u x : s.Input) (i : s.Pin) : ℤ :=
+  ∑ᶠ v : {v // AdmissibleAt u x i v}, weights v.val
+
+/-- On the diagonal, an input bit also permits its own address. -/
+abbrev Permitted (x : s.Input) := PermittedAt x x
+abbrev Admissible (x : s.Input) := AdmissibleAt x x
+def score (x : s.Input) (i : s.Pin) := scoreAt x x i
 
 theorem weight_abs (u : Plan s) : |weight u| ≤ 1 := by
   unfold weight
@@ -480,7 +486,7 @@ theorem easy_letters (hh : s.headerCodec.Easy w S 0 h)
     exact .const _
 
 theorem digits_weight (hu : (planCodec s).Easy w S 0 u) :
-    Digits w S (s.B (10^1020)) (fun a => weight (u a)) := by
+    Digits w S (s.B (2*peak)) (fun a => weight (u a)) := by
   have hw (j) := (easy_payload_iff.mp (easy_packet_iff.mp (hu.apply j)).1).2.1.signed_val
   exact (Digits.prod_sign Finset.univ (fun j _ => hw j)
     (fun j _ a => ((u a) j).body.wt.property)).mono (by

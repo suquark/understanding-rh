@@ -1,30 +1,13 @@
 module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
-public import RH.Prices.Supply.Ticket
+public import RH.Prices.WireGrid.Data.SingleFrame
+public import RH.Prices.Supply.Compile
+public import RH.Tensor.Cost.Retract
+public import RH.Tensor.Cost.Sum
+
 @[expose] public noncomputable section
 open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice TensorPrice.Menu
-open TensorHeight TensorHeight.Checked Cube OneTarget
 open scoped Classical
-
-namespace Certified
-
-open FiniteInput
-namespace Query
-variable {K I S X : Type} [Field K] [Fintype I] [NumberField K] [Rows K]
-  [Finite S] [Fintype X] (a : Query K I S X)
-
-/-- Use the integer rows for the two sides of the actual rule. -/
-def panel :=
-  let p := a.compileRows
-  (p.1,p.2.2)
-
-lemma panel_eq :
-    a.panel = sheet (a.shape.outline (nextBatch a.stage)) a.j := by
-  unfold panel
-  rw [a.compileRows_eq]
-  rfl
-
-end Query
-end Certified
+open FiniteStock.WireGrid
 
 namespace OAI.NumberTheory.Transcendence.Schanuel.TensorPrice
 open Tensor
@@ -35,14 +18,13 @@ open TensorHeight
 
 variable {K S T : Type} [Field K]
 
-/-- A grid node uses exactly its finite list of prior tests. Relocating
-a comparison records a map on a finite set and at most one outside value. -/
+/-- The old comparison records all the earlier inequalities tested
+at this node. Its data and the new frame are finite. -/
 inductive Derives {K : Type} [Field K] : ∀ {S : Type}, Menu K S → Menu K S → Prop where
-  | grid {S X : Type} {n : ℕ} [Nonempty (Fin n)] [Finite S] [Fintype X]
-      [NumberField K] [Rows K] (a : _root_.Certified.Query K (Fin n) S X)
-      (ne : ∀ z ∈ a.m.asks, z.2.Nonempty)
-      (old : ∀ z (hz : z ∈ a.m.asks), Derives z.1 (z.2.sup' (ne z hz) id)) :
-      Derives a.panel.1 a.panel.2
+  | grid {ι I : Type} [Fintype ι] [Nonempty ι] [Fintype I] [NumberField K] [Rows K]
+      {V : Menu K I} (d : FiniteStock.Flow.Frame K ι I V)
+      (old : Derives (FiniteStock.Flow.lhs d.b.list) (FiniteStock.Flow.rhs d.b.list)) :
+      Derives d.out V
   | localMap {S : Type} {X Y : Menu K S} (h : Dominated (X : Set (Obj K S)) Y) : Derives X Y
   | plus {S I X : Type} [Finite I] [Finite X]
       (L : Layout S X) (t : Bool → X → K) (g : I → S) (h : L.supp ⊆ Set.range g)
@@ -78,7 +60,7 @@ lemma Cert.plus {I X : Type} [Finite I] [Finite X]
     (V : Menu K S) (alive : (Raw.of L (∑ j, t j)).obj ≠ 0)
     (v : ∀ j, (Raw.of L (t j)).obj * (Raw.label K g Bool).obj ∈ V) :
     Cert (single (Raw.of L (∑ j, t j)).obj alive) V :=
-  ⟨.plus L t g h V alive v, tx_sum L t g h _ v⟩
+  ⟨.plus L t g h V alive v, tx_sum L t g h _ V.live v⟩
 
 lemma Cert.comp {X Y Z : Menu K S} (h : Cert X Y) (k : Cert Y Z) : Cert X Z :=
   ⟨.comp h.tree k.tree, Menu.compatible.trans h.sound k.sound⟩

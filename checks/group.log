@@ -1,0 +1,7 @@
+UniformDigits.BinaryFanPaid.two checks passed, 32802 constants, axioms [Quot.sound, Classical.choice, propext]
+UniformDigits.BinaryFanPaid.pads checks passed, 32708 constants, axioms [Quot.sound, Classical.choice, propext]
+UniformDigits.BinaryInitial.integer_lower checks passed, 32107 constants, axioms [Quot.sound, Classical.choice, propext]
+UniformDigits.Whole.Paid.lift_upper checks passed, 36273 constants, axioms [Quot.sound, Classical.choice, propext]
+UniformDigits.Whole.Paid.lift_mirror checks passed, 38291 constants, axioms [Quot.sound, Classical.choice, propext]
+UniformDigits.Whole.step checks passed, 44735 constants, axioms [Quot.sound, Classical.choice, propext]
+UniformDigits.Whole.Endpoint.at_one checks passed, 38817 constants, axioms [Quot.sound, Classical.choice, propext]

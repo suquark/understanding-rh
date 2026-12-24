@@ -6,11 +6,10 @@ public import RH.Coefficients.Bose.Split
 /-!
 # Local operations on taps
 
-We bound the pressure with certain taps (held classical values, row variables,
-products and sums) in terms of the pressure with just the taps needed
-to produce them. We use the coefficient-level branching rule. In every
-case except addition we can make deterministic requests. Addition branches
-by binomial expansion.
+Here we split off the score and local degree of a newly added tap.
+The pressure comparisons for held values, rows, products and sums
+use these identities in `FireGates`. Only addition needs several
+requests, one for each term in the binomial expansion.
 -/
 
 public section
@@ -25,7 +24,7 @@ open OAI.NumberTheory.Transcendence.Tensor Graded
 attribute [local implicit_reducible] addTap addTaps
 
 variable {R K L X : Type} [CommRing R] [Field K]
-  (T : Bose R L X) (t : ℝ) (w : BoseWeight K L X)
+  (T : Bose R L X) (t : ℝ)
 
 /-! ## Single-tap formulas -/
 
@@ -54,7 +53,7 @@ end
 
 variable [Finite L] [Finite X]
 
-/-! ## Held values -/
+
 
 /-! ## Row variables -/
 
@@ -63,6 +62,6 @@ lemma score_row_single (x : X) (n : ℕ) :
     T.score t (Finsupp.single x n, 0) = -(n * (T.row x).b / t) := by
   simp [score, neg_div]
 
-/-! ## Products -/
+
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Bose

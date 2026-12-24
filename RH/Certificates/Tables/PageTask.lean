@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Certificates.Tables.PageSites
 
@@ -11,12 +12,16 @@ namespace Certified.RationalRead
 def integerTarget (c : RawCode) : Bool :=
   live c.coeff && decide (∀ i, c.coeff i = (c.coeff i).num)
 
-def squareMass (c : RawCode) : ℕ := ∑ i, (c.coeff i).num.natAbs ^ 2
+/-- The sum of absolute entries of an integral target. The integerTarget
+check ensures that each numerator is the entry itself. -/
+def l1Mass (c : RawCode) : ℕ := ∑ i, (c.coeff i).num.natAbs
 
 structure Job where
   primes : Finset Nat.Primes
   cell : RawCode
   ok : integerTarget cell = true
+  rate : ℚ
+  rate_pos : 0 < rate
 
 noncomputable section
 open scoped Classical
@@ -39,16 +44,17 @@ lemma integer_use {c : RawCode} (h : integerTarget c = true) :
   exact (congrArg w (h.2 i)).trans (map_intCast w _)
 
 lemma project_job (s : Finset Nat.Primes) (c : RawCode) (h : integerTarget c = true) :
-    actual (K:=K) (s.image (placeOf w),c.obj w,squareMass c) := by
+    actual (K:=K) (s.image (placeOf w),c.obj w,l1Mass c) := by
   obtain ⟨nz,eq⟩ := integer_use w h
   refine ⟨sites (support c),Fin c.n,inferInstance,c.layout.map Survey.site,
     fun i => (c.coeff i).num, sites_ok _,support_ok (Finset.Subset.refl _),?_,?_,?_⟩
   · rwa [← eq]
   · rw [print_eq,eq]
-  simp only [squareMass,Charges.mass,finsum_eq_sum_of_fintype]
+  simp only [l1Mass,Charges.mass,finsum_eq_sum_of_fintype]
 
 def Job.task (j : Job) : Unified.Task K :=
-  ⟨(j.primes.image (placeOf w),j.cell.obj w,squareMass j.cell),project_job w _ _ j.ok⟩
+  ⟨(j.primes.image (placeOf w),j.cell.obj w,l1Mass j.cell),project_job w _ _ j.ok,
+    j.rate,j.rate_pos⟩
 
 lemma Job.mem (j : Job) {p : Nat.Primes} :
     placeOf w p ∈ (j.task w).primes ↔ p ∈ j.primes := by
@@ -60,7 +66,7 @@ lemma Job.mem (j : Job) {p : Nat.Primes} :
   exact eq ▸ hq
 
 theorem job_full (d : Unified.Task K) : ∃ j : Job, j.task w = d := by
-  obtain ⟨⟨P,x,m⟩,B,X,fin,L,z,rat,loc,nz,eq,mass⟩ := d
+  obtain ⟨⟨P,x,m⟩,⟨B,X,fin,L,z,rat,loc,nz,eq,mass⟩,r,hpos⟩ := d
   let T := fun x => (z x : K)
   obtain ⟨c,e,lay,te,_⟩ := RawCode.represents w (L.map index) T
   have teq : c.coeff = fun i => (z (e i) : ℚ) := by
@@ -75,19 +81,19 @@ theorem job_full (d : Unified.Task K) : ∃ j : Job, j.task w = d := by
       rw [te]
       exact fun h => nz (funext fun i => by simpa [T] using congrFun h (e.symm i))
     · simp [teq]
-  refine ⟨⟨P.image FinPlace.resPrime,c,h⟩,Subtype.ext ?_⟩
+  refine ⟨⟨P.image FinPlace.resPrime,c,h,r,hpos⟩,Unified.Task.ext ?_ rfl⟩
   have pt : (P.image FinPlace.resPrime).image (placeOf w) = P := by
     rw [Finset.image_image,show placeOf w ∘ FinPlace.resPrime = (id:FinPlace K → FinPlace K) from
       funext (placeOf_res w),Finset.image_id]
   have here : c.obj w = x := by
     refine (named lay te).trans ?_
     exact (congrArg (Obj.map index) eq.symm).trans (as_named x)
-  have cost : squareMass c = m := by
+  have cost : l1Mass c = m := by
     change m = Charges.mass z at mass
-    rw [mass,squareMass,teq]
+    rw [mass,l1Mass,teq]
     simp only [Rat.num_intCast]
     exact (finsum_eq_sum_of_fintype _).symm.trans
-      (finsum_comp_equiv e (f:=fun a => (z a).natAbs ^ 2))
+      (finsum_comp_equiv e (f:=fun a => (z a).natAbs))
   exact Prod.ext pt (Prod.ext here cost)
 
 end

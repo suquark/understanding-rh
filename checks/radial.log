@@ -1,0 +1,12 @@
+OAI.NumberTheory.ExtendedRiemannHypothesis.finite_hinge_bounds has 1 private local dependencies and all 51 checkpoints
+OAI.NumberTheory.ExtendedRiemannHypothesis.Flat.upper uses OAI.NumberTheory.ExtendedRiemannHypothesis.finite_hinge_bounds
+OAI.NumberTheory.ExtendedRiemannHypothesis.Flat.quote_add uses OAI.NumberTheory.ExtendedRiemannHypothesis.finite_hinge_bounds
+OAI.NumberTheory.ExtendedRiemannHypothesis.Flat.quote_neg uses OAI.NumberTheory.ExtendedRiemannHypothesis.finite_hinge_bounds
+ArcCost.radial_bound uses OAI.NumberTheory.ExtendedRiemannHypothesis.finite_hinge_bounds
+'OAI.NumberTheory.ExtendedRiemannHypothesis.finite_hinge_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Flat.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Flat.quote_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Flat.quote_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.radial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

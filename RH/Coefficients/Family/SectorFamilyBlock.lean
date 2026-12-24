@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Coefficients.Grading.SectorFamilyPiece
 import all RH.Coefficients.Sectors.Comparison
 @[expose] public noncomputable section
@@ -27,7 +27,7 @@ theorem cost_block {S : Finset Plane} (hs : S.Nonempty)
     ∀ᶠ u in G, ∃ d ∈ t, a.sector (m*n) d ≠ 0 ∧
       (m:ℝ) * (r.seen (b.sectorView n e) (b.sector n e) u + b.score e) ≤
         r.seen (a.sectorView (m*n) d) (a.sector (m*n) d) u + a.score d +
-          (m*n:ℕ) * η + Ground.tax Flat.width S t.card := by
+          (m*n:ℕ) * η + Ground.tax r.width S t.card := by
   let D := T.dstView m n e
   let U := fun d : ↥t => D.expand (T.piece m n e d)
   let cost (u : Ω) (d : ↥t) := read (r.val u) D.layout (U d)

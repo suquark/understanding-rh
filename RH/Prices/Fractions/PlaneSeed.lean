@@ -1,6 +1,7 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Interpolate.Alignment
 public import RH.Prices.Fractions.PickTriangle
+public import RH.Prices.Fractions.ScalePlacement
 
 @[expose] public section
 open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice WireGeometry
@@ -15,7 +16,7 @@ variable {A : Rows K I} {o z a b : I} {x : Bool → I} {p : Bool → I} {q : I} 
 
 /-- The longer part of the prescribed division determines one triangle
 before any new marks are requested. Its lengths may still vary by row. -/
-theorem Rows.seed [Fintype I] (A : Rows K I) (a b o z : I) {r : ℝ} (hr : 0 < r)
+theorem Rows.seed_on_grid [Fintype I] (A : Rows K I) (estimate : Uniform.GridEstimate K) (a b o z : I) {r : ℝ} (hr : 0 < r)
     (ht : t ∈ Set.Icc 0 1) (line : A.sees fun d => Between d a b o t)
     (gap : A.sees fun d => bothGaps d a b o z r)
     (cap : A.sees fun d => ∀ i j, d i j ≤ 1) :
@@ -49,17 +50,18 @@ theorem Rows.seed [Fintype I] (A : Rows K I) (a b o z : I) {r : ℝ} (hr : 0 < r
     filter_upwards [limits,gaps] with d top good
     simp only [Wide,view,Distance.pull,siteO,siteX,siteZ]
     exact ⟨top o X,top o z,top X z,good⟩
-  obtain ⟨_,_,bound⟩ := B.diameter
-  have chart := g.chart (p:=fun _ : Unit => halfEnd X) (q:=halfEnd z) (fun _ => arm) bound ()
-  apply chart.seed (K:=K) hr wide
-  intro J _ j P all
-  exact g.useSheet () J j P all
+  have top := h.mono fun _ f => f.2.2.1
+  have regular := g.regular arm (top.mono fun _ b => b o X)
+    (top.mono fun _ b => b o z) (top.mono fun _ b => b X z)
+  intro J _ _ u ε hε
+  exact regular.seed estimate hr (g.wide_scales arm wide) u ε hε
 
 open GridApprox Book Schedule
 
 /-- The four-point arithmetic input suffices for the entire trial,
 including all tensor rules requested together with the plane distances. -/
-theorem seed_one (K : Type) [Field K] [CharZero K] {D R : ℕ}
+theorem seed_from_grid (K : Type) [Field K] [CharZero K] (estimate : Uniform.GridEstimate K)
+    {D R : ℕ}
     (hD : 0 < D) (fail : Square.Failures D R) : (ShortFit.allowedKit K).Seed := by
   obtain ⟨F,_,law,rows⟩ := Unfixed.four K hD fail
   have cap : Bounded F := by
@@ -110,7 +112,7 @@ theorem seed_one (K : Type) [Field K] [CharZero K] {D R : ℕ}
     exact (law.2.2 x y).trans ((add_le_add (mul_le_mul_of_nonneg_left (lim _ _) (sub_nonneg.mpr ht.2))
       (mul_le_mul_of_nonneg_left (lim _ _) ht.1)).trans (by ring_nf; exact le_rfl))
   let f : Fin 4 → Fin 4 ⊕ Unit := ![i 0,i 2,o,i (side k)]
-  apply (W.read f 1 zero_le_one).seed 0 1 2 3 (r:=1/(D:ℝ)/4) (by positivity) ht
+  apply (W.read f 1 zero_le_one).seed_on_grid estimate 0 1 2 3 (r:=1/(D:ℝ)/4) (by positivity) ht
   · apply Rows.read_iff.mpr
     simp only [one_mul]
     exact (geo.mono fun _ h => h.2.1 o).filter_mono inf_le_left

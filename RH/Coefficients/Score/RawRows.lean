@@ -1,12 +1,12 @@
-module
-public import RH.Coefficients.Score.RawSeries
-public import RH.Coefficients.Phase.Phase
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
+public import RH.Coefficients.Score.Polynomial
+public import RH.Coefficients.Bose.Label
 public import RH.Coefficients.Bose.Coeff
 public import RH.Coefficients.Payments.SectorScalar
 
-/-! The same Bose system at two sets of intercepts. A variable or tap of
-displayed weight r gains the intercept r at the hot place, and θr at the
-cold place. Weights may be negative. Site positions and entries do not move. -/
+/-! The same Bose system at two intercepts. The hot price adds the
+displayed weight to each intercept. The cold price keeps the original
+intercepts. Neither the row sites nor the polynomials change. -/
 @[expose] public noncomputable section
 open OAI.NumberTheory.Transcendence Tensor
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis
@@ -25,7 +25,7 @@ def tilt (T : Bose R L X) (ρ : X → ℝ) (γ : T.I → ℝ) (z : ℝ) : Bose R
 
 def payable (D : LocalData R K p) (P : AbsoluteValue K ℝ) (t : ℝ) (ρ : X → ℝ)
     (a : ℝ) (x : Signal R L X) : Prop :=
-  ∀ l, Pays P (fun i => ρ i / t) (a/t) (D.image l x)
+  ∀ l, Pays P (fun i => ρ i / t) (a/t) (Signal.atLabel D.φ l x)
 
 def debit (ρ : X → ℝ) (γ : I → ℝ) (t : ℝ) : Deg X I →+ ℝ where
   toFun d := cost (fun i => ρ i / t) d.1 - cost (fun i => γ i / t) d.2
@@ -63,19 +63,15 @@ theorem pow (hv : IsNonarchimedean P) (hx : payable D P t ρ a x) (n : ℕ) :
   rw [map_pow,mul_div_assoc]
   exact (hx l).pow hv n
 
-theorem one (D : LocalData R K p) : payable D P t ρ 0 (1 : Signal R L X) := fun l => by
-  rw [map_one,zero_div]
-  exact Pays.one
-
 theorem zero_rows (h : D.Scalar t P H) (x : Signal R L X) : payable D P t (fun _ => 0) 0 x := by
   intro l d
-  rw [LocalData.image_apply,Signal.map_apply]
-  rw [Bose.coe_map,MvPowerSeries.coeff_map]
-  simpa [cost] using h.integral (MvPowerSeries.coeff d (x l : MvPowerSeries X R))
+  rw [Signal.atLabel_apply,Signal.map_apply]
+  rw [MvPolynomial.lcoeff_apply,MvPolynomial.coeff_map]
+  simpa [cost] using h.integral ((x l).coeff d)
 
 theorem powers {T : Bose R L X} {γ : T.I → ℝ} (hv : IsNonarchimedean P)
     (ht : ∀ i, payable D P t ρ (γ i) (T.tap i)) (d : T.I →₀ ℕ) (l : L) :
-    Pays P (fun i => ρ i / t) (cost (fun i => γ i / t) d) (D.image l (T.powers d)) := by
+    Pays P (fun i => ρ i / t) (cost (fun i => γ i / t) d) (Signal.atLabel D.φ l (T.powers d)) := by
   simp only [Bose.powers,Finsupp.prod,cost,Finsupp.sum,map_prod,map_pow]
   classical
   induction d.support using Finset.induction_on with

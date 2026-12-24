@@ -1,254 +1,52 @@
-\subsection{From coefficient inequalities to an integer comparison}
+\subsection{The logarithmic length of the exceptional set}
 \label{sec:finite-test}
-The lower bound and the upper bound concern the same coefficient
-arrays. We will test their incompatibility by finite elimination.
 
-\subsubsection{Using one assignment of the geometric prices}
-Fix \(J,A\) as in Section~\ref{sec:opening}. Choose \(t\) in the
-range of the digit and sensor estimates. The bounds required of
-this exponent depend on \(J,A\), not on the subsequent choices of
-cells. For each digit position the geometric configurations in
-Section~\ref{sec:k8-digit} are fixed before those choices.
-Section~\ref{sec:mirror-prefix} gives a common block length. Use
-it in the digit construction of Section~\ref{sec:assembly}.
-This gives the integer table \(T\) with \(n\ge1\) output coordinates,
-its lower estimate \eqref{eq:k8-digitresult}, and, by
-Section~\ref{sec:k9-input}, the multiplicity tests on that very
-table. Fix one allowed choice of intervals.
+Fix \(J,t\) as in \eqref{eq:start-binary}. If \(2t<C_0\), then
+\(F_e\le b^2<2^{C_0}\) for all shifts, proving \eqref{eq:block-check}.
+Otherwise \(t>a\). Compute \(n\ge1\) by \eqref{eq:vertical-length}
+and form the table \(T\) of Section~\ref{sec:assembly}, with
+its digit bound \eqref{eq:k8-digitresult}. Run \eqref{eq:integercheck}
+to fix the prime table and the exponent \(H\) of the last interval.
+All of this precedes the choice of shifts.
 
-The lower estimate chooses a finite list of sectors. Under the
-hypothesis that every sample has mass at least \(c+b/m\),
-the upper estimate applies to \emph{any} such list. We will
-use just one test of the difference \(Y_U-L_T(x)\) in
-Figure~\ref{fig:proofmap}. The lower estimate will exclude
-failure of this test. The upper estimate would force failure.
-The same test, with rounded constants, gives the finite certificate.
+For any allowed \(e\) take the rows of Section~\ref{sec:extraction},
+namely the auxiliary rows \eqref{eq:aux-bits}
+and output rows \eqref{eq:output-bits}. Before assuming a failure,
+we need one finite list of sectors valid for every choice of prices.
 
-\subsubsection{A certificate for the lower bound}
-Suppose two possible row values are \(24u\) and \(24(1-u)\) with
-\(0\le u\le1\). The assertion to check is that their maximum is
-strictly greater than 15 at every permitted \(u\). Both can fail
-precisely for \(3/8\le u\le5/8\). Adding \(u\le1/3\) rules this
-out. Adding \(u\le3/8\) still permits equality at \(3/8\).
-This explains why the failure test uses weak inequalities. It also
-shows why one successful trial assignment cannot certify the bound.
-For a different test, allow \(u\in[0,1/3]\cup[2/3,1]\).
-Then the maximum is always at least 16. Yet each row is zero
-at one of the two endpoints 0 and 1. The successful row may
-depend on the assignment.
-
-\art{fig:finite-test}{\pic{}
-\foreach \offset/\right/\lab in {0/1/{\(0\le u\le1\)},219/0.333333/{\(0\le u\le1/3\)}}{
-\begin{scope}[shift={(\offset,0)}]
-\begin{scope}[xshift=31pt,yshift=49pt,x=157pt,y=3.52pt]
- \fill[pale](0,0)rectangle(\right,24);
- \draw[graphite,->](0,0)--(1.061,0)node[right]{\(u\)};
- \draw[graphite,->](0,0)--(0,26);
- \draw[hair] (0,0)--(1,24) (0,24)--(1,0);
- \draw[graphite,thick](0,24)--(.5,12)--(1,24);
- \draw[second,dashed](0,15)--(1,15);
- \draw[accent,line width=1.4pt](0,0)--(\right,0);
- \node[above] at (.5,26){\lab};
- \node[anchor=east]at(0,15){15};
- \node[below] at(0,0){0};
- \node[below] at(1,0){1};
- \draw[graytext,densely dotted](.375,0)--(.375,15) (.625,0)--(.625,15);
- \ifdim\right pt<1pt
-   \draw[accent,line width=.9pt](.333333,0)--(.333333,16);
-   \fill[accent](.333333,16)circle(2pt);
-   \node[below]at(.333333,0){\(1/3\)};
-   \draw[graphite](.333333,16.8)--(.44,22)--(.51,22);
-   \node[anchor=west]at(.51,22){\(16\)};
- \else
-   \draw[accent,line width=2pt](.375,15)--(.5,12)--(.625,15);
-   \fill[accent](.375,15)circle(2pt)(.625,15)circle(2pt);
-   \node[below]at(.375,0){\(3/8\)};
-   \node[below] at(.625,0){\(5/8\)};
- \fi
-\end{scope}
-\ifdim\right pt<1pt
- \node at(111,13){\(\min=16>15\)};
-\else
- \node at(111,13){Both rows \(\le15\) on \([3/8,5/8]\)};
-\fi
-\end{scope}}
-\stoppic}{The upper graph gives \(\max(24u,24(1-u))\).
-The horizontal bar marks the permitted values of \(u\).
-On the left the highlighted part of the graph fails the strict
-lower bound. On the right the permitted interval stops before
-\(3/8\), and its minimum occurs at \(u=1/3\).}
-
-For the coefficient comparison use a positive cutoff \(B\).
-List every nonzero integer sector \(U\) with \(s_U\le B\)
-and total degree in each specified group at most \(B\).
-Use the coefficient expansion of Section~\ref{sec:sectors}.
-List the admissible degrees in lexicographic order at each
-copy count, combine equal monomials and discard arrays whose
-entries are all zero. Each step is a finite integer calculation.
-A particular sector occurs for every sufficiently large cutoff.
-
-Put \(\delta=(\log 2)/33\) and use the lower endpoint
-\[
- E=L_T(x)+11nc/12-1-n/128.
-\]
-The term \(n/128\) allows for the extra loss in the formal digit
-estimate. By \eqref{eq:lowpressure} some listed sector has
-\(E\le Y_U+\delta\), provided the list includes the finite
-one supplied by that comparison and its tests have been imposed.
-Compute affine expressions \(a,\widehat Y_U\) approximating
-\(E,Y_U\), respectively, to within \(\delta\).
-
-Only the numerical constants are rounded. For each such constant
-\(v\), use the enclosures preceding Theorem~\ref{th:upper}
-to enclose \(v/\log 2\). Take successively \(2^{-i}\) for the
-error of each elementary operation, starting at \(i=1\).
-Use the first truncation or bisection that meets the requested
-error in each operation. If a denominator interval contains
-zero, refine before dividing. Stop at the first \(i\) for
-which the final interval has width less than \(1/66\).
-This occurs because the number of operations is finite and
-the denominators are nonzero. Use its rational midpoint times
-\(\log 2\). The error is less than \(\delta=(\log 2)/33\).
-Use the same approximation each time a row
-is revisited. Form the joint failure condition
-\begin{equation}\label{eq:test-fail}
-          \widehat Y_U(x)+4\delta\le a(x)\quad
-                         \text{for every listed } U .
+Fix \(\kappa\ge C_q\). The lower bound
+\eqref{eq:recoveredpressure} supplies a finite list \(S\)
+of sectors with odd entries. To see which choices can be made
+in advance, allow \(n/4\) in the bound for \(T^+\),
+\(n/4\) in passing to the finite list in \eqref{eq:recover}
+and \(n/4\) for lifting its members by \eqref{eq:sectorlift}.
+Keep the same \(J_2\) throughout. Impose all these tests
+together. Every solution then gives some \(U\in S\) with
+\begin{equation}\label{eq:list-margin}
+              Y_U\ge Y_*+16n-1-3n/4>Y_*+13n .
 \end{equation}
-If the list is empty this condition is true.
-Append it to each branch of the finite price system at depth \(l\).
-Accept if that system before appending the test is feasible and
-each augmented branch is infeasible. This can be decided by the
-elimination of Section~\ref{sec:rows} using the exact constants
-of Corollary~\ref{cor:prefix}.
+The list \(S\) is fixed before the prices. Only the choice of
+\(U\) may depend on them. Appendix~\ref{sec:certificate} gives
+an algorithm to produce a list with a weaker certified bound.
 
-\head{What the test decides}
-For a fixed list let \(F\) denote \eqref{eq:test-fail}.
-A prefix excludes \(F\) at some depth exactly when some
-finite batch \(R\) of Theorem~\ref{th:prefix} makes
-\(R\land F\) infeasible. Moreover exclusion then holds at every
-sufficiently large depth.\footnote{Compare
-\texttt{FiniteSheet.finite\_iff} and \texttt{FiniteSheet.late}.
-Within a task use one variable per column. Keep different tasks
-separate locally. Impose nonnegativity on all geometric variables,
-including any occurring only in \(F\).}
-Apply Lemma~\ref{lem:prefix-transfer} with the columns of \(F\)
-fixed. Each printed prefix follows from finitely many exact tests
-by outward rounding. Corollary~\ref{cor:prefix} gives the required
-approximate completion. For direct sums take the finite affine
-comparisons of Theorem~\ref{th:prefix}(iii). The prefixes increase,
-so once one excludes \(F\), all longer ones do too.
-
-\head{The two estimates on one list}
-Take \(\kappa\) in the range of Theorem~\ref{th:upper}(i).
-For each sufficiently large \(B\), every solution of the lower
-batch has some listed \(U\) with
+\begin{proof}[Proof of Theorem~\ref{th:moving}]
+Suppose an allowed shift vector \(e\) violates \eqref{eq:block-check}.
+Then \eqref{eq:excess} holds. Attach the auxiliary rows
+\eqref{eq:aux-tent}. These give the reads required by
+Lemma~\ref{lem:qualify} in Section~\ref{sec:k9-input}.
+Use the resulting multiplicity profiles for the short rows
+\eqref{eq:tent}, then \eqref{eq:bothsets} for the long rows
+of Section~\ref{sec:sensors}. Choose \(\kappa\ge C_q\)
+large enough for \eqref{eq:pressureupper}. Its threshold is
+independent of the sectors. Take \(S\) at this scale and
+request \eqref{eq:pressureupper} at tolerance \(n/4\) for
+every \(U\in S\). Corollary~\ref{cor:prefix} supplies prices
+satisfying these tests together with the lower bound tests.
+For every \(U\in S\) we now have
 \[
- a(x)\le E+\delta\le Y_U+2\delta
-           \le\widehat Y_U(x)+3\delta<\widehat Y_U(x)+4\delta .
+              Y_U\le Y_*+3n+1/4+n/4<Y_*+4n .
 \]
-This excludes \(F\). The last inequality is strict even if
-the preceding ones are equalities.
-
-Now suppose \(\mathcal G(S_s)\ge c+b/m\) for every sample.
-The inclusion \(S_{s'}\subseteq S_s\) of Section~\ref{sec:opening}
-extends this to the whole dilation set. Replacing \(s\) by
-\(Xs\) gives \eqref{eq:excess}. Take \(\kappa\) above both
-thresholds. Part (ii) gives its threshold before \(B\) and
-the list are specified. For \emph{any} \(B\) request
-\eqref{eq:highpressure} on the entire list. With
-\(H_*=L_T(x)+4n+1\), every row on every solution satisfies
-\[
- \widehat Y_U(x)+4\delta\le Y_U+5\delta
-                    \le H_*+6\delta <a(x).
-\]
-Indeed the common \(L_T(x)=x(T)+\BB\) cancels, leaving
-\[
- a(x)-H_*-6\delta
-   \ge n(11c/12-4-1/128)-2-7\delta
-   \ge 10/3-1/128-2-7/33>0 ,
-\]
-since \(c\ge8\), \(n\ge1\) and \(\delta<1/33\).
-Thus the upper batch forces \(F\). Add any finite batch \(R\)
-and solve the union once, identifying common columns. Exact
-feasibility follows from the argument after
-Corollary~\ref{cor:prefix}. Hence \(R\land F\) is feasible for
-every \(R\), precluding exclusion at any depth.\footnote{The
-two implications correspond to \texttt{FiniteSheet.low\_decision}
-and \texttt{FiniteSheet.high\_decision}. Any extra tests required
-to estimate a printed row can be included for the whole fixed list.}
-Taking \(R\) to be the lower batch gives a contradiction for
-large \(B\). This proves Theorem~\ref{th:moving}, and thus some
-sample passes \eqref{eq:integer} for the chosen intervals.
-
-\head{Searching for a certificate}
-For a fixed admissible instance in the range of the lower estimates
-and a given integer \(H\ge1\), enumerate triples
-\((\kappa,B,l)\) with \(\kappa\ge H\), \(B,l\ge1\), in order of
-increasing \(\max\{\kappa-H+1,B,l\}\), breaking ties
-lexicographically. Return the first accepted triple, the
-coefficient list, the rational logarithmic constants and the
-elimination steps. A verifier regenerates the sectors and the
-prefix, checks feasibility before adding \(F\), and checks a
-failed constant inequality on every augmented branch. It can
-repeat each of these finite operations from the input and the
-three integers alone.
-
-Include the two residue checks of Section~\ref{sub:uniform}
-in the acceptance test. At each \(v=q,\ell\) take task \(v\)
-with \(\lambda=1\), target \(1\) at \(O\) and prime set \(\{v\}\).
-At \(q\) use the sectors of \(P^+_\kappa\) in \eqref{eq:recover}
-with all exact outputs. At \(\ell\) use one independent system
-of Lemma~\ref{lem:independent} per output. Use the same order
-and cutoff \(B\), retain only nonzero reductions, subtract the
-corresponding reference costs and identify repeated variables in
-each task.
-
-For each list use its endpoint \(E\) given after Theorem~\ref{th:upper}
-and the same exclusion test with allowance \(3r\), \(r=\delta\).
-The comparison \(E\le Y+r/2\) for some row gives
-\(\widehat E\le\widehat Y+5r/2<\widehat Y+3r\)
-after the two roundings. Each list therefore excludes its own
-failure condition for all sufficiently large cutoffs and depths.
-Take the maximum cutoffs for these finitely many lists.
-
-More explicitly, there is a \(\kappa_0\) such that for each
-\(\kappa\ge\kappa_0\) there is a \(B_0(\kappa)\) and for each
-\(B\ge B_0(\kappa)\) a depth \(l_0(\kappa,B)\) above which the
-lower tests pass. The search visits the triple for
-\(\kappa=\max(H,\kappa_0)\) and the corresponding two cutoffs.
-Only the proof uses these thresholds. The upper argument would
-preclude every such triple for sufficiently large \(\kappa\).\footnote{For its particular
-instances the Lean program uses a computed starting scale and then
-enumerates pairs of cutoffs. This is sufficient because it proves
-the lower comparison at every scale above that starting scale.
-The upper comparison may start later.}
-
-\head{Computing the exponent and samples}
-We can compute an admissible \(t\) without knowing
-the thresholds for the estimates. Starting with \(t=1\), test
-successive integers, skipping those that fail the lower bounds
-of Section~\ref{sec:opening}. At each remaining \(t\) enumerate
-the vectors \((e_0,\ldots,e_{C-1})\) in lexicographic order and
-the subsets of the interval list in order of their binary masks.
-Discard subsets failing the two size tests. For each choice, try
-the sorted midpoints in increasing order. Form \(S_s\) by trial
-division up to \(Xb^2\) and exact comparisons of rationals. If all
-its samples fail, go to the next \(t\). Return the first \(t\) for
-which every choice passes, together with the first passing sample
-for each choice. Every loop for fixed \(t\) is finite. The estimates
-prove success for all sufficiently large \(t\). The argument
-applies to every interval choice at that \(t\), even though the
-required auxiliary scale \(\kappa\) may vary with the choice.
-\footnote{This is a direct enumeration of the integer criterion.
-The formal construction uses a prescribed exponent
-and proves the comparisons for its tables. It also chooses
-a minimizing sample. For a fixed table take the common
-period \(D_0=\prod_{p\in\bigcup_s S_s}p^2\), with the union
-over all its samples. The product for \(S_s\) at this period is
-\(U_s^{D_0/D_s}\), where \(U_s,D_s\) are the quantities in
-\eqref{eq:integer} for \(S_s\). Comparing these integers
-in increasing order of \(s\) minimizes \(\log U_s/D_s\)
-and breaks ties by the earlier sample. A minimizer passes
-exactly when some sample does. The two procedures can
-return different samples or exponents.}
+This contradicts \eqref{eq:list-margin}, proving
+\eqref{eq:block-check} and hence the theorem by
+Section~\ref{sec:opening}.
+\end{proof}

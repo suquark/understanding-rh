@@ -1,8 +1,9 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Prices.Program.H17Demand
 
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis NumberField
 open Filter Real Certified Certified.Watch
 open scoped Classical Pointwise
@@ -14,132 +15,154 @@ open Radial.Peak
 variable {v : FinPlace K} {G : Filter (Money K)} {r : Cost K}
     {Z : Kit K} {h : ℝ} {F : Finset (Obj K S)} {Y : Obj K S}
 
-def bias (v : FinPlace K) (h : ℝ) (i : Obj K S) := 4*h - signed v i
+open Tropical
 
-/-- Y is the part of the target still wanted. All entries in the
-auxiliary word have the same curvature, including the target itself. -/
-def band (G : Filter (Money K)) (v : FinPlace K) (F : Finset (Obj K S))
-    (Y : Obj K S) (h : ℝ) (r : Cost K) :=
-  ∀ a, Credit G v (word F a * Y) (fun p => r p + fee F a h (bias v h))
+variable {i j x y : Obj K S} {s : Cost K}
 
-set_option maxHeartbeats 750000 in
-lemma inspect (ops : Finset (Instruction Z S)) (base : G ≤ paper Z) (hp : 0 < h)
-    (live : ∀ i ∈ F, i ≠ 0)
-    (prev : band G v F Y h (fun p => r p + h)) (a : Obj K S → ℕ) :
-    ∀ᶠ p in unpaid G v (word F a * Y) (fun p => r p + fee F a h (bias v h)),
-      ∃ j : Obj K S → ℕ, (∀ i ∈ F, slope a h (bias v h) i = quoteAt v h j i) ∧
-        Valid Z v F ops p (quoteAt v h j) h := by
-  let l : Obj K S → ℝ := bias v h
-  let W (b) := word F b * Y
+lemma signed_mul (v : FinPlace K) (nx : x ≠ 0) (ny : y ≠ 0) :
+    signed v (x*y) = signed v x + signed v y := by
+  obtain ⟨@⟨A,_,L,U⟩,rfl⟩ := x.exists_rep
+  obtain ⟨@⟨B,_,M,V⟩,rfl⟩ := y.exists_rep
+  obtain ⟨a,ha,ma⟩ := largest v U (Raw.obj_ne.mp nx)
+  obtain ⟨b,hb,mb⟩ := largest v V (Raw.obj_ne.mp ny)
+  have e : topOrder v (Raw.of (L.prod M) (tmul U V)).obj =
+      topOrder v (Raw.of L U).obj + topOrder v (Raw.of M V).obj := by
+    rw [highest v L U a ma,highest v M V b mb,highest v (L.prod M) _ (a,b)]
+    · change WithZero.log (v.reading (U a * V b)) = _
+      apply le_antisymm <;> apply WithZero.exp_le_exp.mp <;>
+        rw [WithZero.exp_log (by simpa using mul_ne_zero ha hb),WithZero.exp_add,
+          WithZero.exp_log (by simpa using ha),WithZero.exp_log (by simpa using hb),map_mul]
+    · intro t
+      change v.reading (U t.1 * V t.2) ≤ v.reading (U a * V b)
+      rw [map_mul,map_mul]
+      exact mul_le_mul' (ma _) (mb _)
+  unfold signed
+  rw [show (Raw.of L U).obj * (Raw.of M V).obj = (Raw.of (L.prod M) (tmul U V)).obj from rfl,
+    e,Int.cast_add,add_mul]
 
-  let m (p) := r p + fee F a h l
-  let R := unpaid G v (W a) m
-  have ip (b) {i} (hi : i ∈ F) : W (push b i) = i * W b := by
-    unfold W
-    rw [push_word _ _ hi,mul_comm _ i,mul_assoc]
-  have im (b) {i} (hi : i ∈ F) (pos : 0 < b i) : i * W (pop b i) = W b := by
-    rw [← ip _ hi,push_pop _ pos]
-  have stays : ∀ᶠ p in R, ∀ i ∈ F, signed v i - 2*h < slope a h l i := by
-    apply (eventually_all_finset F).mpr
-    intro i hi
-    have q := prev (push a i)
-    rw [show word F (push a i) * Y = _ from ip a hi] at q
-    filter_upwards [under m (Credit.leave base (live i hi) q)] with p good
-    unfold m at good
-    rw [fee_push _ _ _ _ hi] at good
-    linarith only [good]
-  by_cases active : ∀ i ∈ F, 2 ≤ a i
-  case neg =>
-    filter_upwards [stays] with _ low
-    exfalso
-    apply active
-    intro i hi
-    by_contra! tiny
-    have b : (a i:ℝ) ≤ 1 := by exact_mod_cast Nat.le_of_lt_succ tiny
-    have q := low i hi
-    unfold Radial.Peak.slope l bias at q
-    linarith only [q,mul_le_mul_of_nonneg_left b hp.le]
-  let j : Obj K S → ℕ := fun i => a i - 2
-  have grid (i) (hi : i ∈ F) : slope a h l i = quoteAt v h j i := by
-    unfold quoteAt j
-    rw [Nat.cast_sub (active i hi),Nat.cast_ofNat]
-    unfold Radial.Peak.slope l bias
+lemma signed_one (v : FinPlace K) : signed v (1 : Obj K S) = 0 := by
+  have t := signed_mul v (one_ne_zero (α:=Obj K S)) one_ne_zero
+  rw [mul_one] at t
+  linarith
+
+lemma signed_pow (v : FinPlace K) (nx : x ≠ 0) (n : ℕ) :
+    signed v (x^n) = n * signed v x := by
+  induction n with
+  | zero => simp [signed_one]
+  | succ n ih =>
+    rw [pow_succ,signed_mul v (pow_ne_zero n nx) nx,ih,Nat.cast_succ,add_mul,one_mul]
+
+/-- Subtract the known log norm before using the same multiplicity
+calculus as for the geometric comparisons. -/
+def Backed (G : Filter (Money K)) (v : FinPlace K) (x : Obj K S) (r : Cost K) :=
+  Credit G v x (fun p => r p + signed v x)
+
+lemma Backed.enter (base : G ≤ inCurrency Z) (nx : x ≠ 0) (ny : y ≠ 0)
+    (given : Backed G v y r) :
+    Backed G v (x*y) (fun p => r p + height x p) := by
+  apply (Credit.enter base nx given).weaken
+  exact Eventually.of_forall fun p => by rw [signed_mul v nx ny];linarith
+
+omit [NumberField K] in
+lemma active (live : ∀ i ∈ F, i ≠ 0) (a : Obj K S → ℕ) :
+    word F a ≠ 0 :=
+  Finset.prod_ne_zero_iff.mpr fun i hi => pow_ne_zero _ (live i hi)
+
+/-- A missing letter was inserted just for this step. Project at a
+largest entry to cancel its entire log norm, even for a repeated letter. -/
+lemma restore (base : G ≤ inCurrency Z) (live : ∀ i ∈ F, i ≠ 0) (ny : Y ≠ 0)
+    (a : Obj K S → ℕ) (hi : i ∈ F)
+    (q : Backed G v (i * (word F (pop a i) * Y)) r) :
+    Backed G v (word F a * Y) r := by
+  by_cases pos : 0 < a i
+  · rwa [←mul_assoc,mul_comm i,←push_word _ _ hi,push_pop a pos] at q
+  have zero : a i = 0 := Nat.eq_zero_of_not_pos pos
+  have kept : pop a i = a := by rw [pop,show a i-1 = a i by omega,Function.update_eq_self]
+  rw [kept] at q
+  apply (Credit.leave base (live i hi) q).weaken
+  exact Eventually.of_forall fun p => by
+    rw [signed_mul v (live i hi) (mul_ne_zero (active live a) ny)]
+    linarith
+
+def toll (v : FinPlace K) (u : Instruction Z S) (p : Money K) (j : Obj K S) :=
+  signed v j - signed v u.out + (if u.bit then price S p else 0)
+
+def offered (v : FinPlace K) (ops : Finset (Instruction Z S)) (p : Money K)
+    (i : Obj K S) (t : Finset (Obj K S)) (c : Obj K S → ℝ) :=
+  ∃ u ∈ ops, u.place = v ∧ u.out = i ∧ t = {u.left,u.right} ∧ c = toll v u p
+
+lemma asPrice {ops : Finset (Instruction Z S)} (live : ∀ i ∈ F, i ≠ 0)
+    (p : Money K) (a : Obj K S → ℕ)
+    (ok : Units.Accurate F (fun i => height i p) h (offered v ops p) a) :
+    Valid Z v F ops p (quoteAt v h a) h := by
+  refine ⟨fun i hi => ?_,fun i hi j hj hij => ?_,?_⟩
+  · have e := (ok.cap i hi).le
+    unfold Units.quote at e
+    unfold quoteAt
+    linarith
+  · have e := (ok.prod i hi j hj hij).le
+    unfold Units.quote at e
+    unfold quoteAt
+    rw [signed_mul v (live i hi) (live j hj)]
+    convert e using 2
     ring
-  suffices (∀ᶠ p in R, Valid Z v F ops p (slope a h l) h) by
-    filter_upwards [this] with p ok
-    refine ⟨j,grid,fun i hi => ?_,fun u hu t ht hc => ?_,fun u hu eq hi hj hk => ?_⟩
-    · rw [← grid _ hi]
-      exact ok.1 i hi
-    · rw [← grid _ hc,← grid _ hu,← grid _ ht]
-      exact ok.2.1 u hu t ht hc
-    · rw [← grid _ hi,← grid _ hj,← grid _ hk]
-      exact ok.2.2 u hu eq hi hj hk
-  have pos (i) (hi : i ∈ F) : 0 < a i := Nat.lt_of_lt_of_le (by decide) (active i hi)
-  have back {i} (hi : i ∈ F) (j) : slope a h l j - 2*h ≤ slope (pop a i) h l j ∧
-      slope (pop a i) h l j ≤ slope a h l j := by
-    have b := slope_push (pop a i) h l hp i j
-    rw [push_pop _ (pos i hi)] at b
-    constructor <;> linarith only [b.1,b.2]
-  have fixed (b) (e : W b = W a) : ∀ᶠ p in R, fee F a h l < h + fee F b h l := by
-    have q := prev b
-    rw [show word F b * Y = W a from e] at q
-    filter_upwards [under m q] with p good
-    unfold m at good
-    linarith only [good]
-  have high : ∀ᶠ p in R, ∀ i ∈ F, slope a h l i ≤ height i p + signed v i + 2*h := by
-    apply (eventually_all_finset F).mpr
-    intro i hi
-    have q := Credit.enter base (live i hi) (prev (pop a i))
-    rw [show i * (word F (pop a i) * Y) = _ from im a hi (pos i hi)] at q
-    filter_upwards [under m q] with p good
-    unfold m at good
-    rw [fee_pop _ _ _ _ hi (pos i hi)] at good
-    linarith only [good]
-  have pair : ∀ᶠ p in R, ∀ i ∈ F, ∀ j ∈ F, i*j ∈ F →
-      |slope a h l (i*j) - (slope a h l i + slope a h l j)| ≤ 6*h := by
-    apply (eventually_all_finset F).mpr
-    intro i hi
-    apply (eventually_all_finset F).mpr
-    intro j hj
-    by_cases hk : i*j ∈ F
-    case neg => exact Eventually.of_forall fun _ h => (hk h).elim
-    have enough : 0 < pop a i j := by
-      by_cases q : j=i
-      · subst j; simp [pop]; exact lt_of_lt_of_le (by decide) (active i hi)
-      simpa [pop,q] using pos j hj
-    have front := fixed (push (push (pop a (i*j)) i) j) (by
-      rw [ip _ hj,ip _ hi,←mul_assoc,mul_comm j i,im _ hk (pos _ hk)])
-    have rear := fixed (push (pop (pop a i) j) (i*j)) (by
-      rw [ip _ hk,mul_assoc,im _ hj enough,im _ hi (pos _ hi)])
-    filter_upwards [front,rear] with p lo u
-    intro _
-    rw [fee_push _ _ _ _ hj,fee_push _ _ _ _ hi,fee_pop _ _ _ _ hk (pos _ hk)] at lo
-    rw [fee_push _ _ _ _ hk,fee_pop _ _ _ _ hj enough,fee_pop _ _ _ _ hi (pos _ hi)] at u
-    have rise := slope_push (pop (pop a i) j) h l hp j (i*j)
-    rw [push_pop _ enough] at rise
-    exact abs_le.mpr ⟨by linarith only [u,(back hi j).1,(back hi (i*j)).2,rise.1],
-      by linarith only [lo,(back hk i).2,(back hk j).2,(slope_push (pop a (i*j)) h l hp i j).2]⟩
-  apply (show (∀ᶠ p in R, ∀ u ∈ ops, u.holds v F p (slope a h l) h) → _ from
-    fun last => high.and (pair.and last))
-  apply (eventually_all_finset ops).mpr
-  rintro ⟨w,i,j,k,b,valid⟩ _
-  simp only [Instruction.holds,eventually_imp_distrib_left]
-  intro same hi hj hk
-  subst w
-  have child (e) (he : e ∈ F) : Credit G v (e * W (pop a i))
-      (fun p => r p + h + fee F (push (pop a i) e) h l) := by
-    rw [← ip _ he]
-    exact prev _
-  have q := valid base _ (child j hj) (child k hk)
-  rw [im a hi (pos i hi)] at q
-  filter_upwards [under m q] with p good
-  rw [ite_apply] at good
-  unfold m at good
-  rw [fee_push _ _ _ _ hj,fee_push _ _ _ _ hk,fee_pop _ _ _ _ hi (pos i hi)] at good
-  rcases lt_max_iff.mp (sub_lt_iff_lt_add.mpr good) with g|g
-  · linarith only [g,(back hi j).2,le_max_left (slope a h l j) (slope a h l k)]
-  · linarith only [g,(back hi k).2,le_max_right (slope a h l j) (slope a h l k)]
+  intro u hu place ho hl hr
+  obtain ⟨j,hj,low⟩ := ok.replace u.out ho {u.left,u.right} (Finset.insert_subset hl (Finset.singleton_subset_iff.mpr hr))
+    (toll v u p) ⟨u,hu,place,rfl,rfl,rfl⟩
+  have e : quoteAt v h a j ≤ max (quoteAt v h a u.left) (quoteAt v h a u.right) := by
+    simp only [Finset.mem_insert,Finset.mem_singleton] at hj
+    rcases hj with rfl|rfl
+    · exact le_max_left _ _
+    · exact le_max_right _ _
+  unfold Units.quote toll at low
+  unfold quoteAt at *
+  linarith only [e,low]
 
+lemma combine (base : G ≤ inCurrency Z) (u : Instruction Z S)
+    (place : u.place = v) (hy : Y ≠ 0)
+    (ho : u.out ≠ 0) (hl : u.left ≠ 0) (hr : u.right ≠ 0)
+    (left : Backed G v (u.left*Y) (fun p => r p - toll v u p u.left))
+    (right : Backed G v (u.right*Y) (fun p => r p - toll v u p u.right)) :
+    Backed G v (u.out*Y) r := by
+  subst v
+  apply (u.valid base Y left right).weaken
+  refine Eventually.of_forall fun p => ?_
+  rw [signed_mul _ hl hy,signed_mul _ hr hy,signed_mul _ ho hy]
+  unfold toll
+  split_ifs <;> simp only [add_zero] <;> rw [max_def] <;> split <;> linarith
+
+lemma full (base : G ≤ inCurrency Z) (v : FinPlace K)
+    (live : ∀ i ∈ F, i ≠ 0) (hx : x ≠ 0)
+    (k : ℕ) (a : Obj K S → ℕ) :
+    Backed G v (word F a * x^k)
+      (fun p => (k:ℝ)*height x p + ∑ i ∈ F, (a i:ℝ)*height i p) := by
+  have grow (i : Obj K S) (hi : i ≠ 0) (Y : Obj K S) (b : Cost K)
+      (ny : Y ≠ 0) (ok : Backed G v Y b) (n : ℕ) :
+      Backed G v (i^n * Y) (fun p => b p + (n:ℝ)*height i p) := by
+    induction n with
+    | zero => simpa using ok
+    | succ n ih =>
+      rw [pow_succ',mul_assoc]
+      convert Backed.enter base hi (mul_ne_zero (pow_ne_zero n hi) ny) ih using 1
+      ext p
+      rw [Nat.cast_succ]
+      ring
+  have start : Backed G v (x^k) (fun p => (k:ℝ)*height x p) := by
+    have b0 : Backed G v (1:Obj K S) (fun _ => 0) := by
+      simpa [Backed,signed_one] using unit (S:=S) v base
+    simpa using grow x hx 1 (fun _ => 0) one_ne_zero b0 k
+  have every (t : Finset (Obj K S)) (sub : t ⊆ F) :
+      Backed G v (word t a * x^k)
+        (fun p => (k:ℝ)*height x p + ∑ i ∈ t, (a i:ℝ)*height i p) := by
+    induction t using Finset.induction_on with
+    | empty => simpa [word] using start
+    | insert i t ni ih =>
+      rw [Finset.insert_subset_iff] at sub
+      have nz : word t a * x^k ≠ 0 :=
+        mul_ne_zero (active (fun j hj => live j (sub.2 hj)) a) (pow_ne_zero k hx)
+      simpa only [word,Finset.prod_insert ni,Finset.sum_insert ni,mul_assoc,add_assoc,
+        add_left_comm,add_comm] using grow i (live i sub.1) _ _ nz (ih sub.2) (a i)
+  exact every F (Finset.Subset.refl _)
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth
 end

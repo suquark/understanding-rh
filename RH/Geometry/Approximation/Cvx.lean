@@ -24,19 +24,11 @@ variable {ι : Type*} {f g : PL} {a : ℝ}
 
 lemma cvx_zero : Cvx 0 := Pair.pl_zero ▸ (0 : Pair).cvx
 
-lemma cvx_const (a) : (const a).Cvx := by
-  convert (Pair.mk 0 a).cvx
-  ext; simp
-
 lemma Cvx.sup (hf : f.Cvx) (hg : g.Cvx) : (f ⊔ g).Cvx := by
   classical
   obtain ⟨s, hs, rfl⟩ := hf
   obtain ⟨t, ht, rfl⟩ := hg
   exact ⟨s ∪ t, hs.mono Finset.subset_union_left, (Finset.sup'_union hs ht _).symm⟩
-
-lemma cvx_sup' {s : Finset ι} (hs : s.Nonempty) {f : ι → PL}
-    (hf : ∀ i ∈ s, (f i).Cvx) : (s.sup' hs f).Cvx :=
-  Finset.sup'_induction hs _ (fun _ h _ k => h.sup k) hf
 
 lemma cvx_sup'_pl {s : Finset Pair} (hs : s.Nonempty) :
     (s.sup' hs Pair.pl).Cvx := ⟨_, _, rfl⟩
@@ -66,24 +58,6 @@ lemma Cvx.add (hf : f.Cvx) (hg : g.Cvx) : (f + g).Cvx := by
 lemma Cvx.sub_pair (hf : f.Cvx) (p : Pair) : (f - p.pl).Cvx := by
   rw [sub_eq_add_neg, ← Pair.pl_neg]
   exact hf.add (Pair.cvx _)
-
-lemma Cvx.smul (hf : f.Cvx) (ha : 0 ≤ a) : (a • f).Cvx := by
-  induction hf using Cvx.induction with
-  | pair p => rw [← Pair.pl_smul]; exact Pair.cvx _
-  | sup _ _ _ _ h k =>
-    convert h.sup k
-    ext; exact mul_max_of_nonneg _ _ ha
-
-lemma Cvx.preScale (hf : f.Cvx) (a) : (f.preScale a).Cvx := by
-  induction hf using Cvx.induction with
-  | pair p =>
-    convert (Pair.mk (a • p.site) p.b).cvx
-    ext
-    simp [Pair.apply_def, real_inner_smul_left, real_inner_smul_right]
-  | sup _ _ _ _ h k => exact h.sup k
-
-lemma Cvx.rescale (hf : f.Cvx) (ha : 0 ≤ a) : (f.rescale a).Cvx :=
-  (hf.preScale a).smul (inv_nonneg.mpr ha)
 
 /-- Add a convex function to make `f` convex. -/
 lemma exists_cvx_add (f : PL) : ∃ g : PL, g.Cvx ∧ (f + g).Cvx := by
@@ -134,109 +108,6 @@ lemma inf_induction {motive : PL → Prop} (f : PL)
     (inf : ∀ f g, motive f → motive g → motive (f ⊓ g)) : motive f := by
   obtain ⟨s, hs, h, rfl⟩ := f.exists_inf'_cvx
   exact Finset.inf'_induction _ _ (fun _ h _ k => inf _ _ h k) (fun _ hi => base _ (h _ hi))
-
-lemma homog_zero : Homog 0 := fun _ _ _ => by simp
-
-namespace Homog
-
-lemma add (hf : f.Homog) (hg : g.Homog) : (f + g).Homog := by
-  intro c hc P; simp [hf c hc, hg c hc, mul_add]
-
-lemma smul (hf : f.Homog) (a : ℝ) : (a • f).Homog := by
-  intro c hc P; simp only [smul_apply, hf c hc]; ring
-
-lemma sup (hf : f.Homog) (hg : g.Homog) : (f ⊔ g).Homog := by
-  intro c hc P; simp [hf c hc, hg c hc, mul_max_of_nonneg _ _ hc]
-
-lemma inf (hf : f.Homog) (hg : g.Homog) : (f ⊓ g).Homog := by
-  intro c hc P; simp [hf c hc, hg c hc, mul_min_of_nonneg _ _ hc]
-
-lemma rescale_eq (hf : f.Homog) (ha : 0 < a) : f.rescale a = f := by
-  ext
-  simp only [rescale_apply, hf _ ha.le]
-  field_simp
-
-end Homog
-
-/-! ### Recession -/
-
-open Filter Topology
-
-def IsRec (f g : PL) : Prop :=
-  ∀ P, Tendsto (fun t => f.rescale t P) atTop (𝓝 (g P))
-
-lemma Homog.isRec (hf : f.Homog) : IsRec f f := by
-  intro P
-  refine tendsto_const_nhds.congr' ?_
-  filter_upwards [eventually_gt_atTop 0] with t ht
-  rw [hf.rescale_eq ht]
-
-lemma isRec_pair (p : Pair) : IsRec p.pl (Pair.mk p.site 0).pl := by
-  intro P
-  simp only [rescale_apply, Pair.pl_apply, Pair.apply_def,
-    real_inner_smul_right]
-  refine (tendsto_const_nhds.add (tendsto_const_nhds.div_atTop (a := p.b) tendsto_id)).congr' ?_
-  filter_upwards [eventually_gt_atTop 0] with t ht
-  simp only [id_eq]
-  field_simp
-
-lemma IsRec.sup {h k : PL} (hf : IsRec f g) (hh : IsRec h k) :
-    IsRec (f ⊔ h) (g ⊔ k) := by
-  intro P
-  refine ((hf P).max (hh P)).congr' ?_
-  filter_upwards [eventually_ge_atTop 0] with t ht
-  simp only [rescale_apply, sup_apply, max_div_div_right ht]
-
-lemma IsRec.inf {h k : PL} (hf : IsRec f g) (hh : IsRec h k) :
-    IsRec (f ⊓ h) (g ⊓ k) := by
-  intro P
-  refine ((hf P).min (hh P)).congr' ?_
-  filter_upwards [eventually_ge_atTop 0] with t ht
-  simp only [rescale_apply, inf_apply, min_div_div_right ht]
-
-lemma exists_isRec (f : PL) : ∃ g, IsRec f g := by
-  induction f using PL.induction with
-  | pair p => exact ⟨_, isRec_pair p⟩
-  | sup _ _ h k => exact ⟨_, h.choose_spec.sup k.choose_spec⟩
-  | inf _ _ h k => exact ⟨_, h.choose_spec.inf k.choose_spec⟩
-
-/-- Linear-growth profile at infinity. -/
-def recession (f : PL) : PL := f.exists_isRec.choose
-
-lemma isRec_recession (f : PL) : IsRec f f.recession := f.exists_isRec.choose_spec
-
-lemma IsRec.recession_eq (h : IsRec f g) : f.recession = g :=
-  PL.ext fun P => tendsto_nhds_unique (f.isRec_recession P) (h P)
-
-lemma Homog.recession_eq (hf : f.Homog) : f.recession = f := hf.isRec.recession_eq
-
-lemma recession_pair (p : Pair) : p.pl.recession = (Pair.mk p.site 0).pl :=
-  (isRec_pair p).recession_eq
-
-lemma recession_sup (f g : PL) : (f ⊔ g).recession = f.recession ⊔ g.recession :=
-  (f.isRec_recession.sup g.isRec_recession).recession_eq
-
-lemma recession_inf (f g : PL) : (f ⊓ g).recession = f.recession ⊓ g.recession :=
-  (f.isRec_recession.inf g.isRec_recession).recession_eq
-
-/-- Recession preserves lattice operations. -/
-def recessionLat : LatticeHom PL PL where
-  toFun := recession
-  map_sup' := recession_sup
-  map_inf' := recession_inf
-
-lemma recession_sup' {s : Finset ι} (hs : s.Nonempty) (f : ι → PL) :
-    (s.sup' hs f).recession = s.sup' hs (fun i => (f i).recession) :=
-  map_finset_sup' recessionLat hs f
-
-/-- Homogeneous specialization: finite max of linear pairs. -/
-lemma Cvx.exists_lin (hf : f.Cvx) (hf' : f.Homog) :
-    ∃ (s : Finset Plane) (hs : s.Nonempty), f = s.sup' hs (fun x => (Pair.mk x 0).pl) := by
-  classical
-  obtain ⟨s,hs,rfl⟩ := hf
-  refine ⟨s.image Pair.site, hs.image _, ?_⟩
-  rw [← hf'.recession_eq, recession_sup', Finset.sup'_image]
-  simp only [recession_pair, Function.comp_def]
 
 end PL
 end OAI.NumberTheory.ExtendedRiemannHypothesis

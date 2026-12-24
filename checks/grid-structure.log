@@ -1,0 +1,72 @@
+OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Derives.grid has 10 fields and 1 subtrees
+OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Derives.localMap has 4 fields and 0 subtrees
+OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Derives.plus has 12 fields and 0 subtrees
+OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Derives.comp has 6 fields and 2 subtrees
+OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Derives.extend has 5 fields and 1 subtrees
+OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Derives.join has 6 fields and 2 subtrees
+OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Derives.reduceAt has 9 fields and 1 subtrees
+OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Derives.place has 8 fields and 1 subtrees
+WireTicket.Sale.table has 15 fields and 0 subtrees
+FiniteStock.Flow.Frame.mk has 13 fields and 0 subtrees
+FiniteStock.Shifts.Chart.mk has 15 fields and 0 subtrees
+FiniteStock.Shifts.Ticket.mk has 19 fields and 0 subtrees
+FiniteStock.Shifts.Second.Arms.mk has 4 fields and 0 subtrees
+outer rules checked 10 roots and 407 local declarations
+grid input checked 41 roots and 331 local declarations
+sale data checked 5 roots and 186 local declarations
+sale preparation checked 3 roots and 192 local declarations
+WireTicket.quotes reaches all 2 required body dependencies
+OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Derives.check branch 0 uses [OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Derives.grid,
+ FiniteStock.Flow.Frame.valid]
+OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Derives.check branch 1 uses [OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Cert.localMap]
+OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Derives.check branch 2 uses [OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Cert.plus]
+OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Derives.check branch 3 uses [OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Cert.comp]
+OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Derives.check branch 4 uses [OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Cert.laws]
+OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Derives.check branch 5 uses [OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Cert.laws]
+OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Derives.check branch 6 uses [OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Cert.reduce]
+OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Derives.check branch 7 uses [OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Derives.place,
+ OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Menu.relocate]
+FiniteStock.Shifts.Chart.one_shift reaches all 10 required body dependencies
+FiniteStock.Shifts.realize_diameter reaches all 2 required body dependencies
+FiniteStock.Shifts.Chart.refuse reaches all 8 required body dependencies
+first grid checked 1 roots and 1249 local declarations
+FiniteStock.Shifts.Second.Cable.stitch_map reaches all 3 required body dependencies
+FiniteStock.Shifts.Second.Cable.cost reaches all 3 required body dependencies
+OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Basis.expand reaches all 3 required body dependencies
+direct supply and packing checked 4 roots and 1114 local declarations
+OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Derives.check reaches all 26 required body dependencies
+preparation before the rule checked 15 roots and 1180 local declarations
+FiniteStock.Shifts.offer reaches all 7 required body dependencies
+Certified.Kit.LocalSheet.Coupling.blocked reaches all 3 required body dependencies
+FiniteStock.Shifts.Second.produce reaches all 5 required body dependencies
+FiniteStock.Flow.single reaches all 9 required body dependencies
+72 retired names absent in the imported environment
+REGISTERED OK for both finite trees, their interpretations and transfer
+UniformDigits.BinaryFanPaid.two reaches all 5 required body dependencies
+UniformDigits.Whole.Endpoint.compare_scaled reaches all 2 required body dependencies
+UniformDigits.BinarySquare.Scheme.difference reaches all 5 required body dependencies
+UniformDigits.Whole.Endpoint.at_one reaches all 10 required body dependencies
+UniformDigits.Whole.selected_reads reaches all 7 required body dependencies
+ArcCost.radial_bound reaches all 6 required body dependencies
+Certified.RationalRead.LocalBound.FiniteDemand.Visit.Sheet.recover reaches all 4 required body dependencies
+Certified.RationalRead.LocalBound.FiniteDemand.Probe.Column.pay reaches all 3 required body dependencies
+ShortFit.Book.issue reaches all 3 required body dependencies
+OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.upper_price reaches all 6 required body dependencies
+OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.cover reaches all 5 required body dependencies
+retired prime cuts checked 1 roots and 2352 local declarations
+Certified.Kit.LocalSheet.Coupling.paper_at reaches all 1 required body dependencies
+OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.cover reaches all 3 required body dependencies
+Certified.Kit.seed_one reaches all 3 required body dependencies
+OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.inputFailures reaches all 4 required body dependencies
+RampSingleBand.checked_at reaches all 13 required body dependencies
+RampSingleBand.checked_at reaches all 22 required body dependencies
+retired second grid checked 1 roots and 18151 local declarations
+RampSingleBand.checked_at axioms [propext, Classical.choice, Quot.sound]
+RampSingleBand.checked axioms [propext, Classical.choice, Quot.sound]
+RampSingleBand.from_binary_tables axioms [propext, Classical.choice, Quot.sound]
+CALLERS OK through the checked integer predicate and ordinary RH
+rational generating definitions checked 3 roots and 488 local declarations
+independent table check checked 1 roots and 452 local declarations
+ExactPrice.Test.finds reaches all 4 required body dependencies
+RampSingleBand.checked_at reaches all 7 required body dependencies
+NUMERIC OK for rational rejection, list generation, independent checking and use by checked_at

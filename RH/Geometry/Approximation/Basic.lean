@@ -99,8 +99,6 @@ variable (f g : PL) (c : ℝ) (P : Plane)
 
 @[ext] lemma ext {f g : PL} (h : ∀ P, f P = g P) : f = g := DFunLike.ext _ _ h
 
-@[simp] lemma mk_apply (g : Plane → ℝ) (h) (P) : PL.mk g h P = g P := rfl
-
 lemma isPL : IsPL f := f.prop
 
 instance : Zero PL := ⟨⟨0, .zero⟩⟩
@@ -137,8 +135,6 @@ instance : DistribLattice PL :=
 @[simp] lemma neg_apply : (-f) P = -f P := rfl
 @[simp] lemma sub_apply : (f - g) P = f P - g P := rfl
 @[simp] lemma smul_apply : (c • f) P = c * f P := rfl
-@[simp] lemma nsmul_apply (n : ℕ) : (n • f) P = n • f P := rfl
-@[simp] lemma zsmul_apply (n : ℤ) : (n • f) P = n • f P := rfl
 @[simp] lemma sup_apply : (f ⊔ g) P = max (f P) (g P) := rfl
 @[simp] lemma inf_apply : (f ⊓ g) P = min (f P) (g P) := rfl
 
@@ -157,9 +153,6 @@ def evalLat (P : Plane) : LatticeHom PL ℝ where
   map_sup' _ _ := rfl
   map_inf' _ _ := rfl
 
-@[simp] lemma evalLinear_apply : evalLinear P f = f P := rfl
-@[simp] lemma evalLat_apply : evalLat P f = f P := rfl
-
 section
 variable {ι : Type*}
 
@@ -169,9 +162,6 @@ variable {ι : Type*}
 @[simp] lemma sup'_apply (s : Finset ι) (hs : s.Nonempty) (f : ι → PL) (P : Plane) :
     s.sup' hs f P = s.sup' hs (fun i => f i P) := map_finset_sup' (evalLat P) hs f
 
-@[simp] lemma inf'_apply (s : Finset ι) (hs : s.Nonempty) (f : ι → PL) (P : Plane) :
-    s.inf' hs f P = s.inf' hs (fun i => f i P) := map_finset_inf' (evalLat P) hs f
-
 end
 
 /-- Constant profile. -/
@@ -180,8 +170,6 @@ def const (c : ℝ) : PL := ⟨fun _ => c, by
   ext; simp⟩
 
 @[simp] lemma const_apply : const c P = c := rfl
-@[simp] lemma const_zero : const 0 = 0 := rfl
-
 lemma exists_lipschitz : ∃ K, LipschitzWith K f := f.isPL.exists_lipschitz
 
 lemma continuous : Continuous f := f.exists_lipschitz.choose_spec.continuous
@@ -214,12 +202,6 @@ def rescale (f : PL) (t : ℝ) : PL := t⁻¹ • f.preScale t
 
 @[simp] lemma rescale_apply : f.rescale c P = f (c • P) / c :=
   (div_eq_inv_mul ..).symm
-
-@[simp] lemma rescale_one : f.rescale 1 = f := by ext; simp
-
-lemma rescale_rescale (s t : ℝ) : (f.rescale s).rescale t = f.rescale (s * t) := by
-  ext
-  simp only [rescale_apply, smul_smul, div_div]
 
 lemma rescale_mono (hc : 0 ≤ c) : Monotone (fun f : PL => f.rescale c) := by
   intro f g h P
@@ -257,7 +239,6 @@ lemma cvx : p.pl.Cvx :=
 @[simp] lemma pl_zero : (0 : Pair).pl = 0 := by ext; simp
 lemma pl_add : (p + q).pl = p.pl + q.pl := by ext; simp
 lemma pl_neg : (-p).pl = -p.pl := by ext; simp
-lemma pl_smul : (r • p).pl = r • p.pl := by ext; simp
 
 lemma pl_rescale {r : ℝ} (hr : r ≠ 0) : (p.rescale r).pl = p.pl.rescale r := by
   ext; simp [rescale_apply p hr]

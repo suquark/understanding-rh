@@ -1,77 +1,251 @@
-\sect{A partition determined by local checks}{sec:separator}
-In \secref{sec:patch} the replacement rule needs to know which vertices form one part and in what order its free indices lie on the boundary. In the full network this information must be recoverable from neighbouring vertices. For instance, if a configuration of weight 1 has two allowed descriptions, it contributes \(1+1=2\) to the sum over descriptions.
+\sect{Checking the graph and its partition}{sec:separator}
+The partition, the order of the exposed ports and their
+certificates must be unique. Two descriptions of one configuration
+would double its contribution to the count.
 
-We therefore require a unique accepting labelling both for the drawing of the network and for its partition.
+\subsubsection{Vertex names, face walks and boundary order}
+Number the ports at each vertex \(0,1,2,3\) in cyclic order.
+An edge joins two distinct ports, possibly at the same vertex.
+A local check reads the vertex record and, for each port,
+the opposite record and port number. Use fixed binary formats
+with unused places zero.
 
-\subsubsection{Checking a disk}
-An internal edge connects two different ports, possibly on the same vertex. We use the following form of a disk network. It has \(b>0\) terminals numbered from 0, each on a different vertex at its port zero. They occur in increasing cyclic order on the boundary. Each terminal bears a bit specified by its state. Use the
-fixed ordered pair \((0,0)\) there, with the terminal number and bit
-recorded separately. Such a network is called a panel. Its value at a prescribed string counts the states with these terminal bits, with their signs. On internal edges the two ordered messages must match in reverse. Extra stubs must match themselves.
+Suppose the graph is nonempty with at most one root.
+Require distance zero exactly at a root, a neighbour at
+distance one less at every other vertex and difference at
+most one across each edge. Following decreasing distances
+forces a root in each component. Hence the graph is connected
+and the distances are exact. Use the first port leading
+one step closer to the root as the parent port. Check subtree sizes by adding one to
+the sum over children. Starting at zero, number the vertices
+in preorder using the subtree sizes of earlier children.
+Check the size bound \(m\) at the root.
 
-Here and below a local check sees a vertex record, the record at the other end of each of its ports, and the number of the port met there.
-Every field has a fixed binary format with unused positions zero.
-We care only about graphs with at most one occurrence of terminal
-zero. On a nonempty accepted graph the decreasing distances below
-will force such an occurrence. We first explain what can be certified with \(O(\log(m+2))\) extra bits per vertex for a panel of at most \(m\) vertices.
-\begin{enumerate}
-\item Use terminal 0 as root. Require distance zero exactly there, a predecessor at distance one less at every other vertex, and difference at most one across an edge. With one root this certifies connectedness and the true distances. Take the first predecessor in port order as parent. Verify subtree sizes by adding one to the sum over children,
-and assign names \(0,\ldots,n-1\) by preorder traversal, using the subtree sizes of earlier children. Require \(n\le m\). All these labels are unique. Even without assuming a root, a nonempty accepted component must contain one by following decreasing distances.
-\item Follow a port across its edge and then take the next port in cyclic order. A stub counts as its own mate. The cycles of this permutation trace the faces of the oriented thickening of the graph. On each cycle use as leader the least pair (vertex name, port number). Certify it by a common name, comparisons with all members of the cycle and consecutive distances from the named port, resetting to zero there only. Require a reset precisely at the named port, and require
-the distance at its predecessor to be the common cycle length minus
-one. A finite cycle cannot support a strictly increasing distance
-all the way around, so its named port really occurs. These checks are local and determine unique labels. Test by sums up the rooted tree that there are \(b\) terminal marks and
+Cross a port to its mate and take the next port in cyclic
+order. A stub is its own mate. Call each cycle of this
+permutation a face. On each face require a common leader
+no greater in lexicographic order than any pair
+(vertex number, port number) there.
+Count steps to the leader, requiring zero exactly at the
+named port and a decrease by one at every other step.
+A finite cycle forces a zero. Thus the least pair occurs
+and all these labels are unique. They take
+\(O(\log(m+2))\) bits per vertex.
+
+\head{The order of the terminals}
+Later we shall join two strings of bits. Each bit uses
+a separate terminal, marked at port zero of its vertex.
+
+A vertex may carry one terminal index from
+a prescribed interval \(0,\ldots,t-1\), with \(t>0\).
+At every terminal require a stub at port zero.
+A vertex is a root if and only if it bears index zero.
+For consecutive indices \(i,i+1\), check both directions.
+At \(i\), port one must lead to port three of a vertex of
+index \(i+1\). At \(i+1\), port three must lead back to
+port one of a vertex of index \(i\). Start with the unique root.
+If index \(i\) occurs once, the first check supplies \(i+1\)
+and the second forces every copy of \(i+1\) to meet the same
+port. Thus each index occurs once.
+Leaving a mark at port zero, the face walk crosses the edge
+from port one to port three of the next vertex. The next
+port in cyclic order is its mark at port zero. This puts all
+marks in order on one face. For \(t=1\) no neighbour checks
+are needed.
+
+\head{Counting adjacent pairs}
+Let \(s,e,f,c_0\) count vertices, edges, faces and connected
+components. Ignore stubs in counting edges. Omitting them
+from the walks preserves the face count if an isolated
+vertex retains one face. Put
 \[
-                  \#\text{vertices}-\#\text{internal edges}
-                             +\#\text{faces}=2 .
+             \gamma=\tfrac12(2c_0-s+e-f).
 \]
-Use half the number of nonstub ports for the edge count, and count one leader per cycle.
-\item Require every marked port to be a stub. Broadcast the face name of the root mark along the rooted tree and require every mark on that face. Along this cycle, starting at the root, count the marks already passed and require this count at each mark to equal its number. On the last transition back to the root check that the resulting
-count is \(b\). The other faces carry zero counters. This checks both uniqueness and order.
-\end{enumerate}
-For completeness, thicken the vertices into oriented disks and internal edges into untwisted bands respecting the cyclic port orders. Stubs just mark positions on the rims. Cap all boundary components. The face count is exactly the number of caps, so the displayed equality is the sphere criterion. To see it directly, thicken a spanning tree first, obtaining one disk. Each further band increases the boundary count by one if it splits a component and decreases it by one if it joins two. The equality forces every band to split. Such a band can be drawn in a complementary disk, leaving two complementary disks. Conversely a drawing on the sphere has this property. Taking the marked face as exterior proves the panel condition. We choose the orientation of the face walk to read the prescribed boundary order.\footnote{Lean counts the face walks after cutting at the \(b\) marks. The exterior cycle gives \(b\) segments. Thus \(F\) faces give \(F-1+b\) walks, and the count \(n+(F-1+b)=e+b+1\) for \(n\) vertices and \(e\) internal edges gives the same test. The cyclic order must still be checked.}
+A plane drawing gives \(\gamma=0\). In each component
+a spanning tree has one face and restoring each further
+edge of the drawing splits a face.
 
-Replacing a connected terminal-free part by a disk with the same boundary ports, in a suitable order, preserves the panel. Choose a spanning tree of the part, erase its other internal edges and take the order along a small neighbourhood of this tree. The neighbourhood is a disk. It can be chosen disjoint from all other vertices, and meets the edges leaving the part in just the prescribed ports. This also works for many disjoint parts simultaneously, including parts that originally enclosed holes.
+For arbitrary cyclic orders, adding an edge between components
+decreases both \(c_0\) and \(f\) by one. Within a component
+the two changed successors split a cycle or join two cycles.
+Thus \(\gamma\) stays fixed or increases by one.
+Join two intervals of marks in reverse order. After the first
+edge, walk from the next unused mark of the second interval
+to the edge just added, cross it and continue to the next
+unused mark of the first interval. The two marks are on the
+same face, which the new edge splits. Hence each bundle adds
+at most one to \(\gamma\).
 
-\head{Counting distinct neighbours}
-Join panels along pairs of boundary intervals, matching the bits in reverse order. We need a bound independent of the number of bits in an interval. Write \(s,e,f,c_0\) for the numbers of vertices, undirected edges, face cycles and connected components of a graph with the prescribed cyclic orders. Count an isolated vertex as one face cycle. Stubs do not enter \(e\). The number
-\[
-             \gamma=\tfrac12(2c_0-s+e-f)
-\]
-starts at zero for a disjoint union of panels. Ignore the stub markers when counting face cycles, retaining
-one cycle for an isolated vertex. This gives the same count as the
-port walk above. Inserting an edge between components decreases \(c_0\) and \(f\) by one. Within a component, insertion splits a face cycle or joins two cycles, as is seen by following the two changed successors. Thus \(\gamma\) stays fixed or increases by one. Insert the edges of one bundle consecutively, starting at one
-end of its first interval and at the opposite end of its second
-interval. Only the first edge can increase \(\gamma\). Indeed, the
-next two marks lie on the same face cycle. To pass from one to
-the other, follow the boundary back to the preceding edge, cross
-one side of its band and continue along the other boundary.
-The reversed order of the marks makes this a single face walk.
-Each new band therefore splits a face. The two boundary arcs may
-run through several vertices. With at most \(g\) bundles we obtain
-\(\gamma\le g\).
+\begin{example}[Joining two paths in opposite orders]\label{ex:paths}
+On a three-vertex path with terminals \(A,B,C\), join \(A_1\)
+to \(B_3\) and \(B_1\) to \(C_3\), with subscripts denoting
+ports. The face walk from \(A_0\) visits
+\(A_0,A_1,B_0,B_1,C_0\). For two copies of this
+path alone, the face counts after successive joins are
+\(1,2,3\) in reverse order and \(1,2,1\) in the same order.
+Figure~\ref{fig:joined-ports} shows the final walks.
+With \(s=6,e=7\) the resulting values of \(\gamma\) are zero and one.
 
-Deleting edges reverses these operations. Contracting an edge between distinct vertices splices the two cyclic lists, decreasing \(s,e\) by one and preserving \(f,c_0\). To contract a connected set use a spanning tree, then delete loops. Deleting isolated vertices also preserves \(\gamma\). Consequently the same bound holds on every simple graph of contracted parts, including any subset of the parts. In a connected simple component with \(s'\ge3\), every face has at least three sides. A two-step return on one edge would force both ends to have degree one. Thus \(3f'\le2e'\), so \(e'\le3s'-6+6\gamma'\). Components with at most two vertices contribute at most one edge each. Adding over components gives at most \(6s+12g\) ordered adjacent pairs, counting each direction once.\footnote{Lean uses linear constraints on flows to bound this count by \(12s+6k\), where \(k\) counts the constraints. On one panel \(k=g=0\). In the joining of \secref{sec:recut} we can take \(k=g=N\ell\), one per bundle end. Both bounds imply the required \(16(s+g)\). The two parameters need not agree for a general graph.}
+\art{fig:joined-ports}{\pic{%
+ portnext/.style={draw=graphite,-{Stealth[length=4pt]},line width=.72pt},
+ portwrap/.style={draw=accent,-{Stealth[length=4pt]},line width=1pt},
+ portjoin/.style={draw=second,densely dashed,line width=.7pt}}
+\foreach \dx/\title in {0/Reverse order,222/Same order}{
+ \begin{scope}[xshift=\dx pt]
+ \node[tagx]at(104,128){\title};
+ \foreach \x/\u in {40/A,104/B,168/C}{
+   \node at(\x,93){\(\u\)};
+   \draw[portjoin](\x,84)--(\x,58);
+ }
+ \draw[portnext](51,93)--(94,93);
+ \draw[portnext](114,93)--(157,93);
+ \end{scope}}
+\draw[ln](215,4)--(215,134);
+\foreach \x/\u in {40/C,104/B,168/A,262/A,326/B,390/C}
+ \node at(\x,48){\(\u'\)};
+\draw[portnext](158,48)--(115,48);
+\draw[portnext](94,48)--(50,48);
+\draw[portwrap](40,84)--(40,58);
+\draw[portwrap](168,58)--(168,84);
+\draw[portwrap](168,102) .. controls (168,121) and (40,121) .. (40,102);
+\draw[portwrap](40,39) .. controls (40,20) and (168,20) .. (168,39);
+\draw[portnext](273,48)--(316,48);
+\draw[portnext](336,48)--(379,48);
+\draw[portnext](390,102) .. controls (390,121) and (262,121) .. (262,102);
+\draw[portnext](390,39) .. controls (390,20) and (262,20) .. (262,39);
+\node at(104,10){\(\textcolor{accent}{(A\,A')}\ (B\,C')\ (C\,B')\)};
+\node at(326,10){\((A\,B'\,C\,A'\,B\,C')\)};
+\stoppic}{Each row lists the marked ports of one path, omitting
+subscript 0. Cross the vertical join, then follow the next arrow on
+that path. On the left, \(A\) joins \(C'\), whose successor
+is \(A'\). The next step returns to \(A\). The cycles below
+give all the faces, with only the marked ports shown.}
 
-\subsubsection{A partition at two scales}
-Count a cut edge twice, once at each port. We must control the number of ports even when one pair of parts carries many parallel edges. The partition will be used first with \(a\) fixed and then with \(a\) a power of the scale parameter.
+\end{example}
+
+Deleting edges cannot increase \(\gamma\).
+Contracting a tree edge splices the cyclic lists and
+decreases \(s,e\) by one, preserving \(f,c_0\).
+Thus we may contract disjoint trees, erase loops and discard
+vertices while keeping any upper bound \(g\) on \(\gamma\).
+
+After contracting connected parts, delete loops and keep one
+edge per adjacent pair. On any \(s\) remaining vertices
+there are at most \(3s+6g\) edges. Indeed in each component
+with at least three vertices a face has length at least three.
+A shorter face would require a loop, parallel edges or an
+isolated edge. Thus \(3f\le2e\) there, giving the bound
+by Euler's formula. Smaller components satisfy it directly.
+
+\subsubsection{A bound for the number of cut ports}
+A part with \(d\) cut ports costs up to \(3d\) vertices
+when replaced by a disk. Thus we need to reduce the total
+number of cut ports, counting both ends of every edge between
+parts. The preceding bound counts a pair of neighbours just
+once. To use it we merge parts joined by many parallel edges.
 
 \begin{lemma}\label{lem:separator}
-Let a graph have four ports at each of \(n\) distinctly named vertices. Suppose the simple graph on every choice of \(s\) disjoint connected parts, joining two parts if an edge runs between them, has at most \(R(s+g)/2\) ordered adjacent pairs, for a fixed positive integer \(R\). For \(a\ge1\) integral put
+Let a graph with \(\gamma\le g\) have four cyclically ordered ports at each of \(n\) distinctly named vertices. For integral \(a\ge1\) put
 \[
- Q=2a,\qquad j_*=\floor{\lgz(4Q)}+1,\qquad
+ R=32,\quad Q=2a,\quad j_*=\floor{\lgz(4Q)}+1,\quad
  K(a)=(4Q+1)(R+1)^{4Rj_*}.
 \]
-There is a partition into connected parts of size at most \(K(a)\), each named by one of its vertices, whose number \(c\) of cut ports satisfies \(ac\le n+K(a)g\). For \(b'\)-bit vertex names the partition has a unique local certificate of length and local Boolean test size polynomial in \(b'+\lgz(a+2)\). We use \(R=32\), so the exponent is \(128j_*\).
+There is a partition into connected parts of size at most \(K(a)\), each named by one of its vertices, with \(ac\le n+K(a)g\) for \(c\) cut ports.
+Given the list of vertices in each proposed part with their
+ports and mates, one can check the partition separately
+in the parts using only histories of names and loads
+across cuts. All histories are unique.
 \end{lemma}
 \begin{proof}
-For our two applications \(R=32\), since
-\(6s+12g\le16(s+g)\). The proof works for each fixed \(R\).
-Start with singletons. Let \(m_{ij}\) count the edges between distinct parts \(i,j\), and set \(m_{ii}=0\). Write \(d_i=\sum_jm_{ij}\) and \(l_i=Qd_i+|i|\), where \(|i|\) counts original vertices. Process parts by decreasing \(l_i\), breaking ties by name. Among adjacent parts already declared centres, inspect the first \(R\) distinct names in increasing order, or all if fewer. Join the first inspected \(j\) with \(RQm_{ij}>l_i\). If none qualifies, declare \(i\) a centre. Merge each star under its centre's name. The centre of a joining part must lie among the earlier centres,
-so no centre itself joins another part in this round. Connectivity
-is preserved. A centre \(j\) absorbs load at most \(RQd_j\), and internal edges disappear. Indeed each joining load is less than \(RQm_{ij}\).
-Summing over those neighbours costs at most \(RQd_j\le Rl_j\).
-Hence the largest load grows by a factor at most \(R+1\).
+Start with singletons. Let \(d_i\) count the ports of part \(i\)
+leading to other parts. Give each cut port weight \(Q=2a\)
+and each vertex weight one. Thus
+\[
+ l_i=Qd_i+|i|,\qquad x=Q\sum_i d_i,\qquad
+ \sum_i l_i=n+x.
+\]
+We seek \(x\le 2n+2gK\). Each edge made internal by a merger
+removes \(2Q\) from \(x\). Name a part by the root of its tree.
+Process parts by decreasing load, breaking ties by name.
+When processing \(i\), list its neighbours that are already
+centres, in increasing order of name. Let \(m_{ij}\) count
+edges from \(i\) to \(j\). Inspect just the first \(R\)
+names, or the whole list if shorter. Join the first centre
+with \(RQm_{ij}>l_i\). If no inspected centre qualifies,
+make \(i\) a centre.
+A centre \(j\) absorbs load at most \(RQd_j\le Rl_j\).
+Merge each star under its centre's name. Internal edges
+disappear, so the maximum load grows by at most \(R+1\).
+For the tree add the first edge to the chosen centre in
+vertex and port order.
 
+Initial loads are at most \(4Q+1\). Hence \(K=K(a)\)
+bounds the loads throughout \(4Rj_*\) rounds.
+Write \(y\) for the weight of cut ports after a round.
+Split \(x\) into \(C\), from edges between centres, and
+\(x-C\), from edges touching joining parts. We bound the
+first by the edge count and the second by the decrease \(x-y\).
+
+Consider a centre \(i\) with \(b_i\) earlier neighbouring
+centres. If \(b_i\le R\), it failed every test, so
+\(RQ\sum_j m_{ij}\le b_i l_i\) over these neighbours.
+If \(b_i>R\), the same bound follows from
+\(RQ\sum_j m_{ij}\le RQd_i\le Rl_i\). This explains why
+\(R\) tests suffice. In each pair the later centre has the
+smaller load, ties included. Counting both ports gives
+\[
+ RC\le 2\sum_{\{i,j\}}\min(l_i,l_j)
+     \le 2\sum_{t=1}^K(3s_t+6g)
+     = 6(n+x+2gK).
+\]
+Count each neighbouring pair of centres once. At level \(t\),
+apply the edge bound to the \(s_t\) parts of load at least \(t\).
+Then \(\sum_t s_t=n+x\).
+
+Every other edge touches a joining part. For each such \(i\)
+the chosen \(j=j(i)\) satisfies \(Qd_i<RQm_{ij}\). These sets of
+\(m_{ij}\) edges are disjoint and disappear, so
+\[
+ x-C\le 2Q\sum_{i\ \mathrm{joining}}d_i
+    \le 2RQ\sum_{i\ \mathrm{joining}}m_{ij}
+    \le R(x-y).
+\]
+Put \(D=n+2gK\). Since \(C\le 6(x+D)/R\le(x+D)/2\), we obtain
+\(y-D\le(1-1/(2R))(x-D)\). The excess stays nonpositive
+once \(x\le D\). Otherwise it falls by at least half within
+\(4R=128\) rounds, since
+\((1-1/128)^{-128}\ge(1+1/128)^{128}\ge2\).
+Initially \(x\le4Qn\). Our choice of \(j_*\) gives
+\(2^{j_*}>4Q\), so after \(4Rj_*\) rounds
+\(Qc\le D+2^{-j_*}4Qn\le2n+2gK\), as required.
+
+\head{Checking one proposed part}
+Start with the listed singletons. At each round compute
+loads and edge counts using the reports at the far ends of
+cuts. An earlier outside neighbour is a centre exactly when
+its next name is unchanged. This determines the same first
+\(R\) candidates. Reject a selected edge leaving the list
+or a final result other than the claimed part. Compare the computed histories
+in both directions across each cut.
+
+No merger leaves its final part. Conversely agreement at
+the cuts forces the true mergers by induction on rounds
+and within each round on processing order. Record the initial
+name, then the current load and next name in each of the
+\(4Rj_*\) rounds. Each load is at most \(K\).
+\end{proof}
+
+The size cap is polynomial in \(a\).
+In fact \(2^{j_*}\le16a\) and \(33<2^6\), so that
+\begin{equation}\label{eq:gap-partsize}
+          K(a)\le(8a+1)(16a)^{768}.
+\end{equation}
+The cut bound uses no numerical states.
+
+\begin{example}[One round of merging]\label{ex:merge}
+After \(C\) joins \(B\), the next vertex \(D\) remains
+adjacent to \(C\) alone on that side. The contraction takes
+place only at the end of the round.
 \art{fig:merge}{\pic{}
 \node[tagx,anchor=west]at(0,179){Parts and loads};
 \node[lab,anchor=east]at(430,179){\(R=32,\ Q=2\)};
@@ -109,52 +283,4 @@ We merge only after this round, leaving \(CD\) and \(EF\)
 between parts.
 The load of \(DE\) is \(2\cdot2+2=6\), so it goes first
 in the next round. Unused ports are stubs.}
-
-
-For a centre \(i\) let \(A_i\) be its set of earlier adjacent centres. The first \(R\) tests can miss a qualifying neighbour. Take \(R=32\), \(Q=2\), \(|i|=46\), and 33 earlier centres with multiplicities \(1,\ldots,1,9\) in name order. The load is \(2(32+9)+46=128\). Each inspected edge gives \(64\le128\), whereas the last neighbour gives \(576>128\). The sum over the whole list still satisfies \(64\cdot41\le33\cdot128\). In general we need only the inequality
-\[
-                    RQ\sum_{j\in A_i}m_{ij}\le |A_i|l_i .
-\]
-If \(|A_i|\le R\), add the failed tests. Otherwise the left side is at most \(RQd_i\le Rl_i\). Each adjacent pair of centres occurs once, at its later end, whose load is the smaller one.
-
-Let \(x=Q\sum_i d_i\) before merging, \(y\) its new value and \(C\) the contribution to \(x\) between centres. Put \(K=K(a)\). Up to round \(4Rj_*\) all loads are at most \(K\). Count both directions and sum the preceding inequality by integer levels of the loads. At level \(t\) keep just the \(s_t\) parts with \(l_i\ge t\). This gives
-\[
- RC\le\sum_{i,j:\,m_{ij}>0}\min(l_i,l_j)
- \le\frac R2\sum_{t=1}^{K}(s_t+g)
- =\frac R2(n+x+gK).
-\]
-Every other edge touches a joining part \(i\). Its total incident contribution \(Qd_i\) is less than \(RQm_{ij}\) for the chosen centre \(j\). The edges chosen by joining parts are distinct and disappear,
-so the sum of \(Qd_i\) over joining parts is at most \(R(x-y)\).
-Counting both ends gives \(x\le C+2R(x-y)\). Combine this with
-\(C\le(n+x+gK)/2\) to obtain
-\[
- y-(n+gK)\le(1-1/(4R))\bigl(x-(n+gK)\bigr).
-\]
-Start with \(x\le4Qn\). Each group of \(4R\) rounds at least halves the positive excess,
-since \((1-1/(4R))^{-4R}\ge(1+1/(4R))^{4R}\ge2\). After \(4Rj_*\) rounds, \(Qc\le n+gK+2^{-j_*}4Qn\le2n+gK\). This proves both bounds.
-
-\head{Certifying the list}
-In each part root a tree at its retained name, using the distance and first-predecessor rules above on internal edges. At each vertex record the same padded list of at most \(R\) strictly increasing names. Sum the vertex count, the external degree and each listed edge multiplicity up the tree. An incident edge can check the opposite name, load and centre status against the opposite record. Require each listed name to occur with positive count and to be an earlier centre. Count eligible incidences omitted before the last listed name, or anywhere if the list is short. Require this count to be zero. Thus the list is unique even for degree zero. Check the selected name at the root and broadcast it. The previous decisions used in this check precede the current one in a strict order, so induction determines the entire round. Decreasing tree distances exclude an extra component under the same name.
-
-For \(R=32\) there are \(32+3=35\) counts, one per listed
-multiplicity and one each for vertices, external degree and
-omitted eligible incidences. Each is at most \(4n\). Loads and names require \(O(b'+\lgz Q+1)\) bits, as do the comparisons. The number of rounds is \(O(1+\log a)\). The initial names and every selected outgoing name determine
-the next partition uniquely. A root must have its own name, so
-decreasing distances exclude a disconnected copy. Fixing the first
-predecessor also rules out multiple certificates for the same tree.
-For \(R=32\) and
-\(b_*=b'+\ceil{\lgz(a+2)}+1\), the \(O(b_*)\) rounds use only
-a constant number of additions and comparisons on \(O(b_*)\)-bit
-words per round at each vertex. For the variable factor \(Q=2a\),
-shift a word and add it once for each set bit of \(Q\).
-This takes \(O(b_*^2)\) Boolean operations per product. Thus \(O(b_*^4)\) bits and Boolean operations per
-vertex suffice, including the record of all rounds.
-\end{proof}
-
-
-The size cap is polynomial in \(a\).
-In fact \(2^{j_*}\le16a\) and \(33<2^6\), so that for \(R=32\)
-\begin{equation}\label{eq:gap-partsize}
-          K(a)\le(8a+1)(16a)^{768}.
-\end{equation}
-For a connected panel, \(g=0\), and at most \(n/a\) ports meet another part. For a connected assembly of panels there are at most \(1+c\) parts since contracting the parts leaves a connected graph. Both assertions concern the graph of a valid computation. They require no information about its numerical value.
+\end{example}

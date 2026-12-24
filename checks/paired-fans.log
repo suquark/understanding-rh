@@ -1,0 +1,17 @@
+'UniformDigits.BinarySquare.Scheme.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.BinarySquare.Profile.output_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.BinarySquare.Sources.left_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.BinarySquare.Scheme.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Whole.selected_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Whole.raw_more_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampSingleBand.from_binary_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampSingleBand.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk.Binary.shifted_prime_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk.Binary.ordinary_prime_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+RampSingleBand.from_binary_tables, 18453 project declarations in 1334 modules, checked required/dropped declarations
+RampSingleBand.checked_at, 18151 project declarations in 1297 modules, checked required/dropped declarations
+Disk.Binary.ordinary_prime_bins, 18208 project declarations in 1306 modules, checked required/dropped declarations
+Disk.Binary.shifted_prime_bins, 18204 project declarations in 1305 modules, checked required/dropped declarations
+joint 18508
+'RampSingleBand.checked_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+RampSingleBand.from_binary_tables : RiemannHypothesis

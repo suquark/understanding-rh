@@ -1,13 +1,9 @@
+-- Modified for the binary proof. See NOTICE.
 module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
-public import RH.Bounds.PrimePowers.High.Install
-public import RH.Bounds.PrimePowers.High.Tents
 public import RH.Bounds.PrimePowers.Gain.Statement
-public import RH.Bounds.PrimePowers.High.Schedule
+public import Mathlib.Data.Nat.Log
 
-public import RH.Bounds.PrimePowers.High.Eligible
-public import RH.Bounds.PrimePowers.High.Parameters
-public import RH.Bounds.PrimePowers.Readout.Cover
-public import RH.Prices.Rules.ProductFormula
+public import RH.Tensor.Scalars.Defs
 public import RH.Bounds.PrimePowers.Sensors.Defs
 public import RH.Bounds.PrimePowers.Low.Local
 public import RH.Prices.Rules.Defs
@@ -17,9 +13,7 @@ public import RH.Tensor.Scalars.Value
 public import RH.Primes.Bands.Band
 public import RH.Primes.Bands.Scale
 
-/-!
-# High sensor theorem: statement
--/
+/-! All outputs have a common path on each family that retains the source rows. -/
 
 @[expose] public section
 
@@ -27,25 +21,25 @@ namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.High
 
 open Real NumberField Primes OAI.NumberTheory.Transcendence.Tensor
 
-variable {K : Type} [Field K] [NumberField K] {q : ℕ} {P : ScaleParams}
+variable {K : Type} [Field K] [NumberField K]
 
 open OAI.NumberTheory.Transcendence.Arith
 
 /-- One common order-m certificate for each output, covering the whole core. -/
-def CoreTags {L Y : Type} {n : ℕ} (s : Scale q P) (v : FinPlace K)
+def CoreTags {L Y : Type} {n : ℕ} (m : ℕ) (core : Band) (v : FinPlace K)
     (z : Fin n → L → 𝓞 K) (ρ : ℝ) (U : Bose v.whole L Y) : Prop :=
-  ∀ j, ∃ f, U.Tag v.resPrime.val s.m (Signal.C (v.toWhole ∘ z j)) f ∧
-    ∀ x > (0 : ℝ), x * v.resPrime.val ∈ s.core.carrier →
+  ∀ j, ∃ f, U.Tag v.resPrime.val m (Signal.C (v.toWhole ∘ z j)) f ∧
+    ∀ x > (0 : ℝ), x * v.resPrime.val ∈ core.carrier →
       ∀ y : Plane, 0 < y 0 → |log (y 0) - log x| ≤ ρ → 3 / 4 * y 0 ≤ f y
 
-/-- A single path works simultaneously for all outputs of the block.
-The available rows are exactly the original ones followed by the installed batches. -/
-def JointWidth {L : Type} {n : ℕ} (s : Scale q P)
+/-- Use a receiving family W containing the required signal and tent
+of each original sensor. The path can depend on W and on the place,
+and is chosen once for all output lanes. -/
+def JointWidth {L : Type} {n : ℕ} (m : ℕ) (core : Band)
     (V : View Plane L) (S : Sensors (𝓞 K) L) (z : Fin n → L → 𝓞 K) (ρ : ℝ) : Prop :=
-  0 < ρ ∧ ∀ hist : Hist,
-    let T := install (shape (radius P)) z S hist
-    ∀ v : FinPlace K, s.m < v.resPrime.val →
+  0 < ρ ∧ ∀ W : Sensors (𝓞 K) L, (∀ j, W.Has (S.z j) (S.tent j)) →
+    ∀ v : FinPlace K, m < v.resPrime.val →
     ∀ {ε : ℝ}, 0 < ε → ∃ (Y : Type) (U : Bose v.whole L Y) (e : _ → Y),
-      ((T.map v.toWhole).bose V).Path U e ε ∧ CoreTags s v z ρ U
+      ((W.map v.toWhole).bose V).Path U e ε ∧ CoreTags m core v z ρ U
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.High

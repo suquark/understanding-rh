@@ -1,3 +1,0 @@
-module	name	group	purpose
-RH.Prices.Local.ExactSheet	OAI.NumberTheory.Transcendence.Tensor.WireGeometry.CatLocal.Approx.Sheet.generate	Geometry	Generate rational coordinates for a common midpoint and the axial comparisons.
-RH.Digits.Field.FieldChoice	ResidueField.pick	Residue fields	Enumerate coefficient lists of length m in the prime field and select the first monic irreducible polynomial for m positive.

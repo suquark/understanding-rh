@@ -1,0 +1,20 @@
+local imports [RH.Tensor.Edges.Defs,
+ RH.Prices.WireGrid.First.ShiftSum,
+ RH.Prices.WireGrid.First.ShiftChart,
+ RH.Tensor.Layout.Layout,
+ RH.Tensor.Layout.Basic,
+ RH.Tensor.Layout.Restrictions,
+ RH.Tensor.Cost.Tensor,
+ RH.Prices.WireGrid.Data.WireNode,
+ RH.Prices.WireGrid.Data.FarData,
+ RH.Prices.WireGrid.Second.EndData,
+ RH.Prices.WireGrid.Second.EndSupply]
+'FiniteStock.Shifts.Second.Supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FiniteStock.Shifts.Second.Supply : {K ι I S : Type} →
+  [inst : Field K] →
+    [inst_1 : Fintype ι] → {n : ℕ} → Inputs K ι I n → Arms ι I → (Base ι I → S) → Set (Obj K S) → ℚ → Prop :=
+fun {K ι I S} [Field K] [Fintype ι] {n} t A k V ρ => ∀ (j : Item t), factor t k j ^ ⌈ρ / amount t A j⌉₊ ∈ V
+def FiniteStock.Shifts.Second.Arms.bill : {ι I : Type} →
+  {n : ℕ} → [inst : Fintype ι] → Arms ι I → Chart ι I n → ι × ι → ℚ :=
+fun {ι I} {n} [Fintype ι] A R e =>
+  (↑(Fintype.card (ι × ι)) - 1) * A.cap e + A.rho (some (R.left e)) (e, false) + A.rho (some (R.right e)) (e, true)

@@ -1,0 +1,34 @@
+'Disk.Binary.jointSample_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk.Binary.jointSample_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk.Binary.jointSample_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk.Binary.blockSize uses Nat.sqrt
+Disk.Binary.blockSize uses Disk.Binary.C₀
+Disk.Binary.jointSample uses Disk.Binary.marks
+Disk.Binary.jointSample uses Disk.Binary.passAt
+Disk.Binary.jointSample uses Finset.min'
+Disk.Binary.jointSample_ok uses Disk.Binary.selected_on_gap_of
+Disk.Binary.jointSample_ok uses Disk.Binary.gaps_cover
+Disk.Binary.Mix.common_choice uses Disk.Binary.Mix.compare
+Disk.Binary.Mix.common_choice uses Disk.Binary.Mix.round_samples
+Disk.Binary.Mix.common_choice uses Disk.subprob
+Disk.Binary.Mix.compare uses Disk.Binary.Mix.drop_total
+Disk.Binary.Mix.compare uses Disk.Binary.Mix.drop_majorant
+Disk.Binary.Mix.drop_total uses Disk.subprob
+Disk.Binary.Mix.round_samples uses Disk.Binary.Mix.round_finite
+Disk.Binary.moment_vector uses Disk.Binary.smooth_window
+Disk.Binary.moment_vector uses Disk.Binary.Mix.common_choice
+Disk.Binary.degree_block_at uses Disk.Binary.moment_vector
+Disk.Binary.degree_block_at uses Disk.Binary.jointSample_ok
+Disk.Binary.blocks_of_integer uses Disk.Binary.checkScale_sound
+Disk.Binary.blocks_of_integer uses Disk.Binary.degree_block_at
+Disk.Binary.blocks_of_integer uses Disk.Binary.blockSize_room
+Disk.PrimePoles.translated_bound uses Disk.PrimePoles.FirstCircle.suppression
+Disk.PrimePoles.translated_bound uses Disk.PrimePoles.Pair.analytic_rest
+Disk.Binary.pole_bound_block uses Disk.Binary.degree_turn
+Disk.Binary.pole_bound_block uses Disk.Binary.pole_bound_samples
+Disk.Binary.integer_pole_bound uses Disk.Binary.pole_bound_block
+Disk.Binary.integer_pole_bound uses Disk.Binary.blocks_of_integer
+'Disk.Binary.blocks_of_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk.Binary.pole_bound_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk.Binary.radius_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk.Binary.rh_of_integer' depends on axioms: [propext, Classical.choice, Quot.sound]

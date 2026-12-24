@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Certificates.Detection.RationalProgram
 public import RH.Certificates.Moves.RawWin
@@ -38,7 +39,7 @@ theorem Request.legal (c : Request) {r : RowCode} (ok : c.emit = some r) :
     split at ok
     · next h =>
       cases ok
-      exact named_legal w (RawMove.linear_sound w c u h.1 h.2)
+      exact named_legal w (RawMove.linear_sound w c u h.1 h.2.1 h.2.2)
     · contradiction
   · rw [emit] at ok
     cases ok

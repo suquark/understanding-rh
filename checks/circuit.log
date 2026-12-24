@@ -1,0 +1,25 @@
+'OAI.NumberTheory.Transcendence.Tensor.Diagonal.RingHost.exact_header' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Tensor.Diagonal.RingHost.exact_invocation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Tensor.Diagonal.RingHost.exact_header' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Tensor.Diagonal.RingHost.exact_invocation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Tensor.Diagonal.RingHost.ShortFast.digits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Tensor.Diagonal.RingHost.short_verifier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Tensor.Diagonal.RingHost.small_circuit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Grammar.Mark.small_program' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+The uniform bound uses the actual compiler and is independent of the diagonal contradiction.

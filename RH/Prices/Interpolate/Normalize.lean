@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Interpolate.FreeRows
 
 @[expose] public section
@@ -38,19 +38,5 @@ theorem normalized (hx : x ≠ 0) (V : Menu K S) (m : ℕ) (bad : ¬ Bought V m 
   refine ⟨div_self h.1.ne',fun y mem hy => ?_⟩
   have step := div_le_div_of_nonneg_right (h.2 y mem hy) h.1.le
   rwa [add_div,div_self h.1.ne',mul_div_assoc] at step
-
-/-- Any finite consequence that rules out the one-unit deficit gives
-the original tensor purchase. -/
-theorem purchase (V : Menu K S) (m : ℕ)
-    (good : ∀ G : Filter (Obj K S → ℝ), G.NeBot → Sheet G id →
-      ∀ᶠ q in G, q (coin K S) = 1 → ∃ y ∈ V, y ≠ 0 ∧ q x < (m:ℝ) * q y + 1) :
-    Bought V m x := by
-  by_cases hx : x = 0
-  · exact hx.symm ▸ Bought.zero V m
-  by_contra bad
-  obtain ⟨G,live,law,low⟩ := normalized hx V m bad
-  obtain ⟨_,⟨one,gap⟩,upper⟩ := (low.and (good G live law)).exists
-  obtain ⟨y,hy,ne,lt⟩ := upper one
-  exact (gap y hy ne).not_gt lt
 
 end Unfixed

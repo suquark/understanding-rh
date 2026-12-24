@@ -1,0 +1,266 @@
+\subsection{The pressure of several shifted powers}\label{sec:several-shifts}
+
+We need the price of adjoining powers at several sites to a
+row with total degree at \(o\). For a single shift by \(x-o\)
+at charge \(a\), \eqref{eq:wire-shift} gives the price
+\(-|x-o|\log(1-e^{-a/|x-o|})\) when \(x\ne o\). Two exponents
+at the same site with equal charges cost no more than one. More generally we
+will integrate the maximum of the affine functions
+\((x-o)\cdot P-a\) and zero over the plane of \(P\).
+For the single exponent we know what the integral must be.
+This determines the density along each axis.
+
+\subsubsection{A radial measure with prescribed projections}
+Let \(u\) be the first two coordinates of a uniform point of
+the unit sphere in \(\R^3\). Its projection on any unit axis
+in the plane is uniform on \([-1,1]\). Indeed a belt at angle
+\(\phi\) from the axis has area \(2\pi\sin\phi\,\dd\phi\)
+and height \(\sin\phi\,\dd\phi\). Thus we can average over
+a uniform height and an independent uniform azimuth.
+We use this interval average
+both for the wire price and for approximation by finite sums.
+
+For a unit wire with charge \(d>0\), we want the integral of
+\((s-d)_+\) on its axis to equal \(-\log(1-e^{-d})\).
+We treat all scales \(t>0\) at once by prescribing the value
+\(b_t(d)=-\log(1-e^{-d/t})\). Differentiating
+\(\int_d^\infty(s-d)g(s)\dd s\) twice in \(d\) recovers \(g(d)\)
+for a continuous density with finite first moment above every
+\(d>0\). Thus we want the density
+\[
+ a_t(s)=b_t''(s)=e^{-s/t}/(t^2(1-e^{-s/t})^2),\qquad s>0 .
+\]
+A sphere of radius \(r\) contributes \(1/(2r)\) per unit length
+on \([-r,r]\). To obtain the same density on every axis, give
+that radius weight \(-2r a_t'(r)\dd r\). Thus
+\[
+ \int f\dd\nu_t=\int_0^\infty \E_u f(ru)\,(-2r a_t'(r))\dd r .
+\]
+All integrands \(f\) vanish near zero and grow at most linearly.
+The tail decreases exponentially. On bounded ranges use common
+Riemann sums. A boundary line or circle away from zero
+can be enclosed in thin strips, using the polar bound below.
+At \(s\ne0\) the projected density is indeed
+\(\int_{|s|}^\infty (-2r a_t'(r))/(2r)\dd r=a_t(|s|)\).
+For \(A(P)=x\cdot P-d,\ d>0\), integration by parts now gives
+\begin{equation}\label{eq:hinge}
+ \int A_+\dd\nu_t=|x|b_t(d/|x|),\qquad
+ \int A_+\dd\nu=F(A)
+\end{equation}
+with \(\nu=\nu_1,\ F(A)=F_{|\cdot|}(x,d)\) as in \eqref{eq:hingevalue},
+and value zero for \(x=0\). Substituting \(tr\) for \(r\) gives
+\(\int f\dd\nu_t=t^{-1}\int f(tP)\dd\nu(P)\).%
+\footnote{The same belt calculation gives the two interval
+integrals used in \texttt{ArcCost.Response.ramp}. For a sphere
+of radius \(r\) the mean of \((P_1-y)_+\), \(y>0\), is
+\((r-y)_+^2/(4r)\). At absolute height \(v\) the radius in
+the plane is \(R=\sqrt{r^2-v^2}\). Half the angular integral
+is \(A_y(R)=\sqrt{R^2-y^2}-y\arccos(y/R)\) if \(R>y\),
+and zero otherwise, by integrating \(R\cos\theta-y\) where positive.
+Thus \(\int_0^r A_y(\sqrt{r^2-v^2})\dd v=\pi(r-y)_+^2/4\).
+Lean evaluates this integral by an antiderivative. The remaining
+integral of \(-a_t'(r)(r-y)_+^2/2\) is \(b_t(y)\).}
+
+\begin{lemma}\label{lem:radial}
+In polar coordinates \(R=|P|\), \(0\le\nu_t\le\Lambda\), where
+\(\dd\Lambda=\dd\mu(\theta)\dd R/R^2\) and \(\dd\mu=\dd\theta/2\).
+For \(v\ne0\) the density of \(v\cdot P\) at \(y\ne0\) is at most \(|v|/y^2\).
+For the first coordinate \(s\) and \(s_0>0\),
+\(\nu_t\{s>s_0\}=1/(t(e^{s_0/t}-1))\le1/s_0\).
+\end{lemma}
+\begin{proof}
+Set \(z=r/(2t)\). Writing \(2\sinh z=e^z-e^{-z}\) gives
+\[
+ a_t(r)=\frac1{4t^2\sinh^2 z},\qquad
+ -a_t'(r)=\frac2{r^3}f(z),\qquad
+ f(z)=\frac{z^3\cosh z}{\sinh^3 z}.
+\]
+Doubling \(t\) halves \(z\). For \(z>0\),
+\[
+ \frac{f(2z)}{f(z)}=\frac{\cosh(2z)}{\cosh^4 z}\le1,
+ \qquad \cosh^4 z-\cosh(2z)=(\cosh^2 z-1)^2 .
+\]
+Since \(\sinh z\ge z\), we have
+\(f(z)\le f(z/2^n)\le\cosh(z/2^n)\to1\).
+Replacing \(-a_t'(r)\) by \(2/r^3\) thus gives an upper bound
+on nonnegative integrands. Put \(R=r|u|\). The new radial
+factor \(4\dd r/r^2\) becomes \(4|u|\dd R/R^2\). The angle is
+uniform and independent of \(|u|\), whose mean is
+\(\int_0^1\sqrt{1-z^2}\dd z=\pi/4\) by the same belt calculation.
+This gives \(\Lambda\), since \(4(\pi/4)/(2\pi)=1/2\). Integration gives \(a_t(s)\le s^{-2}\)
+and the tail is \(-b_t'(s_0)\).
+\end{proof}
+
+\subsubsection{The pressure increment under simultaneous shifts}
+For the \(r\)-row linear system \(T\) of Section~\ref{sec:wire-sums}
+and \(h=\max(0,A_1,\ldots,A_s)\) with \(A_i(0)<0\), we claim
+\begin{equation}\label{eq:all-shifts}
+         R(T[h])\simeq R(T)+r\int h\dd\nu .
+\end{equation}
+Section~\ref{sec:masks} uses the same shifts on two systems with equal row counts.
+Section~\ref{sec:sectors} gives the local hypotheses for that use.
+
+For one shift the claim follows from \eqref{eq:wire-shift}
+and \eqref{eq:hinge}. A finite signed sum \(Z\) as in
+Lemma~\ref{lem:wire-sums} has \(q_L(Z)=\int Z\dd\nu\).
+In any such sum the jump in horizontal slope across a vertical
+line is constant except at the finitely many intersections with
+other lines. A maximum of three affine functions can violate
+this condition.
+
+\begin{example}[A change of slope on only part of a line]\label{ex:slope-jump}
+Take \(h=\max(0,2P_2-3,3P_1-4)\). The jump across \(P_1=4/3\)
+is 3 for \(P_2<3/2\) and zero for \(P_2>3/2\). Thus we cannot
+use an exact finite sum for the function in Figure~\ref{fig:affine-sections}.
+
+\art{fig:affine-sections}{\pic{}
+\node[tagx] at(106,191){\(h=\max(0,2P_2-3,3P_1-4)\)};
+\node[tagx] at(331,191){Sections at fixed \(P_2\)};
+\draw[ln] (216,4)--(216,198);
+\fill[midfill] (52,22)--(100,22) arc (0:90:48 and 48)--cycle;
+\draw[second,line width=.65pt] (100,22) arc (0:90:48 and 48);
+\node[below] at(100,20){\(1\)};
+\draw[arr] (52,22)--(179,22) node[right]{\(P_1\)};
+\draw[arr] (52,22)--(52,171) node[above]{\(P_2\)};
+\draw[ln] (52,166)--(164,166)--(164,22);
+\draw[ink,line width=1.1pt] (52,94)--(116,94)--(164,166);
+\draw[accent,line width=1.4pt] (116,22)--(116,94);
+\draw[accent,densely dotted,line width=1pt] (116,94)--(116,166);
+\foreach \z/\yy in {1/70,2/118}{
+ \draw[second,dashed,line width=.65pt] (52,\yy)--(164,\yy);
+ \node[left] at(52,\yy){\(\z\)};
+ \fill[accent] (116,\yy) circle (2.4pt);}
+\node[left] at(52,94){\(3/2\)};
+\node[below left] at(52,22){0};
+\node[below] at(116,20){\(4/3\)};
+\node at(80,143){\(2P_2-3\)};
+\node at(72,55){\(0\)};
+\node at(145,47){\(3P_1-4\)};
+\foreach \a/\y in {1/22,2/108}{
+ \draw[arr] (245,\y)--(420,\y) node[right]{\(P_1\)};
+ \draw[arr] (245,\y)--(245,\y+56) node[above]{\(h\)};
+ \draw[accent,densely dotted,line width=1pt] (341,\y)--(341,\y+51);
+ \node[below] at(341,\y-2){\(4/3\)};
+ \node[lab] at(284,\y+43){\(P_2=\a\)};
+}
+\draw[ink, line width=1.25pt] (245,126)--(365,126)--(413,162);
+\draw[second,dashed] (365,126)--(365,108);
+\node[below] at(365,106){\(5/3\)};
+\node[left] at(245,126){1};
+\draw[ink, line width=1.25pt] (245,22)--(341,22)--(413,76);
+\node[left] at(245,22){0};
+\fill[accent] (341,126) circle (2.4pt);
+\fill[accent] (341,22) circle (2.4pt);
+\stoppic}{The bold lines inside the left panel separate the three
+affine pieces. The dashed horizontal lines give the two sections
+at right. At \(P_1=4/3\) the slope changes from 0 to 3 on the
+lower section. On the upper section it stays zero until \(5/3\).
+The shading marks the part of \(|P|\le1\) in the first quadrant.
+On the entire disk \(h=0\).}
+\end{example}
+
+\head{Approximating the maximum by positive parts}
+We need a signed sum \(Z\) and a positive sum \(E\) as in
+Lemma~\ref{lem:wire-sums} with
+\begin{equation}\label{eq:squeeze}
+                 |h-Z|\le E,\qquad \int E\dd\nu<\epsilon .
+\end{equation}
+The difficulty is at the origin. Each permitted positive part
+vanishes there. A positive constant error would have infinite
+integral since \(-2R a_1'(R)\sim4/R^2\) as \(R\downarrow0\). We first approximate \(h\) by functions supported on small
+disks away from zero. For each disk we then use the same projection
+that gave \eqref{eq:hinge}.
+
+\head{A sum over disks}
+Write \(R=|P|\). Since \(u\cdot P\) is uniform on \([-R,R]\),
+the mean of \((u\cdot P-j)_+\) is \((R-j)_+^2/(4R)\) for
+\(R>0,\ j\ge0\). To obtain a function supported on \(R\le2d\),
+use \(3R^2-4(R-d)^2+(R-2d)^2=4dR\). Thus, for \(d>0\),
+\[
+ \begin{aligned}
+ k_d(x)&=d-3x_++4(x-d)_+-(x-2d)_+,\\
+ K_d(R)&=\E_u k_d(u\cdot P)
+ =\begin{cases}d-3R/4&R\le d,\\
+ (2d-R)_+^2/(4R)&R>d.\end{cases}
+ \end{aligned}
+\]
+In particular \(K_d\ge0\). The three absolute coefficients
+sum to 8, a Lipschitz bound.
+
+Take an integer \(L\ge1\) bounding the slopes of \(h\) in Euclidean norm,
+and a dyadic \(a>0\) with \(h=0\) on \(R\le2a\). For a nonempty
+list it suffices that \(2aL\le\min_i(-A_i(0))\).
+For \(0<\tau\le1\) put \(d=\tau a/4\). On a square lattice of
+spacing \(s=d/(2n)\), let \(B=\sum_Y K_d(|Y|)\).
+Its translate \(\sum_Y K_d(|P-Y|)\) differs from \(B\) by at most
+\(\tau B\) for a suitable \(n\). Indeed, the central
+\((2n+1)^2\) sites lie within distance \(d\), so \(B\ge n^2d\).
+Translate \(P\) by a lattice vector to within \(2s\) of zero.
+Each site within \(2d+2s\le6ns\) of zero changes the sum by
+at most \(16s\), and the others contribute zero. Double \(n\)
+from 1 until \(16s(12n+1)^2\le\tau n^2 d\).
+
+For \(M>0\) keep the sites in the square \(\|Y\|_\infty\le M+2d\). Put
+\[
+ f(P)=\sum_Y w_Y K_d(|P-Y|),\qquad w_Y=h(Y)/B .
+\]
+Only sites within \(2d\) of \(P\) contribute. Both \(h,f\) vanish for \(R\le a\).
+For \(a<R\le M\), replacing \(h(Y)\) by \(h(P)\) and using the mass bound gives error at most
+\(2Ld(1+\tau)+\tau LR\le2L\tau R\).
+For \(R>M\) allow a further \(LR\) for the missing weight on \(h(P)\).
+With \(H_b=\sum_{i=1}^2(|P_i|-b)_+\ge R/2\) for \(R\ge4b\), this gives
+\[
+ |h-f|\le 4L\tau H_{a/4}+2LH_{M/4}.
+\]
+
+\head{Removing the affine part}
+Fix a centre with \(w_Y\ne0\), so \(|Y|\ge4d\). Replace \(u\) by
+finitely many unit-disk samples \(v\) with
+\(|u-v|\le\eta^2/(1+|Y|)\), where \(0<\eta\le\min(1,d)\).
+In each term \((v\cdot P-b)_+\) of \(k_d(v\cdot(P-Y))\),
+\(b=v\cdot Y+j\) with \(j=0,d,2d\).
+Omit terms with \(|b|<\eta\). The resulting average \(S(P)\)
+is affine on \(R\le\eta\). Subtract that affine function everywhere.
+What remains is a signed sum of allowed positive parts, because for \(b<0\)
+we replace \((x-b)_+\) by \((x-b)_+-(x-b)=(b-x)_+\).
+Terms with \(b>0\) stay unchanged.
+
+Here is the error for one centre. Before omission each positive
+part changes by at most \(\eta^2(1+R)\).
+Omission costs at most \(R+\eta\), and occurs only when
+\(|u\cdot Y+j|\le2\eta\), a fraction at most \(2\eta/|Y|\).
+Thus
+\[
+ |S(P)-K_d(|P-Y|)|\le C_Y\eta(R+\eta),\qquad
+ C_Y=8(1+2/|Y|).
+\]
+On \(R\le\eta\) the disk contributes zero. Hence the affine
+part has constant term at most \(C_Y\eta^2\) in absolute value
+and slope of norm at most \(2C_Y\eta\), by its values at opposite
+ends of a diameter. After subtraction the error vanishes on this
+ball and is at most \(5C_Y\eta R\) elsewhere.
+
+Summing with the weights \(w_Y\) gives \(Z\) in \eqref{eq:squeeze}.
+Add \(10\eta H_{\eta/4}\sum_Y |w_Y|C_Y\) to the preceding
+error bound, omitting zero weights. Each \(H_b\) costs
+\(4b_1(b)\le4\log(1+1/b)\). First halve \(\tau\) and double \(M\)
+from 1 until the first two costs total less than \(\epsilon/2\).
+Fix the lattice, then halve \(\eta\) from \(\min(1,d)\) until the remaining cost is
+below \(\epsilon/2\), possible since \(\eta\log(1/\eta)\to0\).
+Use strict rational upper bounds in these tests. For example
+\(|w_Y|\le L|Y|/(n^2d)\).
+
+For the samples divide both absolute height and azimuth into equal intervals.
+With \(N\) per coordinate the projected midpoints give error at most
+\(\sqrt{2/N}+\pi/N\), since the radius at height \(z\) is \(\sqrt{1-z^2}\). Double \(N\) until this uses less than
+half the allowed distance for every centre. Take rational coordinates within \(1/N\) of these projections,
+rounding inwards by bisection and the half-angle formulas.
+Since the sites and \(d,\eta\) are rational, the omission test is exact.
+All these choices precede the prices. The argument also applies
+to signed piecewise affine \(h\) vanishing near zero.
+
+By \eqref{eq:hinge}, \(q_L(Z\pm E)=\int(Z\pm E)\dd\nu\)
+differs from \(\int h\dd\nu\) by less than \(2\epsilon\).
+Apply \eqref{eq:priced-sums} with \(2r\epsilon\) below half
+the requested tolerance.
+This proves \eqref{eq:all-shifts}.

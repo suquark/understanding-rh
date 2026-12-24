@@ -1,22 +1,18 @@
 module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 import RH.Geometry.Approximation.Cut
-import RH.Coefficients.Masks.Defs
-import RH.Coefficients.Bose.Press
-import RH.Coefficients.Bose.Shift
-import RH.Coefficients.Sectors.Law
-import RH.Coefficients.Masks.Reindex
-import RH.Coefficients.Masks.Read
-import RH.Coefficients.Masks.Integrable
-
-public import RH.Prices.Rules.ProductFormula
-public import RH.Bounds.PrimePowers.Sensors.Defs
-public import RH.Bounds.PrimePowers.Low.Local
-public import RH.Prices.Rules.Defs
-public import RH.Digits.Arithmetic.Defs
 public import RH.Coefficients.Masks.Defs
 public import RH.Coefficients.Bose.Press
 public import RH.Coefficients.Bose.Shift
 public import RH.Coefficients.Sectors.Law
+import RH.Coefficients.Masks.Reindex
+import RH.Coefficients.Masks.Read
+import RH.Coefficients.Masks.Integrable
+
+public import RH.Tensor.Scalars.Defs
+public import RH.Bounds.PrimePowers.Sensors.Defs
+public import RH.Bounds.PrimePowers.Low.Local
+public import RH.Prices.Rules.Defs
+public import RH.Digits.Arithmetic.Defs
 import RH.Coefficients.Bose.Basic
 
 import RH.Digits.Arithmetic.Width
@@ -25,8 +21,9 @@ import RH.Bounds.PrimePowers.Readout.Read
 import RH.Bounds.PrimePowers.Sensors.Read
 import RH.Bounds.PrimePowers.Sensors.Sensor
 
-/-! The head receives a fixed damping rate. A separate smaller
-rate on the sides will preserve the original row and all tap indices. -/
+/-! All power indices share one row. Before the chosen cutoff the row
+itself is the maximum of the descending lines. This is checked first on
+straight tents and then again after the prime-dependent bends. -/
 noncomputable section
 
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Activation
@@ -76,48 +73,8 @@ private lemma g_damp (hq : 0 ≤ q) :
     nth_rw 1 [← max_eq_left hq]
     exact (s.damp r p q).side_le x j
 
-private lemma g_undamped (x : ℝ) :
-    (s.damp r p 0).g x ≤ s.g x - max r 0 := by
-  apply (s.damp r p 0).g_le.mpr
-  constructor
-  · rw [row_damp]
-    exact sub_le_sub (s.row_le x) le_rfl
-  · intro j
-    change ((s.side j).lower (max r 0 + max 0 0)) x ≤ _
-    rw [Line.lower_apply,max_self,add_zero]
-    exact sub_le_sub (s.side_le x j) le_rfl
-
-open scoped Classical
-
-/-- The inverse radius is one plus a finite sum of ratios.
-Each ratio measures the closing speed of one side divided by its gap at zero. -/
-def rowScale (s : Tent) : ℝ :=
-  1 + ∑ j, |(s.side j).a - s.row.a| / (s.row.b - (s.side j).b)
-
-lemma rowScale_pos (s : Tent) : 0 < s.rowScale :=
-  add_pos_of_pos_of_nonneg zero_lt_one (Finset.sum_nonneg fun j _ =>
-    div_nonneg (abs_nonneg _) (sub_nonneg.mpr (s.side_lt j).le))
-
-lemma row_near (s : Tent) (P : Plane) (h : ‖P‖ ≤ 1 / s.rowScale) :
-    s.g (P 0) = s.row (P 0) := by
-  refine le_antisymm (s.g_le.mpr ⟨le_rfl, fun j => ?_⟩) (s.row_le _)
-  let rate j := |(s.side j).a - s.row.a| / (s.row.b - (s.side j).b)
-  have hrate : rate j ≤ s.rowScale :=
-    (Finset.single_le_sum (fun k _ => show 0 ≤ rate k from
-      div_nonneg (abs_nonneg _) (sub_nonneg.mpr (s.side_lt k).le))
-      (Finset.mem_univ j)).trans (le_add_of_nonneg_left zero_le_one)
-  have pos := s.rowScale_pos
-  have gap := sub_pos.mpr (s.side_lt j)
-  have m := (div_le_iff₀ gap).mp hrate
-  have loss : ((s.side j).a - s.row.a) * P 0 ≤ s.row.b - (s.side j).b := by
-    calc
-      _ ≤ |(s.side j).a - s.row.a| * |P 0| := by rw [← abs_mul]; exact le_abs_self _
-      _ ≤ (s.rowScale * (s.row.b - (s.side j).b)) * (1 / s.rowScale) :=
-        mul_le_mul m ((PiLp.norm_apply_le P 0).trans h) (abs_nonneg _)
-          (mul_pos pos gap).le
-      _ = _ := by field_simp
-  rw [Line.apply,Line.apply]
-  linarith only [loss]
+public lemma row_of_empty (a : Tent) (simple : IsEmpty a.J) (x : ℝ) : a.g x = a.row x :=
+  le_antisymm (a.g_le.mpr ⟨le_rfl,fun j => (simple.false j).elim⟩) (a.row_le x)
 
 private lemma dummy_formula (s : Tent) (P : Plane) :
     s.mask.dummyProfile P = max (s.f (P 0)) (s.g (P 0)) - s.row (P 0) := by

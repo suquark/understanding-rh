@@ -1,10 +1,11 @@
+-- Modified for the v2 source cleanup. See NOTICE.
 module
 public import RH.Certificates.Tables.ReadJobs
 
 /-! One integer reads one candidate. The finite boundary, prime and
 matrix checks do not rely on an enumeration of all smaller matrices. -/
 @[expose] public section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open Certified Certified.Watch OneTarget Filter
 namespace Certified.RationalRead.Sparse
 
@@ -12,10 +13,6 @@ scoped instance rawCode : Encodable RawCode := Encodable.ofEquiv _ Job.rawEquiv
 
 scoped instance primeCode : Encodable Nat.Primes :=
   inferInstanceAs (Encodable {p : ℕ // p.Prime})
-
-scoped instance finsets {A : Type} [Encodable A] : Encodable (Finset A) :=
-  let _ : LinearOrder A := LinearOrder.lift' Encodable.encode Encodable.encode_injective
-  Encodable.ofLeftInverse (fun x : Finset A => x.sort (· ≤ ·)) List.toFinset (by simp)
 
 scoped instance kernelCode {S A : Type} [Encodable S] [Encodable A] {a b : ℕ} :
     Encodable (Kernel S (Fin a) (Fin b) A) :=

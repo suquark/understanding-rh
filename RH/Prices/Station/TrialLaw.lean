@@ -1,10 +1,11 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Prices.Station.TrialRule
 public import RH.Bounds.Demand.RatedScale
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope.Setting
 open Certified Certified.Watch OneTarget Filter Topology Real
 open scoped Classical
@@ -30,9 +31,9 @@ theorem Recipe.certify {t : ExactPrice.Test (Obj K Plane)} (o : Recipe t)
     filter_upwards [paper_mul Z hx hy] with p hp
     rw [ExactPrice.Test.eq_ok]
     simpa only [Lin.eval,natPage,hp,add_mul,sub_self,abs_zero] using hd.le
-  | @linear J _ x f g a b ha hb =>
+  | @linear J _ x f g a b ha hb hs =>
     filter_upwards [paper_linear Z x f g (a:=(a:ℝ)) (b:=(b:ℝ))
-      (by exact_mod_cast ha) (by exact_mod_cast hb) (div_pos hd ln)] with p hp
+      (by exact_mod_cast ha) (by exact_mod_cast hb) (by exact_mod_cast hs) (div_pos hd ln)] with p hp
     rw [ExactPrice.Test.le_ok]
     simp only [Lin.eval,natPage]
     have hh := mul_le_mul_of_nonneg_right hp ln.le

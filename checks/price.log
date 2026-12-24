@@ -1,0 +1,6 @@
+'WireTicketCheck.sample_wire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WireTicketCheck.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WireTicketCheck.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WireTicketCheck.empty_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+8 roots, 396 project declarations, checks passed
+3 roots, 770 project declarations, checks passed

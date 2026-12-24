@@ -1,8 +1,9 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Prices.Places.Sampling.VTone
 import Mathlib.Tactic.Linarith
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope Unified Setting FiniteRows PriceDescent
 open Certified Certified.Watch OneTarget Filter Topology Real NumberField
 open Envelope.Unified.Ceiling
@@ -36,19 +37,19 @@ lemma base {δ : ℝ} (hd : 0 < δ) :
   rw [a] at hp
   exact sub_le_iff_le_add'.mp (abs_le.mp hp).2
 
-lemma ceiling_label {δ : ℝ} (hd : 0 < δ) :
-    ∀ᶠ z in series Z, read (rate v z) (Layout.shared (Subtype.val : s → Plane) A)
+lemma ceiling_label {a : ℝ} (ha : 0 < a) (hv : v.At a) {δ : ℝ} (hd : 0 < δ) :
+    ∀ᶠ z in series Z, read (reading v a z) (Layout.shared (Subtype.val : s → Plane) A)
       (shared s A K) ≤ ↑(Flat.width s * log (Nat.card A) + δ) := by
   let x := Live.of (Layout.shared (Subtype.val : s → Plane) A) (shared s A K) (bright s A K)
-  have a := base Z s A (half_pos hd)
-  rw [← forget Z,eventually_map] at a
-  filter_upwards [ceiling Z v x (half_pos hd),a] with z h b
+  have cap := base Z s A (half_pos hd)
+  rw [← forget Z,eventually_map] at cap
+  filter_upwards [ceiling Z v ha hv x (half_pos hd),cap] with z h b
   rw [read_of _ (bright s A K)]
   apply WithBot.coe_le_coe.mpr
-  change rate v z x ≤ _
+  change reading v a z x ≤ _
   change z.2.H x.val ≤ _ at b
   have k : Live.lower v.val.abv x ≤ 0 := free v s A
-  linarith only [h,k,b]
+  linarith only [h,mul_nonpos_of_nonneg_of_nonpos ha.le k,b]
 
 lemma merged (n : ℕ) :
     ∀ᶠ u in plus Z, u.H (sharedBit K (s.image (stepTo n))) ≤ u.H (Obj.map (stepTo n) (sharedBit K s)) := by

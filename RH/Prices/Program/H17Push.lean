@@ -1,8 +1,9 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Prices.Program.H17Credit
 
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis NumberField
 open Filter Real Certified Certified.Watch
 open scoped Classical Pointwise
@@ -52,7 +53,7 @@ lemma signed_le (v : FinPlace K) (L : Layout S A) {U : A → K} (nz : U ≠ 0) {
 
 /-- Restore the removed factor on every leaf. Its geometric price and
 log norm are added to the path bound. -/
-theorem Credit.enter (base : G ≤ paper Z) (hx : x ≠ 0) (h : Credit G v y r) :
+theorem Credit.enter (base : G ≤ inCurrency Z) (hx : x ≠ 0) (h : Credit G v y r) :
     Credit G v (x*y) (fun p => r p + (height x p + signed v x)) := by
   obtain ⟨@⟨A,_,L,T⟩,rfl⟩ := x.exists_rep
   obtain ⟨@⟨B,_,M,V⟩,rfl⟩ := y.exists_rep
@@ -65,7 +66,7 @@ theorem Credit.enter (base : G ≤ paper Z) (hx : x ≠ 0) (h : Credit G v y r) 
   by_cases e : U = 0
   · exact Eventually.of_forall fun _ n => (n (by funext i; simp [e])).elim
   let f := (Subtype.val : S → Plane)
-  filter_upwards [(paper_mul Z ((Obj.map_eq_zero f _).not.mpr hx)
+  filter_upwards [(Currency.mul Z ((Obj.map_eq_zero f _).not.mpr hx)
     ((Obj.map_eq_zero f (Raw.of M U).obj).not.mpr (Raw.obj_ne.mpr e))).filter_mono base] with p mul nz
   refine ⟨e,?_⟩
   have norm := signed_le v (L.prod M) nz
@@ -81,7 +82,7 @@ theorem Credit.enter (base : G ≤ paper Z) (hx : x ≠ 0) (h : Credit G v y r) 
 
 /-- Invert an insertion by evaluating at a largest entry. The division
 subtracts its log norm from the path bound. -/
-theorem Credit.leave (base : G ≤ paper Z) (hx : x ≠ 0) (h : Credit G v (x*y) r) :
+theorem Credit.leave (base : G ≤ inCurrency Z) (hx : x ≠ 0) (h : Credit G v (x*y) r) :
     Credit G v y (fun p => r p - signed v x) := by
   obtain ⟨@⟨A,_,L,T⟩,rfl⟩ := x.exists_rep
   obtain ⟨a,ha,top⟩ := largest v T (Raw.obj_ne.mp hx)
@@ -103,7 +104,7 @@ theorem Credit.leave (base : G ≤ paper Z) (hx : x ≠ 0) (h : Credit G v (x*y)
     apply Obj.res_obj.mpr
     exact Layout.res_pull_mul U (f:=fun i => (a,i))
       (fun _ _ _ h => ⟨L.refl _ _,h⟩) (M.pure_const _)
-  filter_upwards [(paper_res Z (res.map Subtype.val)).filter_mono base] with p sub nz
+  filter_upwards [(Currency.res Z (res.map Subtype.val)).filter_mono base] with p sub nz
   have live : U ≠ 0 := fun e => nz (by funext i; simp [atA,e])
   refine ⟨live,?_⟩
   have norm := signed_le v M nz

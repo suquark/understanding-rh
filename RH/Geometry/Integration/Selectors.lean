@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Geometry.Integration.Pieces
 @[expose] public noncomputable section
 open Real Set
@@ -80,6 +80,4 @@ lemma pl (f : PL) : Pieces f := isPL f.prop
 
 end Pieces
 
-theorem measure_pl (f : PL) :
-    circle (fun θ => f (point 1 θ)) (amount f) := (Pieces.pl f).admits.has
 end ArcCost

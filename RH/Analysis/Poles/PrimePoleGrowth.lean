@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 import RH.Analysis.Poles.PrimePoleWindow
 
 /-! A bound on the outer circle that is uniform in the translation u. -/
@@ -36,18 +37,19 @@ private lemma slope_growth (hα : 0 < α) (c : ℝ) (hu : 0 ≤ u)
     rw [add_mul]
     exact add_le_add (hnz.trans (mul_le_mul_of_nonneg_right hn (Real.exp_pos _).le)) hnx
 
-lemma Pair.uniform_rest (h : Pair α a R) (D : PrimeExtension) (c : ℝ) :
+lemma Pair.uniform_rest (h : Pair α a R) {S : Finset ℂ} (H : FirstCircle α a R S)
+    (D : PrimeExtension) (c : ℝ) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ (u : ℝ), 0 ≤ u → ∀ z : ℂ, ‖z‖ = R →
-      ‖rest D α c u a z‖ ≤ M * Real.exp (α*(R-1)*u) := by
+      ‖rest D α c u S z‖ ≤ M * Real.exp (α*(R-1)*u) := by
   have hc := isCompact_sphere (0:ℂ) R
   obtain ⟨N,hN⟩ := hc.exists_bound_of_continuousOn (weight_diff α c 0).continuous.continuousOn
-  have hu : ContinuousOn (analyticPart D α a) (sphere 0 R) := by
+  have hu : ContinuousOn (analyticPart D α S) (sphere 0 R) := by
     intro z hz
     have hn : ‖z‖ = R := by simpa using hz
-    exact (h.analytic D hn.le).continuousAt.continuousWithinAt
+    exact (h.analytic H D hn.le).continuousAt.continuousWithinAt
   obtain ⟨B,hB⟩ := hc.exists_bound_of_continuousOn hu
   let L := fun x : ℂ => (N + ‖weight α c 0 x‖)/(R-‖x‖)
-  let M := N*‖(α:ℂ)‖*B + ‖order α a‖*L a + ‖order α (conj a)‖*L (conj a) + L 1
+  let M := N*‖(α:ℂ)‖*B + (∑ b ∈ S, ‖order α b‖*L b) + L 1
   refine ⟨max 0 M,le_max_left _ _,?_⟩
   intro u hpos z hz
   have mem : z ∈ sphere (0:ℂ) R := by simpa using hz
@@ -58,20 +60,25 @@ lemma Pair.uniform_rest (h : Pair α a R) (D : PrimeExtension) (c : ℝ) :
     (mul_le_mul_of_nonneg_right hh (Real.exp_pos _).le)
   have h₂ (x : ℂ) (hx : ‖x‖ < R) :
       ‖dslope (weight α c u) x z‖ ≤ L x*E := slope_growth h.positive c hpos hz hx hh
-  have h₃ : ‖analyticPart D α a z‖ ≤ B := hB z mem
+  have h₃ : ‖analyticPart D α S z‖ ≤ B := hB z mem
   have h₄ := h₂ 1 (by rw [norm_one];exact h.outer.trans h.gap)
-  have h₅ := h₂ (conj a) (by simpa using h.gap)
-  have h₆ := h₂ a h.gap
+  have h₅ :
+      ‖∑ b ∈ S, order α b * dslope (weight α c u) b z‖ ≤
+      (∑ b ∈ S, ‖order α b‖*L b)*E := by
+    refine (norm_sum_le _ _).trans ?_
+    rw [Finset.sum_mul]
+    refine Finset.sum_le_sum fun b hb => ?_
+    rw [norm_mul,mul_assoc]
+    exact mul_le_mul_of_nonneg_left (h₂ b ((H.norm b hb).trans_lt h.gap)) (norm_nonneg _)
   apply le_trans _ (mul_le_mul_of_nonneg_right (le_max_right (0:ℝ) M) (Real.exp_pos _).le)
   unfold rest
   apply (norm_sub_le _ _).trans
   apply (add_le_add_left (norm_add_le _ _) _).trans
-  apply (add_le_add_left (add_le_add_left (norm_add_le _ _) _) _).trans
-  simp only [norm_mul]
-  have he : 0 ≤ E := (Real.exp_pos _).le
-  calc
-    _ ≤ N * E * ‖(α:ℂ)‖ * B + ‖order α a‖*(L a*E) +
-        ‖order α (conj a)‖*(L (conj a)*E) + L 1*E := by gcongr
-    _ = M * E := by unfold M; ring
+  have main : ‖weight α c u z * (α:ℂ) * analyticPart D α S z‖ ≤ N*E*‖(α:ℂ)‖*B := by
+    simp only [norm_mul]
+    have he : 0 ≤ E := (Real.exp_pos _).le
+    gcongr
+  apply (add_le_add (add_le_add main h₅) h₄).trans
+  exact le_of_eq (by unfold M; ring)
 
 end Disk.PrimePoles

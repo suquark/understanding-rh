@@ -5,13 +5,12 @@ public import RH.Coefficients.Masks.ProofRegular
 /-!
 # Extrusion
 
-We prove an extrusion formula for regular linear models, directly
-for the given price (also in thermal applications). This is
-`r:extrusion`, replacing the use of homogeneity with a midpoint
-argument. Duplicating a complete family of taps with placements
-shifted by a pair with negative intercept, the increase in pressure
-is the number of rows times the Bose integral of the associated
-hinge.
+For the extrusion formula `r:extrusion`, duplicate a complete
+family of taps and shift the second copy by a pair with negative
+intercept. The lemmas here show that regularity and completeness
+persist. The midpoint argument in `Cook.cost_extrude_by` computes
+the increase using one wire per row. With Euclidean distances,
+`Cook.cost_extrude` gives the corresponding numerical quote.
 -/
 
 open OAI.NumberTheory.ExtendedRiemannHypothesis.Bose

@@ -1,10 +1,11 @@
+-- Modified for the v2 source cleanup. See NOTICE.
 module
 public import RH.Prices.Station.TrialLaw
 
 /-! A page is inspected only through a finite list of tests. A test is
 denominated in natural logarithms and is imposed at zero error. -/
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows
 open Certified Certified.Watch OneTarget Filter Topology Real
 open scoped Classical

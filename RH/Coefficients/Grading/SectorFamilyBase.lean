@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Prices.Places.Family.JPlane
 public import RH.Geometry.Sharing.Bounds.PaperCancel
@@ -20,7 +21,7 @@ def grade (A : Graded K L X I) (a : A.LiveTest) (u : Ω) : ℝ :=
 
 def graded (A : Graded K L X I) : Panel G := showRows G (r.grade A)
 
-def bose (j : R →+* K) (t : ℝ) (T : Bose R L X) (w : BoseWeight K L X) :=
-  r.graded ((T.map j).graded t w)
+def bose (j : R →+* K) (t : ℝ) (T : Bose R L X) :=
+  r.graded ((T.map j).graded t)
 end OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family
 end

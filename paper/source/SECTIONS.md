@@ -1,92 +1,148 @@
-# Sections of the paper
+# Parts and sections of the paper
 
-The [paper](../ordinary-rh.pdf) has 240 physical pages. The first table assigns a page shared by two sections to the section that starts on that page. The second table gives the actual first page of each numbered section and subsection. The proof of Theorem 1 ends on page 230. Section 11 gives consequences and numerical examples.
+The [paper](../ordinary-rh.pdf) has 179 physical pages. The proof of Theorem 1 ends on page [161](../ordinary-rh.pdf#page=161). [Appendix B](../ordinary-rh.pdf#page=164) gives the separate sector search. [Appendix C](../ordinary-rh.pdf#page=166) studies free copying and bipartite comparisons. Appendix D uses Theorem 1 to estimate a conjugate pair of zeros.
 
-| Sections | Subject | Pages | Count |
+| Part | Subject | Sections | First page |
 |---|---|---|---:|
-| | Abstract and contents | 1 | 1 |
-| 1 | The Riemann hypothesis and a finite test on primes | 2–13 | 12 |
-| 2 | Finite comparisons of tensor powers | 14–26 | 13 |
-| 3 | A squared distance inequality for tensor prices | 27–38 | 12 |
-| 4 | The four-point inequality and Euclidean distances | 39–69 | 31 |
-| 5 | The cost of sharing and permuting indices | 70–91 | 22 |
-| 6 | Tensor heights and reduction modulo primes | 92–118 | 27 |
-| 7 | Recovering field elements from their powers | 119–142 | 24 |
-| 8 | A lower bound for the cost of recording digits | 143–180 | 38 |
-| 9 | Divisibility of coefficients and the prime sum | 181–219 | 39 |
-| 10 | From the prime sum to zeros of the zeta function | 220–230 | 11 |
-| 11 | Recovering a conjugate pair from four coefficients | 231–237 | 7 |
-| A | Constructivity and the scope of the elementary argument | 238 | 1 |
-| B and notes | Formal verification in Lean | 239–240 | 2 |
+| I | Prime sums and integer tables | 1–3 | [5](../ordinary-rh.pdf#page=5) |
+| II | Geometry and arithmetic of tensor comparisons | 4–7 | [15](../ordinary-rh.pdf#page=15) |
+| III | The cost of recovering binary digits | 8–10 | [52](../ordinary-rh.pdf#page=52) |
+| IV | Divisibility and the prime sum estimate | 11–14 | [96](../ordinary-rh.pdf#page=96) |
+| V | The four-site obstruction and the height inequality | 15–16 | [120](../ordinary-rh.pdf#page=120) |
+| VI | Zeros of the Riemann zeta function | 17 | [153](../ordinary-rh.pdf#page=153) |
+
+## Page counts
+
+A page shared by two sections is assigned to the section that begins on it. The last row groups the sources, author contributions and references.
+
+| Section | Subject | Pages | Count |
+|---|---|---|---:|
+| | Title and abstract | 1 | 1 |
+| | Contents | 2 | 1 |
+| | Notation | 3–4 | 2 |
+| 1 | The Riemann hypothesis and a bound for prime sums | 5–9 | 5 |
+| 2 | Recovering integers from their powers | 10–11 | 2 |
+| 3 | Local linear maps on coefficient tables | 12–14 | 3 |
+| 4 | Finite comparisons and prices | 15–24 | 10 |
+| 5 | Euclidean distances from the prices of shared bits | 25–39 | 15 |
+| 6 | Shared indices and the perimeter of the convex hull | 40–44 | 5 |
+| 7 | Tensor heights and reduction modulo primes | 45–51 | 7 |
+| 8 | The cost of recording a permuted word | 52–56 | 5 |
+| 9 | Recovering field elements from polynomial coefficients | 57–69 | 13 |
+| 10 | A lower bound for the cost of recording successive bits | 70–95 | 26 |
+| 11 | Prime divisibility from polynomial congruences | 96–101 | 6 |
+| 12 | Multiplicity for the translated integer rows | 102–105 | 4 |
+| 13 | Upper bounds for integer coefficient tables | 106–113 | 8 |
+| 14 | Digit recovery and the exceptional set | 114–119 | 6 |
+| 15 | A lower bound on the number of side tables | 120–140 | 21 |
+| 16 | The product inequality for local tensor prices | 141–152 | 12 |
+| 17 | Proof of the Riemann hypothesis from the prime sum bound | 153–161 | 9 |
+| | Dependencies of the main theorems | 162 | 1 |
+| A | Constructivity and the scope of the elementary argument | 163 | 1 |
+| B | A finite certificate for the cost of digit recovery | 164–165 | 2 |
+| C | Free copying and bipartite comparisons | 166–170 | 5 |
+| D | Estimating conjugate zeros from four coefficients | 171–176 | 6 |
+| E | Formal verification in Lean | 177–178 | 2 |
+| | Sources, author contributions and references | 179 | 1 |
+
+## First pages
+
+The entries give the actual starting pages, including pages shared by adjacent sections.
 
 | Section | Heading | First page |
 |---|---|---:|
-| 1 | The Riemann hypothesis and a finite test on primes | [2](../ordinary-rh.pdf#page=2) |
-| 1.1 | Outline of the proof | [2](../ordinary-rh.pdf#page=2) |
-| 1.2 | A finite test of the prime mass | [5](../ordinary-rh.pdf#page=5) |
-| 1.3 | Recovering an integer from digits and from powers | [9](../ordinary-rh.pdf#page=9) |
-| 2 | Finite comparisons of tensor powers | [14](../ordinary-rh.pdf#page=14) |
-| 2.1 | Local maps and tests on tensor powers | [14](../ordinary-rh.pdf#page=14) |
-| 2.2 | Replacing a finite list of products | [16](../ordinary-rh.pdf#page=16) |
-| 2.3 | A finite system of prices | [17](../ordinary-rh.pdf#page=17) |
-| 2.4 | Extension of finite price constraints to new sites | [22](../ordinary-rh.pdf#page=22) |
-| 2.5 | Finite comparisons of sums and common labels | [25](../ordinary-rh.pdf#page=25) |
-| 3 | A squared distance inequality for tensor prices | [27](../ordinary-rh.pdf#page=27) |
-| 3.1 | Factorizations of a product of two identity matrices | [27](../ordinary-rh.pdf#page=27) |
-| 3.2 | A bound for the cost of paired identity matrices | [29](../ordinary-rh.pdf#page=29) |
-| 3.3 | Uniqueness of a division point | [30](../ordinary-rh.pdf#page=30) |
-| 3.4 | A triangle with proportional parallel segments | [32](../ordinary-rh.pdf#page=32) |
-| 3.5 | The parallelogram inequality | [34](../ordinary-rh.pdf#page=34) |
-| 3.6 | The quadratic form on the triangle | [35](../ordinary-rh.pdf#page=35) |
-| 3.7 | Transferring the squared distance inequality | [37](../ordinary-rh.pdf#page=37) |
-| 4 | The four-point inequality and Euclidean distances | [39](../ordinary-rh.pdf#page=39) |
-| 4.1 | A strict inequality for the three pairings of four sites | [39](../ordinary-rh.pdf#page=39) |
-| 4.2 | Replacement of a network with ordered boundary sites | [43](../ordinary-rh.pdf#page=43) |
-| 4.3 | A partition determined by local checks | [48](../ordinary-rh.pdf#page=48) |
-| 4.4 | Compressing a product of panels | [52](../ordinary-rh.pdf#page=52) |
-| 4.5 | Bounding the number of rows per summand | [57](../ordinary-rh.pdf#page=57) |
-| 4.6 | A universal signed count on the binary cube | [63](../ordinary-rh.pdf#page=63) |
-| 4.7 | Planar distances from the arithmetic four-point test | [67](../ordinary-rh.pdf#page=67) |
-| 4.8 | A finite grid for all admissible price assignments | [68](../ordinary-rh.pdf#page=68) |
-| 5 | The cost of sharing and permuting indices | [70](../ordinary-rh.pdf#page=70) |
-| 5.1 | The cost of sharing an index in the plane | [70](../ordinary-rh.pdf#page=70) |
-| 5.2 | The cost of recording a permuted word | [74](../ordinary-rh.pdf#page=74) |
-| 5.3 | Joint convexity and translation of tensor positions | [87](../ordinary-rh.pdf#page=87) |
-| 5.4 | A common lower bound for a product | [89](../ordinary-rh.pdf#page=89) |
-| 6 | Tensor heights and reduction modulo primes | [92](../ordinary-rh.pdf#page=92) |
-| 6.1 | Finite grids for the two tensor inequalities | [92](../ordinary-rh.pdf#page=92) |
-| 6.2 | A height bound for a finite list of tensors | [100](../ordinary-rh.pdf#page=100) |
-| 6.3 | Constructing the lists of local approximations | [109](../ordinary-rh.pdf#page=109) |
-| 6.4 | Local wire and residue comparisons | [113](../ordinary-rh.pdf#page=113) |
-| 7 | Recovering field elements from their powers | [119](../ordinary-rh.pdf#page=119) |
-| 7.1 | The price of recording a sum | [119](../ordinary-rh.pdf#page=119) |
-| 7.2 | Comparing finite coefficient arrays | [122](../ordinary-rh.pdf#page=122) |
-| 7.3 | The increment for a prescribed set of powers | [134](../ordinary-rh.pdf#page=134) |
-| 7.4 | Recovery from powers on a single shell | [139](../ordinary-rh.pdf#page=139) |
-| 8 | A lower bound for the cost of recording digits | [143](../ordinary-rh.pdf#page=143) |
-| 8.1 | The price of a digit and its multiplicity test | [143](../ordinary-rh.pdf#page=143) |
-| 8.2 | Splitting an integer according to direction | [148](../ordinary-rh.pdf#page=148) |
-| 8.3 | A product selected by its slope | [152](../ordinary-rh.pdf#page=152) |
-| 8.4 | The residue of a selected power | [156](../ordinary-rh.pdf#page=156) |
-| 8.5 | Selecting terms by mean displacement | [164](../ordinary-rh.pdf#page=164) |
-| 8.6 | Correcting the products for the late digits | [169](../ordinary-rh.pdf#page=169) |
-| 8.7 | Adding the digit estimates | [176](../ordinary-rh.pdf#page=176) |
-| 9 | Divisibility of coefficients and the prime sum | [181](../ordinary-rh.pdf#page=181) |
-| 9.1 | Multiplicities in coefficient tables | [181](../ordinary-rh.pdf#page=181) |
-| 9.2 | A uniform finite certificate on a strip | [189](../ordinary-rh.pdf#page=189) |
-| 9.3 | The multiplicity test for the integer digits | [191](../ordinary-rh.pdf#page=191) |
-| 9.4 | A finite bound on the cost of new sensors | [197](../ordinary-rh.pdf#page=197) |
-| 9.5 | Bounds on three ranges of powers from the prime sum | [203](../ordinary-rh.pdf#page=203) |
-| 9.6 | Recovering the integer before reduction | [210](../ordinary-rh.pdf#page=210) |
-| 9.7 | From coefficient inequalities to an integer comparison | [216](../ordinary-rh.pdf#page=216) |
-| 10 | From the prime sum to zeros of the zeta function | [220](../ordinary-rh.pdf#page=220) |
-| 10.1 | Fractional weights on the translates of each cell | [220](../ordinary-rh.pdf#page=220) |
-| 10.2 | The weighted prime average at a selected dilation | [224](../ordinary-rh.pdf#page=224) |
-| 10.3 | The radius of convergence of the series of prime counts | [225](../ordinary-rh.pdf#page=225) |
-| 11 | Recovering a conjugate pair from four coefficients | [231](../ordinary-rh.pdf#page=231) |
-| 11.1 | The contribution of the real pole | [231](../ordinary-rh.pdf#page=231) |
-| 11.2 | The oscillation after removing the real pole | [232](../ordinary-rh.pdf#page=232) |
-| 11.3 | A sum over 6,635 prime powers | [233](../ordinary-rh.pdf#page=233) |
-| 11.4 | Series division on a disk | [235](../ordinary-rh.pdf#page=235) |
-| A | Constructivity and the scope of the elementary argument | [238](../ordinary-rh.pdf#page=238) |
-| B | Formal verification in Lean | [239](../ordinary-rh.pdf#page=239) |
+| 1 | The Riemann hypothesis and a bound for prime sums | [5](../ordinary-rh.pdf#page=5) |
+| 1.1 | Outline of the proof | [5](../ordinary-rh.pdf#page=5) |
+| 1.2 | An integer test for a weighted prime sum | [7](../ordinary-rh.pdf#page=7) |
+| 2 | Recovering integers from their powers | [10](../ordinary-rh.pdf#page=10) |
+| 2.1 | Coincidences modulo prime powers | [10](../ordinary-rh.pdf#page=10) |
+| 2.2 | Binary digits from integer-valued polynomials | [10](../ordinary-rh.pdf#page=10) |
+| 3 | Local linear maps on coefficient tables | [12](../ordinary-rh.pdf#page=12) |
+| 3.1 | A shared index and matrix rank | [12](../ordinary-rh.pdf#page=12) |
+| 3.2 | Tensors and local maps at several sites | [12](../ordinary-rh.pdf#page=12) |
+| 3.3 | Upper and lower bounds on the cost of recovery | [13](../ordinary-rh.pdf#page=13) |
+| 4 | Finite comparisons and prices | [15](../ordinary-rh.pdf#page=15) |
+| 4.1 | Tests on tensor powers | [15](../ordinary-rh.pdf#page=15) |
+| 4.2 | Composition of comparisons | [18](../ordinary-rh.pdf#page=18) |
+| 4.3 | A finite system of prices | [19](../ordinary-rh.pdf#page=19) |
+| 4.4 | Extension of finite price constraints to new sites | [22](../ordinary-rh.pdf#page=22) |
+| 4.5 | Finite comparisons of sums and common labels | [24](../ordinary-rh.pdf#page=24) |
+| 5 | Euclidean distances from the prices of shared bits | [25](../ordinary-rh.pdf#page=25) |
+| 5.1 | Moving tensor indices along segments | [25](../ordinary-rh.pdf#page=25) |
+| 5.2 | A strict gap between the pairing sums at four sites | [27](../ordinary-rh.pdf#page=27) |
+| 5.3 | A nondegenerate triangle from the four-site inequality | [29](../ordinary-rh.pdf#page=29) |
+| 5.4 | Lengths of parallel segments in a triangle | [30](../ordinary-rh.pdf#page=30) |
+| 5.5 | Wire prices from powers of linear forms | [32](../ordinary-rh.pdf#page=32) |
+| 5.6 | Squared distances in the parameter triangle | [37](../ordinary-rh.pdf#page=37) |
+| 5.7 | Approximating a finite configuration of rational points | [40](../ordinary-rh.pdf#page=40) |
+| 6 | Shared indices and the perimeter of the convex hull | [40](../ordinary-rh.pdf#page=40) |
+| 6.1 | Joint convexity and translation of tensor positions | [41](../ordinary-rh.pdf#page=41) |
+| 6.2 | The cost of copying an index to one more site | [41](../ordinary-rh.pdf#page=41) |
+| 6.3 | The increase in perimeter on adding sites | [42](../ordinary-rh.pdf#page=42) |
+| 6.4 | Lower bounds from finite tests | [44](../ordinary-rh.pdf#page=44) |
+| 7 | Tensor heights and reduction modulo primes | [45](../ordinary-rh.pdf#page=45) |
+| 7.1 | Simultaneous local prices and the product inequality | [45](../ordinary-rh.pdf#page=45) |
+| 7.2 | The local price of an integer matrix | [46](../ordinary-rh.pdf#page=46) |
+| 7.3 | Local wire and residue comparisons | [49](../ordinary-rh.pdf#page=49) |
+| 8 | The cost of recording a permuted word | [52](../ordinary-rh.pdf#page=52) |
+| 8.1 | The word and the permutation | [52](../ordinary-rh.pdf#page=52) |
+| 8.2 | Recording a letter and its image under an injection | [52](../ordinary-rh.pdf#page=52) |
+| 8.3 | The lower bound for a vertical segment | [53](../ordinary-rh.pdf#page=53) |
+| 9 | Recovering field elements from polynomial coefficients | [57](../ordinary-rh.pdf#page=57) |
+| 9.1 | The price of recording a sum | [57](../ordinary-rh.pdf#page=57) |
+| 9.2 | Comparing finite coefficient arrays | [58](../ordinary-rh.pdf#page=58) |
+| 9.3 | The pressure of several shifted powers | [61](../ordinary-rh.pdf#page=61) |
+| 9.4 | The change in pressure on adjoining powers | [64](../ordinary-rh.pdf#page=64) |
+| 9.5 | Copying a field element using Frobenius powers | [68](../ordinary-rh.pdf#page=68) |
+| 10 | A lower bound for the cost of recording successive bits | [70](../ordinary-rh.pdf#page=70) |
+| 10.1 | The quotient and the remainder | [71](../ordinary-rh.pdf#page=71) |
+| 10.2 | Splitting words and integers by direction | [75](../ordinary-rh.pdf#page=75) |
+| 10.3 | A product selected by its slope | [78](../ordinary-rh.pdf#page=78) |
+| 10.4 | The two integers for a selected pair | [82](../ordinary-rh.pdf#page=82) |
+| 10.5 | Bounding and recovering the correction | [84](../ordinary-rh.pdf#page=84) |
+| 10.6 | The cost of one binary update | [89](../ordinary-rh.pdf#page=89) |
+| 10.7 | Recording the quotient and recovering the bits | [94](../ordinary-rh.pdf#page=94) |
+| 11 | Prime divisibility from polynomial congruences | [96](../ordinary-rh.pdf#page=96) |
+| 11.1 | Divisibility after two local changes of indices | [96](../ordinary-rh.pdf#page=96) |
+| 11.2 | Multiplicities in products of coefficient tables | [98](../ordinary-rh.pdf#page=98) |
+| 12 | Multiplicity for the translated integer rows | [102](../ordinary-rh.pdf#page=102) |
+| 12.1 | The number of factors in a row | [103](../ordinary-rh.pdf#page=103) |
+| 12.2 | A uniform multiplicity bound on an interval | [105](../ordinary-rh.pdf#page=105) |
+| 13 | Upper bounds for integer coefficient tables | [106](../ordinary-rh.pdf#page=106) |
+| 13.1 | Prime mass and the change in coefficient weights | [106](../ordinary-rh.pdf#page=106) |
+| 13.2 | A common interval for all output digits | [109](../ordinary-rh.pdf#page=109) |
+| 14 | Digit recovery and the exceptional set | [114](../ordinary-rh.pdf#page=114) |
+| 14.1 | Recovering the integer from coefficients | [115](../ordinary-rh.pdf#page=115) |
+| 14.2 | The logarithmic length of the exceptional set | [119](../ordinary-rh.pdf#page=119) |
+| 15 | A lower bound on the number of side tables | [120](../ordinary-rh.pdf#page=120) |
+| 15.1 | Replacement of a network with ordered boundary sites | [120](../ordinary-rh.pdf#page=120) |
+| 15.2 | Checking the graph and its partition | [125](../ordinary-rh.pdf#page=125) |
+| 15.3 | Bounds on volume and error in a compression step | [129](../ordinary-rh.pdf#page=129) |
+| 15.4 | Joining the sites during compression | [133](../ordinary-rh.pdf#page=133) |
+| 15.5 | The diagonal input for the signed count | [139](../ordinary-rh.pdf#page=139) |
+| 16 | The product inequality for local tensor prices | [141](../ordinary-rh.pdf#page=141) |
+| 16.1 | Local prices from a comparison of tensor powers | [142](../ordinary-rh.pdf#page=142) |
+| 16.2 | Distance estimates for a finite list of segments | [146](../ordinary-rh.pdf#page=146) |
+| 16.3 | An integer test using fixed supplies | [148](../ordinary-rh.pdf#page=148) |
+| 17 | Proof of the Riemann hypothesis from the prime sum bound | [153](../ordinary-rh.pdf#page=153) |
+| 17.1 | Choosing shifts and a common dilation | [153](../ordinary-rh.pdf#page=153) |
+| 17.2 | An upper bound for the weighted prime averages | [155](../ordinary-rh.pdf#page=155) |
+| 17.3 | The radius of convergence of the series of prime counts | [157](../ordinary-rh.pdf#page=157) |
+| A | Constructivity and the scope of the elementary argument | [163](../ordinary-rh.pdf#page=163) |
+| B | A finite certificate for the cost of digit recovery | [164](../ordinary-rh.pdf#page=164) |
+| B.1 | Enumerating the price tests | [164](../ordinary-rh.pdf#page=164) |
+| B.2 | Choosing the scale | [164](../ordinary-rh.pdf#page=164) |
+| B.3 | The search and its termination | [165](../ordinary-rh.pdf#page=165) |
+| C | Free copying and bipartite comparisons | [166](../ordinary-rh.pdf#page=166) |
+| C.1 | A convex hull criterion for free copying | [166](../ordinary-rh.pdf#page=166) |
+| C.2 | Bipartite matrices and the cost of a permuted word | [168](../ordinary-rh.pdf#page=168) |
+| C.3 | Adaptive queries to the same permutation | [169](../ordinary-rh.pdf#page=169) |
+| D | Estimating conjugate zeros from four coefficients | [171](../ordinary-rh.pdf#page=171) |
+| D.1 | The contribution of the real pole | [171](../ordinary-rh.pdf#page=171) |
+| D.2 | The oscillation after removing the real pole | [172](../ordinary-rh.pdf#page=172) |
+| D.3 | Estimating a zero from a sum over prime powers | [173](../ordinary-rh.pdf#page=173) |
+| D.4 | Computing the estimate from Taylor coefficients | [174](../ordinary-rh.pdf#page=174) |
+| D.5 | A disk containing exactly one zero | [176](../ordinary-rh.pdf#page=176) |
+| E | Formal verification in Lean | [177](../ordinary-rh.pdf#page=177) |
+| | Sources and author contributions | [179](../ordinary-rh.pdf#page=179) |
+| | References | [179](../ordinary-rh.pdf#page=179) |

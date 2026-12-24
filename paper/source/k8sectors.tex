@@ -1,16 +1,15 @@
 \subsection{Comparing finite coefficient arrays}\label{sec:sectors}
-In \secref{sec:reads} a read of \(z\) records shares with sum \(z\). Even if we can recover \(z\) from those shares, they tell us nothing about how many times \(z\) occurs in a product. For example, if \(z\) takes the values 0 and 1, then \(z=z^5\) on every assignment. The local divisibility in \lemref{lem:dwork} is proportional to a degree. We therefore need a construction in which the degree can be counted after many copies have been multiplied.
+Even on \(\{0,1\}\), where \(z^5=z\), the degree matters in
+the divisibility bound of \lemref{lem:projection}. We keep it
+as an index when multiplying copies of the sum in \secref{sec:reads}.
 
-Throughout the coefficient calculations a piecewise affine
-function is continuous and agrees with an affine function on each
-member of a finite cover by closed polyhedra. For a piecewise
-linear function we require linear pieces.
-
-\subsubsection{A matrix that counts powers}
+\subsubsection{A coefficient matrix at fixed total degree}
 Write \([Y^d]\) for the coefficient of \(Y^d\). Consider
 \[
  [Y^d](Y+z)^n=\binom nd z^{n-d}\quad(0\le d\le n).
 \]
+
+\begin{example}[Two copies with totals 1 and 3]\label{ex:sector-matrix}
 Take two copies with values \(z_1,z_2\). Keep total row degree \(d_1+d_2=1\) and total exponent \(n_1+n_2=3\). Order the rows by \(d_1=1,0\) and the columns by \(n_1=0,1,2,3\). Their matrix is
 \[
  \begin{pmatrix}
@@ -18,74 +17,85 @@ Take two copies with values \(z_1,z_2\). Keep total row degree \(d_1+d_2=1\) and
  3z_2^2&2z_1z_2&z_1^2&0
  \end{pmatrix}.
 \]
-Every nonzero monomial has total degree \(3-1=2\) in the two values. Giving score \(b\) per exponent and \(-b'\) per row degree and increasing both \(b,b'\) by \(u\) changes the score by exactly \(2u\). This remains true if \(z_i\) are functions of central labels and the displayed matrix is one slice of a larger array.
+Each nonzero monomial has total degree \(3-1=2\) in \(z_1,z_2\).
+At \(b\) per power and \(-b'\) per row degree, all the entries
+have the same score \(3b-b'\), or \((3b-b')/2\) per copy.
+Increasing \(b,b'\) by \(u\) adds \(2u\) to the total score.
+
+Over \(\F_2\) put \(z_1=z,\ z_2=1-z\). In row \(d_1=e\)
+the only nonzero entry is in column \(n_1=2z+e\).
+Relabel each column by its two bits. The low bit repeats the
+row index \(e\), and the high bit records \(z\). For fixed
+\(z\) the rank is two. Stacking the two slices gives a
+permutation matrix of rank four.
+
+In each summand of \(A_n\) from Proposition~\ref{prop:vertical}
+with \(q=2\), attach one such matrix per bit of a word, with
+rows at \(O\) and columns at \(V\). The same relabelling
+works in every summand. The low bits give \(n\) independent
+bits shared by \(O,V\). The high bits append the word at \(V\).
+
+For the word \(Y\) the high bits cost nothing extra since
+\(V\in[O,Q]\). For the word \(\pi Y\) they give \(A_n^+\).
+The low bits cancel in the price difference. We are left with
+\(J(A_n^+)-J(A_n)\), although the two constructions have
+the same rank on every fixed assignment.
+\end{example}
 
 \head{Local estimates of the same coefficient}
-In the first row the third entry is \(2z_1z_2\). At \((z_1,z_2)=(3,1)\) its value is 6 over the integers, 6 under the inclusion into \(\Q\), and 1 after reduction modulo 5. In general, for a polynomial \(P\) with integer coefficients, a multi-index \(\nu\) and either coefficient map \(\iota:\Z\to\Q\) or \(\iota:\Z\to\F_p\),
+For a polynomial \(P\) with integer coefficients,
+a multi-index \(\nu\) and either coefficient map \(\iota:\Z\to\Q\) or \(\iota:\Z\to\F_p\),
 \[
                   [Y^\nu](\iota P)=\iota([Y^\nu]P).
 \]
 Indeed the coefficient of a product is a finite sum of products of coefficients with indices adding to \(\nu\). Both maps preserve those sums and products. Thus one integer coefficient table supplies all these entries. The reduction uses its integer entries.
 
-\head{Sectors}
-The two rows of the displayed matrix belong to a single group. Both have the prescribed totals 1 and 3. Changing either total gives another group whose score is calculated from its own totals. The final comparison will put each whole group on one line of its list. We call the group a sector.
-Allow indices with nonnegative integer values, called degree indices, in addition to ordinary finite ones. Give degree index \(j\) a real score \(b_j\) per unit. On \(N\) copies prescribe the total \(D_j\) of each degree index, retaining the list of its \(N\) values as a basis index. The resulting finite array is the sector \(U_{N,\mathbf D}\).
+\head{Sector comparisons at a prime}
+In the wire of Section~\ref{sec:wire-sums} the two totals agreed.
+In \([Y^d](Y+z)^n\) they may differ. In either case we
+use \eqref{eq:pressure} for the rate.
+Write \(R_Q(U)\) for the family of rates with
+\(Q=\HH,\JJ,\PP_v\). In each local comparison fix the task
+and prime. All tasks share the geometric columns for \(\HH\).
+Recall that \(A\preceq B\) requires a finite list of responses for
+each member of \(A\) at each tolerance. The selected response
+may depend on the prices.
 
-For \(Q=\HH,\JJ\) or \(\PP_v\), a nonzero sector gives the rate
-\begin{equation}\label{eq:pressure}
- r_Q(U;N,\mathbf D)=
- \frac{Q(U_{N,\mathbf D})+\sum_j b_jD_j}{N},\qquad N\ge1 .
-\end{equation}
-We compare these rates to find how a change in a degree score affects the available values per copy. Write \(R_Q(U)\), the \emph{pressure} of \(U\), for the family of these rates. We suppress \(Q\) when it is fixed. A single expression in prices, such as \(Q(T)+c\), is a family of one member. A sector specifies a finite array before we assign any values to arrays.
+Lemma~\ref{lem:sector} and \eqref{eq:wire-shift} apply with
+\(L(x)=|x|\). Section~\ref{sec:several-shifts} will extend this
+calculation to several shifts in \eqref{eq:all-shifts}. Theorem~\ref{th:prefix} and
+Corollary~\ref{cor:prefix} supply joint convexity and common
+translation for each fixed sector, also at real positions and fractions.
+A bit sent from one site to each other site bounds the binary fee.
+For \(\PP_v\) require local matrices and coefficients of linear
+forms integral at \(v\). Both maps in Lemma~\ref{lem:universal}
+have integer entries.
 
-\head{Finite comparisons}
-For example, \(R(U)\preceq R(V)+c\) means the following. Fix one nonzero sector of \(U\) and any \(\epsilon>0\). We can specify a finite list of nonzero sectors of \(V\) and finitely many tests on values of finite arrays. On every assignment passing these tests, some sector on the list has rate at least the requested rate minus \(c+\epsilon\). The choice from the list may depend on the assignment. The list and the tests do not. A numerical bound on the right is a list of length one. A numerical bound on the left requires a list realizing it to the requested accuracy.
-
-All tests in a comparison use the same value for a repeated array at the same positions and place. They request the product, scalar and local restriction rules on specified arrays, and the wire, shared label and binary sum bounds on specified supports to any positive accuracy. For instance, on a nonempty support \(S\) a binary sum costs at most \(W(S)\log 2+\delta\) above the larger value, for any prescribed \(\delta>0\). For \(\PP_v\) the local matrices must be integral at \(v\). We also use the finite consequences of these rules proved earlier, in particular joint convexity for stated placements and invariance under common translation, to any prescribed accuracy. Theorem~\ref{th:prefix} and Corollary~\ref{cor:prefix} apply after we have specified all these requests.
-
-Add families by taking all sums of entries. Write \(\simeq\) for comparison in both directions. For transitivity use half the tolerance at each step and take the union of the tests and lists required for the finitely many intermediate choices. For addition distribute the tolerance between the summands. These arguments also apply to positive multiples, dividing the tolerance by the multiplier. A finite list of error terms with absolute coefficients \(a_i\) costs at most \(\epsilon\) if each error is at most \(\epsilon/(1+\sum_i a_i)\).
-
-\begin{lemma}\label{lem:sector}
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item A lower comparison \(c\preceq A\) supplies, at each tolerance, a finite list with some entry at least \(c-\epsilon\) on every assignment passing the tests. For a family \(D\) with \(0\preceq D\preceq M\) for a finite constant \(M\), one may cancel \(D\) from \(A+D\preceq B+D\).
-\item \(R(UV)\simeq R(U)+R(V)\) for products with separate indices. If \(U\) has no degree indices, \(R(U)\simeq Q(U)\).
-\item Rates on a fixed sector are jointly convex in the positions and scores, up to any prescribed positive error. This gives the same convexity inequality for the families.
-\item Fix a target sector of length \(n\). Suppose its \(m\)-th power can be written as a sum of at most \((NB+1)^h\) local restrictions of source sectors of length \(N=mn\), each with total score at least \(m\) times the target total score
-minus \(N\eta\). The total score of a sector is \(\sum_j b_j D_j\),
-before division by its length. Here \(B,h\) are nonnegative integers independent of \(m\), and the output sites are fixed. If this holds for each target sector and every \(m\ge1\), target pressure is \(\preceq\) source pressure plus \(\eta\).
-\end{enumerate}
-\end{lemma}
-\begin{proof}
-For (i), apply the definition with the single request \(c\). To see cancellation, \(n\) independent choices from a family and \(n\) times one choice give equivalent families. From the independent choices take a largest one, allowing each in the finite response list. Now
-\[
- nA\preceq nA+D\preceq nB+D\preceq nB+M .
-\]
-The middle comparison replaces one copy of \(A\) at a time. Choose \(n>2M/\epsilon\) and use the other half of the tolerance for the comparisons.
-
-For (ii), a product sector splits into its factors. To combine sectors of different lengths, repeat each to a common multiple. In the sector with the multiplied totals, project each index onto the required total in each block. This gives the power of the chosen sector, so the new rate is at least the old one. With no degree indices the whole array is a tensor power. For (iii) use the same sector at the two endpoint placements. Its score is affine and the array entries do not change. If the convexity test is stated only for rational fractions, approximate the fraction on this sector. Moving a leg of size \(d\) by \(a\) costs at most \(a\log d\) by a wire in either direction. Bound the two endpoint values above and below by moving all legs to one point, where the value of a nonzero array is finite. These finitely many bounds give the desired error.
-
-For (iv) discard zero terms and sum in pairs in a balanced tree. Bypass a zero sum and treat a single remaining child by the identity. Each level costs at most \(C=W(S)\log 2+1\). If there are \(s\) terms, the error per copy is at most \(C\lceil\log_2 s\rceil/N\). For an explicit choice take an integer \(k>2C/\epsilon\), \(u=4hk(B+1)+1\), \(m=u^2\), \(c=un(B+1)\). Then \(NB+1\le c^2\le 2^{2c}\) and \(2hkc\le N\). Thus \(\lceil\log_2 s\rceil\le 2hc\le N/k\). The product and restriction tests now give the asserted comparison.
-\end{proof}
-
-\head{Grouping by degree totals}
-In (iv) the number of terms refers to \emph{totals}. For example, splitting an exponent \(e\) into two summands in each of \(m\) copies gives \((e+1)^m\) splits but only \(me+1\) possible totals for the first summand. Fixing its total also fixes the second. The sector already sums over all distributions consistent with these totals when we apply the local matrices.
-
-More generally, fix target totals \(\mathbf e\) in a block of \(n\) copies. A single copy uses only indices \(0\le e'_j\le e_j\). In the coefficient identities below its source degree vector has the form
-\[
- D\mathbf e'+\sum_{\alpha=1}^{h} j_\alpha v_\alpha,\qquad 0\le j_\alpha\le B ,
-\]
-for a fixed additive map \(D\) and finitely many fixed vectors \(v_\alpha\). The bound may depend on the requested block. In particular, suppose each output entry, including any new finite label, receives contributions from only finitely many source degrees in one copy. Take the union over the finite labels and \(\mathbf e'\le\mathbf e\). One can take \(D=0,\ B=1\) and use each vector of this union once in the list of possible changes. Over \(m\) blocks the first term sums to \(mD\mathbf e\), and each other multiplier ranges from \(0\) to \(NB\). This gives the count in (iv). For a fixed source total take the tensor product of the one-copy matrices at each site and project onto the requested block totals at the target indices. These are local maps. Summing over source totals gives the coefficient identity. We verify locality and the scores in each application.
+To see where Lemma~\ref{lem:weighted-count} applies, put \(z=0\)
+in the matrix construction. Only equal totals \(k\) survive.
+In \(N\) copies the sector is the identity on
+\(\binom{N+k-1}{k}\) lists. All three prices give this wire
+its length times the logarithm of that count. When \(b'>b\),
+the charge is \(k(b'-b)\), so \eqref{eq:wire-list} applies
+with \(a=b'-b\). Local prices can be negative, but the
+independent system still gives \(0\preceq P_0\) by taking
+all degrees zero.
 
 \subsubsection{Power and coefficient indices}
 In \([Y^d](Y+z)^n\), the exponent \(n\) selects a power of \(Y+z\), whereas \(d\) selects a coefficient of that power. We call \(n\) the \emph{power index} of \(Y+z\) and \(d\) the \emph{row index} of \(Y\). They vary independently. For an index with position \(x\) and weight \(\sigma\), attach to \((x,\sigma)\) the affine function \(P\mapsto x\cdot P+\sigma\). The same letter will denote a pair and its affine function. We use the following signs.
 A row \(Y_i\) at \(B_i=(x_i,\sigma_i)\) extracts the coefficient of degree \(d_i\) in \(Y_i\) at position \(x_i\) and gives score \(-\sigma_i d_i\). A power index at \(A_j=(a_j,b_j)\) raises the polynomial \(u_j\) to exponent \(n_j\) at position \(a_j\) and gives score \(b_j n_j\).
 
-Thus on each compatible central label \(\ell\) of a centred table the entry is
+Fix an assignment \(\ell\) of a centred table and all exponents \(n_j\).
+Multiply the indicated polynomials in the row variables
+\(Y_i\). The entry at compatible labels is
 \begin{equation}\label{eq:bosearray}
  [Y^{\mathbf d}]
- \left(H_\ell(Y)\prod_j u_j(\ell,Y)^{n_j}\right).
+ \prod_j u_j(\ell,Y)^{n_j}.
 \end{equation}
-Here \(H_\ell\) is a series of constant term one, initially 1. Each copy uses its own row variables. Exponent zero always gives 1. If the same polynomial \(u\) has power indices at several pairs \((a_j,b_j)\), put \(F(P)=\max_j(a_j\cdot P+b_j)\). We then say that \(u\) has power indices on the convex profile \(F\).
+Incompatible labels give zero. Copies have separate variables.
+In each copy take the coefficient after multiplying all
+the factors in that copy. Exponent zero gives 1, including for the zero polynomial.
+If the same polynomial \(u\) has power indices at several pairs \((a_j,b_j)\), put \(F(P)=\max_j(a_j\cdot P+b_j)\). We then say that \(u\) has power indices on the convex profile \(F\).
 
 \begin{lemma}[Operations on power indices]\label{lem:taps}
 Adding a power index cannot lower the pressure. No increase results from adjoining any of the following power indices, also with extra factors in \eqref{eq:bosearray}.
@@ -94,520 +104,81 @@ Adding a power index cannot lower the pressure. No increase results from adjoini
 \item A row at its own pair.
 \item A linear combination at a pair common to the signals.
 \item A product at a common point with the two intercepts added.
-\item A function of held indices at their point with intercept zero.
+\item A function of ordinary finite labels held at their point with intercept zero.
 \end{enumerate}
 For \(\PP_v\), coefficients in (iii) and values in (v) are integral at \(v\).
 \end{lemma}
 \begin{proof}
-Degree zero recovers the old tensor. A duplicate is produced from the sum of the requested totals by \(e_n\mapsto\sum_{i+j=n}e_i\otimes e_j\) in each copy and projection to the two totals. A dominated pair lies in the convex hull of the given pairs plus the downward ray. This finite polyhedral alternative follows by eliminating one variable at a time in the equations for the convex coefficients and the nonnegative downward displacement. Pair every lower bound with every upper bound. An inconsistent final inequality is a nonnegative combination of the original inequalities and gives a strict separating normal. Such a normal would have nonnegative last coordinate. Perturb it to a positive last coordinate and normalize to \((P,1)\), contradicting domination. Apply convexity to the position and score of the duplicate and decrease its intercept if necessary. For the convex combination, keep the same sector at every vertex. Each comparison leads back to the old family. A weighted average of the resulting rates is bounded by the largest of them.
-
-For a row variable raised to the power \(n\) extract the old coefficient of degree \(d_i-n\), zero for negative degree. The score is preserved. For a product, keep the old power indices and duplicate both at
-the common site. On the duplicates use
+Degree zero recovers the old tensor. For (i)--(iii) use the
+proofs in Section~\ref{sec:wire-sums}. Their maps preserve all
+other factors in \eqref{eq:bosearray}. For a product duplicate
+both power indices at the common site. On the duplicates use
 \(e_r\otimes e_s\mapsto\mathbf1_{r=s}e_r\).
 On the diagonal their scores add to the score of the requested product
-power. A held value supplies any requested power locally. For a sum \(u+v\) at total \(D_1\), take duplicates at totals \(a,D_1-a\) and use the matrix
-\[
- \ind_{\mathbf n=\mathbf r+\mathbf s}\prod_{i=1}^N\binom{n_i}{r_i}
-\]
-from \(\mathbf r,\mathbf s\) to \(\mathbf n\). Sum over \(0\le a\le D_1\). On repeating the requested sector \(m\) times, the \(mD_1+1\) choices of total implement the binomial theorem at unaltered score by \lemref{lem:sector}(iv). Scalar multiplication is diagonal.
+power. A held value supplies each required power locally.
 \end{proof}
+
+Here a piecewise affine function is continuous and affine on each
+of finitely many closed polyhedra covering the plane. Piecewise linear
+functions have linear pieces.
 
 For products with two convex profiles \(F,G\) define their infimal convolution by
 \[
  (F*G)(P)=\inf_{P'}\big(F(P')+G(P-P')\big).
 \]
-When finite, this is a profile available for the product. Indeed minimizing \(u+v\) subject to \(u\ge F(P'), v\ge G(P-P')\) is a linear program. A weighted sum of the constraints gives a lower bound for \(u+v\) independent of \(P'\) exactly when the nonnegative weights on each list of affine pieces sum to one and the two weighted mean positions agree. These bounds give the minimum. Indeed add the inequality \(u+v\le t\) and eliminate \(u,v,P'\) by pairing lower and upper bounds. Each surviving lower bound on \(t\) is a nonnegative combination of the original inequalities, normalized to give coefficient one to \(t\). There are no upper bounds on \(t\) and feasibility is decided by these finitely many bounds. Thus
+For general \(F,G\), write \(\mathcal A,\mathcal B\) for their
+lists of pairs (position, intercept). Averages of affine pieces
+at a common mean position \(x\) give
+\[
+ F(P')+G(P-P')\ \ge\
+ x\cdot P'+\sigma+x\cdot(P-P')+\tau=x\cdot P+\sigma+\tau ,
+\]
+where \(\sigma,\tau\) are the averaged intercepts.
+The common position is exactly what eliminates \(P'\).
+
+When the infimum is finite, one of these bounds is sharp.
+To see this, eliminate \(a,b,P'\) from
+\(a\ge F(P'),\ b\ge G(P-P'),\ a+b\le t\)
+by pairing lower and upper bounds. Only lower bounds on \(t\)
+remain. Each is a nonnegative combination of the original
+inequalities. Normalize the coefficient of \(t\) to one.
+Cancellation of \(a,b\) requires weights summing to one on
+each list, and cancellation of \(P'\) requires equal mean
+positions. Thus the product has the available profile
 \begin{equation}\label{eq:pairmatch}
  (F*G)(P)=\max\{x\cdot P+\sigma+\tau:\
- (x,\sigma)\in\conv\mathcal A,\ (x,\tau)\in\conv\mathcal B\},
+ (x,\sigma)\in\conv\mathcal A,\ (x,\tau)\in\conv\mathcal B\}.
 \end{equation}
-where \(\mathcal A,\mathcal B\) are the two lists. Use the vertices of this fixed feasible polytope. More generally, every continuous piecewise affine function with finitely many pieces is a finite minimum of convex ones. For a closed polyhedral piece with formula \(l\), use \(l(P)+C\operatorname{dist}_\infty(P,\text{piece})\), where \(C\) bounds the Lipschitz constant of the difference between the function and \(l\) for the maximum norm. This dominates the function and agrees on that piece. The distance is a maximum of finitely many affine functions by the same elimination applied to the minimum radius of a square meeting the piece. Infimal convolution distributes over finite minima, and finiteness at one point implies finiteness everywhere by Lipschitz continuity.
+It suffices to use the vertices of this fixed feasible polytope.
 
-\subsubsection{Comparison with independent variables}
-Suppose our system \(T\) contains power indices for signals \(z_i\) at \(B_i\) and linear forms \(L_j(z)\) at \(A_j\). In a comparison system \(M\) replace \(z_i\) by independent rows \(Z_i\) at \(B_i\), retain the power indices for \(L_j(Z)\), and omit the other data. Add fresh rows \(U\) and power indices for fixed polynomials \(Q_j(Z,U)\) to give \(M^+\), and make the corresponding addition with \(z\) to \(T\), giving \(T^+\).
-
-\begin{lemma}\label{lem:universal}
-For the systems above,
+\begin{example}[Multiplication at a common position]\label{ex:common-position}
+Write \(s=P_1,\ D=(1,0)\), and take
+\(F(P)=(2s-2)_+\), \(G(P)=(s-2)_+\).
+In \(F\), averaging the pieces at \(O,2D\) gives intercept
+\(-1\) at \(D\). In \(G\) the intercept there is \(-2\).
+Multiplying at \(D\) gives intercept \(-3\), and multiplying
+at \(O\) gives 0. The resulting profile is \((s-3)_+\).
+To see it in the infimum, write \(u=P'_1\). Then
 \[
- R(T^+)+R(M)\preceq R(T)+R(M^+).
+ (2u-2)_+ + (s-u-2)_+ \ge (s-3)_+ .
 \]
-At a finite place the coefficients of the maps and signals must be integral.
-\end{lemma}
-\begin{proof}
-In the product \(T^+M\) fix a sector of \(n\) copies. Write \(L(Z)^a=\prod_j L_j(Z)^{a_j}\), \(Q(Z,U)^b=\prod_j Q_j(Z,U)^{b_j}\), using lists over the copies. Let \(d\) be the row degrees of \(Z\). A nonzero sector has \(|d|=|a|\) in total, since each \(L_j\) is linear and homogeneous. Thus
+The summands are nonnegative and at least \(u-1\) and
+\(s-u-2\), respectively. Taking \(u=1\) gives equality for every \(s\).
+\end{example}
+
+A piecewise affine \(h\) is a minimum of convex profiles
+formed from its own pieces \(\ell_i\) \cite[Theorem~2.1]{ovchinnikov}.
 \[
- [Z^d]L(Z)^a Q(z,U)^b
- =[Z^d]\big(L(Z+z)-L(z)\big)^a Q(Z+z,U)^b.
+ h(P)=\min_X G_X(P),\qquad
+ G_X(P)=\max_{i:\,\ell_i(X)\le h(X)}\ell_i(P).
 \]
-Indeed the linear forms use the entire prescribed \(Z\)-degree.
+List the distinct index sets by the signs of \(\ell_i-h\) on each
+piece, including ties. Indeed \(G_X(X)=h(X)\). If \(h(Y)>G_X(Y)\),
+let \(Z\) be the last point of equality from \(X\) to \(Y\).
+Just beyond \(Z\), one piece satisfies \(h=\ell_j>G_X\).
+Thus \(j\) was omitted and \(\ell_j(X)>G_X(X)\).
+By concavity, \(\ell_j-G_X\) is positive at \(Z\), contradicting
+\(\ell_j(Z)=h(Z)\) by continuity.
 
-Expand the subtraction with index \(\beta\le a\). In translating the remaining polynomial use
-\(
- [Z^d]G(Z+z)=\sum_\alpha\binom{d+\alpha}{\alpha}z^\alpha[Z^{d+\alpha}]G(Z)
-\).
-The terms are
-\[
- (-1)^{|\beta|}\binom a\beta\binom{d+\alpha}{\alpha}
- z^\alpha L(z)^\beta
- [Z^{d+\alpha}]L(Z)^{a-\beta}Q(Z,U)^b .
-\]
-The old factors of \(T\) multiply this identity unchanged. In \(TM^+\) use duplicates for \(z^\alpha,L(z)^\beta\). At \(B_i\) the extra row degree \(\alpha_i\) cancels the added power degree. At \(A_j\) the two power degrees \(a_j-\beta_j,\beta_j\) add to \(a_j\). The binomial matrices act at these same sites. No cost comes from subtraction.
-
-Write \(b_j^{\rm tot}\) for the new power totals in one block. For \(m\) blocks a nonzero term has
-\[
- |\alpha|+|\beta|\le m\sum_j b_j^{\rm tot}\deg_Z Q_j
-\]
-by total degree in the coefficient on the last display. Group by the totals of each component of \(\alpha,\beta\) across the copies. All remaining source totals are then fixed. The number of groups is polynomial in \(m\), and \lemref{lem:sector}(iv) applies with \(\eta=0\). Use (ii) and remove duplicates.
-\end{proof}
-
-\subsubsection{The integral determined by a single wire}
-Take one row, with a power index for that row displaced by \(A=(x,-a)\), \(a>0\). In total degree \(d\) the two indices agree, giving a wire of size \(\binom{N+d-1}d\), the number of weak compositions into \(N\) parts. At \(X=|x|>0\)
-the wire contributes \(X\) times the logarithm of this number.
-The intercept subtracts \(ad\). Thus the rate per copy is
-\[
- \frac XN\log\left(\binom{N+d-1}{d}e^{-ad/X}\right).
-\]
-We have to bound this for every \(N,d\) and find a finite list on
-which the bound can be approached. The pressure is equivalent to the number
-\begin{equation}\label{eq:hingevalue}
- F(A)= |x|\log\frac1{1-e^{-a/|x|}}\quad(x\ne0),\qquad F((0,-a))=0.
-\end{equation}
-Indeed put \(X=|x|>0\), \(z=e^{-a/X}\). For the upper estimate, use the term of degree \(d\) in the finite product
-\[
- \binom{N+d-1}{d}z^d
- \le (1+z+\cdots+z^d)^N
- \le (1-z)^{-N}.
-\]
-For a lower estimate at tolerance \(\epsilon>0\), choose an integer \(K\ge1\) with \(z^{K+1}\le\min(1/2,\epsilon/(6X))\). In \((1+z+\cdots+z^K)^N\) at least one of the \(NK+1\) terms grouped by total degree has weight at least the sum divided by \(NK+1\). Its coefficient counts only compositions with all parts at most \(K\), so the full wire at that degree has at least that size. Its rate is at least
-\[
- F(A)+X\log(1-z^{K+1})-\frac XN\log(NK+1)
-\]
-apart from the wire tolerance. The first loss is at most \(2X z^{K+1}\) by integration of \(1/(1-u)\) up to \(z^{K+1}\). Double \(N\) from 1 until the second loss is less than \(\epsilon/3\), and allow \(\epsilon/3\) for the wire test. We can request all \(NK+1\) degrees. For \(X=0\) every score is nonpositive and degree zero realizes 0.
-
-\head{A radial integral}
-For a single wire the price in \eqref{eq:hingevalue} depends only on the length of its displacement and on the intercept. We seek a positive integral on the plane that gives this price on each function \((z\cdot P-a)_+\), \(a>0\). For \(t,s>0\) define
-\[
- b_t(s)=-\log(1-e^{-s/t}),\qquad
- b_t'(s)=-\frac1{t(e^{s/t}-1)},\qquad
- a_t(s)=b_t''(s)=\frac1{4t^2\sinh^2(s/(2t))}.
-\]
-For \(y>0\), integration by parts gives
-\[
- \int_y^\infty (s-y)a_t(s)\dd s
- =\big[(s-y)b_t'(s)-b_t(s)\big]_y^\infty=b_t(y),
-\]
-since \(b_t,b_t'\) decay exponentially at infinity. Thus we want the same density \(a_t(|s|)\) in each unit direction.
-
-Put \(e_\theta=(\cos\theta,\sin\theta)\) and
-\(w(u)=\sqrt{1-u^2}\). On a sphere of radius \(r>0\), take a point of height \(ru\)
-and azimuth \(\theta\). Its planar projection \(P=rw(u)e_\theta\)
-has length \(rw(u)\). Average first over
-\(0\le\theta\le2\pi\), then over \(-1\le u\le1\), each with
-constant density of total mass one. Integrate this average against
-\(-2r a_t'(r)\dd r\) for \(0<r<\infty\) to define
-\(\int f\dd\nu_t\). We use functions vanishing near zero and of
-at most linear growth. Since \(|P|\le r\), the integrand is zero
-for small \(r\), and at fixed \(t\) the upper tail decays exponentially.
-
-For any unit vector \(e\), the average of a Lipschitz function of
-\(\sigma=w(u)e_\theta\cdot e\) equals its uniform average on
-\([-1,1]\). Shifting \(\theta\) reduces this to
-\(\sigma=w(u)\cos\theta\). Odd powers have mean zero. For the
-power \(2j\), \(j\ge1\), integration by parts gives
-\[
- \frac{\int_0^1(1-u^2)^j\dd u}{\int_0^1(1-u^2)^{j-1}\dd u}
- =\frac{2j}{2j+1},\qquad
- \frac{\int_0^{2\pi}\cos^{2j}\theta\dd\theta}
-      {\int_0^{2\pi}\cos^{2j-2}\theta\dd\theta}
- =\frac{2j-1}{2j}.
-\]
-Multiplying these ratios from \(1\) to \(j\) gives the mean
-\(1/(2j+1)\), as on the interval. Thus the averages agree on
-polynomials. For a function \(f\) with Lipschitz constant \(K\),
-take \(J\) binomial with parameters \(n,(1+x)/2\). The finite
-mean of \(f(2J/n-1)\) is a polynomial in \(x\) whose difference
-from \(f(x)\) is at most \(K\sqrt{(1-x^2)/n}\), by the variance.
-This proves the assertion.
-
-In particular the angular and height average of \((r\sigma-y)_+\)
-for \(y>0\) is \((r-y)_+^2/(4r)\). Its radial integral is
-\[
- -\frac12\int_y^\infty(r-y)^2 a_t'(r)\dd r
- =\int_y^\infty(r-y)a_t(r)\dd r=b_t(y).
-\]
-
-For \(s=e\cdot P\) and \(0<h<y\), differences of these positive
-parts give
-\[
- \frac{b_t(y)-b_t(y+h)}h
- \le\nu_t\{s>y\}\le\nu_t\{s\ge y\}
- \le\frac{b_t(y-h)-b_t(y)}h .
-\]
-Let \(h\) decrease to zero. Both tails equal \(-b_t'(y)\).
-Thus on every positive interval the projected mass is the
-integral of \(a_t\), and symmetry gives the negative intervals.
-
-Write \(\nu=\nu_1\). For \(A(P)=z\cdot P-a\), \(a>0\), \(z\ne0\), take \(s=z\cdot P/|z|\) and \(y=a/|z|\). Since \(A(P)_+=|z|(s-y)_+\), we have
-\begin{equation}\label{eq:hinge}
- \int A(P)_+\dd\nu_t(P)=|z|b_t(a/|z|),\qquad
- \int A(P)_+\dd\nu(P)=F(A).
-\end{equation}
-For \(z=0\) the integrals and \(F(A)\) vanish. Since \(a_t(r)=t^{-2}a_1(r/t)\), substitution \(r=tu\) gives
-\(\int f\dd\nu_t=t^{-1}\int f(tP)\dd\nu(P)\).
-For instance, \((z\cdot(tP)-a)_+/t=(z\cdot P-a/t)_+\).
-
-In plane polar coordinates write \(\dd\Lambda=\dd\mu(\theta)\dd R/R^2\), where \(\mu\) is half angular measure.
-\head{A bound for the radial density}
-The next comparison requires \(x^3\cosh x\le \sinh^3 x\) for
-\(x\ge0\). We give the scalar argument, since using a strict
-inequality at zero would lose control of the density near the origin.
-
-We use the following form of the derivative test. Let \(f\) be
-continuous on \([a,b]\) with nonnegative right derivative on
-\((a,b)\). Fix \(a<u<b\) and \(\epsilon>0\). The function
-\(g(x)=f(x)-f(u)+\epsilon(x-u)\) starts at zero at \(u\).
-Take the supremum of the \(v\in[u,b]\) for which \(g\ge0\) on
-\([u,v]\). Continuity includes the supremum in this set. If the
-supremum were less than \(b\), the positive right derivative
-there would extend the interval, a contradiction. Let
-\(\epsilon\downarrow0\) and then \(u\downarrow a\) to obtain
-\(f(b)\ge f(a)\). Applied to \(kx\pm f(x)\), this also gives
-\(|f(b)-f(a)|\le k(b-a)\) when \(|f'_+|\le k\).
-
-First \(\sinh x\ge x\), since \(\cosh x\ge1\). Put
-\(r=(\cosh x)^{1/3}>0\). Then \(3r^2 r'=\sinh x\), so
-\[
- \left(\frac{\sinh x}{r}-x\right)'
- =r^2-1-\frac{r^6-1}{3r^4}
- =\frac{(r^2-1)^2(2r^2+1)}{3r^4}\ge0 .
-\]
-The expression in parentheses vanishes at zero. Hence
-\(x r\le\sinh x\), which gives the required inequality on cubing.
-
-\begin{lemma}\label{lem:radial}
-For every \(t>0\), \(0\le\nu_t\le\Lambda\) on nonnegative
-Lipschitz functions vanishing near zero. Under projection onto \(y=u\cdot P\), \(u\ne0\), the density off zero is at most \(|u|/y^2\). For the first coordinate \(s\) and \(s_0>0\),
-\[
- \nu_t\{s>s_0\}=\frac1{t(e^{s_0/t}-1)}\le\frac1{s_0}.
-\]
-\end{lemma}
-\begin{proof}
-The projected density is \(a_t(|y|/|u|)/|u|\), so use \(\sinh x\ge x\) for \(x\ge0\). The tail is \(-b_t'(s_0)\). With \(x=r/(2t)\),
-\[
- 0\le -2r a_t'(r)=\frac4{r^2}\frac{x^3\cosh x}{\sinh^3 x}\le\frac4{r^2}.
-\]
-The last inequality uses \(x^3\cosh x\le\sinh^3 x\) just proved.
-
-To compare with \(\Lambda\), take such a function \(f\)
-vanishing on \(|P|\le d\), \(d>0\). First restrict
-\(r\) to \([d,L]\) and use the majorant \(4/r^2\).
-We may integrate this bound in \(r\) first on the finite interval.
-Indeed \(4f(rw(u)e_\theta)/r^2\) is uniformly bounded there
-and Lipschitz in \(r\) with a bound independent of \(u,\theta\),
-since \(w(u)\le1\) and \(r\ge d\). The same estimate between cuts
-suffices when restricting to regions bounded by finitely many lines
-or circles. Each ray meets each boundary at most twice unless it lies
-on a boundary line. In that case the condition from this line is
-constant on the ray. Thus the total error on intervals containing
-cuts and on the remaining intervals is bounded by a constant times
-the mesh width. Riemann
-sums in \(r\) commute with the averages and converge uniformly
-in \(u,\theta\). For fixed \(u,\theta\) put
-\(R=rw(u)\) and enlarge the upper endpoint from \(Lw(u)\) to \(L\).
-When \(w(u)=0\) the contribution is zero. Thus
-\[
- \int_d^L (-2r a_t'(r))\,\operatorname{avg}_{u,\theta}
-       f(rw(u)e_\theta)\dd r
- \le 4\int_{-1}^1 w(u)\frac{\dd u}{2}
-       \int_0^{2\pi}\frac{\dd\theta}{2\pi}
-       \int_0^L f(Re_\theta)\frac{\dd R}{R^2}.
-\]
-The first average is \(\pi/4\), and the right hand side is
-at most \(\int f\dd\Lambda\). Let \(L\) tend to infinity on the left.
-\end{proof}
-
-A fixed Lipschitz function vanishing on \(|P|\le d\), with
-\(0<d<1\), satisfies \(\int |f|\dd\nu_t=O(\log(2+t))\) for \(t\ge1\).
-Indeed \(|f(P)|\le K r\) for some constant \(K\). Up to radius
-\(t\) use \(4K\int_d^t\dd r/r\). Beyond \(t\), substituting
-\(r=tu\) gives the fixed bound
-\(2K\int_1^\infty -u^2a_1'(u)\dd u\).
-
-\subsubsection{The price of the same shift on every form}
-To add powers of a sum we need its summands at a common pair.
-In Section~\ref{sec:masks} a single shift of all the available profiles
-will make this possible. We first compute its price. For instance,
-if the old system has one row at \((O,0)\), adding powers of that
-row at \(((0,2),-3)\) and \(((3,0),-4)\) gives it the profile
-\(h=\max(0,2P_2-3,3P_1-4)\). We shall obtain the integral of
-this maximum, counting the larger positive value just once.
-
-Let \(T\) consist of \(r\) independent rows at pairs \(B_i\)
-and power indices for linear forms in the rows. The intercept of
-each such index must be strictly below the intercept of every
-row used in that form. At a finite place take integral coefficients.
-For
-\[
- h=\max(0,A_1,\ldots,A_s),\qquad A_j\text{ affine},\quad A_j(0)<0,
-\]
-form \(T[h]\) as follows. For every occurrence of a form at
-a pair \(C\), add power indices of that form at all \(C+A_j\).
-Include the rows themselves among the forms, using their own
-pairs. No new row variables are introduced. We claim
-\begin{equation}\label{eq:all-shifts}
-         R(T[h])\simeq R(T)+r\int h\dd\nu .
-\end{equation}
-All three prices give this comparison. In particular the
-single wire used in \eqref{eq:hingevalue} is integral and reduces
-to a wire of the same size, so \eqref{eq:red} gives its local
-value. The proof will only change the displacements of indices
-and use convexity and translation of prices.
-
-\head{Translating all forms by one pair}
-Write \(P_0=R(T)\) for the old pressure and \(r\) for the number of rows. We first need a bound \(0\preceq P_0\preceq M\). Zero degrees give the lower bound. For each linear form at \(C\) add a power index at \(C\) for every coordinate it uses. These suffice for the original form. Each added power of row \(i\) costs at most \(F(C-B_i)\) by \lemref{lem:universal} with a single independent row and no old power indices. Their sum gives a finite \(M\).
-
-For every form, including the rows, add a power index translated from its pair by \(A=(x,-a)\), \(a>0\). Call the resulting pressure \(E(A)\), and put \(H(A)=rF(A)\). We claim
-\[
- H(A)\preceq E(A)\preceq H(A)+2P_0,\qquad
- E(2A)+P_0\simeq 2E(A).
-\]
-Keep just the translated rows to obtain the lower bound. For the upper bound first add those rows to the original system. Their cost is at most \(H(A)\) by comparison with independent rows. Next insert the translated linear forms using the translated rows. This costs at most \(P_0\), since translating the independent system preserves its value. Its common score change cancels by equality of the two total degrees.
-
-For the second comparison let layer \(A\) consist of the added
-power indices, including copies of the coordinates. They use the
-original row variables. Add another such layer at \(2A\). In
-\lemref{lem:universal} use the copies of the coordinates at
-\(B_i+A\) as the signals. Only in the independent model do they
-become new row variables. There the old power indices are the
-translated linear forms at \(C+A\). The two comparisons are
-\[
-\begin{array}{c|cc}
- &\text{before adding layer }2A&\text{after adding layer }2A\\ \hline
- \text{original rows, layers }0,A&E(A)&R_{0,A,2A}\\
- \text{independent rows at } B_i+A&P_0&E(A).
-\end{array}
-\]
-Here \(R_{0,A,2A}\) uses all three layers. The last row follows
-by translating all its pairs by \(-A\). Dropping the middle
-layer and applying the lemma now gives
-\[
- E(2A)+P_0\preceq R_{0,A,2A}+P_0\preceq 2E(A).
-\]
-Conversely, interpolate the positions and scores of the added
-indices halfway between translations \(0,2A\). Since
-\(E(0)\simeq P_0\) by duplication, convexity gives the reverse
-comparison.
-
-Iterate the second comparison \(k\) times with \(l=2^k\). Since \(H(lA)=lH(A)\), we get
-\[
- lH(A)+(l-1)P_0\preceq lE(A)
- \simeq E(lA)+(l-1)P_0
- \preceq lH(A)+(l+1)P_0.
-\]
-With \(M/l<\epsilon/2\) the two bounds prove \(E(A)\simeq P_0+H(A)\) to the requested tolerance.
-
-\head{Translating by several pairs}
-The pressure of \(T[h]\) is monotone in \(h\) by
-\lemref{lem:taps}. Repeating the operation gives the same
-pressure for \(T[h][k]\) and \(T[h+k]\). Indeed the pairwise
-sums of the affine pieces, including zero, have maximum \(h+k\).
-Thus for any finite sum \(Z\) of positive parts \(A_+\) with
-\(A(0)<0\), the one-pair calculation and \eqref{eq:hinge} give
-\[
- R(T[Z])\simeq R(T)+r\int Z\dd\nu .
-\]
-Even a difference of two such sums need not equal \(h\).
-In the example \(h=\max(0,2P_2-3,3P_1-4)\), cross the line
-\(P_1=4/3\) from left to right. The slope in \(P_1\) jumps by
-3 below \(P_2=3/2\) and by 0 above it. For a finite signed
-sum of positive parts of affine functions the jump across this
-line must be constant apart from finitely many points. Indeed,
-a term can change slope only on its own line, which either
-coincides with the given line or meets it in at most one point.
-Figure~\ref{fig:affine-sections} compares the slope jumps at
-\(P_1=4/3\) on two horizontal sections. We will approximate
-\(h\) from above and below.
-
-\art{fig:affine-sections}{\pic{}
-\node[tagx] at(106,191){\(h=\max(0,2P_2-3,3P_1-4)\)};
-\node[tagx] at(331,191){Sections at fixed \(P_2\)};
-\draw[ln] (216,4)--(216,198);
-\draw[arr] (24,22)--(199,22) node[right]{\(P_1\)};
-\draw[arr] (24,22)--(24,171) node[above]{\(P_2\)};
-\draw[ln] (24,166)--(192,166)--(192,22);
-\draw[ink,line width=1.1pt] (24,94)--(120,94)--(192,166);
-\draw[accent,line width=1.4pt] (120,22)--(120,94);
-\draw[accent,densely dotted,line width=1pt] (120,94)--(120,166);
-\foreach \z/\yy in {1/70,2/118}{
- \draw[second,dashed,line width=.65pt] (24,\yy)--(192,\yy);
- \node[left] at(24,\yy){\(\z\)};
- \fill[accent] (120,\yy) circle (2.4pt);}
-\node[left] at(24,94){\(3/2\)};
-\node[below left] at(24,22){0};
-\node[below] at(120,20){\(4/3\)};
-\node at(68,143){\(2P_2-3\)};
-\node at(69,47){\(0\)};
-\node at(158,47){\(3P_1-4\)};
-\foreach \a/\y in {1/22,2/108}{
- \draw[arr] (245,\y)--(420,\y) node[right]{\(P_1\)};
- \draw[arr] (245,\y)--(245,\y+56) node[above]{\(h\)};
- \draw[accent,densely dotted,line width=1pt] (341,\y)--(341,\y+51);
- \node[below] at(341,\y-2){\(4/3\)};
- \node[lab] at(284,\y+43){\(P_2=\a\)};
-}
-\draw[ink, line width=1.25pt] (245,126)--(365,126)--(413,162);
-\draw[second,dashed] (365,126)--(365,108);
-\node[below] at(365,106){\(5/3\)};
-\node[left] at(245,126){1};
-\draw[ink, line width=1.25pt] (245,22)--(341,22)--(413,76);
-\node[left] at(245,22){0};
-\fill[accent] (341,126) circle (2.4pt);
-\fill[accent] (341,22) circle (2.4pt);
-\stoppic}{The solid lines inside the left panel separate the three
-affine pieces. The dashed horizontal lines give the two sections
-at right. At \(P_1=4/3\) the slope changes from 0 to 3 on the
-lower section. On the upper section it stays zero until \(5/3\).}
-
-\head{Bounding a profile by finitely many positive parts}
-The measure \(\nu\) has infinite mass near zero. Even a small
-positive constant error would have infinite integral. For \(P=(P_1,P_2)\) put
-\[
- H_d(P)=\sum_{i=1}^2\big((P_i-d)_++(-P_i-d)_+\big),\qquad d>0 .
-\]
-Then \(H_d\ge |P|/2\) for \(|P|\ge4d\), since it is at least \(|P|-2d\). Its contribution is \(4\log(1/(1-e^{-d}))\). This grows only logarithmically at zero and decays exponentially at infinity. We show that for every \(\epsilon>0\) there are finite sums \(Z_+,Z_-,E\) of admissible positive parts with
-\begin{equation}\label{eq:squeeze}
-      |h-(Z_+-Z_-)|\le E\quad\text{everywhere},\qquad \int E\dd\nu<\epsilon .
-\end{equation}
-Positive multiples are absorbed in the affine functions.
-
-\head{Paying for a quadratic error}
-Write \(r=|P|\). For a small radius \(b>0\) and a large
-radius \(A>b\), we need to cover \(r^2\) from \(b\) to \(A\)
-and \(Ar\) beyond \(A\), with a cost independent of both radii.
-On \(r\ge a/2\) we have \(2aH_{a/8}\ge ar\).
-Take \(a_j=A/2^j\), starting at \(j=0\) and ending as soon
-as \(a_j<b\). Put \(W=\sum_j 2a_j H_{a_j/8}\).
-Then \(W\ge r\min(r,A)\) for \(r>b\). Indeed use the first
-term for \(r\ge A\) and a term with \(a_j/2\le r\le a_j\)
-otherwise.
-
-To sum the costs put \(U(a)=16a\log(1+16/a)\le256\).
-Since \(e^{a/8}\ge(1+a/16)^2\),
-\[
- \int 2aH_{a/8}\dd\nu
- =8a b_1(a/8)
- \le 8a\log\frac{(1+16/a)^2}{1+32/a}
- =U(a)-U(a/2).
-\]
-Thus \(\int W\dd\nu\le256\). We can now choose an approximation
-with a small quadratic error before fixing either radius.
-
-\head{Approximating the profile on a square}
-Take a Lipschitz bound \(L\ge1\) for \(h\) and \(a>0\) such
-that \(h=0\) on \(r<a\), using the negative intercepts of
-the nonzero pieces. Set
-\[
- \eta=\epsilon/1024,\qquad D=2L+2,\qquad R=D/\eta,\qquad
- x_i=R\sin(P_i/R).
-\]
-The point \(x\) is in \([-R,R]^2\). We have
-\(|x|\le\min(r,2R)\) and \(|P-x|\le\min(2r,2r^2/R)\) by
-\(|\sin u|\le|u|\) and Taylor's formula.
-
-Put \(d(y)=\max(a,|y|)\) and \(g(y)=h(y)/d(y)^2\).
-Then \(h(y)=|y|^2g(y)\), also when \(|y|<a\).
-A Lipschitz bound for \(g\) is \(K=3L/a^2\).
-Indeed if \(u\) has Lipschitz bound \(M\) and \(|u|\le C d\),
-subtracting fractions gives
-\[
- \left|\frac{u(y)}{d(y)}-\frac{u(z)}{d(z)}\right|
- \le\frac{|u(y)-u(z)|+C|d(y)-d(z)|}{d(y)}
- \le \frac{M+C}{a}|y-z|.
-\]
-Use this first with \(u=h,\ M=C=L\), then with \(u=h/d\),
-\(M=2L/a,\ C=L/a\).
-
-In each coordinate take the average of \(n\) independent
-signs times \(R\), with probability \((1+x_i/R)/2\) of the
-positive sign. The resulting point \(Y\) has mean \(x\)
-and \(\E|Y-x|^2\le2R^2/n\). The finite average
-\(p(x)=\E\,g(Y)\) is a polynomial in \(x_1,x_2\).
-Take \(n>2K^2R^4\), so that
-\(|p(x)-g(x)|\le K\sqrt{2R^2/n}\le1/R\).
-Thus \(Q(P)=|x|^2 p(x)\) satisfies
-\[
- |h(P)-Q(P)|\le L|P-x|+|x|^2/R
-                  \le \min(\eta r^2,Dr).
-\]
-
-\head{Turning each direction into positive parts}
-Expand \(Q\) by the sine and cosine product formulas into
-a finite sum of multiples of \(\cos(v\cdot P+\alpha)\).
-Since \(Q(0)=0\) and \(\nabla Q(0)=0\), subtracting the
-tangent at zero from every term leaves the sum unchanged.
-Thus each scalar function is a multiple of
-\[
- w(s)=\cos(s+\alpha)-\cos\alpha+s\sin\alpha,
- \qquad s=v\cdot P .
-\]
-Here \(w(0)=w'(0)=0\), \(|w'|\le2\), \(|w''|\le1\).
-For either sign, approximate \(w(\pm z)\) for \(z\ge0\)
-by starting at zero and using the derivative in \(z\) at
-the left endpoint of each interval of length
-\(\delta=(1+|v|)b\). Stop at the first knot beyond
-\((1+|v|)A\) and continue constantly. The first slope is zero.
-The other slope changes give a signed sum of
-\((\pm s-j\delta)_+\), \(j\ge1\), on putting \(z=(\pm s)_+\).
-
-Writing \(D_v=1+|v|\), each half has error at most
-\(D_v^2br+2D_v(r-A)_+\). Indeed the slope error is at most
-\(\delta\) over length at most \(D_vr\), and the omitted
-length is at most \(D_v(r-A)_+\).
-Summing with absolute coefficients gives a constant \(C\)
-independent of \(b,A\) and a signed sum \(Z_+-Z_-\) that
-vanishes on \(r\le b\) and differs from \(Q\) by at most
-\(C(br+(r-A)_+)\).
-
-Take \(A=(D+C)/\eta\). Halve \(b\) from 1 until
-\(b<\min(a,A)\) and \(8Cb\,b_1(b/8)<\epsilon/4\), possible
-by logarithmic growth. On \(r\le b\) the signed sum and
-\(h\) both vanish. For \(r>b\),
-\[
- |h-Q|+C(r-A)_+\le\eta r\min(r,A)\le\eta W,\qquad
- Cbr\le 2CbH_{b/8}.
-\]
-Taking \(E=\eta W+2CbH_{b/8}\) gives
-\(\int E\dd\nu\le256\eta+\epsilon/4=\epsilon/2\).
-This proves \eqref{eq:squeeze}.
-
-Apply monotonicity to \(h+Z_-\le Z_++E\) and \(Z_+\le h+Z_-+E\). Translating by sums of positive parts gives
-\[
- R(T)+r\int(Z_+-Z_--E)\dd\nu\preceq R(T[h])
- \preceq R(T)+r\int(Z_+-Z_-+E)\dd\nu .
-\]
-By \eqref{eq:squeeze} either integral differs from \(\int h\dd\nu\)
-by at most \(2\epsilon\). Taking \(2r\epsilon\) below half the
-requested tolerance proves \eqref{eq:all-shifts}.
-
-\head{Adding powers of one signal}
-Suppose a polynomial \(z\) already has power indices on a convex
-profile \(U\) agreeing with the affine function \(B\) near zero.
-Append powers of \(z\) on a convex profile \(A\) with
-\(A(0)<U(0)\). Write \(T,T^+\) for the two systems. Then
-\begin{equation}\label{eq:one-row}
- R(T^+)\preceq R(T)+\int(A-U)_+\dd\nu .
-\end{equation}
-Indeed compare \(z\) with one independent row at \(B\).
-The row by itself has pressure zero. Its old power indices
-give the shift \(U-B\), and all its power indices together
-give the shift \(\max(U,A)-B\). Both vanish near zero, so
-\eqref{eq:all-shifts} gives their two pressures. By
-\lemref{lem:universal},
-\[
- R(T^+)+\int(U-B)\dd\nu
- \preceq R(T)+\int(\max(U,A)-B)\dd\nu .
-\]
-Subtract the common numerical term. This argument also applies
-if the original system contains other factors in \eqref{eq:bosearray}.
-At a finite place \(z\) must be integral. The series multiplying
-the old powers is unchanged throughout.
+Infimal convolution distributes over finite minima, and finiteness
+at one point implies finiteness everywhere by Lipschitz continuity.

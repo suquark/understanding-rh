@@ -1,0 +1,7 @@
+Checked 1080 cells and 288 meshes against independent interval products.
+'RampWindow.Wide.Runtime.spacing_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampWindow.Wide.Runtime.half_open_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampWindow.Wide.checkCell_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampWindow.Wide.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampWindow.Wide.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampWindow.Wide.spacing_spec' depends on axioms: [propext, Classical.choice, Quot.sound]

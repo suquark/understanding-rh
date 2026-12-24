@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Certificates.Elimination.LogNames
 public import RH.Certificates.Unified.UnifiedForms
@@ -5,7 +6,7 @@ public import RH.Certificates.Unified.UnifiedForms
 /-! The global price is shared between requests. Local prices have a
 separate coordinate for each target, place and tensor. -/
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open Certified Certified.Watch OneTarget Filter Topology
 open scoped Classical
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.Unified
@@ -27,17 +28,18 @@ def columns (r : Row K) : Key K → ℝ
   | .inr ⟨d,v,a⟩ => r.P d v a
 
 def localList (d : Task K) (I : Finset (Item d)) (E : Finset Edge) : Sheet K :=
-  .both (ExactPrice.budget H (P d) Finset.univ.toList d.target d.mass)
+  .both (ExactPrice.budget d.rate H (P d) Finset.univ.toList d.target d.mass)
     (.both (ExactPrice.Test.all (fun e : Edge =>
-      ExactPrice.budget H (P d) Finset.univ.toList (segment K e.val) 1) E.toList)
+      ExactPrice.budget d.rate H (P d) Finset.univ.toList (segment K e.val) 1) E.toList)
      (ExactPrice.Test.all (fun i : Item d =>
-        ExactPrice.prime H (P d i.v) i.v.val.resPrime.val i.t) I.toList))
+        ExactPrice.prime d.rate H (P d i.v) i.v.val.resPrime.val i.t) I.toList))
 
 theorem local_ok (d : Task K) (I : Finset (Item d)) (E : Finset Edge) (δ : ℝ)
     (x : Key K → ℝ) :
     (localList d I E).holds δ x ↔ Asked d I E δ (x ∘ H) (fun v => x ∘ P d v) := by
   simp only [localList,Asked,ExactPrice.Test.holds,ExactPrice.budget_ok,
     ExactPrice.Test.all_ok,ExactPrice.prime_ok,Finset.mem_toList]
+  rfl
 
 variable {Z : Kit K}
 def pages (r : Form Z) : Sheet K :=

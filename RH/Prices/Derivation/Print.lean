@@ -1,8 +1,6 @@
 module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Derivation.Release
-public import RH.Geometry.Grid.Plane
 public import RH.Prices.Supply.Route
-public import RH.Geometry.Grid.FitTable
 public import RH.Prices.Local.ApproxChart
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
@@ -13,7 +11,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Data.Nat.Log
 public import RH.Prices.Height.Family
 public import RH.Tensor.Cost.Labels
-public import RH.Prices.Derivation.Bands
+public import RH.Prices.Derivation.Trial
 @[expose] public noncomputable section
 open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice WireGeometry
 open Filter Topology GridApprox Book Schedule Tensor.Tropical.Units

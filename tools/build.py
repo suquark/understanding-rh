@@ -5,8 +5,9 @@ import argparse, concurrent.futures as pool, hashlib, json, os, re, subprocess, 
 from collections import defaultdict, deque
 repo=Path(__file__).resolve().parents[1]
 os.chdir(repo)
+ALLOWED=set(words_file for words_file in Path('inventory/imports.txt').read_text().splitlines())
 lib=Path(os.environ.get("RH_MATHLIB",repo/'.lake/packages/mathlib')).resolve()
-PATTERN=re.compile(r"^(?:(?:public|meta) )*import (?:all )?([\w.']+)[ \t]*$",re.M)
+PATTERN=re.compile("^\\s*(?:(?:public|meta)\\s+)*import\\s+(?:all\\s+)?([\\w.']+)\\s*(?:--[^\\n]*)?$",re.M)
 EXTERNAL={'Init','Lean','Std','Mathlib','Batteries','Aesop','Qq'}
 PARTS=('.olean','.olean.private','.olean.server','.ir','.ir.sig')
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -30,7 +31,7 @@ def graph(roots,root=repo):
         ds=[d for d in deps if d.split('.')[0] not in EXTERNAL]
         external[n]=[d for d in deps if d not in ds]
         for d in external[n]:check(not source(d).exists(),'external module is shadowed by '+d)
-        for d in ds:check(d.startswith('RH.'),'foreign project import '+d+' in '+n)
+        for d in ds:check(d in ALLOWED,'foreign project import '+d+' in '+n)
         tokens=[n,filehash(p),*(walk(d) for d in ds)]
         heights[n]=max((heights[d] for d in ds),default=-1)+1
         g[n]=ds;digests[n]=sha('\0'.join(tokens).encode())
@@ -40,7 +41,7 @@ def graph(roots,root=repo):
     return g,external,digests,counts,heights
 def run():
     cli=argparse.ArgumentParser()
-    cli.add_argument('roots',nargs='*',default=['RH.Theorem'])
+    cli.add_argument('roots',nargs='*',default=Path('inventory/roots.txt').read_text().splitlines())
     cli.add_argument('--jobs',type=int,default=3)
     cli.add_argument('--out',default='.build/main')
     cli.add_argument('--graph',action='store_true')
@@ -90,6 +91,15 @@ def run():
     def build(n):
         p=path(n);p.parent.mkdir(exist_ok=True,parents=True)
         dest=p.with_suffix('.olean'); log=logs/(n+'.log')
+        # A source can switch between module and legacy import syntax.
+        # Lean's legacy writer does not overwrite old split olean files.
+        # Keep the last set outside LEAN_PATH until the replacement is built.
+        for suffix in PARTS:
+            old=p.with_suffix(suffix)
+            if old.is_file():
+                saved=home/'previous'/source(n).with_suffix(suffix)
+                saved.parent.mkdir(exist_ok=True,parents=True)
+                old.replace(saved)
         t=time.monotonic()
         with log.open('wb') as out:
             rc=subprocess.run(lean+['-R',str(repo),'-o',str(dest),str(source(n))],
@@ -109,11 +119,11 @@ def run():
         (home/'partial.json').write_text(json.dumps(snap,indent=1)+'\n')
         (home/'partial.json').replace(home/'status.json')
     status()
-    with pool.ThreadPoolExecutor(max_workers=max(1,min(5,args.jobs))) as threads:
+    with pool.ThreadPoolExecutor(max_workers=max(1,min(8,args.jobs))) as threads:
         while queue or active:
             ready=sorted((n for n in queue if set(g[n])<=done),key=lambda n:(-depth[n],-len(dependents[n]),n))
             if not halt.is_file():
-                for n in ready[:max(0,min(5,args.jobs)-len(active))]:
+                for n in ready[:max(0,min(8,args.jobs)-len(active))]:
                     queue.remove(n);active[threads.submit(build,n)]=n
             status()
             if not active:break

@@ -1,324 +1,241 @@
-\subsection{A finite test of the prime mass}\label{sec:opening}
-For any finite set \(S\) of primes we can test an upper bound
-on \(\mathcal G(S)=\sum_{p\in S}d_p\log p\) by a comparison of
-integers. We first form a product whose logarithm gives
-\(\mathcal G(S)\) up to a known factor.
-
-Start with \(1\). At step \(j\) multiply by each \(p\in S\) for which \(p\mid j\)
-and \(p^2\nmid j\). In the first 36 steps there are \(18-9=9\)
-such steps for 2 and \(12-4=8\) for 3. For \(S=\{2,3\}\) the
-result is \(2^9 3^8\). After a common period \(D\) the product is
-\(U\), where
+\subsection{An integer test for a weighted prime sum}\label{sec:opening}
+To test \(\mathcal G(P)=\sum_{p\in P}w_p\), where \(w_p=d_p\log p\),
+count the contributions of a finite set \(P\) over one period.
+Start at 1. At step \(j\) multiply by each \(p\in P\) for which
+\(p\mid j\) and \(p^2\nmid j\). The period and product are
 \[
- D=\prod_{p\in S}p^2,\qquad
- U=\prod_{p\in S}p^{D/p-D/p^2},\qquad
- \frac{\log U}{D}=\sum_{p\in S}\frac{p-1}{p^2}\log p .
+ D_P=\prod_{p\in P}p^2,\qquad
+ U_P=\prod_{p\in P}p^{D_P/p-D_P/p^2},\qquad
+                  \mathcal G(P)=\frac{\log U_P}{D_P}.
 \]
-Thus \(\log U/D=\mathcal G(S)\). The exponent counts multiples
-of \(p\) after removing all multiples of \(p^2\). The formula also
-works for the empty set, with \(D=U=1\).
+The exponent removes the multiples of \(p^2\) from the multiples
+of \(p\). For the empty set \(D_P=U_P=1\).
 
-We seek, among specified sets \(S\), one with
-\(\mathcal G(S)<\log q+b/m\), where \(1\le b\le m\) and
-\(q>1\) are integers. Direct exponentiation would require
-comparing \(U\) with \(q^D e^{Db/m}\). We have room to increase
-the logarithmic threshold by \(1/(2m)\). The rational base
-\(1+1/(2m)\) fits this tolerance, since
-\(x/(1+x)\le\log(1+x)<x\) for \(x>0\) gives
-\[
- \frac bm\le \frac{2b+1}{2m+1}
- \le (2b+1)\log(1+1/(2m))<\frac bm+\frac1{2m}.
-\]
-The first inequality uses \(b\le m\). With this threshold
-the test is the integer comparison
-\begin{equation}\label{eq:integer}
- U\,(2m)^{(2b+1)D}\le q^D(2m+1)^{(2b+1)D}.
+\head{Translates of a partition}
+The condition \(X<sp\le2X\) puts \(sp/X\) in \((1,2]\).
+We divide \((1,2]\) into cells and multiply each cell by an
+independent power of two.
+
+Fix \(q=2,\ c=\log 2\) and an integer \(J\ge100000\).
+Choose an integer \(t\) satisfying
+\begin{equation}\label{eq:start-binary}
+     t\ge200,\qquad J\le 2^{\floor{t/16}} .
 \end{equation}
-The strict prime bound implies success. A successful test gives
-\(\mathcal G(S)<\log q+b/m+1/(2m)\), which will suffice for
-the analytic argument.
-
-\head{The allowed prime sets}
-Fix \(q=1\,000\,003\), \(J\ge100000\) and \(A\ge1\), all integers.
-The construction chooses a positive integer \(t\) and sets
+The parameter \(t\) limits the shifts and the dilations \(s\).
+Set
 \[
- b=q^t,\qquad m=b^J,\qquad X=m^2 b^{100}.
+ b=2^t,\qquad 1/b\le s\le b,\qquad m=b^J,\qquad X=m^2 b^{100}.
 \]
-It requires \(b\ge\max(A,q^{200},(2000J)^2)\).
-
-We want one copy of each cell, chosen from its translates on
-the logarithmic axis. This is the discrete choice that
-we average in Section~\ref{sec:mixture}. The endpoints have to
-meet two requirements. A cell must be short enough that at any
-fixed dilation it contains at most one prime after scaling.
-Also we shall remove a narrow strip at each end. With more
-cells than primes, even a loss of one prime per strip would be
-too much. We choose the marks so that at most one prime in total
-is lost in the removed strips.
-
-Cut \([1,q]\) into \(C=Xb^4\) cells at \(z_0,\ldots,z_C\).
-Take \(z_C=q\). For \(i<C\) use the largest
-\(z_i\le q^{i/C}\) of the form \((m^4a+1)/(m^8+1)\),
-\(a\) a nonnegative integer. The comparison with \(q^{i/C}\)
-uses \(C\)-th powers. It suffices to try
-\(0\le a\le q(m^8+1)\). The first endpoint is \(z_0=1\).
-Successive candidates are \(m^4/(m^8+1)<m^{-4}\) apart. Hence
-\(0\le\log(q^{i/C})-\log z_i\le m^{-4}\) by integration of \(1/x\)
-above 1. In particular the log lengths of the cells are between
-\(c/(2C)\) and \(2c/C\), since \(C/m^4=b^{104-2J}\) is small.
-The numerator is \(1\bmod m^4\). Consequently multiplying
-a prime \(p<m^4\) by any of these numerators leaves \(p\)
-unchanged modulo \(m^4\). This will distinguish two primes near
-different marks, even in different periods.
-
-For each \(0\le i<C\) choose an integer
-\(-t\le e_i<t\). With \(r=1+m^{-32}\), form the union \(I\) of
+Thus \(b=X^{1/(2J+100)}\) and \(m=X^{J/(2J+100)}\).
+Increasing \(J\) brings the exponent of \(m\) relative to \(X\)
+as close to \(1/2\) as desired.
+Take \(C=Xb^4\) equal cells with endpoints \(z_i=1+(q-1)i/C\)
+for \(0\le i\le C\). This makes even the longest rescaled
+cell shorter than one in the prime variable.
+For each \(i<C\) choose an integer \(-t\le e_i<t\). With
+\(e=(e_i)_{0\le i<C}\) put
 \[
-             [r q^{e_i}z_i,\ q^{e_i}z_{i+1}/r].
+ I_e^+=\bigcup_{i=0}^{C-1}(q^{e_i}z_i,q^{e_i}z_{i+1}],\qquad
+ P_e(s)=\{p:sp/X\in I_e^+\},\qquad G_e(s)=\mathcal G(P_e(s)).
 \]
-Before trimming, the log lengths sum to \(\log q\).
-Cells with the same exponent retain their order, and different
-exponents place them in different periods \([q^j,q^{j+1}]\).
-Trimming removes \(2\log r\le2m^{-32}<c/(2C)\) from each log
-length, leaving disjoint nonempty intervals.
-Let \(L\) be the union of the closed translated cells before
-trimming and write \(|D|_{\log}=\int_D ds/s\) for a positive
-set of intervals \(D\). Each class modulo \(c\) on the log axis
-occurs once in \(\log L\) except at endpoints. Hence
+For any \(x>0\), the unique integer \(j\) with \(q^j<x\le q^{j+1}\)
+is \(\ceil{(\log x)/c}-1\). Subdivision at \(q^jz_i\) gives
+a unique pair \((i,j)\) with \(q^jz_i<x\le q^jz_{i+1}\).
+Taking just the pairs \((i,e_i)\) therefore counts no prime twice.
+
+Since \(I_e^+\subseteq(1/b,b]\), every prime counted lies in
+\([X/b^2,U_*]\), where \(U_*=Xb^2\). Even across shifts \(-t\le j<t\),
+each index \(i\) can count at most one prime.
+Indeed if \(p,p'\) occur at shifts \(j\le j'\) for the same
+\(i\), the integers \(2^{j'-j}p,p'\) lie in
+\((2^{j'}z_iX/s,2^{j'}z_{i+1}X/s]\), of length at most
+\(Xb^2(q-1)/C<1\). They coincide, forcing \(j=j'\) and
+\(p=p'\) by primality. The same argument works for any rational
+partition with
 \[
- q^\Z L=(0,\infty),\qquad
- |L|_{\log}=c,\qquad |I|_{\log}=c-2C\log r\ge c-m^{-3}.
+             1/(2C)\le\log(z_{i+1}/z_i)\le q/C .
 \]
-Indeed \(2C m^{-32}=2m^{-30}b^{104}\le m^{-3}\).
-Both unions lie in \([1/b,b]\). The gap to each untrimmed
-endpoint in ordinary length is at least
-\(b^{-1}(1-1/r)>m^{-100}\), so the closed \(m^{-100}\)
-neighbourhood of \(I\) lies in the interior of \(L\).
+For the upper bound on ordinary length use \(d-l\le d\log(d/l)\)
+when \(d>l>0\), so the length is at most \(U_*q/C\).
+The equal spacing used here gives both log bounds by integrating \(1/x\).
 
-The shifts specify which cells to count. We must now prescribe
-where to look for a single dilation \(s\) that works for all the
-cells. Start \(k_1=A\) and take \(k_{i+1}=k_i+\floor{k_i/A}+1\). Form
-the list of intervals
-\[
-   \left[\frac{k_i}{bA},\ \left(1+\frac1A\right)\frac{k_i}{bA}\right]
-\]
-until the right endpoint would exceed \(b\).
-Choose a union \(\mathcal H\) of \(h\) listed intervals with
-\(v\le Ah\) and \(h\le Av\) for \(v=\floor{\log_2 m}\).
-For \(s\in\mathcal H\), let \(S_s=\{p:sp/X\in I\}\).
-The same dilation \(s\) is used for every cell. The first
-interval starts at \(1/b\), so \(1/b\le s\le b\). Section~\ref{sec:poles}
-constructs the unions in \([1,b]\) needed for the series.
-
-The intervals are disjoint since \(k_{i+1}>(1+1/A)k_i\).
-There are at most \(b^2 A\) possible starts. When no choice of
-\(h\) is allowed, the assertion for these parameters is vacuous.
-For an allowed choice \(h\) is positive and of order \(\log m\)
-with constants depending on \(A\).
-
-\head{Dilation intervals for individual primes}
-To see how a minimum over a continuum becomes a finite calculation,
-temporarily use \(X=12\), \(I=[3/4,3/2]\) and \(1\le s\le3/2\).
-A prime counts exactly when \(9\le sp\le18\). Thus 17 leaves
-at \(18/17\), 7 enters at \(9/7\) and 13 leaves at \(18/13\).
-At the crossing itself the prime still counts.
-\art{fig:prime-slide}{\pic{}
-\begin{scope}[shift={(39,8)},x=662pt,y=1pt]
-\fill[pale] ({1/17},18) rectangle ({2/7},115);
-\foreach \z/\zlab in {0/1,0.058823529/{18/17},0.285714286/{9/7},0.384615385/{18/13},0.5/{3/2}} {
- \draw[ln] (\z,17)--(\z,116);
- \node[below] at (\z,15){\(\zlab\)};}
-\draw[->,graphite] (0,17)--(.534,17) node[right]{\(s\)};
-\foreach \p/\yy/\aa/\bb in {7/98/.285714286/.5,11/77/0/.5,13/56/0/.384615385,17/35/0/.058823529}{
- \node[anchor=east] at (-.014,\yy){\(\p\)};
- \draw[kept,line width=2pt] (\aa,\yy)--(\bb,\yy);
- \fill[kept] (\aa,\yy) circle (2.2pt) (\bb,\yy) circle (2.2pt);}
-\draw[accent,line width=1.55pt] ({1/17},113)--({2/7},113);
-\foreach \a in {{1/17},{2/7}}{\draw[accent,fill=white] (\a,113) circle(2.3pt);}
-\node[lab,text=accent] at ({(1/17+2/7)/2},124){only \(11,13\)};
-\node[lab,anchor=east] at (-.014,115){\(p\)};
-\draw[graphite,dashed] ({(1/17+2/7)/2},17)--({(1/17+2/7)/2},114);
-\end{scope}\stoppic}{For \(9\le sp\le18\) and \(1\le s\le3/2\),
-the segment beside each \(p\) includes both endpoints.
-The minimum occurs on the open interval \(18/17<s<9/7\).
-Moving to its left endpoint adds 17 and moving to its right
-endpoint adds 7. The dashed line marks the midpoint.}
-
-The four open gaps give
-\(\{11,13,17\},\{11,13\},\{7,11,13\},\{7,11\}\) in order.
-The first and third sums exceed the second by positive terms.
-For the last, \(6\log7/49>12\log13/169\), since
-\(7^3>13^2\) and \(6\cdot169\cdot2>12\cdot49\cdot3\).
-At an endpoint every prime from an adjacent gap still counts.
-The minimum is \(10\log11/121+12\log13/169\).
-We return to the scales used in the proof.
-
-\head{A common list of sample points}
-Every contributing prime lies between \(X/b^2\) and \(U_*=Xb^2\).
-We can list all possible changes of membership before choosing
-the exponents \(e_i\). Include the two numbers
-\[
-       \frac{k}{bA},\qquad
-       \left(1+\frac1A\right)\frac{k}{bA}
-                  \qquad (k=0,1,\ldots,b^2A).
-\]
-This includes both ends of every candidate dilation interval.
-We use every integer in the displayed range to make the list
-independent of the recurrence for the permitted starts. Add the numbers
-\[
-       q^j z_i r^{\pm1} X/l,\qquad
-         -b\le j\le b,\quad 0\le i\le C,\quad 1\le l\le U_* ,
-\]
-with integer indices. Sort the list and delete repetitions.
-For every pair of consecutive entries take its midpoint.
-Keep that midpoint precisely when it belongs to \(\mathcal H\).
-Denote the resulting set by \(\Sigma(\mathcal H)\).
-Since \(t\le b\), every entry and exit of a prime occurs in this list.
-The number of samples is at most
-\[
-  2(b^2 A+1)+2(2b+1)(C+1)U_*\le m^{24}
-\]
-for sufficiently large \(t\). Here \(A\le b,\ CU_*=m^4 b^{206}\)
-and \(b=m^{1/J}\). On each open gap the prime set is constant. At a
-listed endpoint choose an adjacent gap inside the same component
-of \(\mathcal H\). Closed cells contain every prime present throughout
-that gap at the endpoint as well. Therefore for each \(s\in\mathcal H\)
-some \(s'\in\Sigma(\mathcal H)\) satisfies \(S_{s'}\subseteq S_s\).
-
-\begin{theorem}
-Fix \(J\ge100000\) and \(A\ge1\).\label{th:moving} For all sufficiently large
-integers \(t\), every permitted choice of the intervals
-\(\mathcal H\) and shifts \((e_i)\) admits
-\(s\in\Sigma(\mathcal H)\) with
+\head{The exceptional set}
+Call a dilation successful if
 \begin{equation}\label{eq:prime-minimum}
- \mathcal G(S_s)=\sum_{p\in S_s}\frac{(p-1)\log p}{p^2}
-                  <c+\frac bm .
+                  G_e(s)\le c+32(\log m)/m .
 \end{equation}
+For any list \(P\) of distinct primes we can test
+\(\mathcal G(P)\le c+32(\log m)/m\) by multiplying by \(mD_P\)
+and exponentiating. The integer comparison is
+\begin{equation}\label{eq:integer}
+                  U_P^m\le(q^m m^{32})^{D_P}.
+\end{equation}
+Use \(P=P_e(s)\) to test a dilation. If it fails,
+\(m\mathcal G(P)>mc+32\log m\). The term \(32\log m\)
+will cover the extra cost of recovering an output of the integer table.
+
+For any finite union \(D\) of positive intervals, put
+\(|D|_{\log}=\int_D ds/s\). Isolated points contribute zero.
+The exceptional length bound involves two absolute constants.
+The table in Section~\ref{sec:k8-digit} reserves \(a\) extra
+digits. Section~\ref{sec:sensors} shows that a length of
+\(C_0c\) would more than cover these digits and the errors in
+two prime sums. We use
+\[
+ a=2^{138},\qquad C_0=2^{14}a=2^{152}.
+\]
+
+\begin{theorem}\label{th:moving}
+For every \(J\ge100000\), every \(t\) satisfying \eqref{eq:start-binary}
+and every choice of the shifts \(e\),
+\[
+      \left|\{s\in[1/b,b]:G_e(s)>c+32(\log m)/m\}\right|_{\log}
+                      < C_0\log2 .
+\]
+The bound is uniform in the shifts. The exceptional set itself
+can depend on them.
 \end{theorem}
-In particular some admissible \(t\) works for every choice in
-\eqref{eq:integer}. The proof of the radius estimate needs only
-this last assertion, even with its extra \(1/(2m)\) tolerance.
-At a fixed \(J\) the main error is
+
+\head{Testing the right endpoints}
+For fixed \(e\), list the primes through \(U_*\) by trial division.
+For each such \(p\) and each translated cell \((l,d]\) record
+the interval of dilations that put \(sp/X\) in that cell,
 \[
-          \frac bm=X^{-\kappa_J},\qquad
-          \kappa_J=\frac{J-1}{2J+100}
-                    =\frac12-\frac{51}{2J+100}.
+             (\alpha,\delta]=(lX/p,dX/p].
 \]
-We let \(t\) grow with \(J,A\) fixed in the proof of the theorem.
-Later we choose one such \(t\) for each \(J,A\).
+Mark both ends, even at a boundary shared by two cells.
 
-\head{Restoring the ends of the cells}
-For the tensor comparison we need a gap between adjacent cells.
-The prime sums in the abstract use the entire intervals. We show
-that filling the gaps changes the estimate by less than \(1/(8m)\),
-uniformly in the shifts and in \(s\).
+For rational \(1/b\le L\le R\le b\), sort the marks in
+\([L,R]\) together with \(L,R\), removing
+duplicates. For each real \(x\in[L,R]\) let \(s\) be the first
+listed point at or above \(x\). No mark lies in \([x,s)\),
+so \(x\le z\) if and only if \(s\le z\) for every mark \(z\).
+Apply this at \(\delta\) and take its negation at \(\alpha\).
+Thus \(P_e(x)=P_e(s)\), even if \(x=L=R\).
 
-Replace each trimmed cell by
-\((q^{e_i}z_i,q^{e_i}z_{i+1}]\), and call their union \(I^+\).
-These intervals are disjoint. Each newly counted prime \(p\)
-satisfies \(p\le U_*=Xb^2\) and
-\[
-  |\log(sp/X)-\log z_i-jc|\le\log r,\qquad
-       0\le i<C,\quad -t\le j\le t .
-\]
-Here the mark at the right end of a period is the mark at the
-start of the next one, since \(z_C=qz_0\). This accounts for
-the index \(j=t\).
+\begin{example}[Right endpoints of adjacent cells]\label{ex:right-endpoints}
+To see why the right endpoints suffice, take just two cells
+and shift the second by \(-1\). Their union is
+\((1,3/2]\cup(3/4,1]=(3/4,3/2]\). Only the second cell
+contains 1. For this example use \(X=12\) and success threshold
+\(\log(8/5)\) in place of \eqref{eq:prime-minimum}. The prime
+test becomes \(9<sp\le18\) and the integer comparison becomes
+\(5^{D_P}U_P\le8^{D_P}\).
+On \(1\le s\le3/2\) the prime 17 leaves after \(18/17\),
+7 enters after \(9/7\), and 13 leaves after \(18/13\).
+\art{fig:prime-slide}{\pic{}
+ \foreach \l/\r/\y/\p/\g in {0/52.16/39/{11,13,17}/0.537,
+ 52.16/229.33/7/{11,13}/0.380,229.33/296.96/55.6/{7,11,13}/0.619,296.96/370/18.5/{7,11}/0.436}{
+ \ifdim\y pt>26pt\fill[midfill] (\l,0) rectangle (\r,4);\fi
+ \draw[black!38] (\r,0)--(\r,\y);
+ \draw[line width=1.1pt] (\l,\y)--(\r,\y);
+ \draw[fill=white] (\l,\y) circle(1.65);
+ \fill (\r,\y) circle(1.7);
+ \node[font=\footnotesize] at ({(\l+\r)/2},-25){\(\p\)};
+ \node[font=\footnotesize] at ({(\l+\r)/2},{\y+8+7*(\l>290)}){\(\g\)};
+ }
+ \fill (0,39) circle(1.8);
+ \draw[->] (-4,0)--(383,0)node[right]{\(\log s\)};
+ \draw[dashed] (-3,25.3)--(378,25.3) node[right,font=\footnotesize] {\(\log(8/5)\)};
+ \foreach \x/\s in {0/1,52.16/{18/17},229.33/{9/7},296.96/{18/13},370/{3/2}}{
+ \draw (\x,0)--(\x,-3) node[below,font=\footnotesize]{\(\s\)};}
+ \draw[accent] (79.40,7)--(79.40,-3) node[below,font=\footnotesize]{\(12/11\)};
+ \fill[accent] (79.40,7) circle(1.4pt);
+ \node[anchor=east,font=\footnotesize] at(-5,-25){\(P\)};
+\stoppic}{The ticks give \(s\) on a logarithmic axis.
+At \(s=12/11\), \(11s/X=1\). Just to its right the prime
+11 changes cells, with no change in the mass. The numbers
+above the steps are masses to three decimal places.
+The two shaded strips give the total length of the failures,
+\(\log((18/17)(18/13)/(9/7))=\log(252/221)\).}
 
-In fact at most one prime is newly counted across all periods. Multiply
-the marks by \(b(m^8+1)\), so they become integers
-\(q^{t+j}N_i\) with \(N_i\equiv1\bmod m^4\).
-For distinct newly counted primes \(p,p'\) near marks \((i,j),(i',j')\)
-we would have
-\[
- \left|\log(p q^{t+j'}N_{i'})-\log(p'q^{t+j}N_i)\right|
-                   \le 2\log r .
-\]
-Modulo \(m^4\) the two arguments reduce to
-\(p q^{t+j'}\) and \(p'q^{t+j}\), both at most
-\(U_* b^2=m^2b^{104}<m^4\).
-These are distinct by unique factorization, since both primes
-are at least \(X/b^2>q\). The two original arguments are thus
-distinct positive integers, each at most \(m^4 q(m^8+1)\).
-Their logarithms differ by at least
-\(1/(m^4q(m^8+1))>2m^{-32}\ge2\log r\), a contradiction.
+In \([1,3/2]\) the first successful mark is \(12/11\).
+Every \(18/17<s\le12/11\) also succeeds, so there is no least
+real success. In \([9/7,4/3]\) only \(9/7\) succeeds. Just to
+its right the prime 7 enters and the mass rises from about
+\(0.380\) to \(0.619\).
+\end{example}
 
-Every prime in the full cells has mass at most \(M=b^3/X\),
-because \(p\ge X/b^2\) and
-\(\log U_*=(2J+102)\log b\le3J\sqrt b\le b\).
-Thus for every \(s\in[1/b,b]\),
-\begin{equation}\label{eq:untrimmed}
-  \sum_{sp/X\in I^+}d_p\log p
-   \le \mathcal G(S_s)+M
-   < \mathcal G(S_s)+\frac1{8m},
-\end{equation}
-since \(M=1/(m^2 b^{97})\).
-
-\head{The number of intervals without a suitable dilation}
-Write \(h_*=\ceil{v/A}\), where \(v=\floor{\log_2m}\).
-Then \(v\le Ah_*\) and \(h_*\le v\le Av\).
-We will use the following observation both here and in
-Section~\ref{sec:poles}. Consider all midpoints of the common
-breakpoint list, before restriction to \(\mathcal H\). Fix a
-property of these samples independent of \(\mathcal H\).
-Suppose every allowed union of \(h_*\) listed intervals in
-\([1,b]\) contains a sample with this property.
-Among any closed intervals in \([1,b]\) with disjoint interiors and
-logarithmic length at least \(3/A\), fewer than \(h_*\)
-can lack such a sample.
-
-Indeed, each interval contains a whole interval from our list.
-Continue the recurrence for \(k_i\) without the upper cutoff.
-The logarithms of the starts increase from \(-\log b\) to
-infinity in steps of at most \(2/A\), because \(k_i\ge A\) gives
-\(k_{i+1}\le(1+2/A)k_i\). Take the first listed interval that starts
-at or to the right of the given left endpoint. The listed interval adds at most another
-\(\log(1+1/A)\le1/A\) in logarithmic length, so it fits
-and survives the cutoff. If \(h_*\) intervals failed, the
-corresponding listed intervals would be distinct and their
-union would contradict the hypothesis.
+\head{Rational dilations}
+We deduce the algorithm for rational dilations from
+Theorem~\ref{th:moving}, proved in Section~\ref{sec:finite-test}.
 
 \begin{corollary}\label{cor:prime-bins}
 For rational \(0<\epsilon<1/2\) and integer \(N\ge1\), put
 \[
- J=\max(100000,\ceil{26/\epsilon}),\qquad
- \nu=\frac1{2J+100},\qquad \tau=1+\epsilon .
+ J=\max(100000,\lceil26/\epsilon\rceil),\qquad
+ \nu=1/(2J+100),\qquad \tau=1+\epsilon .
 \]
-One can compute an integer \(X>N\) for which the following
-holds for every choice of the shifts defining \(I^+\).
+Take
+\begin{equation}\label{eq:explicit-power}
+ t=\max\{N,1+\ceil{C_0/\epsilon}\},\qquad X=2^{(2J+100)t}.
+\end{equation}
+Then \(X>N\) and the following holds for every choice of shifts.
 Of the intervals \([\tau^j,\tau^{j+1}]\) in \([1,X^\nu]\),
 \(j=0,1,\ldots\), all but an \(\epsilon\)-fraction contain a
 computable rational \(s\) satisfying
 \[
-          \sum_{sp/X\in I^+}d_p\log p<\log q+X^{-1/2+\epsilon}.
+          \sum_{sp/X\in I_e^+}w_p<\log q+X^{-1/2+\epsilon}.
 \]
 Taking all shifts zero gives \(X<sp\le qX\).
 \end{corollary}
-
 \begin{proof}
-Take \(A=\max(N,\ceil{2J/\epsilon})\).
-Use the integer search of Section~\ref{sec:finite-test}
-to obtain \(b\ge A\), hence \(X=b^{2J+100}>N\).
-For fixed shifts the property we require of a sample is
-\eqref{eq:integer}. It implies, by \eqref{eq:untrimmed},
+Since \(C_0>16\cdot100000\) and \(16(26+\epsilon)<432<C_0\), we have
 \[
- \sum_{sp/X\in I^+}d_p\log p-c
-   < \frac{b+1/2+1/8}{m}<\frac{2b}{m}
-   =2b^{51}X^{-1/2}\le X^{-1/2+\epsilon},
+  t\ge16\max\{100000,\ceil{26/\epsilon}\}=16J .
 \]
-since \((2J+100)\epsilon\ge52\) and \(b\ge2\).
-
-Since \(\log(1+\epsilon)\ge\epsilon/(1+\epsilon)\), each interval
-has log length at least \(\epsilon/2\ge4/A\).
-There are \(L=\floor{\log b/\log\tau}\) whole intervals.
-As \(\tau<2\) and \(b\ge2\), we have \(L\ge1\) and
-\(\log_2 b<L+1\le2L\). By the observation above at most
+Thus \eqref{eq:start-binary} holds, and \(X^\nu=b=2^t>N\).
+There are \(L_b=\lfloor\log b/\log\tau\rfloor\) full intervals,
+which we enumerate by multiplying rational endpoints by \(\tau\)
+until the next endpoint exceeds \(b\).
+For fixed shifts test the marked points and both endpoints
+of each interval in increasing order by \eqref{eq:integer}.
+Return the first successful point of this finite list. If there
+is none, the endpoint argument above shows that the entire
+closed interval fails \eqref{eq:integer}. These intervals overlap
+only at their ends, so their log lengths add. Since \(\tau<2\),
 \[
-       h_*-1<\frac vA\le\frac{J\log_2 b}{A}\le\epsilon L
+ \epsilon L_b\log\tau>\epsilon(\log b-\log\tau)
+       >\epsilon(t-1)\log 2\ge C_0\log 2 ,
 \]
-can fail. In each interval scan the midpoints from the common
-breakpoint list in increasing order. Return the first one
-passing \eqref{eq:integer}, if any.
+so fewer than \(\epsilon L_b\) intervals fail by Theorem~\ref{th:moving}.
+Finally \(b\ge J^{16}\) by \eqref{eq:start-binary}. Thus
+\(32\log m=32J\log b\le32J\sqrt b<b\). Also
+\((2J+100)\epsilon>51\), so
+\(b/m=b^{1-J}<X^{-1/2+\epsilon}\).
 \end{proof}
 
-\input{guide}
+\begin{example}[The size of the output]\label{ex:output-size}
+Applying the algorithm to \(\epsilon=1/4\) and \(N=1\) gives
+\(J=100000\) and \(t=2^{154}+1\). The exponent of 2 in \(X\)
+is \(200100(2^{154}+1)\), which has 172 binary digits.
+Even if we store only this exponent, enumerating the \(Xb^4\)
+cells is impractical.
+\end{example}
+
+\head{The exact product for each choice of shifts}
+For arbitrary \(J,t,e\) sort all marks in \([1/b,b]\) with the
+two endpoints. Between consecutive points \(l<d\), the right
+endpoint test gives \(P_e(s)=P_e(d)\) for \(l<s\le d\).
+It also fixes the cell of each prime, since every record
+\((\alpha,\delta]\) containing \(d\) satisfies \(\alpha\le l<d\le\delta\).
+We keep even marks at which a prime changes cells without
+changing the mass.
+
+Call \((l,d]\) failed if \(d\) fails \eqref{eq:integer}.
+There are at most \(2CU_*+1\) consecutive pairs. Put
+\[
+ F_e=\prod_{(l,d]\ \mathrm{failed}}\frac dl .
+\]
+The exceptional set \(\mathcal E_e\) in Theorem~\ref{th:moving}
+satisfies \(|\mathcal E_e|_{\log}=\log F_e\) since the first
+point alone has zero length. Inserting extra marks preserves
+the product since consecutive ratios telescope.
+The theorem thus amounts to the integer test
+\begin{equation}\label{eq:block-check}
+                  F_e<2^{C_0}\qquad\text{for every allowed }e .
+\end{equation}
+Enumerate the \(2t\) choices independently at each cell.
+For each vector check that \(\floor{F_e}\) has at most
+\(C_0\) binary digits. If \(2t<C_0\) one can skip enumeration
+since \(F_e\le b^2=2^{2t}\).

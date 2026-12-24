@@ -11,13 +11,13 @@ import RH.Prices.Rules.Soft
 
 
 /-!
-# Blocking a local transformation: price comparison
+# Degree totals for a blocked local transformation
 
-We apply the identity `Transform.output_eq_sum`.
-* `Transform.cost_piece`: the cost of each summand is bounded by
-  the cost of a single source sector.
-* Bound every term by the same rate, then apply the finite sum bound.
-* `Transform.pressure`: pass to the limit to complete the comparison.
+`Transform.sites` bounds the output support independently of the
+block size. Under `Transform.Changes`, `Transform.live_total`
+places every contributing source degree in a finite set of totals.
+`Family.by_tables` uses this set in `Transform.output_eq_sum` and
+chooses enough copies to pay for adding the resulting terms.
 -/
 
 public section

@@ -1,5 +1,6 @@
+-- Modified for the binary proof. See NOTICE.
 module
-public import RH.Certificates.Moves.RawGuard
+public import RH.Certificates.Moves.RawPair
 
 /-! Add a dummy coordinate so that the source type is inhabited even
 when the list of sites is empty. -/
@@ -12,7 +13,7 @@ namespace Certified.RationalRead.RawMove
 
 variable {K : Subfield ℂ} (w : ℚ ≃+* K) (c : RawCode) (u : Fin c.m → Grid)
 
-theorem linear_sound {a b : ℚ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
+theorem linear_sound {a b : ℚ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hs : a+b ≤ 1) :
     Recipe (.le (.var (seen w (relocate c (a • c.site + b • u))))
       (.plus (.mul a (.var (seen w c))) (.mul b (.var (seen w (relocate c u)))))) := by
   let x := (Raw.of c.base (c.tensor w)).obj
@@ -29,7 +30,7 @@ theorem linear_sound {a b : ℚ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     rw [relocate_eq,show y = Obj.map some x from rfl,Obj.map_map]
     exact congrArg (fun h => Obj.map h x) (funext fun i => linear_site a b (c.site i) (u i))
   rw [origin,middle,at_site]
-  exact Recipe.linear y (put c.site) (put u) ha hb
+  exact Recipe.linear y (put c.site) (put u) ha hb hs
 
 end Certified.RationalRead.RawMove
 end

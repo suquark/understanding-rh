@@ -1,3 +1,4 @@
+-- Modified for the v2 source cleanup. See NOTICE.
 module
 public import RH.Prices.Compatibility.H17Triangle
 
@@ -6,7 +7,7 @@ exchange that digit of the word with the running index of a short edge.
 This is a bijection even when several words give the same displacement. -/
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Words
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open Certified Filter
 open Setting Real
 open scoped Classical

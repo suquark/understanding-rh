@@ -1,0 +1,64 @@
+% The two bounds are strict. The endpoints in the cost diagram are open.
+\art{fig:proofmap}{\pic{%
+ hd/.style={font=\sffamily\bfseries,inner sep=0pt,align=center},
+ body/.style={font=\small,align=center,inner sep=0pt},
+ refs/.style={font=\footnotesize,inner sep=0pt},
+ flow/.style={draw=graphite,line width=.68pt,-{Stealth[length=4.2pt,width=4.4pt]}},
+ strand/.style={draw=graphite,line width=.68pt},
+ costray/.style={draw=ink,line width=1.25pt,-{Stealth[length=5pt,width=5pt]}}}
+\path[use as bounding box] (0,0) rectangle (432,456);
+\node[hd] at(216,448){Local linear maps on integer tables};
+\node[refs,anchor=east] at(432,448){\S\S\ref{sec:comparisons}--\ref{sec:heights}, \ref{sec:four-proof}--\ref{sec:height-proof}};
+\node[body] at(216,417){%
+Counting powers gives the parallelogram law. A comparison at four sites\\
+rules out collapse to a line. In the resulting plane, sharing a bit across\\
+distance \(d\) costs \(d\log2\). The product inequality allows a different\\
+choice of linear maps at each prime.};
+\draw[flow] (216,388)--(216,371);
+\node[hd] at(216,358){A finite list of coefficient tables};
+\node[refs,anchor=east] at(432,358){\S\S\ref{sec:permute}--\ref{sec:lower}, \ref{sec:exceptional}};
+\node[body] at(216,334){We use coefficients of powers of \(y+Z\) to recover the bits of \(y\).\\
+For fixed shifts, choose the comparison scale and then the list, before choosing prices.};
+\draw[strand] (216,314)--(216,305);
+\draw[flow] (216,305)--(104,305)--(104,294);
+\draw[flow] (216,305)--(328,305)--(328,294);
+\node[hd] at(104,281){Prime divisibility};
+\node[hd] at(328,281){Digit recovery};
+\node[refs] at(104,266){\S\S\ref{sec:divisibility}--\ref{sec:exceptional}};
+\node[refs] at(328,266){\S\S\ref{sec:permute}--\ref{sec:lower}, \ref{sec:extraction}};
+\node[body] at(104,232){%
+Suppose the exceptional set is too\\
+long. Combine the savings \(m\mathcal G(P)\)\\
+at the failed dilations by applying\\
+the product inequality.};
+\node[body] at(328,232){%
+For each output \(y\), the parity of\\
+\(\binom y{2^j}\) gives bit \(j\). Recording these\\
+bits lets us bound the cost of copying\\
+a permuted word to a prescribed site.};
+\draw[flow] (104,198)--(104,184);
+\draw[flow] (328,198)--(328,184);
+\node[body] at(104,165){For one choice of prices, \textbf{every} table\\
+has excess cost \(\boldsymbol{<4}\) per output.};
+\node[body] at(328,165){For \textbf{any} such prices, \textbf{some} table\\
+has excess cost \(\boldsymbol{>13}\) per output.};
+\draw[ln] (19,139)--(413,139);
+\draw[costray] (126,139)--(19,139);
+\draw[costray] (306,139)--(413,139);
+\foreach \x/\a in {126/4,306/13}{
+ \draw[ink,fill=white,line width=.95pt] (\x,139)circle(2.9pt);
+ \node[body] at(\x,126){\(\a\)};}
+\node[body,fill=white,inner xsep=5pt] at(216,139){Excess cost per output};
+\draw[flow] (216,126)--(216,108);
+\node[hd] at(216,96){The exceptional set has bounded logarithmic length};
+\node[refs,anchor=east] at(432,96){Theorem~\ref{th:moving}};
+\node[body] at(216,77){Since the ranges are disjoint, the bound holds for every choice of shifts.};
+\draw[flow] (216,64)--(216,49);
+\node[body] at(216,36){One dilation gives bounds for a block of prime sums. These bounds\\
+exclude poles arising from zeros to the right of the critical line.};
+\node[hd] at(216,7){The zeros in the strip have real part \(1/2\)};
+\node[refs,anchor=east] at(432,7){\S\ref{sec:zeros}, Theorem~\ref{th:rh}};
+\stoppic}{Both estimates use the cost above the same reference calculation,
+divided by the number of outputs. Apply the upper bound to the whole
+list, then select the member given by \eqref{eq:list-margin} at those
+prices. Figure~\ref{fig:dependencies} gives the individual theorem dependencies.}

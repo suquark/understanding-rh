@@ -59,9 +59,6 @@ lemma pos_of_mem {x} (hx : x ∈ B.carrier) : 0 < x := by
   obtain ⟨i, hi, h⟩ := B.mem_carrier.mp hx
   exact (B.pos i hi).trans_le h.1
 
-lemma isCompact : IsCompact B.carrier :=
-  B.intervals.finite_toSet.isCompact_biUnion fun _ _ ↦ isCompact_Icc
-
 /-- Round both endpoints inwards, retaining integer endpoints. -/
 def ranges (s : ℝ) : Finset (ℕ × ℕ) :=
   B.intervals.image fun r => (⌈r.1 / s⌉₊, ⌊r.2 / s⌋₊)

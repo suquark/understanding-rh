@@ -1,8 +1,11 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
-public import RH.Bounds.Replay.ThinBook
+public import RH.Bounds.Upper.DemandScale
+public import RH.Prices.Places.Projection.Live
+public import RH.Tensor.Layout.Geometry
 
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope Unified Setting FiniteRows PriceDescent
 open Certified Certified.Watch OneTarget Filter Topology Real NumberField
 open Envelope.Unified.Ceiling

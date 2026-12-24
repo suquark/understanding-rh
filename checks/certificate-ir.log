@@ -1,0 +1,9 @@
+Certified.RationalRead.l1Mass reaches 54 IR declarations with 1 input(s)
+ExactPrice.budget reaches 28 IR declarations with 6 input(s)
+ExactPrice.Issue.tag reaches 55 IR declarations with 1 input(s)
+ExactPrice.Issue.Panel.test reaches 222 IR declarations with 1 input(s)
+ExactPrice.RationalOnly.Certificate.issue reaches 601 IR declarations with 1 input(s)
+ExactPrice.RationalOnly.Certificate.check reaches 554 IR declarations with 2 input(s)
+ExactPrice.Payments.solve reaches 628 IR declarations with 1 input(s)
+ExactPrice.RationalOnly.Certificate.answer reaches 548 IR declarations with 3 input(s)
+8 roots reach 637 distinct IR declarations and 37 listed externals

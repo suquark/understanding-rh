@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Digits.Residues.Access.DemandBasis
 import all RH.Geometry.Reflection.Probes.Extraction
@@ -14,12 +15,12 @@ variable {K : Type} [Field K] {Ω : Type*} {G : Filter Ω}
 variable {k L X : Type} [Field k] [Finite k] [Finite L] [Finite X]
 include hv in
 lemma local_copy (φ : k →+* K) (small : ∀ x, v₀ (φ x) ≤ 1) (T : Bose k L X)
-    {t : ℝ} (ht : 0 < t) (w : BoseWeight K L X)
+    {t : ℝ} (ht : 0 < t)
     (z : L → k) (S : Finset k) (hS : ∀ l, z l ∈ S) (v : Plane) {A : ℝ} (hA : 0 ≤ A) :
-    P.bose φ t (T.setLabel (T.label ⊔ View.copy v z)) w ≤
-      P.bose φ t (T.addTap ⟨v, -A⟩ (Signal.C z)) w +
+    P.bose φ t (T.setLabel (T.label ⊔ View.copy v z)) ≤
+      P.bose φ t (T.addTap ⟨v, -A⟩ (Signal.C z)) +
         value G (A * (S.card - 1 : ℕ) / t) := by
-  let pressure (U : Bose K L X) := P.graded (U.graded t w)
+  let pressure (U : Bose K L X) := P.graded (U.graded t)
   change pressure ((T.setLabel (T.label ⊔ View.copy v z)).map φ) ≤
     pressure ((T.addTap ⟨v, -A⟩ (Signal.C z)).map φ) + _
   rw [map_addTap, Signal.map_C]
@@ -30,7 +31,7 @@ lemma local_copy (φ : k →+* K) (small : ∀ x, v₀ (φ x) ≤ 1) (T : Bose k
   · intro l d
     obtain ⟨⟨e, n⟩, rfl⟩ := r.symm.surjective d
     rw [r.apply_symm_apply]
-    exact coeff_addTap_C (T.map φ) _ _ _ _ _ e n
+    exact coeff_addTap_C (T.map φ) _ _ _ _ e n
   · intro d
     obtain ⟨⟨e, n⟩, rfl⟩ := r.symm.surjective d
     rw [r.apply_symm_apply]

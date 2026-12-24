@@ -1,205 +1,66 @@
-\clearpage
-\section{Recovering field elements from their powers}\label{sec:reconstruct}
-The values \(z\) and \(z^q\) agree in \(\F_q\), whereas their
-degrees differ by a factor of \(q\). We need both facts.
-The degree records how many times a contribution to divisibility
-can occur. The equality of values lets a bounded range of powers
-suffice to recover a field element.
-
-We first record a sum by its summands, then group coefficient
-arrays by total degree in a product of copies. The groupings
-retain the degrees even after the entries have been evaluated.
-In each direction we compare the powers available with the
-powers needed for a copy. Where the former fall short, we
-pay for the difference. Theorem~\ref{th:probes} adds these costs
-over one multiplicative period. For example, when that interval is
-\(1\le r\le q\), its logarithmic length is
-\(\int_1^q\dd r/r=\log q\), the price of copying one free
-field element through unit distance.
+\section{Recovering field elements from polynomial coefficients}\label{sec:reconstruct}
+The polynomials \(Z\) and \(Z^q\) have different degrees but
+agree on \(\F_q\). We need both facts. Divisibility depends on
+the degrees, which we retain by grouping coefficients at fixed
+totals. The identity \(z^q=z\) lets us reuse available powers
+on dilates of the same region. Theorem~\ref{th:probes} counts
+the saving on a region whose dilates have disjoint interiors.
 
 \subsection{The price of recording a sum}\label{sec:reads}
-The integer table stores each recorded value as a basis index. For example, after reducing the coefficients of a table modulo \(q\), the two basis vectors indexed by the integers \(0\) and \(q\) are still distinct. To store only their residues we must also send their indices to a single index by a local map. This distinction will allow us to recover a complete integer by interpolation.
+Reducing entries modulo \(q\) leaves the integer indices intact.
+For instance, \(e_0\) and \(e_q\) are still distinct vectors.
+The local map \(e_j\mapsto e_{j\bmod q}\) merges them.
 
-\head{The finite requests}
-We use natural logarithms. From now on \(\HH,\PP_v,\JJ\)
-denote the prices \(\mathcal H,P_v,J_v\) of
-Section~\ref{sec:wires}, respectively. They are the geometric price
-over \(\Q\), the local price at the prime \(v\) of a specified task
-and the geometric price over its residue field. On a finite list we can require the rules of Theorem~\ref{th:prefix} to any stated accuracy, including the movement estimate \eqref{eq:move-index}, joint convexity of Lemma~\ref{lem:motion} and the common label prices \eqref{eq:finlabels}. At a prime the matrices in an actual restriction \(B\le_* A\) must be integral there. On each specified integral lift \(A\) with nonzero reduction we may require
+\head{Geometric, local and residue prices}
+We use natural logarithms. Fix a prime \(q\) for reduction
+and write \(\bar A\) for the reduction of \(A\) modulo \(q\).
+The primes \(v\) at which we use local prices may differ
+from \(q\). Write \(\HH,\PP_v,\JJ\) for the three prices
+\(\mathcal H,P_v,J_q\) of Section~\ref{sec:heights}, respectively.
+The first two price rational arrays and the third prices
+their nonzero reductions over \(\F_q\).
+
+Theorem~\ref{th:prefix} gives the movement estimate
+\eqref{eq:move-index}, joint convexity and the common label prices
+\eqref{eq:finlabels} for \(\HH\) and \(\JJ\). For every requested
+lift \(A\) integral at \(q\) with \(\bar A\ne0\) we can impose
 \begin{equation}\label{eq:red}
- \JJ(\bar A)\le \PP_v(A)\le \HH(A).
+                        \JJ(\bar A)\le \HH(A).
 \end{equation}
-The occurrence of \(\JJ\) here uses the residue field of this same task and prime. Corollary~\ref{cor:prefix} permits finite requests at real sites. A displayed price inequality for fixed arrays means the following throughout these sections. For any positive tolerance we can specify finitely many tests, with positive error allowances, that force that inequality to within the tolerance on every solution. Equality requires both directions. If estimates with error \(e\) enter a calculation with coefficients \(a_i\), their total cost is at most \(e\sum_i|a_i|\). Choose \(e\) after fixing the finite calculation. All the tests are imposed together.
+By Corollary~\ref{cor:prefix} we can make finite requests at
+real sites. Throughout, a price inequality on fixed arrays means
+that for every positive tolerance, finitely many tests with
+positive allowances enforce it to that tolerance on all solutions.
+Request both directions for equality. In a finite combination
+with coefficients \(a_i\), errors at most \(e\) contribute at most
+\(e\sum_i|a_i|\). Choose \(e\) after fixing the calculation and
+impose all tests together.
 
 Put \(O=(0,0)\), \(D=(1,0)\). A centred table is
 \[
  T=\sum_{i\in E}e_i^O\otimes\bigotimes_x e_{f_x(i)}^x
 \]
-for a finite set \(E\) of assignments and finite records \(f_x\) at sites \(x\). The centre distinguishes all assignments. A signal is a function of \(i\). A site holds it if the local index determines it. A polytope holds it if the vertices do. Each vertex must be able to determine the signal from its own index. The same definitions allow extra tensor factors depending on \(i\), with zero terms omitted. Write \(h_K(P)=\max_{x\in K}x\cdot P\) for a support function and \(K\vee L\) for the convex hull of two polytopes. For the unit circle \(\sph\) use \(\dd\mu=\dd\theta/2\). Then \(W(K)=\int_{\sph}h_K\dd\mu\), by integrating the total variation of the projection of the polygon boundary. Each edge of length \(l\) contributes \(2l\) to this integrated variation, while the total variation in direction \(P\) is \(2(h_K(P)+h_K(-P))\).
+where \(E\) is a finite set of assignments. The centre \(O\)
+records \(i\) and site \(x\) records \(f_x(i)\). A \emph{signal}
+is a function of \(i\). A site holds it if its index determines
+the function value. A polytope holds it if each vertex does so
+separately.
 
-A label from \(d\) possibilities held on \(K\) can be copied to \(K\vee L\) at cost at most
+Write \(K\vee L\) for the convex hull of two polytopes and
+\(h_K(P)=\max_{x\in K}x\cdot P\). By Section~\ref{sec:finlabels},
+\(W(K)=\int_{\sph}h_K\dd\mu\) with \(\dd\mu=\dd\theta/2\)
+on the unit circle \(\sph\).
+For either geometric price, a label from \(d\) possibilities held on \(K\) can be copied to \(K\vee L\) at cost at most
 \begin{equation}\label{eq:k8copy}
      (W(K\vee L)-W(K))\log d .
 \end{equation}
-Use \eqref{eq:fincopy-price} and \eqref{eq:finlabels}, choosing the integer in the former so its last term is smaller than half the allowance. Thus a copy inside the hull costs zero to any prescribed accuracy. Duplicates at one site can be added or removed by actual local maps.
+Apply \eqref{eq:fincopy-price} to the old vertices and the combined set of vertices. Thus a copy inside the hull costs zero to any prescribed accuracy. Duplicates at one site can be added or removed by actual local maps.
 
-\head{Recording all decompositions}
-To record \(4\bmod 5\) as a sum of two residues we keep all five pairs \((0,4),\dots,(4,0)\). Even zero gives five pairs. We must subtract the price of this latter record. In general let \(x\) take values in a finite abelian group \(G\), and let \(K_i\) for \(1\le i\le l\) be polytopes containing \(O\). A \emph{read} sums over all tuples \(u_1+\cdots+u_l=x\), appending the full tuple at \(O\) and \(u_i\) at every vertex of \(K_i\). Its baseline is the price of the same read of zero on the scalar unit. Write \(I(f)\) for the increase minus this baseline, where \(f=\min_i h_{K_i}\). We justify this notation below.
-
-\begin{proposition}\label{prop:read}
-For either geometric price the numerical baseline is
-\begin{equation}\label{eq:baseline}
-   (\log|G|)\int_{\sph}\left(\sum_i h_{K_i}-f\right)\dd\mu .
-\end{equation}
-The normalized increase is nonnegative, depends only on \(f\) for the same signal and old table, and satisfies
-\[
- I(g)-I(f)\le (\log|G|)\int_{\sph}(g-f)_+\dd\mu,\qquad I(0)=0 .
-\]
-For a free label already recorded on \(U\ni O\) and independent of all other factors, \(I(f)=(\log|G|)\int_{\sph}(f-h_U)_+\dd\mu\). The normalized increase is convex in a common positive scale of the polytopes.
-\end{proposition}
-\begin{proof}
-If available summands already add to \(x\), subtract them from the new records, including at the centre. This reversible change splits off the independent zero-sum table. The same argument works after any further records retaining the given data.
-
-We prove the baseline formula, nonnegativity and monotonicity
-under enlargement by induction on the number \(l\) of shares.
-At each step we first obtain the baseline from the results
-for shorter lists. This gives its exact scaling with the
-polytopes, which we use to prove nonnegativity at the new length.
-
-\head{Nonnegativity and monotonicity given the baseline}
-To prove nonnegativity, we first arrange a read whose
-normalized increase is zero. We can make this arrangement at
-arbitrarily small cost by shrinking the polytopes. Put \(L=\log|G|\)
-and write \(I_t\) for the normalized increase on the polytopes \(tK_i\).
-By \eqref{eq:baseline} the zero-sum price scales linearly,
-so \(I_t\) is convex by Lemma~\ref{lem:motion}. At \(t=0\)
-all the records are at the centre and \(I_0=0\).
-
-Fix a rational \(0<a<1\). Copy \(x\) to \(aK_1\).
-Keep this copy fixed and let \(I'_t\) denote the normalized
-increase for a read on \(tK_i\) in the enlarged table.
-At scale \(a\) the summands \(x,0,\ldots,0\) are available.
-Consequently
-\[
-       0=I'_a\le(1-a)I'_0+aI'_1=aI'_1 .
-\]
-Let \(C_0,C_1\) be the costs of the copy before and after
-the read at scale 1. Both orders give the same final records.
-Subtracting the same baseline gives
-\[
- C_0+I'_1=I_1+C_1,\qquad
- I_1\ge -C_1\ge -aLW(K_1).
-\]
-Indeed deleting the copy gives \(C_0\ge0\), and
-\eqref{eq:k8copy} bounds \(C_1\) since the centre holds \(x\).
-For a tolerance \(\epsilon>0\), choose \(a\) with
-\(a(1+LW(K_1))<\epsilon/2\). Allow less than \(\epsilon/2\)
-for the price rules, accounting for the factor \(1/a\).
-
-Now enlarge each \(K_i\) to \(K_i'\) and append both reads.
-If the larger read comes first, copy its \(i\)-th share from
-the vertices of \(K_i'\) to those of \(K_i\) by \eqref{eq:k8copy}.
-This costs zero since \(K_i\subseteq K_i'\).
-The copies give available summands for the smaller read.
-Subtract them as above and discard the temporary copies.
-After both baselines are subtracted, the total is the
-normalized increase for the larger read. The reverse order costs at
-least the smaller normalized increase by nonnegativity.
-Since the final records agree, enlargement cannot decrease
-the normalized increase.
-
-\head{Evaluating the baseline}
-Write \(B\) for its price and \(h_i=h_{K_i}\).
-For \(l=1\) the only label is zero, giving \(B=0\). For \(l\ge2\), regard the last share as the
-negative of a free label \(x\) on \(K_l\), and read \(x\)
-on the first \(l-1\) polytopes. Put \(g=\min_{i<l}h_i\).
-Subtract the price of \(x\) and the baseline for those polytopes
-by induction. The normalized increase is
-\[
- B-L\int_{\sph}\left(\sum_{i=1}^l h_i-g\right)\dd\mu .
-\]
-Since \(f=\min(g,h_l)\), we need this increase to be
-\(L\int_{\sph}(g-h_l)_+\dd\mu\).
-
-For the upper bound enlarge each \(K_i\), \(i<l\), to \(K_i\vee K_l\).
-This can only raise the normalized increase. Now the first
-\(l-1\) shares vary independently, since their sum determines
-\(x\). We can recover \(x\) at every vertex of \(K_l\) by first
-copying the shares there for free. These copies matter when a
-vertex is interior to a hull. For example if \(K_1=K_2=[0,2]\)
-and \(K_3=[0,1]\), only the sum is recorded at 1, while the
-two shares are available at 0 and 2. Thus the enlarged table
-has price \(L\sum_{i<l} W(K_i\vee K_l)\).
-After subtracting its baseline by induction and the price of
-\(x\), this leaves exactly
-\[
- L\int_{\sph}\big(\min_{i<l}\max(h_i,h_l)-h_l\big)\dd\mu
- =L\int_{\sph}(g-h_l)_+\dd\mu .
-\]
-
-For the lower bound, suppose first that \(g=h_Y\) for a polytope
-\(Y\). Then \(Y\subseteq K_i\) for every \(i<l\).
-After the read we can copy all \(l-1\) shares to \(Y\) for free,
-record their sum \(x\) there, and forget the temporary copies.
-In the reverse order, copying the free label \(x\) to \(Y\) first
-costs \(L(W(K_l\vee Y)-W(K_l))\). The subsequent read has
-nonnegative normalized increase. Comparing the two orders gives
-precisely the desired lower bound.
-
-The minimum of two support functions need not be a support
-function. For the two unit segments on the positive coordinate
-axes it is 1 at \((1,1)\), but zero on both axes. Adding their
-maximum turns this minimum into their sum. In general set
-\[
- Y=\sum_{i<l}K_i,\qquad
- Z=\operatorname{conv}\bigcup_{i<l}
-              \sum_{\substack{j<l\\ j\ne i}} K_j .
-\]
-Here sums of sets consist of sums of points, with empty sum
-\(\{O\}\). Then \(h_Z=\sum_{i<l}h_i-g\).
-Use \(K_i'=(K_i+Z)/2\) for every \(i\), including \(l\).
-The first \(l-1\) supports now have minimum
-\((g+h_Z)/2=h_{Y/2}\), so the preceding lower bound applies.
-Write \(B'\) for the price of this new zero-sum table, and
-\(B_{\rm pred}\) for the right side of \eqref{eq:baseline}
-on the original polytopes. We obtain
-\[
- B_{\rm pred}+(l-1)LW(Z)\le 2B'\le B+(l-1)LW(Z).
-\]
-For the first inequality substitute \(h_i'=(h_i+h_Z)/2\)
-and \(f'=(f+h_Z)/2\) in that lower bound.
-For the second take a leg for each pair of vertices \(v,w\)
-of \(K_i,Z\), carrying the \(i\)-th share. At \(v\) these legs
-give the old table. At \(w\) every vertex of \(Z\) carries the
-full free tuple of size \(|G|^{l-1}\). At \((v+w)/2\) they
-give the new table. Duplicates and hull copies cost zero by
-\eqref{eq:k8copy}. Apply joint midpoint convexity.
-Cancelling the common term proves the lower bound for \(B\).
-
-This closes the induction.
-
-It remains to compare two lists \(K=(K_i)\) and \(K'=(K'_j)\). Write
-\(\mathcal I(K)\) for the normalized increase before we have
-proved dependence on \(f\) alone. Repeating a polytope adds a
-free share. At the repeated sites and the centre replace the two
-shares by their sum and the first share. This is reversible and
-the price of the free share cancels the baseline change.
-
-Repeat both lists to index them by pairs \((i,j)\), then enlarge
-both to \(M_{ij}=K_i\vee K'_j\). Write \(k_j=h_{K'_j}\) and \(g=\min_j k_j\). The profile of \(M\)
-is \(m=\min_{ij}\max(h_i,k_j)=\max(f,g)\) by minimizing the
-two entries separately. Put \(S=\sum_{ij}(\max(h_i,k_j)-h_i)\).
-From \(K\) to \(M\) copying costs at most \(L\int S\dd\mu\)
-by \eqref{eq:k8copy}. The baseline increases by
-\(L\int(S-m+f)\dd\mu\). Hence
-\[
- \mathcal I(K')-\mathcal I(K)
- \le \mathcal I(M)-\mathcal I(K)
- \le L\int(m-f)\dd\mu=L\int(g-f)_+\dd\mu .
-\]
-For equal profiles interchange the lists to get equality.
-The single polytope \(\{O\}\) gives \(I(0)=0\).
-For an independent label on \(U\), negate it to form a zero-sum
-list with \(U\) appended. Subtracting its price and the original
-baseline leaves \(L\int(f-\min(f,h_U))\dd\mu\), as claimed.
-\end{proof}
+\head{Encoding a sum by its summands}
+For a signal \(f\) in a finite abelian group \(G\) use the
+bijection \(u\mapsto f-u\) in Proposition~\ref{prop:read}.
+This appends all pairs \(u+v=f\) to the two sets of vertices,
+including \(O\) in each. The increase above the baseline
+\(W(K_1\vee K_2)\log|G|\) is the normalized increment.
+For \(f=0\) it is zero, since negating the second share
+gives an independent common label.

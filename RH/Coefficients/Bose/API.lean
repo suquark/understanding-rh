@@ -7,9 +7,10 @@ public import RH.Coefficients.Bose.Basic
 public import RH.Coefficients.Bose.Coeff
 
 /-!
-# Using the Bose laws
+# Adjoining a linear model
 
-Some specializations, including additivity on adding a linear model.
+`prod_model` identifies the product with adjoining the model rows
+and then their taps.
 -/
 
 @[expose] public section
@@ -42,13 +43,8 @@ lemma prod_model :
     · change Signal.comap (fun _ => ()) (Signal.rename Sum.inr (Signal.lin (A j) Signal.var)) =
         Signal.lin (A j) (fun y => Signal.var (.inr y))
       simp [Signal.lin]
+      rfl
 
 end model
-
-lemma comap_weight_one [Finite X] [Finite Y] (w : BoseWeight K L X) :
-    BoseWeight.comap (Equiv.prodPUnit L).symm (BoseWeight.prod w (Y := Y) (L' := Unit) 1) =
-      BoseWeight.rename Sum.inl w := by
-  rw [BoseWeight.prod, map_one, map_one, mul_one]
-  rfl
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Bose

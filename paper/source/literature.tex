@@ -1,5 +1,7 @@
+\clearpage
+\bookmarksetup{startatroot}
 \section*{Sources and author contributions}
-\phantomsection\label{author:note}\addcontentsline{toc}{section}{Sources and author contributions}
+\label{author:note}\addcontentsline{toc}{section}{Sources and author contributions}
 \markright{Sources and author contributions}
 
 The argument for Dedekind zeta functions and the geometric
@@ -7,8 +9,8 @@ inequalities on which it rests are due to OpenAI
 \cite{dedekind,euclidean,arith,adelic,simultaneous}. The present
 paper specializes this construction to ordinary primes.
 It gives the finite price comparisons used to generate the integer
-tests and derives the zero condition from the series of translated
-counts. The recovery example uses a classical procedure for
+tests and derives the Riemann hypothesis from the generating
+series of translated prime counts. The recovery example uses a classical procedure for
 exponential sums \cite{prony}. For recurrence formulas for zeros
 on the critical line under the Riemann hypothesis see
 \cite{kawalec}.
@@ -22,14 +24,23 @@ choice of constructions, assessed proposed simplifications and
 reviewed the exposition. OpenAI Codex was used extensively to
 develop mathematical arguments, write and check Lean proofs,
 draft and revise the manuscript, prepare figures and test examples.
+The revisions in this version have not yet had a complete
+human review.
 
 \begingroup\small
 \renewcommand{\refname}{References}
 \begin{thebibliography}{14}
-\phantomsection\label{refs:page}
+\bookmarksetup{startatroot}
+\label{refs:page}
 \addcontentsline{toc}{section}{References}
 \markboth{References}{References}
 \setlength{\itemsep}{3pt}
+\bibitem{chessa}
+G. Chessa, \href{https://hexagonmath.org/pdf/2612.02196v2}{The price of a hidden permutation}, Hexagon 2612.02196v2.
+\bibitem{hidden}
+G. Chessa, \href{https://hexagonmath.org/pdf/2612.04680v1}{Hidden permutations and free copies in the asymptotic spectrum of tensors}, Hexagon 2612.04680v1.
+\bibitem{cones}
+F. Eisenbrand and G. Shmonin, \href{https://doi.org/10.1016/j.orl.2005.09.008}{Carath\'eodory bounds for integer cones}, \emph{Oper. Res. Lett.} \textbf{34} (2006), 564--568.
 \bibitem{dlmf}
 NIST Digital Library of Mathematical Functions,
 \href{https://dlmf.nist.gov/25.4}{\S25.4, Reflection formulas for the Riemann zeta function}.
@@ -49,18 +60,15 @@ OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Adelic-comparis
 OpenAI, \href{https://github.com/openai/math/tree/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026}{The extended Riemann hypothesis for Dedekind zeta functions}, preprint, 2026.
 \bibitem{simultaneous}
 OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026}{Simultaneous adelic comparison and arithmetic tensor geometry}, preprint, 2026.
-\bibitem{ochiai}
-H. Ochiai, A \(p\)-adic property of the Taylor series of
-\(\exp(x+x^p/p)\), \emph{Hokkaido Math. J.} \textbf{28} (1999), 71--85.
-\bibitem{km}
-C. Krattenthaler and T.~W. M\"uller, \href{https://arxiv.org/abs/1412.7014}{Truncated versions of Dwork's lemma for exponentials of power series and \(p\)-divisibility of arithmetic functions}, arXiv:1412.7014.
 \bibitem{selberg}
 A.~Selberg, \href{https://www.math.lsu.edu/~mahlburg/teaching/handouts/2014-7230/Selberg-ElemPNT1949.pdf}{An elementary proof of the prime-number theorem}, \emph{Ann. of Math.} (2) \textbf{50} (1949), 305--313.
 \bibitem{strassen}
 V. Strassen, \href{https://doi.org/10.1515/crll.1988.384.102}{The asymptotic spectrum of tensors}, \emph{J. Reine Angew. Math.} \textbf{384} (1988), 102--152.
 
-
 \bibitem{wz}
 A. Wigderson and J. Zuiddam, \href{https://doi.org/10.1090/bull/1880}{Asymptotic spectra: theory, applications, and extensions}, \emph{Bull. Amer. Math. Soc.} \textbf{63} (2026), 199--331.
+\bibitem{ovchinnikov}
+S. Ovchinnikov, \href{https://emis.de/ft/11499}{Max-min representation of piecewise linear functions},
+\emph{Beitr\"age Algebra Geom.} \textbf{43} (2002), 297--302.
 \end{thebibliography}
 \endgroup

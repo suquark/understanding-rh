@@ -18,9 +18,6 @@ lemma FiniteConv.mono (hc : f.FiniteConv g) (hf : f ≤ h) (hg : g ≤ k) :
   obtain ⟨M, h⟩ := hc
   exact ⟨M, fun P => (h P).trans (add_le_add (hf _) (hg _))⟩
 
-lemma finiteConv_of_nonneg (hf : 0 ≤ f) (hg : 0 ≤ g) : f.FiniteConv g :=
-  ⟨0, fun _ => add_nonneg (hf _) (hg _)⟩
-
 /-- Witness that `h` is the attained infimal convolution of `f` and `g`. -/
 def IsConv (f g h : PL) : Prop :=
   (∀ P Q, h (P + Q) ≤ f P + g Q) ∧
@@ -148,12 +145,6 @@ lemma FiniteConv.isConv (hc : f.FiniteConv g) : IsConv f g (f.conv g) :=
 lemma IsConv.conv_eq (hc : IsConv f g h) : f.conv g = h :=
   hc.finiteConv.isConv.unique hc
 
-lemma Cvx.conv (hf : f.Cvx) (hg : g.Cvx) (hc : f.FiniteConv g) :
-    (f.conv g).Cvx := by
-  obtain ⟨u, hn, _, h⟩ := paired_isConv hf hg hc
-  rw [h.conv_eq]
-  exact cvx_sup' hn (fun _ _ => Pair.cvx _)
-
 namespace FiniteConv
 variable (hc : f.FiniteConv g)
 include hc
@@ -162,58 +153,7 @@ lemma le_add (P Q) : f.conv g (P + Q) ≤ f P + g Q := hc.isConv.1 _ _
 
 lemma attain (X) : ∃ P Q, P + Q = X ∧ f.conv g X = f P + g Q := hc.isConv.2 _
 
-lemma le_iff : h ≤ f.conv g ↔ ∀ P Q, h (P + Q) ≤ f P + g Q := hc.isConv.le_iff
-
 end FiniteConv
-
-lemma conv_nonneg (hf : 0 ≤ f) (hg : 0 ≤ g) : 0 ≤ f.conv g :=
-  (finiteConv_of_nonneg hf hg).le_iff.mpr (fun _ _ => add_nonneg (hf _) (hg _))
-
-lemma IsConv.smul (hc : IsConv f g h) {a : ℝ} (ha : 0 ≤ a) :
-    IsConv (a • f) (a • g) (a • h) := by
-  constructor
-  · intro P Q
-    rw [smul_apply, smul_apply, smul_apply, ← mul_add]
-    exact mul_le_mul_of_nonneg_left (hc.1 P Q) ha
-  · intro X
-    obtain ⟨P, Q, e, e'⟩ := hc.2 X
-    exact ⟨P, Q, e, by simp only [smul_apply, e', mul_add]⟩
-
-lemma IsConv.preScale (hc : IsConv f g h) {a : ℝ} (ha : a ≠ 0) :
-    IsConv (f.preScale a) (g.preScale a) (h.preScale a) := by
-  constructor
-  · intro P Q
-    rw [preScale_apply, smul_add]
-    exact hc.1 _ _
-  · intro X
-    obtain ⟨P, Q, e, e'⟩ := hc.2 (a • X)
-    refine ⟨a⁻¹ • P, a⁻¹ • Q, ?_, ?_⟩
-    · rw [← smul_add, e, inv_smul_smul₀ ha]
-    · simp only [preScale_apply, smul_inv_smul₀ ha, e']
-
-lemma IsConv.rescale (hc : IsConv f g h) {a : ℝ} (ha : 0 < a) :
-    IsConv (f.rescale a) (g.rescale a) (h.rescale a) :=
-  (hc.preScale ha.ne').smul (inv_nonneg.mpr ha.le)
-
-lemma FiniteConv.conv_rescale (hc : f.FiniteConv g) {a : ℝ} (ha : 0 < a) :
-    (f.rescale a).conv (g.rescale a) = (f.conv g).rescale a :=
-  (hc.isConv.rescale ha).conv_eq
-
-lemma Homog.conv (hf : f.Homog) (hg : g.Homog) (hc : f.FiniteConv g) :
-    (f.conv g).Homog := by
-  have H (a : ℝ) (ha : 0 < a) (P) : f.conv g (a • P) = a * f.conv g P := by
-    have h := hc.conv_rescale ha
-    rw [hf.rescale_eq ha, hg.rescale_eq ha] at h
-    have hp := DFunLike.congr_fun h P
-    rw [rescale_apply, eq_div_iff_mul_eq ha.ne'] at hp
-    rw [← hp, mul_comm]
-  intro a ha P
-  rcases ha.eq_or_lt with rfl | ha
-  · have h := H 2 (by norm_num) 0
-    simp only [smul_zero] at h
-    rw [zero_smul, zero_mul]
-    linarith
-  · exact H a ha P
 
 end PL
 end OAI.NumberTheory.ExtendedRiemannHypothesis

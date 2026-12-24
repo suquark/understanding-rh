@@ -1,698 +1,216 @@
-\subsection{A height bound for a finite list of tensors}
-\label{sec:height}\label{sec:finite-stock}
+\subsection{Distance estimates for a finite list of segments}
+\label{sec:two-grids}
 
-A nonzero integer divisible by \(2^4\) and \(3^2\) has ordinary
-absolute value at least \(144\). We call the usual absolute value
-the place \(\infty\). At a prime \(p\) write a nonzero rational
-as \(a=p^i u/v\) with \(i\in\Z\) and \(p\nmid uv\), and put
-\(|a|_p=p^{-i}\), \(|0|_p=0\). Integrality at \(p\) means
-\(|a|_p\le1\). For example \(|12/5|_2=1/4\) and
-\(|12/5|_5=5\). The same argument with a rational
-number \(a\ne0\) integral outside a finite list of primes gives
-\[
-                 |a|_\infty\prod_{p\text{ listed}}|a|_p\ge1,
-                 \qquad |p|_p=p^{-1}.
-\]
-Indeed the listed factors cancel exactly the powers of the listed
-primes in \(|a|_\infty\). For a tensor we want to allow a different
-part to be removed at each prime. We will show that these parts
-cannot all be cheap if the remainders are small everywhere.
+We now prove Lemma~\ref{lem:grid-prices}. Write its input
+and additional bounds as \(p(Y_i)\le c_i\), and suppose
+they are compatible with every finite geometric system.
+Assume some such system excludes the extra bound \(p(A)\le u\).
 
-We use prices in bits and write \(\lgz\) for the logarithm to base two.
-For a rational array \(X\), let \(F_v(X)\) be the largest absolute
-value of an entry at a prime \(v\), and let \(F_\infty(X)\) be the
-Euclidean norm of its entries. Put \(\lgz 0=-\infty\).
-Both norms multiply on tensor products.
+For each required distance add a parallel long wire.
+If their product costs at least the total length minus
+one bit, we can meet all the distance tests to the required
+accuracy. Thus the assumed exclusion must save more than
+one bit on the product.%
+\footnote{For estimates by distances to fixed ends see
+\cite[Section~A4, Lemma~A.7]{adelic}.}
 
-\begin{theorem}\label{th:height}
-Fix a finite system of geometric tests as in Lemma~\ref{lem:regular}.
-Give a finite list of proposals, each with its own data as follows.
-A nonzero rational tensor \(T\) at integral positions is integral
-outside a finite set \(\Sigma\) of places containing \(2,\infty\).
-At each \(v\in\Sigma\) give rational arrays in the same format with
+\head{Bounds for the scaled input tensors}
+By Lemma~\ref{lem:regular} the exclusion persists if we raise
+the input bounds by a small rational \(\tau>0\).
+Clear denominators to obtain integer tensors \(\widehat Y_i\).
+The price is unchanged, but the ordinary norm can grow.
+To pay for it, let \(Y[b]\) denote dilation of the positions
+by \(b\).
+Choose an integer \(b_0\ge1\) with
+\(\lambda\lgz\|\widehat Y_i\|_1\le b_0\tau/2\) for every \(i\).
+The bounds \(p(\widehat Y_i[b_0])\le b_0(c_i+\tau)\)
+imply \(p(Y_i)\le c_i+\tau\) by interpolation from coincident
+positions at fraction \(1/b_0\). A nonzero scalar factor is free.
+Include these interpolation and comparison tests.
+By Lemma~\ref{lem:regular} again there is a finite basic system
+excluding the first two bounds below even with a rational error
+\(\eta>0\) on every prescribed distance.
 \[
- T=E_v+Z_v,\qquad Z_\infty=0,\qquad
- \lgz F_v(E_v)\le-L,\qquad \lgz F_v(Z_v)\le CL ,
+\begin{array}{c|c}
+ \text{integer array}&\text{upper bound}\\ \hline
+ A&u\\
+ \widehat Y_i[b_0]&b_0(c_i+\tau)\\
+ I_{xy}&|x-y|+\lambda
+\end{array}
 \]
-where \(L\ge6\) and \(C\ge0\) are integers. Let the integer \(D\)
-bound the sum of the lengths of the position vectors of \(T\),
-counting each distinct position once. Put
+For now use all three bounds at all rational translates, with
+all rational \(x,y\), and the homogeneous rules of
+Section~\ref{sec:fees}. At this stage distinct sites may have
+the same coordinates. We require only finite lists of tests at a
+time as in Section~\ref{sec:rows}.
+
+\head{A long wire parallel to each segment}
+Index all ordered pairs of sites in the test by
+\((x_d,x_d+v_d)\), \(1\le d\le a\), including coincident pairs.
+For each direction take two new ends at
+\(-\omega_d,+\omega_d\), with \(R_d=|\omega_d|>1\).
+Give each end its own name even if positions agree.
+
+\head{One translate for all distances}
+Choose \(t=2^b\ge2\) with \(a(4\lambda+2)/t<\eta\). Write
 \[
- R=D+1,\qquad M_-=\floor{L/2},\qquad M_+=CL+3,\qquad
- \Delta\ge (R+21)(1+M_+/M_-).
+ J=\{0,\ldots,t-1\}^a,\qquad z_j=\sum_{d=1}^a j_d v_d .
 \]
-There is one solution of the geometric tests, including the prices of
-the displayed nonzero tensors, such that for each proposal
-\begin{equation}\label{eq:height}
-          p(Z_v)>p(T)-\Delta
-          \quad\text{for some }v\in\Sigma\text{ with } Z_v\ne0 .
+At a fixed \(j\in J\), we take successive midpoints over
+the translates \(z_i+z_j\), \(i\in J\). This will divide the
+wire error \(\lambda\) by \(t\). The index \(j\) remains
+free, so we can then choose a single translate where all
+lower bounds hold.
+Choose \(\omega_d=w_d+tv_d/2\), where \(w_d\) is a sufficiently
+large positive integer multiple of \(v_d\), or of \((1,0)\)
+if \(v_d=0\). Include the ends and all wires between these
+finitely many names. Suppose we can add
+\[
+ X=\prod_{d=1}^a I_{-\omega_d,\omega_d},\qquad
+ p(X)\ge D-1,\qquad D=2\sum_d R_d
+\]
+to these bounds and any finite homogeneous tests on these
+names. The wires bound the prices by the cost of sending
+all indices from one site. We can therefore apply
+Theorem~\ref{th:insert} and correct after each insertion.
+
+Start with \(P_x=x\). For \(d=1,\ldots,a\), take in turn
+\(g=t/2,t/4,\ldots,1\). In one step insert the midpoints simultaneously
+\[
+        P'_x=\operatorname{mid}(P_x,P_{x+g v_d})
+\]
+and use these as the next \(P_x\). Keep the fixed ends.
+Work backwards from the required final sites \(P_{x+z_j}\)
+for the basic tests, using one name per argument at each step.
+The two projections in \eqref{eq:insert} select a binary digit
+of a shift, the same on every leg. Thus the initial arguments
+are precisely \(x+z_j+z_i\) with \(i\in J\), counting
+repetitions. Averaging the prices over these \(i\) gives
+the two tensor upper bounds at every \(j\).
+
+Write \(d_P(x,y)=p(I_{P_x,P_y})\). Compare two new midpoints
+in opposite orders, matching \(P_{x+g v_d}\) with itself.
+By \eqref{eq:joint},
+\[
+ d_{P'}(x,x+g v_d)\le\tfrac12 d_P(x,x+2g v_d).
+\]
+Thus the \(b\) bisections for \(d\) give the factor
+\(1/t\). In every other direction the same order on the two
+legs just averages translated copies of the bound. The original
+wire of displacement \(t v_d\) costs at most \(t|v_d|+\lambda\),
+so at the final sites
+\[
+ d_P(x,x+v_d)\le |v_d|+\lambda/t .
+\]
+
+For the lower estimate fix the other slots of \(j\).
+The \(t\) segments starting at \(x_d+z_j\) form a chain.
+Join its ends to \(-\omega_d,\omega_d\). For a matched
+pair of entries in the two end lists write \(y,y+t v_d\).
+Put \(z=y+tv_d/2\). Take \(|w_d|\ge |z|^2\) for all entries.
+The sum of the lengths of the two connecting segments is
+\[
+ |w_d+z|+|w_d-z|\le2\sqrt{|w_d|^2+|z|^2}
+       \le2|w_d|+1=2R_d-t|v_d|+1 .
+\]
+The first inequality uses the quadratic mean, the second
+follows by squaring.
+Averaging over the matched entries bounds the combined price
+of the two connecting wires by \(2R_d-t|v_d|+2\lambda+1\).
+Consequently the triangle inequality gives, with only \(j_d\)
+varying,
+\[
+ \sum_{j_d=0}^{t-1} d_P(x_d+z_j,x_d+z_j+v_d)
+ \ge t|v_d|-\bigl(2R_d-p(I_{-\omega_d,\omega_d})\bigr)
+              -(2\lambda+1).
+\]
+The parenthesized differences \(2R_d-p(I_{-\omega_d,\omega_d})\)
+sum to \(D-p(X)\le1\). Average over the remaining coordinates
+of \(j\), divide by \(t\), and sum over \(d\). This gives
+\[
+ \frac1{|J|}\sum_{j\in J}\sum_d
+ \bigl(|v_d|-d_P(x_d+z_j,x_d+z_j+v_d)\bigr)
+ \le (a(2\lambda+1)+1)/t .
+\]
+Each summand is at least \(-\lambda/t\) by the upper estimate.
+Passing to absolute values therefore adds at most \(2a\lambda/t\).
+As \(a\ge1\), the resulting average is at most
+\((4a\lambda+2a)/t<\eta\).
+For some \(j\) even the sum of the absolute errors is below
+\(\eta\), so that same \(j\) meets every distance test,
+contradicting the exclusion.%
+\footnote{Here are rational bounds as used in Lean. Charge
+\(\ceil{|x-y|}+\lambda\) per wire. Choose \(\theta>0\)
+and \(\gamma<\sum_d|v_d|\) rational with
+\(2a\theta+\sum_d |v_d|-\gamma<\eta\).
+Increase the power of two \(t\) until
+\((\lambda+1)/t<\theta/2\) and
+\(a(2\lambda+4)+2<t(\sum_d|v_d|-\gamma)\).
+Round each upper distance up to a multiple of \(\theta/2\)
+above \(|v_d|+\theta/2\), at most \(|v_d|+\theta\).
+The two arms cost at most \(b_d=\ceil{2|w_d|}+2\lambda+3\).
+Thus \(p(X)\ge D-1\) implies \(p(X)\ge t\gamma+\sum_d b_d\).
+The same average gives a translate with sum of distances at
+least \(\gamma\) and total absolute error below \(\eta\).}
+
+\head{The comparison implied by incompatible price bounds}
+Thus some finite homogeneous tests are incompatible with
+the bounds including the lower bound on \(X\).
+Supply any additional letters by sending indices from
+one site by the listed wires. Include \(X\) and the intermediate
+products. For repeated descriptions retain a cheapest supply.
+Lemma~\ref{lem:fees} with zero additive
+allowance, followed by substitution of the supplies, gives
+\[
+ X^h\sqsubseteq\{w\},\qquad \mathrm{cost}(w)<h(D-1)
+\]
+for a finite list of products \(w\) of the displayed letters.
+Here \(h\ge1\) and the cost adds their upper bounds.
+
+The word bound charges \(u\) for \(A\), the very bound in
+dispute. To supply the coefficients using the input bounds
+alone, expand the copies of \(A\) at each place.
+
+For each letter use an expansion at every place, including
+\(\infty\), with bounds \(b_v\) as in \eqref{eq:tree-powers}.
+Write \(\bar b\) for their mean. For \(A\) use the given sums.
+For \(\widehat Y_i[b_0]\) and \(I_{xy}\) use exponent zero,
+\(b_v=0\) at every prime and \(b_\infty\) equal to the binary
+logarithm of the \(1\)-norm. Add the bounds on products.
+In expanding \(w^k\), multiply the expansions for the powers
+of the individual letters, keeping different choices separate.
+For a nonzero resulting term \(U\), let \(j\) be the sum of
+its exponents. Then
+\begin{equation}\label{eq:word-saving}
+ \lgz F_v(U)\le k b_v(w)+j,\qquad
+ \xi_U\le k\,\mathrm{cost}(w)-\lambda(k\bar b(w)+j).
 \end{equation}
-\end{theorem}
-
-Here is the order of the proof. We use the minimum of a single product
-to give the local lower bound \eqref{fg:local} for each proposal.
-An attempted saving supplies upper bounds for the same grid.
-A comparison on the retained sites will contradict those bounds.
-We test powers of the grid product. Each coefficient has an
-integer grade. Positive total grade gives a useful price bound.
-For the remaining terms we combine norm bounds over all places
-to force an integer to vanish. The bound at one place alone
-need not be small.
-We finish by choosing the common row, allowing for the possibility
-that imposing the new comparisons raises the minimum.
-
-\subsubsection{A finite list of lower and upper bounds}
-
-\head{Clearing the target}
-Choose a positive integer \(d\), supported on the listed primes, that
-clears the entries of \(T\). Multiplying a tensor by \(d\) preserves its
-price by the two local scalar maps. Include both tests for each nonzero
-array. Write \(a_v=\lgz|d|_v\) and \(u_v=\floor{a_v}-1\).
-As \(\sum_v a_v=0\), with \(H=|\Sigma|\) we have
+Here \(\xi_U\) bounds the cost of the products supplying
+\(U\). Rearranging the first bound gives
 \[
- \sum_v u_v\le-H,\qquad
- a_v-L<u_v-1-M_-,\qquad a_v+CL<u_v-1+M_+.
+ \lgz F_v(U)\le k(b_v(w)-\bar b(w))+(k\bar b(w)+j).
 \]
-Indeed \(u_v>a_v-2\), \(L-M_-\ge3\) and \(M_+-CL=3\).
-In the proof write \(T,E_v,Z_v\) for the multiplied arrays. Thus
-\(T\) is integral and
-\begin{equation}\label{gh:localnorm}
- \lgz F_v(E_v)\le u_v-1-M_-,\qquad
- \lgz F_v(Z_v)\le u_v-1+M_+ .
-\end{equation}
-Only \(T\) needs to have integral entries. At least one \(Z_v\) is
-nonzero, since otherwise any nonzero entry of the original target
-would contradict the product inequality.
-If a proposal has no indices, both the target and each nonzero
-approximation have price zero by scalar restrictions in both
-directions. This already gives \eqref{eq:height} since \(\Delta>0\).
-Keep those scalar tests and treat the remaining proposals below.
+The first term sums to zero over the places. The second
+occurs with the opposite sign in the cost estimate. We will
+use its size to decide which coefficients to supply. For \(A\) this follows
+from the coefficient calculation, since \(\bar b(A)\le0\).
+For a cleared input we use \(b_0c_i\), since the enlargement
+pays \(\lambda\bar b\). For a bit we use its length, since
+\(\|I_{xy}\|_1=2\).
 
-\head{The product over the proposed bounds}
-If no proposals remain, Lemma~\ref{lem:regular} suffices.
-Otherwise number them and put
-\[
- B_{\rm all}=\prod_i T_i,\qquad
- Y_i=\prod_{j\ne i}T_j,\qquad T_iY_i=B_{\rm all}.
-\]
-Keep repeated proposals as separate factors. The empty product is
-the scalar 1. In our finite system \(F\) include these product tests,
-nonnegativity for all the displayed prices, and the movements
-to one point of Lemma~\ref{lem:regular} for \(B_{\rm all}\).
-They give a fixed upper bound \(p(B_{\rm all})\le B_0\)
-which will hold in every enlargement.
+The available factors are translates of the original inputs,
+their enlarged copies and the wires just listed. Each letter
+costs at least \(\nu=\min(u,b_0\tau,\lambda)>0\).
+A word has fewer than \(hD/\nu\) letters. Hence every supply
+for \(U\) uses at most \(Fhk\) factors with \(F\ge\max(1,D/\nu)\).
+For each fixed word there are polynomially many terms in \(k\),
+by \eqref{eq:tree-powers}.
 
-Let \(\mu=\mu(F)\) be the minimum of \(p(B_{\rm all})\).
-Take a rational \(b_0\) with
-\(\mu+1/64\le b_0\le\mu+1/32\).
-Apply Lemma~\ref{lem:regular} with \(\delta=1/64\).
-On the resulting basic system the lower bound still holds with
-loss \(1/32\) when the prescribed distances are allowed a sufficiently
-small rational error \(\eta>0\). In fact, add the inequality
-\(p(B_{\rm all})\le\mu-1/32\) and eliminate the variables in each
-branch. At zero distance error each branch gives a strictly false
-constant inequality. The same finite combinations remain false
-at all sufficiently small positive errors.
-
-Let \(I\) index all the positions of this basic system and of the
-proposals, adding the origin if necessary. Write \(v_i\) for their
-coordinates and use \(S=I\) in \eqref{fg:local}. We now fix one
-proposal and abbreviate its two factors by \(T,Y\).
-For each integer \(0\le\gamma\le\floor{b_0}\) put \(y=b_0-\gamma\).
-On every admissible family on \(I\), request the nonnegativity,
-product and comparison rules in that basic system. These requests
-are eventual. The distance requirements enter separately, as
-hypotheses of \eqref{fg:local}. When the distances
-are within \(\eta\) and \(p(Y)\le y+1/16\), these rules imply
-\[
- p(T)=p(B_{\rm all})-p(Y)
-       \ge\mu-1/32-(b_0-\gamma+1/16)\ge\gamma-1/8 .
-\]
-This proves \eqref{fg:local} from a finite list of earlier rules.
-Keep that list fixed throughout the proof of the new comparison.
-For example, when the grid proof moves these requests to a
-new list of sites, it uses only the grouping rule on the earlier
-comparisons. The new comparison becomes available as a price
-test only after its power tests have been verified.
-
-\head{Consequences of a strict price inequality}
-Set
-\[
- \rho=\frac{R+21}{M_-},\qquad
- \Delta_0=\rho(M_-+M_+)\le\Delta .
-\]
-Use the following pairs of tensors and bounds in \(\mathcal Q\),
-one for each indicated occurrence. Omit zero tensors.
-\begin{align}
- c_T&=\gamma+1=\gamma-20+\rho M_- -R,\label{gh:caps}\\
- c_{Z_v}&=\gamma+1-\Delta_0=\gamma-20-\rho M_+-R.\notag
-\end{align}
-If a later row has \(p(B_{\rm all})\le\mu+1/64\), take
-\(\gamma=\floor{p(T)}\). Nonnegativity of \(p(Y)\) puts \(\gamma\)
-in the prepared range. We have \(p(Y)\le y\), \(p(T)\le c_T\),
-and failure of \eqref{eq:height} implies
-\(p(Z_v)\le c_{Z_v}\) for every nonzero \(Z_v\).
-A negative upper bound already contradicts nonnegativity.
-For each remaining \(\gamma\) we will exclude precisely this joint
-list of upper bounds. The integer \(R\) in \eqref{gh:caps} covers
-the cost of a common bit in \eqref{fg:pay}. Indeed let \(k:L_T\to I\)
-send each index of \(T\) to its position. Use the grouped arrays on
-\(I\) in \(\mathcal Q\). The bit in \eqref{fg:pay} only needs the
-sites in \(k(L_T)\), and
-\[
-       \sum_{i\in k(L_T)}\|v_i\|+1/8\le D+1/8\le R .
-\]
-
-\subsubsection{Comparison on the retained sites}
-
-Choose \(r\) by \eqref{fg:size} for these data, with \(w\) large
-enough for the arrays in \eqref{gh:caps}. The retained sites,
-their reference map \(\pi\), the tensor \(P\), and the tolerance
-\(\sigma\) are now fixed. The finer grid can still vary. For every
-choice of its parameter \(b\), the tensor \(U\) consists of \(\nu J\)
-common bits, with
-\[
-                 \nu=(r^2+1)^{d_0}r^2,\qquad d_0=|I| .
-\]
-We will compare two lists on the retained sites. The proposed
-upper bounds would make the desired output cost one reference
-wire more than the supply. At other placements we need enough
-freedom to use the two estimates for the grid.
-
-\head{Recording failures of the retained tests}
-Let \(A\) be the binary wire from \(A_0\) to \(*\), of reference
-length one, and let \(a=p(A)\). Write the retained tests
-\eqref{fg:axis}--\eqref{fg:remote} before adding the tolerance as
-\[
-            p(L_i)-p(R_i)\le t_i .
-\]
-For an upper bound use the tested tensor on the left and the scalar
-1 on the right. For a lower distance bound reverse these two and
-negate the bound. Thus a distance interval uses two tests. The
-right sides for the remote tensors are \(r c_V\) and \(r y\).
-Take an integer \(s_0\ge 2/\sigma\), set \(n_i=\ceil{s_0 t_i}\)
-and \(n_*=\max(0,\max_i n_i)\). Form a tensor \(X\) and a list
-\(\mathcal X\) by
-\[
- X=A^{n_*}\prod_i R_i^{s_0},\qquad
- \mathcal X=\{X\}\cup
- \left\{A^{n_*-n_i}L_i^{s_0}\prod_{j\ne i}R_j^{s_0}:i\right\}.
-\]
-Each replacement tests just one inequality. In fact
-\begin{equation}\label{gh:penalty}
- \xi=p(\mathcal X)-p(X)
-    =\max\bigl(0,\max_i\{s_0(p(L_i)-p(R_i))-n_i a\}\bigr).
-\end{equation}
-
-If \(\xi<a\), then \(a>0\). After division by \(a\) the difference
-in test \(i\) is at most \((n_i+1)/s_0\le t_i+\sigma\).
-If \(\xi\ge a\), fix one far site \(F_{i_0}\). For each retained
-site \(u\) an upper distance test to \(F_{i_0}\) occurs in
-\eqref{fg:far}. It gives
-\[
-  s_0 d_p(u,F_{i_0})\le \xi+n_*a\le(1+n_*)\xi.
-\]
-Sending one bit from \(F_{i_0}\) to the entire retained set
-\(B\) gives \(w_p(B)\le K_0 \xi\), where
-\(K_0=\ceil{|B|(1+n_*)/s_0}\).
-This also treats a reference wire of price zero.
-
-\head{The two lists and an intermediate list}
-Put \(k_0=\gamma+4+\nu K_0\). As before,
-\(\mathcal X^{[j]}\) offers the \(j\)-th power of one member.
-Use
-\[
- \mathcal D=A^{\gamma+1}X^{2k_0},\qquad
- \mathcal C=A^4 X^{k_0}\mathcal X^{[k_0]},\qquad
- \mathcal Y=A^\gamma\mathcal X^{[2k_0]} .
-\]
-We regard \(\mathcal D\) as a one-member list. The differences are
-\begin{align*}
- p(\mathcal D)-p(\mathcal C)&=(\gamma-3)a-k_0\xi,\\
- p(\mathcal Y)-p(\mathcal C)&=(\gamma-4)a+k_0\xi.
-\end{align*}
-When \(\xi\ge a\), we have
-\(k_0\xi\ge(\gamma+4)a+\nu w_p(B)\).
-When \(\xi<a\) use the retained tests after division.
-We can therefore arrange one of the following alternatives in a
-family of rows.
-\begin{align}
- &a=1,\quad\text{the retained tests hold},\quad
- \begin{cases}
- p(\mathcal D)-p(\mathcal C)\le\gamma-1,\\
- p(\mathcal Y)-p(\mathcal C)\ge\gamma-10,
- \end{cases}\label{gh:near}\\
- &p(\mathcal D)\le p(\mathcal C),\qquad
- p(\mathcal Y)-p(\mathcal C)\ge\nu w_p(B).\label{gh:far}
-\end{align}
-These statements apply after any prescribed grouping of the retained
-sites, with the common bit read at the images of \(B\).
-
-Start with a bounded family on any finite site list containing
-these images. We must preserve positive margins
-\(p(B')\ge l p(A')+\delta\) as in the price test of
-Section~\ref{sec:fees}. If \(a\ge\epsilon\) is compatible with every
-finite request for some \(\epsilon>0\), impose it, divide all prices
-by \(a\), and correct the family. The price laws are homogeneous,
-and dividing by at least \(\epsilon\) keeps each price bounded.
-An eventual upper bound \(a\le M\) preserves each margin with
-\(\delta/M\). If there is no such \(\epsilon\), then \(a\le\epsilon\)
-holds eventually for each \(\epsilon>0\), so correction gives \(a=0\).
-Now impose \eqref{gh:far} if compatible. If it is incompatible,
-its negation is eventual, so \(\xi<a\) and \eqref{gh:near} holds
-on the corrected family. All finite maximum comparisons in these
-formulas are affine tests with finite alternatives.
-
-\begin{lemma}\label{lem:height-comparison}
-With the finite lower test \eqref{fg:local} just proved and the norm
-bounds \eqref{gh:localnorm}, the following comparison is certified.
-\begin{equation}\label{gh:target}
-                    \mathcal D P\sqsubseteq\mathcal Y P .
-\end{equation}
-\end{lemma}
-
-To see why this suffices, place every retained site \(u\) at
-\(\pi(u)/r\). Its coordinates are rational and each \(F_i\) is
-now at \(v_i\). Prescribe the listed Euclidean distances, so
-\(a=1/r>0\). If the upper bounds on \(T,Z_v,Y\) hold at the
-original sites, every test difference is at most \(t_i/r\).
-Equation~\eqref{gh:penalty} then gives \(\xi=0\), since
-\(n_i\ge s_0t_i\). But the two price differences yield
-\[
-             p(\mathcal D P)-p(\mathcal Y P)=a-2k_0\xi=1/r>0.
-\]
-Thus adding \eqref{gh:target} to the finite tests, with the indicated
-product and distance rules, excludes those upper bounds. We have
-cancelled the same \(p(P)\) on both sides.
-
-\subsubsection{Two estimates for the same coefficient}
-
-We prove Lemma~\ref{lem:height-comparison} in the next steps. At each place
-expand the polynomial \((E_v+zZ_v)^{\otimes n}\) on one tile.
-Evaluating at \(z=1\) recovers \(T^n\). For \(0\le i\le n\) put
-\[
- Q_{n,i}=[z^i](E_v+zZ_v)^{\otimes n},\qquad
- j_{n,i}=iM_+-(n-i)M_- .
-\]
-We call \(j_{n,i}\) the grade of this term. Grades add when multiplying
-terms. There are at most \(2^n\) words in this coefficient, each
-with log norm at most \(n(u_v-1)+j_{n,i}\) by \eqref{gh:localnorm}.
-Thus
-\begin{equation}\label{gh:qnorm}
-                 \lgz F_v(Q_{n,i})\le n u_v+j_{n,i}.
-\end{equation}
-The reserved bit per letter covers the sum of all these words. A larger grade permits a larger norm here. We next show that
-the same increase in grade lowers the price bound when a saving
-on \(Z_v\) is assumed. We split by sign only after adding all grades in a product.
-A negative grade on one tile may be outweighed by positive grades on the others.
-
-\head{The coefficient estimate using the price difference}
-The norm estimate used \(E_v,Z_v\), but the price bounds are
-on \(T,Z_v\). Since \(E_v=T-Z_v\), we can expand the same
-polynomial as \((T+(z-1)Z_v)^{\otimes n}\). For example
-\[
- Q_{2,1}=T\otimes Z_v+Z_v\otimes T-2Z_v\otimes Z_v .
-\]
-Every term still has at least one \(Z_v\). In general, let \(W_S\)
-have \(Z_v\) in the slots \(S\subseteq\{1,\ldots,n\}\) and \(T\)
-elsewhere. Its coefficient is \([z^i](z-1)^{|S|}\), so
-\[
- Q_{n,i}=\sum_{|S|\ge i}(-1)^{|S|-i}\binom{|S|}{i}\,W_S.
-\]
-
-At tile \(x\) put \(w_x=w_p(H[x](k(L_T)))\), the cost of
-a common bit at the sites occupied by the indices of \(T\).
-Suppose \(p(T)+w_x\le P_x\) and, for \(Z_v\ne0\),
-\(p(Z_v)+w_x\le P_x-g\), with \(g\ge0\). If \(Z_v=0\),
-only \(Q_{n,0}=T^n\) remains.
-A nonzero rational multiplier is reversible at a single site.
-Thus each nonzero summand costs at most
-\(n(P_x-w_x)-|S|g\le n(P_x-w_x)-ig\).
-There are at most \(2^n\) summands. By \eqref{eq:binsum} they
-can be added in \(n\) rounds at cost at most \(w_x\) per round,
-omitting zero terms. Hence \(p(Q_{n,i})\le nP_x-ig\) whenever
-\(Q_{n,i}\ne0\).\footnote{The formal proof expands one slot
-at a time. For \(\sum_i a_iQ_{n,i}\), the first slot \(T\)
-retains \(a_i\) and the first slot \(Z_v\) gives \(a_{i+1}-a_i\).
-This is the same expansion by subsets.}
-
-\head{Applying both grid inequalities}
-Write \(G=U\prod_{x\in G_N}T_x\) for the whole tensor on the enlarged
-set, where \(T_x\) is the tile at \(H[x]\) with repeated indices grouped.
-There are \(NJ\) tiles. Keep any grouping of the retained sites and
-adjoin the new sites separately.
-
-Starting with a family on all the sites, arrange \eqref{gh:near} or
-\eqref{gh:far}. In the first case \eqref{fg:low} gives
-\(p(G)\ge J(p(P)+\gamma-1)\). In the second, dropping sites from
-the common bits gives \(p(G)\ge p(U)\ge Jp(P)\).
-Consequently the resulting family satisfies
-\begin{equation}\label{gh:low}
-               p(G)\ge J\bigl(p(\mathcal D P)-p(\mathcal C)\bigr).
-\end{equation}
-
-For the other direction start on the retained sites, allowing
-additional old sites. Under \eqref{gh:near} use the upper grid
-extension. By \eqref{fg:pay} and \eqref{gh:caps}, on each tile
-the preceding coefficient estimate applies, on the same row for
-all the terms under consideration, with
-\[
- P_x=\frac{\gamma-20+\rho M_-+e_x}{N},\qquad
- g=\frac{\rho(M_-+M_+)}{N},\qquad
- \sum_x e_x\le NJ .
-\]
-Indeed the cost of the common bit and the error \(1/8\) fit in \(R\).
-The choice of \(g\) cancels the dependence on \(i\). For each
-nonzero coefficient, multiplying the price bound by \(N\) gives
-\[
-\begin{aligned}
- Np(Q_{n,i})+\rho j_{n,i}
- &\le N(nP_x-ig)+\rho\bigl(i(M_-+M_+)-nM_-\bigr)\\
- &=n(\gamma-20+e_x)+i\bigl(\rho(M_-+M_+)-Ng\bigr)\\
- &=n(\gamma-20+e_x).
-\end{aligned}
-\]
-This is the opposite dependence on the grade from \eqref{gh:qnorm}.
-In \(G^n\), at a fixed place \(v\), take a term \(W\) consisting of
-\(U^n\) and one coefficient per tile. Let \(j\) be their total grade.
-On summing over \(NJ\) tiles, the errors \(ne_x\) contribute at
-most \(nNJ\). Divide by \(N\) and use \eqref{fg:up} to obtain
-\[
- p(W)+\frac{\rho}{N}j\le n\bigl(p(U)+J(\gamma-19)\bigr)
-       \le nJ\bigl(p(\mathcal Y P)-p(\mathcal C)\bigr).
-\]
-The last step uses \eqref{gh:near}, retained on this extension.
-
-Under \eqref{gh:far} read every extra grid site at a single site
-in the image of \(B\), fixing all old sites. Tile coefficients then
-have price zero. Each common bit of \(U\) costs at most \(w_p(B)\).
-By \eqref{gh:far} we get the same conclusion with coefficient zero
-on \(j\). In either case there is one extension preserving positive
-margins and one \(\beta\ge0\) on which each requested nonzero term
-eventually satisfies
-\begin{equation}\label{gh:up}
- p(W)+\beta j\le nJ\bigl(p(\mathcal Y P)-p(\mathcal C)\bigr).
-\end{equation}
-Each use involves only finitely many products and coefficients.
-The families for \eqref{gh:low} and \eqref{gh:up} may differ.
-We cannot subtract these inequalities. Instead we use the lower
-bound to obtain a finite test of vanishing on the enlarged set
-of sites. Within that test we can discard the terms of
-nonpositive grade by an integer divisibility argument. The
-remaining terms have a price bound from \eqref{gh:up} and
-can be tested on the old sites. Composition of the two tests
-will remove the grid.
-
-\subsubsection{Removing the intermediate list}
-
-To verify \eqref{eq:comp-rule} for \eqref{gh:target}, fix a map
-of the retained sites to a nonempty finite set. Read the lists and
-\(P\) at their images, and write \(\iota\) for the inclusion of that
-set after adding the grid sites. Fix \(x\in\mathcal D P\),
-\(z\le_* s x^m\), and the requested integers \(c,e\ge1\).
-The zero output uses the empty expansion. At \(m=0\) the given map
-suffices. Henceforth \(m>0\), \(z\ne0\) and \(s\ne0\).
-Write \(d_z\) for the number of entries of \(z\). Choose
-\[
-             k=\max\{c,3e,1+2\ceil{\lgz d_z}\}.
-\]
-
-For \(s\) and each \(Q\in\mathcal C\), choose an integral nonzero
-multiple by clearing denominators. Write \(h_s,h_C\) for nonnegative
-integers bounding the ordinary log norms of these multiples, using
-the maximum over \(\mathcal C\) for \(h_C\). Comparing sums of squares
-with powers of four suffices. Choose the fine grid parameter \(b\)
-large enough that
-\begin{equation}\label{gh:room}
-       2k+\frac{h_s+m h_C}{H}+m\left(\frac{\nu}{2H}-N\right)\le0 .
-\end{equation}
-This is possible since \(\nu\) and the retained lists are fixed and
-\(N=r^2 b\). Use the corresponding \(J\) throughout. Form the lists
-\[
- \mathcal U=\{\iota(s Q^m)^J G^m: Q\in\mathcal C\},\qquad
- \mathcal V=\{s y^m:y\in\mathcal Y P\}.
-\]
-The same member \(Q\) occurs in all \(mJ\) copies in one entry.
-The second list is contained in \(\{s\}(\mathcal Y P)^m\).
-
-By \eqref{gh:low}, on the family obtained from any starting family
-on all the sites,
-\begin{align*}
- Jp(\iota(z))
- &\le J\bigl(p(\iota(s))+m p(\iota(\mathcal D P))\bigr)\\
- &\le J\bigl(p(\iota(s))+m p(\iota(\mathcal C))\bigr)+m p(G)
-   =p(\mathcal U).
-\end{align*}
-The price test of Section~\ref{sec:fees} gives
-\(\iota(z)^J\trianglelefteq\mathcal U\).
-Use it at height \(kJ\) and precision \(2k\), counting each entry
-of \(\mathcal U\) as \(J\) letters. At total length \(M\) the test acts
-on \(M/J\) copies of \(\iota(z)^J\). For
-all sufficiently large multiples of its block length in these units
-we have at most \(2^{M/(2kJ)}\le 2^{M/(2k)}\) products
-from a fixed finite alphabet of packets. They test vanishing on
-\(\iota(z)^M\) for integral forms with coefficients at most
-\(2^{kM}\) in absolute value.
-
-\head{The two estimates for each intermediate}
-Use the cleared multiples of \(s,Q\) in a source for each packet.
-An inverse scalar at one site restores the given restriction.
-For a power \(n\) of one such cleared entry of \(\mathcal U\),
-expand \(G^{mn}\) by coefficients, at one place at a time.
-On the extension of \eqref{gh:up}, a nonzero term \(W'\)
-of grade \(j\) satisfies
-\begin{align*}
- p(W')+\beta j
- &\le nJ\bigl(p(s)+m p(\mathcal C)
-              +m(p(\mathcal Y P)-p(\mathcal C))\bigr)\\
- &= nJ p(\mathcal V).
-\end{align*}
-We read old prices via \(\iota\) here. Any nonzero local restriction
-of this term satisfies the same upper bound.
-
-For the norm, a common bit contributes at most \(1/2\) to the ordinary
-log norm and zero at primes. Each tile contributes \(u_v\) per copy
-before adding its grade, by \eqref{gh:qnorm}. Thus the log norm is
-at most \(nJ b_v+j\), where
-\[
- b_v=mN u_v+\mathbf 1_{v=\infty}
-          (h_s+m h_C+m\nu/2),\qquad
- H^{-1}\sum_v b_v\le-2k
-\]
-by \eqref{gh:room}. The two displayed term bounds add on products.
-An arbitrary rational restriction can destroy the norm estimate.
-We next replace it by a short list of integral maps.
-
-\subsubsection{Integral maps and the product inequality}
-
-\head{A polynomial list of maps for one packet}
-Drop zero products. For one packet \(P'\) of length \(l\) in the
-new units, its integral source is a product of \(l/J\) cleared
-entries. At power \(t\ge1\) there are \(NJ(l/J)=Nl\) tiles,
-each raised to power \(mt\). Thus each place gives at most
-\((mt+1)^{Nl}\) terms. At infinity only one term is nonzero because
-\(Z_\infty=0\). It is the full integral source to power \(t\).
-
-At a site \(i\) let the restriction matrix for the packet have
-\(a_i\) input columns and \(b_i'\) output rows. In its \(t\)-th tensor power
-the entry specified by two words depends only on the counts of the
-\(a_i b_i'\) possible pairs of input and output letters. Thus this
-power is a linear combination of at most \((t+1)^{a_i b_i'}\)
-zero-one matrices. Each indicates one vector of counts.
-For instance, in a matrix \(A\) of size two the two orderings of the pairs
-\((1,2),(2,1)\) both give \(A_{12}A_{21}\) in \(A^{\otimes2}\).
-Taking the product over sites gives a polynomial number of products
-of local zero-one matrices.
-
-We must also control the size of their action at infinity.
-Process the sites in a fixed order. For a row \(q\) of the current
-matrix let \(x_j\) be the slices of the current array at its input
-index. At even entries of \(q\) take the digit \(d_j=0\). At odd
-entries choose \(d_j=1\) or \(-1\) successively to minimize the
-squared norm of the running sum. The mean of
-\(\|u+x_j\|^2\) and \(\|u-x_j\|^2\) is
-\(\|u\|^2+\|x_j\|^2\). Hence
-\[
-                    \Big\|\sum_j d_j x_j\Big\|^2
-                       \le\sum_j\|x_j\|^2 .
-\]
-Reverse all signs if needed so that
-\(\sum_j|q_j-d_j|\le\sum_j|q_j|\). This works because the two
-choices have mean \(\sum_j|q_j|\), as each nonzero digit is at
-a nonzero integer. The next row \((q-d)/2\) is integral and has
-at most half the original sum of absolute values. Repeat with the
-same slices. Starting from a zero-one row, this gives at most
-\(1+t\ceil{\lgz a_i}\) digits since the original sum is at most
-\(a_i^t\). Reassembling by powers of two is exact.
-
-For example, take \(q=(5,3)\) and the scalar slices \(x_1=x_2=1\).
-Process coordinate 1 first, and in a tie use \(+1\) before reversing
-the signs. The first digit is \((1,-1)\), since adding the second 1
-with a minus sign brings the sum back to zero. The successive
-rows after division by two are \((2,2),(1,1),(0,1),(0,0)\).
-Indeed
-\[
- (5,3)=(1,-1)+2(0,0)+4(1,-1)+8(0,1).
-\]
-The original row sum is 8, yet every digit gives a sum of absolute
-value at most 1 in this example. For the zero-one matrices above
-we need the same bound on the squared norm, with the actual slices
-in place of the two scalars.\footnote{The program can impose the
-estimate on several rational rows together. For rows indexed by
-\(i\), use \(\sum_i \rho_i u_i^2\), with fixed nonnegative rational
-weights, in the two-sign comparison. The mean identity holds in
-each coordinate. Taking the weighted sum proves the same inequality,
-including when some weights vanish. A single array suffices here
-because the term at infinity is unique.}
-
-Pad the rows with zero digits and group each digit position into one
-matrix. Summing the squared row bounds shows that each such matrix
-multiplies the Euclidean norm of the particular input used to
-choose its signs by at most \(\sqrt{(b_i')^t}\).
-Use the resulting array on each branch to choose digits at the next
-site. The final maps are integral. Their total norm factor at infinity
-is at most the square root of the number of output entries. At a
-prime the maximum norm cannot increase, by the ultrametric inequality.
-All these maps are fixed using the ordinary array and are then used
-unchanged at every prime. The rational coefficients of the linear
-combination will matter only after proving vanishing on each image.
-
-Choose an integer \(d_{P'}\) for this packet such that both the number of
-maps and the number of terms per map at any place are at most
-\((t+1)^{d_{P'}}\). For example take the larger of
-\[
- \sum_i(a_i b_i'+\ceil{\lgz a_i}),\qquad mNl .
-\]
-Indeed \(1+tu\le(1+t)^u\) for integers \(u\ge0\), including
-\(u=m\). We distinguish packets of equal length when assigning
-these bounds.
-
-\head{The two powers used for each packet}
-Use the single copy and the first positive integer \(t_{P'}\) with
-\[
-                    (t_{P'}+1)^{8k d_{P'}}\le 2^{l t_{P'}}.
-\]
-The search terminates, since on powers \(t=2^h\) it suffices that
-\(8k d_{P'}(h+1)\le l2^h\). Group identical packets into blocks of
-\(t_{P'}\) and take the fewer than \(t_{P'}\) remaining copies singly.
-Reordering the indices at each site preserves the norms.
-For the entire product of length \(M\) put
-\[
-        D_0=\sum_{P'} (t_{P'}-1)d_{P'},\qquad
-        B_M=M/(8k)+D_0 .
-\]
-There are at most \(2^{B_M}\) integral images in its linear
-expansion. In each image at each place there are at most
-\(2^{B_M}\) terms. Both counts follow by multiplying the bounds
-over blocks. The maps within a block are chosen on its own source.
-
-Each integral image \(X'\) has \(d_z^M\) entries. Each term in its
-expansion at \(v\) satisfies, with its own total grade \(j\),
-\[
-        \lgz F_v(\text{term})
-            \le M b_v+j+\mathbf 1_{v=\infty}\tfrac M2\lgz d_z .
-\]
-Here the single nonzero ordinary term is essential for the use of
-the digit estimate on the whole source.
-
-\head{Retaining positive grades}
-For each image at each place retain just the nonzero terms of
-positive total grade. Let an integral form \(f\), with coefficients
-bounded by \(2^{kM}\), vanish on every retained term.
-For each image \(X'\) write \(W_{v,\alpha}\) for the terms of
-its expansion at \(v\) and \(j_{v,\alpha}\) for their total grades.
-Then
-\[
-  a'=f(X')=\sum_{\alpha:\, j_{v,\alpha}\le0} f(W_{v,\alpha})
-                \qquad(v\in\Sigma).
-\]
-The expansion changes with \(v\). The integer on the left stays
-fixed because the maps giving \(X'\) and the form \(f\) are the
-same at every place.
-There are at most \(2^{B_M}\) terms and \(d_z^M\) entries per term.
-The preceding norm bound already includes
-\(\tfrac M2\lgz d_z\) bits for the maps at infinity. Bounding an
-entry by that norm and summing over the entries costs at most
-\(M\lgz d_z\) more. Round this combined cost up to \(2M\lgz d_z\). With \(kM\) bits for the
-coefficients and \(B_M\) for adding the terms, this gives
-\[
- H^{-1}\sum_v\lgz |a'|_v
- \le -2kM+B_M+kM+2M\lgz d_z<0
-\]
-once \(M>8k(D_0+\ceil{\lgz H})\).
-Indeed \(B_M<M/(4k)\) and \(k\ge1+2\lgz d_z\).
-The product inequality for nonzero integers forces \(a'=0\).
-Thus \(f\) vanishes on every integral image and by linearity on
-the original product. The number of retained terms per original
-product is bounded by \(H2^{2B_M}\). Since
-\(2B_M+\lgz H\le M/(2k)\), the earlier test with at most
-\(2^{M/(2k)}\) products now uses at most \(2^{M/k}\).
-
-\head{A finite alphabet on the old sites}
-For each place the two powers per packet give a finite list of factors
-of known lengths and integer grades. A retained term is a product
-of these factors. Let the integer \(W\ge1\) bound their absolute grades.
-Every product of nonnegative total grade splits into groups of
-at most \(2W\) factors, each group of nonnegative total grade.
-For a longer product of grade at least \(W\), remove one nonnegative
-factor. The remainder has nonnegative grade. For a total in
-\([0,W)\), successively remove a nonnegative factor when the current
-total is nonnegative and a negative factor otherwise. The indicated
-choice exists while factors remain, and the running totals stay in
-\([-W,W)\). Among the first \(2W+1\) integer totals, including the
-initial one, two coincide. The intervening factors have sum zero
-and form a nonempty proper group of size at most \(2W\).
-Induction finishes the splitting.
-
-Every product used in the test has singleton output indices at the
-new sites, since it has the format of \(\iota(z)^M\). The dimensions
-multiply, so each factor has singleton indices there. Read the
-resulting groups back on the old sites. Take all such nonzero groups
-of nonnegative grade from the finite lists, separately for each place.
-A group \(y\) of length \(l\) and grade \(j\ge0\) satisfies on
-the extension used for \eqref{gh:up}
-\[
-          p(\iota(y))\le p(\iota(y))+\beta j\le l p(\mathcal V).
-\]
-Indeed the term estimates apply before the integral maps, and every
-map is a local restriction for prices. This extension was available
-from any bounded family on the old sites and retained positive
-margins. The price test therefore gives
-\(y\trianglelefteq\mathcal V^l\) for each group.
-
-\head{Substituting the certificates}
-Apply Lemma~\ref{lem:substitution} to the finite list of group types.
-At total length \(M\), the outer test uses at most \(M/k\) bits and
-allows coefficients up to \(2^{kM}\). The choices \(k\ge3e\) and
-\(k\ge c\) therefore give the required number of products and height.
-Each group \(y\) of length \(l\) passed the inner test from
-\(\mathcal V^l\), and \(\mathcal V\) has a nonzero member. Thus
-\(z\trianglelefteq\mathcal V\). Since
-\(\mathcal V\subseteq\{s\}(\mathcal Y P)^m\), this proves
-\eqref{eq:comp-rule} for every grouping and every auxiliary input.
-The finite rule for \eqref{gh:target} uses the earlier comparisons
-in the basic lower test and the displayed finite data. Only the
-verification of its power consequence chooses a finer grid for each
-requested precision. This proves Lemma~\ref{lem:height-comparison}.
-\hfill\(\square\)
-
-\subsubsection{Joint feasibility of the finite list}
-
-Start with the system \(F\) used to define \(B_{\rm all}\).
-For all proposals and all the prepared integers \(\gamma\) with
-nonnegative bounds, add the comparisons of Lemma~\ref{lem:height-comparison} at \(\pi/r\),
-with the product and distance tests used to evaluate them.
-Call the enlargement \(F'\). It is finite and has a solution by
-Lemma~\ref{lem:regular}. If \(\mu(F')\le\mu(F)+1/64\), choose
-a minimizing solution of \(F'\). For each proposal the integer
-\(\floor{p(T)}\) lies in the prepared range. Failure of \eqref{eq:height}
-would give the excluded upper bounds for this integer, either
-contradicting nonnegativity or violating its comparison. Thus the
-same solution meets all the required strict inequalities.
-
-Otherwise replace \(F\) by \(F'\) and repeat. Each repetition raises
-the minimum by more than \(1/64\), while every minimum is between
-zero and the original \(B_0\). Hence at most \(\floor{64B_0}+1\)
-enlargements suffice. Finally the scalar equalities return
-\eqref{eq:height} for the original arrays. This proves
-Theorem~\ref{th:height}.\hfill\(\square\)
+After division of positions by any integer \(s>b_0\), a factor
+of charge \(\rho\) has geometric upper bound \(\rho/s\).
+Indeed, for a translated position \(y+bx\) of an input with
+\(b=1\) or \(b_0\), interpolate from the common site
+\(y/(s-b)\) to \(x\) at fraction \(b/s\). This gives
+\((y+bx)/s\). A nonzero scalar factor is free.
+This uses the assumed compatibility of the old bounds only
+on finite lists.

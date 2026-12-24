@@ -17,9 +17,6 @@ def Line.pair (l : Line) : Pair := ⟨l.a • axis, l.b⟩
 @[simp] lemma Line.pair_apply (l : Line) (P : Plane) : l.pair P = l (P 0) := by
   simp [pair, apply, real_inner_smul_left]
 
-@[simp] lemma Line.pair_site (l : Line) : l.pair.site = l.a • axis := rfl
-@[simp] lemma Line.pair_b (l : Line) : l.pair.b = l.b := rfl
-
 namespace Tent
 
 variable (t : Tent)

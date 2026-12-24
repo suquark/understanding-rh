@@ -12,12 +12,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Bose
 
-theorem coe_map {σ R S : Type*} [CommSemiring R] [CommSemiring S]
-    (φ : R →+* S) (p : MvPolynomial σ R) :
-    ↑(MvPolynomial.map φ p) = MvPowerSeries.map φ (p : MvPowerSeries σ R) := by
-  ext
-  simp [MvPolynomial.coeff_map]
-
 open Graded
 
 variable {R S S' K L X : Type} [CommRing R] [CommRing S] [CommRing S'] [Field K]
@@ -57,13 +51,11 @@ lemma powers_addRows {Y : Type} (r : Y → Pair) (d : T.I →₀ ℕ) :
 
 variable (t : ℝ)
 
-lemma graded_coeff (w : BoseWeight R L X) (l : L) (d : Deg X T.I) :
-    (T.graded t w).coeff l d =
-      MvPowerSeries.coeff d.1 (w l * (T.powers d.2 l : MvPowerSeries X R)) := rfl
+lemma graded_coeff (l : L) (d : Deg X T.I) :
+    (T.graded t).coeff l d = (T.powers d.2 l).coeff d.1 := rfl
 
-lemma graded_map_coeff (φ : R →+* S) (w : BoseWeight R L X) (l : L) (d : Deg X T.I) :
-    ((T.map φ).graded t (BoseWeight.map φ w)).coeff l d = φ ((T.graded t w).coeff l d) := by
-  erw [graded_coeff, BoseWeight.map_apply, powers_map, Signal.map_apply, coe_map,
-    ← map_mul, MvPowerSeries.coeff_map]
+lemma graded_map_coeff (φ : R →+* S) (l : L) (d : Deg X T.I) :
+    ((T.map φ).graded t).coeff l d = φ ((T.graded t).coeff l d) := by
+  erw [graded_coeff, powers_map, Signal.map_apply, MvPolynomial.coeff_map]
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Bose

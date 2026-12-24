@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Coefficients.Grading.SectorFamilyView
 public import RH.Coefficients.Weights.FireTranslate
 @[expose] public noncomputable section
@@ -80,13 +80,6 @@ theorem see_two_money (a b : Plane) (J : Type) [Finite J] [Nonempty J] :
   have h : r.see (View.copies {a,b} (id : J → J)) 1 u =
       r.real (Layout.wire a b J) (wire J K) u := congrArg (WithBot.unbotD 0) p
   exact h
-
-theorem see_two (a b : Plane) (J : Type) [Finite J] [Nonempty J] {δ : ℝ} (hd : 0 < δ) :
-    ∀ᶠ u in G, |r.see (View.copies {a,b} (id : J → J)) 1 u - ‖a-b‖ * log (Nat.card J)| ≤ δ := by
-  filter_upwards [r.see_two_money hv a b J, r.wired a b J hd] with u p q
-  rw [p]
-  rw [r.on_id] at q
-  simpa only [fee,id_eq,dist_eq_norm] using q
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family
 end

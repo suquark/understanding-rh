@@ -1,9 +1,10 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Prices.Places.Correction.WApply
-public import RH.Prices.Places.Family.JFamilyScale
+public import RH.Prices.Places.Family.JHeat
 import Mathlib.Tactic.Linarith
 
-/-! Both the cooled integer data and the rational residue tests first
+/-! Both the integral lifts and the rational residue tests first
 give estimates to arbitrary precision. Correct their affine errors once
 on the same finite set of entries. -/
 @[expose] public noncomputable section

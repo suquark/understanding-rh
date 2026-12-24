@@ -1,114 +1,92 @@
-\subsubsection{Copying a letter by a finite restriction}
-\label{sec:fincopy}
+\subsection{The cost of copying an index to one more site}\label{sec:planar-label}
 
-Let \(X\ne0\). Suppose that at each site of a nonempty set \(P\)
-the local index of a nonzero entry of \(X\) determines the same
-letter from \(q\) possibilities.
-Write \(Y\) for \(X\) with a copy of that letter appended at each
-site of a disjoint set \(Q\). Repeated copies at the same site
-can be added and removed locally, so it suffices to give the
-construction for disjoint sets. Put \(U=P\cup Q\). A diagonal
-\(D_U(L)\) gives all these sites one common index with \(L\) choices.
-We want the copies and an \emph{independent} common letter back on
-\(P\). To see why, suppose a common letter costs half the perimeter
-of the convex hull of its sites times \(\log q\), as we prove in
-Section~\ref{sec:finlabels}. For \(P=\{a,b\}\) and \(Q=\{c\}\) the new
-cost after subtracting that of the returned letter would be
-\[
-   \tfrac12(|ab|+|bc|+|ca|)\log q-|ab|\log q.
-\]
-This vanishes whenever \(c\) lies on the segment \(ab\). We seek
-local maps that recover the subtraction.
-
-For every integer \(k\ge1\) we will construct
-\begin{equation}\label{eq:fincopy}
-   Y^{k^2}D_P(q)^{k^2}\le_* X^{k^2}D_U(L),
-   \qquad L\le q^{k^2}C^k ,
-\end{equation}
-with \(C\) depending only on \(q\) and \(r=1+|P|+|Q|\).
-The powers denote tensor products.
-
-\paragraph{Testing the desired indices.}
-Encode a word of \(k^2\) letters as \(k\) integers in
-\(\{0,\ldots,m-1\}\), using blocks of \(k\) letters in base \(q\),
-where \(m=q^k\). The case \(q=1\) is immediate.
-Let \(h\) be the old word. At \(i\in P\) append a candidate word
-\(u_i\) for the independent output. At \(j\in Q\) append a candidate
-\(g_j\) for the copy. Fix \(o\in P\) and put
-\[
-  a=\sum_{i\in P}(u_i-u_o),\qquad b=\sum_{j\in Q}(g_j-h).
-\]
-The equation \(a+b=0\) alone allows cancellation. For instance take
-\(k=1,\ q=2,\ P=\{o,1\},\ Q=\{2\}\).
-Then \(h=1,\ u_o=0,\ u_1=1,\ g_2=0\) gives \(a=1,\ b=-1\).
-In addition require the two integer equalities
-\[
- \sum_{i\in P}(\|u_i\|^2-\|u_o\|^2)=0,\qquad
- \sum_{j\in Q}(\|g_j\|^2-\|h\|^2)+2h\cdot a=0 .
-\]
-Substitute \(a=-b\) in the second. Its left side is
-\(\sum_j\|g_j-h\|^2\), so all \(g_j=h\). Now \(a=0\).
-Subtract \(2u_o\cdot a\) in the first equality to get
-\(\sum_i\|u_i-u_o\|^2=0\). Conversely all three tests pass for
-every common choice of the \(u_i\) and \(g_j=h\).
-
-\paragraph{Realizing the tests by local maps.}
-Choose \(\ell=2\) unless the field has characteristic two, in which
-case use \(\ell=3\). For maps required to have coefficients of
-absolute value at most one at a nonarchimedean place, choose
-\(\ell\) from \(2,3\) with \(|\ell|=1\). Such a choice exists since
-\(1=|3-2|\le\max(|3|,|2|)\le1\).
-Let \(N\) be the least power of \(\ell\) above
-\(rm\). Each coordinate of \(z=a+b\) has modulus below \(N\).
-With dot products inside the indicators taken modulo \(N\), we have
-\[
- \mathbf{1}_{z=0}=N^{-k}
- \sum_{\lambda\in(\mathbb Z/N\mathbb Z)^k}
- \bigl(\mathbf{1}_{\lambda\cdot z=0}-\mathbf{1}_{\lambda\cdot z=N/\ell}\bigr).
-\]
-Indeed, for a nonzero coordinate \(z_i\), its gcd with \(N\) divides
-\(N/\ell\). Thus shifting \(\lambda_i\) by a solution of
-\(z_i t=N/\ell\bmod N\) pairs the two sets. For \(z=0\) the sum is
-\(N^k\), invertible in the field.
-
-The shared index specifies \(\lambda\) and, for every word
-\(v=h,u_i,g_j\), a proposed triple
-\[
-    (\lambda\cdot v\bmod N,\ \|v\|^2,\ h\cdot v).
-\]
-For \(g_j\) repeat the second entry in place of the third, since that
-site need not know \(h\). Each site checks its own triple and gives
-coefficient zero on a mismatch. Site \(o\) also checks the triple for
-\(h\). The triples determine the two integer tests and
-\(\lambda\cdot z\bmod N\), so \(o\) can apply both tests and the signed
-coefficient in the sum. For fixed local indices and \(\lambda\) only the
-true triples pass. On local indices that occur in no nonzero
-input entry we may assign the old letter arbitrarily. Summation
-over the shared index gives precisely
-\eqref{eq:fincopy}, with the old tensor indices retained.
-There are \(N^k\) frequencies and \(r\) triples. Since
-\(N\le3rm\le(3rq)^k\) and \(km^2+1\le(k+1)m^2\le(2q^2)^k\),
-we can take
-\[
- L=N^k\bigl[N(km^2+1)^2\bigr]^r,\qquad
- C=3r\bigl[3rq(2q^2)^2\bigr]^r.
-\]
-
-\paragraph{The price increment.}
-Use prices \(p\) in natural logarithms, additive on nonzero products
-and nonincreasing under local restriction. Suppose for any chosen
-alphabet we can request the upper estimate
-\(p(D_U(L))\le B\log L+\eta\), with \(B\ge0\), and the lower estimate
-\(p(D_P(q))\ge A\log q-\eta\), to any \(\eta>0\).
-The restriction \eqref{eq:fincopy} gives
-\[
- k^2(p(Y)-p(X))\le p(D_U(L))-k^2p(D_P(q)).
-\]
-Use errors \(k/2\) and \(1/(2k)\), respectively. The errors add
-to \(k\) on the right. Since \(\log L\le k^2\log q+k\log C\),
+Assign one of \(q\) letters to each nonzero entry of \(X\ne0\).
+At each site of \(\varnothing\ne U\subseteq S\) the local index
+alone determines this letter. Let \(Y\) retain all indices and
+record the letter throughout \(S\).
+We shall prove, to any prescribed tolerance,
 \begin{equation}\label{eq:fincopy-price}
- p(Y)-p(X)\le (B-A)\log q+\frac{1+B\log C}{k}.
+             p(Y)-p(X)\le (W(S)-W(U))\log q .
 \end{equation}
-The \(k^2\) returned letters account for the subtraction of
-\(A\log q\). All estimates use a single row for the specified finite
-requests. This calculation needs no addition rule for prices.
+Use corrected families as in Section~\ref{sec:rows}, in natural
+units over \(\Q\) or a prime field. Products, local maps and wire
+prices suffice with \eqref{eq:binsum}. Its fee is bounded on a
+fixed support by sending one bit from a single site to each of
+the others. We first construct the copy from two old sites.
+One equality will cost a shared index. A second, quadratic
+condition will leave an independent wire whose price we can deduct.
+
+\phantomsection\label{sec:fincopy}\head{Two conditions on the indices}
+On a nonempty set \(A\) of sites sum local nonnegative integers
+to get \(E<L\), and local signed integers to get \(F\). Fix
+\(0\le d<L\) with \(F\ge0\) whenever \(E=d\). Keeping the
+entries with \(E=d,\ F=0\) costs at most \(p(D_A(L))\) to any tolerance,
+provided the result is nonzero.
+
+Indeed, with a formal variable \(t\), write
+\[
+ C(Z)=\prod_{\substack{0\le j<L\\j\ne d}}(Z-t^j)
+       =\sum_{k=0}^{L-1} c_k(t) Z^k.
+\]
+Then \(C(t^E)\) vanishes unless \(E=d\), and \(C(t^d)\ne0\)
+in every characteristic because the powers of \(t\) are distinct.
+Normalize its leading coefficient to 1
+by scaling all \(c_k\). For \(B\) a sum of local upper bounds
+on the summands of \(F\), the coefficient of degree
+\(\deg C(t^d)+B\) in
+\(t^{B-F}C(t^E)\) selects exactly the required entries.
+No larger degree occurs.
+
+To implement this test, use \(D_A(L)\) to supply \(k\). Each
+site multiplies by its factor of \(t^{B-F+kE}\), and one also
+multiplies by \(c_k(t)\). In \(N\) copies extract the indicated
+degree times \(N\). This extracts the indicated coefficient
+in each copy. For each list of local degrees summing to the
+target, local coefficient extraction is a linear map. The number
+of lists is at most \((1+ND)^{|A|}\) for a fixed upper bound
+\(D\) on a local degree. Add the resulting arrays in a binary
+tree. The number of levels is
+at most \(\lceil |A|\log_2(1+ND)\rceil\).
+Double \(N\) until this bound times the fee per level divided
+by \(N\) is within tolerance.
+
+\head{Three sites}
+Put \(A=\{a,b,c\}\), \(w=W(A)\). Give the edges \(ab,bc,ca\)
+independent indices \(i,j,k\) with \(M,M,2M\) values, starting
+at zero. To keep \(k=i+j\) to any tolerance
+use the one-letter index, of price zero. Take \(E=d=0,\ L=1\) and use
+\[
+ (i+j-k)^2=(i^2-2ik)+(j^2+2ij)+(k^2-2jk).
+\]
+Each parenthesis is local to one vertex. Each vertex can now
+recover both \(i,j\), so the result supplies two independent
+copies of \(D_A(M)\). Thus
+\[
+        2p(D_A(M))\le 2w\log M+|c-a|\log 2
+\]
+up to the chosen tolerance.
+
+Suppose \(a,b\) already determine the letter. In \(X^m\) encode
+the word as \(0\le h<M=q^m\). Append independent indices
+\(u,v,g\) in the same range at \(a,b,c\), respectively, by local
+maps. We want \(g=h\), leaving \(u=v\) free. First require
+\[
+ E=(M-1-h)+(M-1-u)+v+g=2(M-1),\qquad L=4M .
+\]
+On these entries \(g=h+u-v\), so the second condition is
+\[
+ F=(-h^2-2hu)+2hv+g^2=(g-h)^2=0 .
+\]
+These are the local summands at \(a,b,c\), as in the quadratic
+test of \cite[Proposition~5.2]{euclidean}. The output consists
+of the desired \(m\) copies and an independent \(M\)-letter wire
+between \(a,b\). If \(Y_c\) denotes \(X\) with the letter added
+at \(c\), subtracting the price of that wire gives
+\[
+ m(p(Y_c)-p(X))\le p(D_A(4M))-|a-b|\log M
+ \le (w-|a-b|)\log M+w\log4+|c-a|\log2+4 .
+\]
+The constant 4 covers unit tolerances. Choose \(m\) so the last
+three terms divided by \(m\) are within the requested error.
+This proves \eqref{eq:fincopy-price} for two old sites and a
+third site. The same calculation allows coincident sites.

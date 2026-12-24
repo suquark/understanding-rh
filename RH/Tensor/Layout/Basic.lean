@@ -142,9 +142,6 @@ theorem local_atom_iff (s : S) (f : X → Y) : L.Local (atom s Y) f ↔ L.At s f
   · rintro h _ _ _ e rfl
     exact h _ _ e
 
-theorem at_atom (s : S) (f : X → Y) : (atom s X).At s f :=
-  fun _ _ e => congrArg f (e rfl)
-
 section
 variable {L M N D}
 
@@ -261,13 +258,5 @@ def legEquivOn [Nonempty X] (B : Set S) (hB : L.supp ⊆ B) :
       let g (s : S) : L.Leg s := if hs : s ∈ B then f ⟨s,hs⟩ else Classical.arbitrary _
       obtain ⟨x,e⟩ := L.legEquiv.surjective g
       exact ⟨x, funext fun s => by simpa [g, s.property] using congrFun e s.val⟩)
-
-@[simp] theorem legEquivOn_apply [Nonempty X] (B : Set S) (hB : L.supp ⊆ B)
-    (x : X) (s : B) :
-    L.legEquivOn B hB x s = L.coord s x := rfl
-
-theorem local_legEquiv [Nonempty X] :
-    L.Local (pi fun s => atom s (L.Leg s)) L.legEquiv :=
-  local_pi (fun s => (L.at_coord s).local_atom)
 
 end OAI.NumberTheory.Transcendence.Tensor.Layout

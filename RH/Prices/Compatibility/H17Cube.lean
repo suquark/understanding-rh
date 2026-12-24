@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Prices.Compatibility.H17Add
 import RH.Tensor.Cost.Sum
@@ -11,15 +12,13 @@ A binary word indicates exactly which factors are T. Combining the n+1
 blocks only charges the old fee once per level of the binary tree. -/
 noncomputable section
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Desk
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open Certified Filter
 open Setting Real
 open scoped Classical
 
 variable {K : Subfield ℂ} [NumberField K] (d : Desk K) (Z : Kit K)
     {δ : ℝ} (v : d.s) {X : Type} [Finite X] {I : Type} [Finite I]
-
-
 
 private lemma powers (T : Obj K Plane) (ht : T ≠ 0) (n : ℕ) (hd : 0 < δ) :
     ∀ᶠ a in d.requests Z, |a.P v (T^n) - (n:ℝ)*a.P v T| ≤ ((n:ℝ)+1)*δ := by
@@ -47,7 +46,6 @@ private lemma plus {L : Layout Plane X} {T U : X → K}
     exact (left nz).mono fun a z => z.trans (grow a)
   filter_upwards [left ht,right hu,d.add Z v L ht hu nz one_pos] with a t u both
   exact both.trans (by gcongr; exact max_le t u)
-
 
 /-- Every group has the same bit attached to each input factor.
 The two prices on the right are independent of the number of ones. -/
@@ -87,11 +85,11 @@ private lemma block_bound
   rw [Nat.cast_sub hi] at q py'
   linarith only [p,q,(abs_le.mp mul).2,(abs_le.mp px).2,py']
 
-public theorem binary (g : I → Plane) (sd : ∀ i, g i ∈ d.S) (L : Layout Plane X)
+public theorem binary (g : I → Plane) (L : Layout Plane X)
     (hl : L.supp ⊆ Set.range g) {T U : X → K} (ht : T ≠ 0) (hu : U ≠ 0) (nz : T + U ≠ 0)
     (hd : 0 < δ) :
     ∀ᶠ a in d.requests Z, a.P v (ticket L (T+U)) ≤
-      max (a.P v (ticket L T)) (a.P v (ticket L U)) + a.H ((Raw.label K g Bool).obj) + δ := by
+      max (a.P v (ticket L T)) (a.P v (ticket L U)) + a.P v ((Raw.label K g Bool).obj) + δ := by
   let A := (d.M:ℝ)+1
   let q := ⌈2*A/δ⌉₊
   -- Use the same integer test as the tensor comparison.  The n+1
@@ -136,22 +134,14 @@ public theorem binary (g : I → Plane) (sd : ∀ i, g i ∈ d.S) (L : Layout Pl
     (Raw.of L (T+U)).power_obj n
   rw [eq,power] at sum
   have hb : bit ≠ 0 := Raw.label_ne K g _
-  have cover : (Layout.shared g Bool).supp ⊆ d.S :=
-    (Layout.supp_pi _).trans <| Set.iUnion_subset fun j =>
-      (Layout.supp_atom _ _).trans (Set.singleton_subset_iff.mpr (sd j))
-  have bneq : shared I Bool K ≠ 0 := Raw.obj_ne.mp hb
-  have up := d.limited Z v (Layout.shared g Bool) bneq
-    (by intro j; unfold shared; split <;> simp) he
-  filter_upwards [sum,d.powers Z v (ticket L (T+U)) (Raw.obj_ne.mpr nz) n he,up,
+  filter_upwards [sum,d.powers Z v (ticket L (T+U)) (Raw.obj_ne.mpr nz) n he,
     d.product Z v (ticket L T) bit (Raw.obj_ne.mpr ht) hb he,
-    d.product Z v (ticket L U) bit (Raw.obj_ne.mpr hu) hb he] with a total y pay px py
-  rw [d.fixed_ticket _ cover] at pay
-  change a.P v bit ≤ a.H bit + η at pay
+    d.product Z v (ticket L U) bit (Raw.obj_ne.mpr hu) hb he] with a total y px py
   have pair : max (a.P v (ticket L T * bit)) (a.P v (ticket L U * bit)) ≤
-      max (a.P v (ticket L T)) (a.P v (ticket L U)) + a.H bit + 2*η := by
+      max (a.P v (ticket L T)) (a.P v (ticket L U)) + a.P v bit + η := by
     apply max_le
-    · linarith only [(abs_le.mp px).2,pay,le_max_left (a.P v (ticket L T)) (a.P v (ticket L U))]
-    · linarith only [(abs_le.mp py).2,pay,le_max_right (a.P v (ticket L T)) (a.P v (ticket L U))]
+    · linarith only [(abs_le.mp px).2,le_max_left (a.P v (ticket L T)) (a.P v (ticket L U))]
+    · linarith only [(abs_le.mp py).2,le_max_right (a.P v (ticket L T)) (a.P v (ticket L U))]
   have err := (abs_le.mp y).1
   have nn : 1 ≤ (n:ℝ) := by exact_mod_cast hn
   change _ ≤ r a + (b:ℝ)*A at total
@@ -160,7 +150,7 @@ public theorem binary (g : I → Plane) (sd : ∀ i, g i ∈ d.S) (L : Layout Pl
   unfold η at total err upper
   unfold bit at total upper
   apply le_of_mul_le_mul_left _ (Nat.cast_pos.mpr hn : 0 < (n:ℝ))
-  linarith only [total,err,small,upper,mul_le_mul_of_nonneg_right nn hd.le]
+  linarith only [total,err,small,upper,hd.le,mul_le_mul_of_nonneg_right nn hd.le]
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Desk
 end

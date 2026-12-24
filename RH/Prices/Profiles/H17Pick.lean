@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Prices.Program.H17Demand
 public import RH.Prices.Places.Family.P13Rates
@@ -14,7 +15,7 @@ end
 
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open Certified Filter Setting
 open scoped Classical
 
@@ -56,7 +57,7 @@ def PanelFunded (Z : Kit K) : Prop :=
   ∀ (x : Desk K) (F : Finset (Obj K x.S)) (ops : Finset (Depth.Instruction Z x.S)),
     (∀ i ∈ F, i ≠ 0) → x.current ∈ F →
     ∀ Q : ℕ, 0 < Q → ∀ᶠ p in Watch.paper Z, ∃ a : x.PageData Z,
-      a.p = p ∧ a.Q = Q ∧ a.F = F ∧ a.ops = ops
+      a.p = x.inUnits p ∧ a.Q = Q ∧ a.F = F ∧ a.ops = ops
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows
 end

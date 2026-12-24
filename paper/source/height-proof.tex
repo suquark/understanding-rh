@@ -1,0 +1,359 @@
+\section{The product inequality for local tensor prices}
+\label{sec:height-proof}
+
+We may expand an integer array \(W\) differently at each
+prime. For a fixed integer form \(f\) in \eqref{eq:comp-rule},
+all expansions estimate the same integer \(z=f(W)\). When \(z\ne0\),
+\[
+     \lgz |z|+\sum_{v\in\mathcal P}\lgz |z|_v\ge0 .
+\]
+Indeed \(\prod_{v\in\mathcal P}|z|_v^{-1}\) divides \(|z|\).
+
+A task in Theorem~\ref{th:rough} specifies a nonzero integer
+tensor \(T\), a positive rational \(\lambda\) and a nonempty
+finite set \(\mathcal P\) of primes. All tasks must use
+one geometric price.
+We count in bits, so \(\mathcal H=(\log 2)p\). For a nonzero rational tensor
+\(Y\) write
+\[
+ F_v(Y)=\max_i |Y_i|_v,\qquad
+ \beta_v(Y)=\lambda\lgz F_v(Y),\qquad
+ \pi_v(Y)=P_v(Y)/\log 2 ,
+\]
+where \(|v^j a/b|_v=v^{-j}\) when \(v\nmid ab\).
+For each task use a separate \(\pi_v\) at each prime and a
+set \(S\) containing all its sites. We seek local prices
+additive on products with
+\[
+ \beta_v(Y)\le\pi_v(Y)\le p(Y)+\beta_v(Y),\qquad
+ \sum_{v\in\mathcal P}\big(p(T)-\pi_v(T)\big)
+                     \le\lambda\lgz\|T\|_1 ,
+\]
+where \(\|T\|_1\) sums the absolute values of the entries.
+A local map whose entries have norm at most one at \(v\) cannot
+increase \(\pi_v\) on a nonzero output.
+For two summands \eqref{eq:rsum} permits a bit \(D_R(2)\)
+shared by the sites in a nonempty set \(R\subseteq S\)
+carrying all nonsingleton output indices. We first impose
+these rules on any finite list. We then join wires in chains
+to obtain \(\pi_v(I_{ab})=|a-b|\) for the bit shared at \(a,b\).
+
+\subsection{Local prices from a comparison of tensor powers}
+\label{sec:height-prices}
+
+At each of the \(m\) primes and at \(\infty\), where
+\(F_\infty(Y)=\|Y\|_1\), write the nonzero integer array \(A\)
+as a binary sum on \(S\). Give a nonzero leaf \(Z\) of depth
+\(l\) the input \(Z\Delta^l\), with \(\Delta=D_S(2)\).
+Each bit selects a summand at one join by \eqref{eq:binsum}.
+Working up the tree gives \(A\sqsubseteq\{Z\Delta^l\}\).
+
+Assign each leaf an exponent \(i\). Raising \(i\) by one
+doubles its allowed norm and lowers the price bound by
+\(\lambda\) bits. The following lemma lets us add \(p(A)\le u\)
+to any compatible input bounds. We state the contrapositive.
+
+\begin{lemma}\label{lem:grid-prices}
+Let \(u,\lambda>0\) be rational. At each place \(v\) fix such
+a sum of rational tensors equal to \(A\), using just the leaf
+\(A\) at \(\infty\).
+Give each nonzero leaf an integer exponent \(i\), possibly negative,
+and a nonnegative rational upper bound \(c\) on the geometric
+price of its input. Suppose
+\begin{equation}\label{eq:target-fee}
+ \lgz F_v(Z)\le b_v+i,\qquad c+\lambda i\le u,
+ \qquad \sum_{v\in\mathcal P\cup\{\infty\}} b_v\le0 .
+\end{equation}
+The numbers \(b_v\) are common to the leaves at their place.
+If these input bounds and \(p(A)\le u\) together are excluded
+by some finite geometric system, then the input bounds alone
+are excluded by some finite geometric system.
+One may keep any fixed additional rational upper bounds on nonzero
+tensors on both lists.
+\end{lemma}
+
+To keep track of the total exponent put \(A_v(z)=\sum Z z^i\), with a separate term
+for each occurrence. Here \(z\) is a formal variable and
+\(A_v\) may be a Laurent polynomial. Evaluation at \(1\) gives
+\begin{equation}\label{eq:tree-powers}
+ A^k=\sum_j Z_{k,j},\qquad Z_{k,j}=[z^j]A_v(z)^k,\qquad
+ \lgz F_v(Z_{k,j})\le k b_v+j\quad(Z_{k,j}\ne0).
+\end{equation}
+The bound follows from the ultrametric
+inequality at a prime. There is only one term at \(\infty\).
+If \(|i|\le B\), there are at most \(2kB+1\) possible exponents.
+
+For each nonzero \(Z_{k,j}\) we have a comparison with products
+of \(k\) inputs of total cost at most \(ku-\lambda j\).
+To see this, use
+\[
+             Z_{k,j}=\sum_{\rm leaves} Z\otimes Z_{k-1,j-i}
+\]
+starting with the unit in degree zero. Apply the tree argument
+to this sum. On the branch with exponent \(i\) we pay at most
+\[
+           (u-\lambda i)+(k-1)u-\lambda(j-i)=ku-\lambda j .
+\]
+Thus the comparison includes the cost of \emph{all} the additions
+even when many summands have the same exponent. At a join
+with \(l\) bits still attached, one of the \(l+1\) bits
+from each child selects the summand and the other \(l\)
+are passed on.
+
+\begin{example}[An exponent in the tensor square]\label{ex:square-degree}
+At one prime take \(A=U+(V+W)\). The inputs are
+\(U\Delta,V\Delta^2,W\Delta^2\). The second bit on the
+last two pays for adding \(V,W\). For exponents \(-1,0,1\)
+we obtain
+\[
+ A_v(z)=z^{-1}U+V+zW,\qquad
+ [z^0]A_v(z)^2=U\otimes W+V\otimes V+W\otimes U .
+\]
+The costs in each product sum to at most \(2u\), since
+\((u+\lambda)+(u-\lambda)=u+u\). The bits in the inputs
+already pay for the additions.
+\end{example}
+
+Large exponents make coefficients cheaper to supply.
+Small ones reduce the norm bound. We use the lemma now and
+prove it in Sections~\ref{sec:two-grids}--\ref{sec:retained-comparison}.
+
+\subsubsection{Choosing the local prices}\label{sec:depth}
+
+We first allow the full geometric cost \(p(\Delta)\) in a
+binary addition. We will reduce this to the local cost of the
+bit on the actual output sites. The wire equalities
+\eqref{eq:binary-calibration} will be imposed last.
+
+Fix the finite lists for all tasks, including the factors of
+each product. Work with \(\log\) in the replacement calculation
+of Lemma~\ref{lem:replacement}. For a geometric row \(p\), use
+\[
+ u_i=p(Y_i)(\log 2)/\lambda,\qquad
+ r_i=\pi_v(Y_i)(\log 2)/\lambda-\log F_v(Y_i)
+\]
+for the costs and unknown prices. Thus \(0\le r_i\le u_i\)
+expresses \eqref{eq:rough}. The product rules are unchanged.
+At a restriction \(Y_i=L Y_j\) use the cost
+\(\log F_v(Y_j)-\log F_v(Y_i)\). At \(Y_i=Y_j+Y_k\)
+use the same norm differences on the two branches, plus
+\(p(\Delta)(\log 2)/\lambda\) on each. At least one branch cost
+is nonnegative since the maps are integral at \(v\).
+
+We charge losses in units of \(\lambda\) on \(A=T^d\).
+Choose \(d\) to cover the tree error and rounding at the
+\(m+1\) places. Set \(h=1/Q\) for an integer \(Q\ge1\).
+Choose the
+movement bounds \(L_i\ge u_i\) by Lemma~\ref{lem:regular}.
+For each task use \(T\) as the first letter, put
+\(M=4\ceil{1/\lambda}\), and choose \(d\) with
+\[
+ dh\ge C_h,\qquad d\ge (M+3)(m+1)Q.
+\]
+List all possible trees for \(d\) copies before choosing
+the geometric row. The allowed moves and the depth bound
+depend only on the list and the \(L_i\). In Lemma~\ref{lem:replacement} take the
+operation limit per copy at least \(L_1/h\).
+
+\head{Expansion along the replacement tree}
+Undo the operations from the leaves to the root \(A=T^d\).
+Restore a paid factor on removal. If the move used an extra
+copy of a missing factor, select an entry of largest prime norm
+in that copy and divide by it at one site.
+A product move regroups factors. Apply each restriction to every
+summand. At an addition keep both subtrees. These operations
+give a binary sum of the required format.
+
+Write \(\eta=\lambda h/\log 2\). For the row and tree of
+Lemma~\ref{lem:replacement} each nonzero leaf \(Z\) at depth
+\(l\) satisfies
+\[
+ p(Z\Delta^l)+\lambda\lgz F_v(Z)\le d(\pi_v(T)+2\eta).
+\]
+In fact the geometric price of \(Z\) is at most the total
+geometric price of the paid factors on its path, by restriction.
+For the norm divide the norm of the partial summand by that
+of the full product at the same node. The ratio starts at one.
+It does not increase when undoing an insertion, since division
+by the selected entry cancels the removed norm. Restoration of
+a factor leaves the ratio unchanged. At a branch \(i\to j\)
+it increases by at most \(F_v(Y_j)/F_v(Y_i)\). Thus the log
+ratios and the \(l\) bits are covered by the branch costs.
+Equation~\eqref{eq:energy} bounds the path cost by
+\(d(r_1+2h)\). Multiplying by \(\lambda/\log 2\) and restoring
+the root norm gives the displayed inequality.
+
+\head{Summing the losses over all primes in a task}
+The target in these units is
+\(d\lgz\|T\|_1=\lgz\|A\|_1\). Allow at most \(\lambda/Q\)
+extra per copy for rounding by setting
+\[
+ a=\floor{\lgz\|A\|_1},\qquad L=a+\floor{d/Q}.
+\]
+
+Every task must use the same geometric price row.
+Among the tuples of nonnegative integer bounds \(p(A)\le j\),
+one bound per task, take one with least sum of the \(j\)'s
+that is compatible with every finite geometric request.
+The rounded movement bounds give a candidate. If \(j>0\),
+lowering this bound alone by 1 must fail on some finite request.
+Include one such request for each positive \(j\). Thus, for
+every task, including those with \(j=0\),
+\begin{equation}\label{fg:local}
+                  j-1<p(A)\le j .
+\end{equation}
+We describe the calculation for such a row \(p\). All
+tests below will be listed before choosing it.
+
+For each prime \(v\) take the least integer
+\(0\le k_v<L\) for which some approximate row of
+Lemma~\ref{lem:replacement} satisfies
+\[
+       p(T)-\pi_v(T)\le \lambda k_v/d+3\eta .
+\]
+The approximate rows may be taken on the grid \(2h\NN\)
+by the proof of the lemma. They form a finite list under the
+bounds \(L_i+2h\). Use \(k_v=L\) if none works. When \(k_v>0\), the bound fails at \(k_v-1\) even for the
+row given by the tree. Substituting this failure in the leaf
+estimate and using \(d\eta\ge\lambda\) gives
+\[
+ \begin{aligned}
+ p(Z\Delta^l)+\lambda\lgz F_v(Z)
+ &\le d\pi_v(T)+2d\eta\\
+ &< p(A)-\lambda(k_v-1)-d\eta\le p(A)-\lambda k_v.
+ \end{aligned}
+\]
+For \(k_v=0\) take the single leaf \(A\), since \(F_v(A)\le1\).
+
+Suppose \(\sum_v k_v\ge L\), summing over the primes only.
+The charges would cover the integer part \(a\) of the log norm
+and leave at least \(\floor{d/Q}\). Use this surplus to reduce
+the price bound for \(A\) by a whole bit. In
+\eqref{eq:target-fee} take the following offsets and exponents,
+using just \(Z=A\) and \(l=0\) at \(\infty\).
+\[
+\begin{array}{c|cc}
+ & b_v & i\\ \hline
+ v\in\mathcal P & M+2-k_v & \ceil{\lgz F_v(Z)}-b_v\\
+ \infty & M+2+a & -M-1
+\end{array}
+\]
+Thus \(\sum_{v\in\mathcal P\cup\{\infty\}} b_v\le
+(m+1)(M+2)-\floor{d/Q}<0\).
+At \(\infty\) we have \(b_\infty+i=a+1\).
+At a prime, rounding up the log norm costs at most one
+and the term \(+k_v\) in \(i\) cancels the charge in the
+leaf estimate. Thus the norm bounds hold and at every place
+\[
+       p(Z\Delta^l)+\lambda i\le p(A)-\lambda(M+1)\le j-4 .
+\]
+The proposed rational bounds \(c=j-2-\lambda i\) are therefore
+nonnegative. If \(j<2\), all exponents are negative. Then
+\(\sum_v\lgz F_v(A)<0\) over all places, impossible since any
+nonzero integer entry \(z\) has \(|z|\prod_{v\in\mathcal P}|z|_v\ge1\).
+
+Otherwise apply Lemma~\ref{lem:grid-prices} with \(u=j-1\),
+keeping the integer upper bounds for all tasks. By \eqref{fg:local}
+the added bound on \(A\) is impossible. Hence some finite
+geometric request already excludes the input bounds alone.
+
+These requests can all be made in advance. For every possible
+tree and every \(0\le k_v\le L\), include the product and
+restriction tests on its paths. For \(j\ge2\), whenever the proposed bounds
+are nonnegative and the offsets have negative sum, include
+the corresponding exclusion above. The list is finite.
+Compatibility of the integer bounds gives one common row
+\(p\) on this list. If \(\sum_v k_v\ge L\), the leaf estimate
+shows that this very row meets all the excluded input bounds
+for its selected trees, a contradiction.
+
+Consequently \(\sum_v k_v<L\). As all \(k_v\) are nonnegative,
+each \(k_v<L\), so for every prime we can choose an approximate
+row satisfying the defining inequality for \(k_v\). Summing gives
+\[
+ \sum_{v\in\mathcal P}(p(T)-\pi_v(T))
+       \le\lambda\lgz\|T\|_1+(1+3m)\eta .
+\]
+The upper, product and branch errors are at most
+\(2\eta,6\eta,3\eta\), respectively. Use affine elimination
+on the fixed requests as \(Q\) increases. We obtain exact tests
+with the full geometric cost of a bit in each binary addition.
+
+\head{A bit shared by the output sites}
+For \(X=U+V\) first attach the bit \(\delta=D_R(2)\) only
+where the output has nonsingleton indices. In \(X^n\) the
+terms using \(i\) copies of \(U\) together form an integral
+local image of \((U\delta)^i(V\delta)^{n-i}\), by the slot
+permutations of \eqref{eq:binsum}. Each group therefore costs
+at most \(n\max(\pi_v(U\delta),\pi_v(V\delta))\).
+Summing \(n+1\) groups in pairs costs at most
+\(\ceil{\lgz(n+1)}p(\Delta)\) more. Divide by \(n\).
+The movement bound for \(p(\Delta)\) is independent of \(n\).
+Thus finite tests and correction give \eqref{eq:rsum},
+applying the integral maps first.
+
+\subsubsection{Simultaneous calibration of wire prices}
+Consider the wires \(I_i=I_{a_i,a_i+z_i}\), \(1\le i\le s\),
+in the requested equalities for this task. Write
+\[
+ D(Y)=\sum_v(p(Y)-\pi_v(Y)).
+\]
+For integral \(Y\) every summand is nonnegative by \eqref{eq:rough}.
+We need to make all the \(D(I_i)\) small while keeping the
+upper bound on \(D(T)\).
+
+Consecutive wires along a line can transmit one common bit.
+At each joint retain equal bits and sum out the common value.
+These maps are integral. The lengths add, so the deficit of
+the long wire is at least the sum of the short deficits.
+For a chain of \(K\) wires only the two constant bit strings
+survive. Thus the sum of absolute entries falls from \(2^K\)
+to \(2\) while the length is preserved.
+
+Give each direction one coordinate of a box. At each translate
+use \(q\) copies of each long wire for \(q^2\) copies of the
+target. This charges \(q\) times the short deficits at an
+extra log norm of only \(1/q\) per direction.
+For an integer \(q\ge1\) take
+\[
+ K=q^2,\qquad B=\{0,\ldots,K-1\}^s,\qquad
+ z(w)=\sum_{i=1}^s w_i z_i\quad(w\in B).
+\]
+Translate all the local tests by \(z(w)\), apart from the
+height bound and the wire equalities we want to impose.
+Write \(T_w,I_{i,w}\) for the translates. Include the
+geometric translation equalities, products and joining maps.
+For a chain in direction \(i\) put
+\[
+ b_i(w)=a_i+\sum_{l\ne i} w_l z_l,\qquad
+ L_{i,w}=I_{b_i(w),b_i(w)+Kz_i}.
+\]
+Apply the result just proved without wire equalities to the target
+\[
+ T_*=\prod_{w\in B}\left(T_w^K\prod_{i=1}^s L_{i,w}^{\,q}\right).
+\]
+Use one such target per task, all on the same geometric row.
+
+A chain occurs \(K\) times since \(L_{i,w}\) ignores \(w_i\).
+Thus \(\sum_w D(L_{i,w})\ge K\sum_w D(I_{i,w})\).
+This counts indices \(w\) even when two translations agree.
+Product additivity and the height bound give
+\[
+ K\sum_{w\in B}\left(D(T_w)+q\sum_{i=1}^s D(I_{i,w})\right)
+ \le D(T_*)\le\lambda |B|(K\lgz\|T\|_1+qs).
+\]
+Divide by \(K|B|\). At one \(w\) the parenthesis is at most
+\(\lambda(\lgz\|T\|_1+s/q)\). This bound applies to \(D(T_w)\)
+alone, and its quotient by \(q\) bounds every \(D(I_{i,w})\).
+Use this same \(w\) for every prime of the task and pull the
+local prices back along its translation. The geometric prices
+are unchanged.
+
+For error \(\epsilon>0\), take an integer \(u\ge1\) with
+\(\lambda/u\le\epsilon\) and
+\(q=u(\floor{\lgz\|T\|_1}+1+8s)+1\).
+Then \(\lambda s/q\le\epsilon/8\) and
+\((\lambda\lgz\|T\|_1+\lambda s/q)/q\le\epsilon\).
+Apply affine elimination on the fixed list as \(\epsilon\)
+decreases to zero. This proves Theorem~\ref{th:rough}
+subject to Lemma~\ref{lem:grid-prices}.\hfill\(\square\)

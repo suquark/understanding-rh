@@ -1,12 +1,14 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Prices.Places.Family.P13Table
 public import RH.Prices.Compatibility.H17Wires
 public import RH.Bounds.Demand.GridLaw
 
 /-! What has to be read at rational sites? A target is specified by a
-finite set of places, an array on the grid and an integral squared mass. -/
+finite set of places, an array on the grid, the sum of the absolute values
+of its integer entries and the factor by which this task divides its global readings. -/
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open Certified Certified.Watch OneTarget Filter Topology
 open scoped Classical
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.Unified
@@ -87,7 +89,22 @@ def actual (d : Core K) : Prop :=
     (fun x => (z x:K)) ≠ 0 ∧
     Watch.place d.2.1 = ticket L (fun x => (z x:K)) ∧ d.2.2 = Charges.mass z
 
-abbrev Task (K : Subfield ℂ) [NumberField K] := {d : Core K // actual d}
+structure Task (K : Subfield ℂ) [NumberField K] where
+  val : Core K
+  prop : actual val
+  rate : ℚ
+  rate_pos : 0 < rate
+
+theorem Task.ext {d e : Task K} (h : d.val = e.val) (q : d.rate = e.rate) : d = e := by
+  cases d
+  cases e
+  congr
+
+def Task.hat (d : Task K) (H : Page K) : Page K := fun x => H x / (d.rate:ℝ)
+
+theorem Task.rate_real (d : Task K) : 0 < (d.rate : ℝ) := by
+  exact_mod_cast d.rate_pos
+
 abbrev Task.primes (d : Task K) := d.val.1
 abbrev Task.target (d : Task K) := Watch.place d.val.2.1
 abbrev Task.mass (d : Task K) := d.val.2.2

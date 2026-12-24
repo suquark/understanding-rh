@@ -1,443 +1,319 @@
-\subsection{The multiplicity test for the integer digits}\label{sec:k9-input}
+\section{Multiplicity for the translated integer rows}\label{sec:k9-input}
 
-We can now prove Theorem~\ref{th:digit}(ii) for the same
-integer tables used in the price comparison. In the early
-digits we add one to the tag at each selected product. In
-the late digits we use the correction \eqref{eq:correction}.
-The problem there is that the matrices of
-Section~\ref{sec:factorization} are linear, whereas a fresh
-integer split need only have the correct sum. We first locate
-the possible errors of a split and then show that none can
-reach the required interval of slopes.
+The translation \eqref{eq:row-translations} used for recovery
+also counts factors. We prove that row \(n\) has multiplicity
+at least \(\min(m,n)\) in the required region after splitting.
+Every row retained in \eqref{eq:row-G} then has multiplicity
+at least \(m\).
 
-Use \(q,m,N=mb^2\) from Section~\ref{sec:k8-digit}, with \(m\ge q\).
-Each coordinate of a table entry is an
-integer function on its finite set of assignments. A function
-held at every site in a finite set \(U\) has a read on
-\(h_U(P)=\max_{v\in U} v\cdot P\), by Lemma~\ref{lem:taps}.
-A holding on a polytope uses its vertices. All assignments
-are recorded at \(O\), so the indicator hypothesis is automatic.
+Use \(q=2,\ m=b^J,\ N=mb^2\) and \(P=(s,r')\).
+At position \(j\) put \(B=R_j\) and take \(r\) from
+\eqref{eq:allocation}. The contribution of the first factor is
+close to \(1/2\) by \eqref{eq:angularratios}. If \(m\) terms
+each contribute at least \(\xi_j\), no term can contribute
+more than \(1/2-(m-1)\xi_j\) apart from the error. We use
+\[
+ \xi_j=\frac{1/2-B^{-4}}{r},\qquad
+ \xi'_j=1/2-(m-1)\xi_j+3B^{-10}.
+\]
+Since \(m\le r<4m\) and \(B\ge16\), we have
+\(1/(16m)<\xi_j\le\xi'_j<2\).
+Throughout this calculation a tag on a region means one profile
+reaching \(C=7/8\) there.
 
-Fix \(p>m\) and one scale \(l\in I\), the trimmed band of
-Section~\ref{sec:opening}. First use the test with \(t=1\).
-Enter these two bounds for possible failure,
+\begin{theorem}[Multiplicity of the digit coefficients]
+Fix a prime\label{th:digit-tag} \(p\ge X/b^5\).
+Take a starting system as in Section~\ref{sec:finite-tags}
+retaining the records of the tables constructed in Theorem~\ref{th:digit}.
+For every integer signal \(f\) and every auxiliary integer \(x_i\)
+at its position \(j\), assume
 \begin{equation}\label{eq:k9-seeds}
  \begin{aligned}
- f:m&[\,h_U(P)\le 3/4\,] &&\text{for a function held on }U,\\
- x_i:1&[\,ls\notin\operatorname{int} S_i\ \text{or}\ v_i s\le 3/4\,]
-                     &&\text{for an auxiliary signal }x_i .
+ f\ &\text{has powers on }h_U \quad\text{if held on }U,\\
+ x_i\ &\text{has tag one on }\xi_j\le s\le\xi'_j .
  \end{aligned}
 \end{equation}
-Here \(S_i\) is its finite union of positive closed intervals,
-and \(v_i\) its prescribed speed. We justify the second starting
-bound by actual masks in Lemma~\ref{lem:qualify}.
-When we say that a tag holds on a region we mean that the
-computed failure set is disjoint from that region.
-
-Every calculation below uses the rules of
-Section~\ref{sec:finite-cuts}. For example if a signal has
-support greater than \(3/4\) on a region, the first line of
-\eqref{eq:k9-seeds} already supplies every tag there. When we
-use a larger threshold such as \(B^4\) to locate a possible
-failure, it suffices that \(B^4>3/4\).
-
-\subsubsection{Following the early products}
-
-For \(m\le j<N,\ 2j<N\) use \(B=m^{100}\) and the degree \(m\)
-construction of Sections~\ref{sec:filter}--\ref{sec:increment}.
-By Section~\ref{sec:opening}, the closed \(m^{-100}\) neighbourhood
-of \(I\) lies in the interior of the untrimmed union \(L\).
-
-The degree-one signals in the second entry are \(A_1+qY\),
-where \(A_1,Y\) are the independent digit vectors of
-Section~\ref{sec:filter}. They have \(v_i=10m\) and
-\(S_i=L/m\). For \(|s-1/m|\le B^{-4}\) we have \(10ms>1\) and
+Each coordinate of each \(z_j\), \(m\le j<N\), has a derivation
+at tag \(m\)
+throughout
 \[
-              |msl-l|\le mb B^{-4}\le B^{-2}<m^{-100}.
+       |s-1|\le\tau,\qquad \tau=1/(16m^{1200}) .
 \]
-Thus \eqref{eq:k9-seeds} gives tag 1 throughout this interval.
+The integer tables are fixed before \(p\).
+\end{theorem}
 
-Use \(J_0=[1/m-B^{-4},1/m+B^{-4}]\subset[B^{-2},q]\).
-At a node of degree \(i\) and path length \(e\) the claim for the
-second entry is tag \(i\) whenever \(s/i\in J_e\), with \(J_e\)
-as in Section~\ref{sec:increment}. The two entries have the same
-holding supports. Apply (a)--(c) before Lemma~\ref{lem:propagate}
-with \(k=m\). A support above \(B^4\) gives every tag by
-\eqref{eq:k9-seeds}.
+Here \(p\ge X/b^5=m^2b^{95}>m\), as required by the
+multiplicity rules.
+The first line follows by Lemma~\ref{lem:taps}(v) at the
+vertices. The centre supplies every signal at \((O,0)\).
+Powers reaching \(C\) give every tag by rule (i).
+Lemma~\ref{lem:qualify} will supply the second line after rescaling.
+Use fresh indeterminates for distinct pairs.
+Fix one pair \(x,y\) at position \(j\) and write
+\(\xi=\xi_j,\ \xi'=\xi'_j,\ \rho=B^{-10},\ \chi=B^{-12}\).
 
-Sums at fixed degree use the union rule. By (a) subtraction
-of the other pieces passes the tag through a split. For a
-permutation use the coarser product rule. When the matrix
-entry can fail, (b) puts the other argument in its preceding
-interval, where induction excludes failure. For a retained
-product with small support use the holding bounds of both
-operands at tag \(i\) in \eqref{eq:k9-test}. On the remaining
-pairs, (c) gives the induction hypotheses at tags \(1,i-1\)
-and excludes \(O+O\) by positivity. Thus the unsplit product
-has tag \(i\) there, and (a) allows subtraction of the other
-three pieces. This proves the induction.
+\subsection{The number of factors in a row}
+Take \(\varphi=T^n\) and \(U=A\) in \eqref{eq:row-translations}. Then
+\begin{equation}\label{eq:shifted-row}
+ s_n=\mathcal D((T+L_x)^n)=\sum_{a=0}^n\binom na L_x^{n-a}d_a .
+\end{equation}
+If \(d_a\) accounts for \(a\) factors, \(L_x^{n-a}\)
+brings the count to \(n\). The first piece \(s_n\)
+requires a separate argument on its side of the cut.
+In \eqref{eq:row-G} we used only rows \(a\ge m\).
+The truncation in Section~\ref{sec:factorization} thus leaves
+at least \(m\) factors in each retained row.
 
-At degree \(m\), \eqref{eq:pathdepth} ensures \(1/m\in J_e\).
-Hence \(s=1\) is covered, and multiplying by \(q^{j-m}\)
-preserves tag \(m\) for the early update \(z_j\).
-
-\subsubsection{Comparing a late integer split with linear cuts}
-
-For \(2j\ge N\), work in one coordinate of one summand \(w\)
-of the uncorrected vector. Its two input signals are \(x,y\).
-Use \(P=(s,r')\) and write \(I_x,I_y,I_w\) for their closed
-slope intervals from Definition~\ref{def:seed}.
-A sector of slopes means \(s>0\) with \(r'/s\) in the interval.
-Put \(a=\max I_x,\ g=\min I_y-a>0\) and
-\(\ell(P)=(r'-as)/g\).
-The integer \(M\ge1000q\) bounds \(1/g\) and all absolute
-endpoints. Thus \(\|\ell\|\le2M^2\). We recall \eqref{eq:angularratios},
+\head{The first factor on the same strip}
+Recall \(L_x=L_{i,k}=\Gamma x+A\).
+By \eqref{eq:k9-seeds} the sum \(x_i\) has tag one on
+\(\xi\le s\le\xi'\). To obtain this tag for \(L_x\), write
 \[
-\begin{array}{@{}lccc@{}}
-\toprule
-             & I_x&I_y&I_w\\
-\midrule
- \ell/s & [-q^{-2},0]&[1,1+q^{-2}]&[1-2/q,1-1/(2q)]\\
-\bottomrule
-\end{array}
+       L_{i,k}=x_i-\sum_{a\ne k}L_{i,a}.
 \]
-Use the strip \(\mathcal D=\{0.9\le s\le1.1\}\) and let
-\(\mathcal E\) be the part with \(r'/s\in\operatorname{int}I_w\).
+Inside sector \(k\) all the subtracted terms have holding support
+\(\ge Z|P|>C\). Outside it \(L_{i,k}\) itself has this support.
+Rule (iii) combines the two bounds for this one signal.
 
-Definition~\ref{def:seed}(iii) gives tag \(m\) on \(w\) in
-\(\mathcal D\setminus\mathcal E\) and on \(w-xy\) in
-\(\mathcal E\). In the latter region the difference is a sum of
-signals each with support at least 100. The first split in \eqref{eq:letter}
-keeps \(x^+\), with
+\head{Splitting the first factor}
+Use the transverse coordinate
+\(\ell(s,r')=(r'-c_xs)/(c_y-c_x)\) of \eqref{eq:retain}.
+In the sector \(r'/s\in I_x\), \(s>0\), it satisfies
+\(-\delta s\le\ell\le0\), with \(\delta=B^{-50}\). Write \(H=h_{U_k}\). The central integer \(L_x\) has
+ordinary bound \(H\) and tag one throughout
+\(\xi\le s\le\xi'\). Use (vi) to split \(L_x=L_-+Y\)
+at \(s=\xi\), with height \(C\). The same \(Y\) is used in
+every row. Let \(H_-,K_Y\) be the two ordinary bounds, each
+including the central read zero. By (vi) both reach \(C\)
+wherever \(H\) does. Also \(H_-\) reaches \(C\) for \(s\ge\xi\), and \(K_Y\) for
+\(s\le\xi\). For \(Y\) combine the latter with the inherited
+tag on \([\xi,\xi']\). This gives a single tag-one bound
+\(M_Y\ge K_Y\) reaching \(C\) for every \(s\le\xi'\).
+
+\head{A fixed half-plane for all rows}
+Suppose \(H(Q)<C\) at \(Q=(s_Q,r_Q)\). Outside \(I_x\),
 \[
-                 x^+=\sum_\nu c_\nu d_\nu,\qquad d_\nu\in\{0,1\}.
+ |s_Q|,\ |\ell(Q)|\le(1+2M^2)/Z<\chi/r<\xi .
 \]
-It is \(x^+\) that the bits expand. To replace \(xy\)
-we have to account also for \((x-x^+)y\).
+Inside, \(-\delta s_Q\le\ell(Q)\le0\). Thus \(K_Y(Q)<C\)
+forces \(s_Q>\xi\) and \(\ell(Q)\le0\), so subtracting \(Q\)
+preserves every lower bound on \(\ell\).
+For \(M_Y(Q)<C\) we also have \(s_Q>\xi'\).
+If \(H_-(Q)<C\), then \(s_Q<\xi,\ |\ell(Q)|\le\chi/r\)
+since \(r\xi<1\) and \(\delta<\chi\).
 
-Use the linear coordinate \(s-\ell\) to exclude this error.
-Every discarded piece of \(x-x^+\) has support at least
-\(M^{10}|Q|\), so a failure at \(Q\) requires \(|Q|\le M^{-10}\)
-and gives \((s-\ell)(Q)\le(1+2M^2)M^{-10}\le3M^{-8}\).
-A failure of \(y\) satisfies the same upper bound. Indeed
-outside \(I_y\) its support gives the same small ball, and
-in \(I_y\) we have \(s-\ell\le0\). Thus a possible failure for
-\((x-x^+)y\) requires \((s-\ell)(P)\le6M^{-8}\) by the coarser
-product rule. But \eqref{eq:angularratios} gives
-\((s-\ell)(P)\ge0.9/(2q)>6M^{-8}\) on \(\mathcal E\).
-Hence \(w-x^+y\) has tag \(m\) there.
-
-\head{The finite linear calculation}
-Keep the parameters of Section~\ref{sec:clock}. In particular
+The two estimates advance by \(\xi\) with each row.
+In the estimate with a tag we can use \(\xi'\) once in place
+of \(\xi\). The point of this replacement is to reach
+\(s=1+\rho\) by row \(m\). Indeed, with
+\(e_*=\tfrac12-\rho\) and \(\sigma_n=e_*-\rho+n\xi\),
 \[
- d_*=2mH,\quad K=2d_*,\quad u=1/(10qK),\quad v=100u,
- \qquad V=(mM)^{40},\quad Z=(mM)^{60}.
+ \sigma_{m-1}=\tfrac12-2\rho+(m-1)\xi,\qquad
+ \sigma_{m-1}+\xi'=1+\rho .
 \]
-Since \(p>m\ge q\), the integer \(\Gamma=q^{H^{400}}\)
-is invertible in \(\Z_{(p)}\). For each bit and scale we have
-the identity
+In row \(n\) use a nonnegative ordinary bound \(H_f\) for
+\(f\) and, when \(n>0\), a nonnegative profile \(L_f\) for tag
+\(k=\min(m,n)\). Throughout \(\ell(P)\ge e_*\) require
+\begin{equation}\label{eq:lift-coeff}
+ s\le\sigma_n \Longrightarrow H_f(P)\ge C,\qquad
+ s\le\sigma_{n-1}+\xi' \Longrightarrow L_f(P)\ge C\quad(n>0).
+\end{equation}
+
+For nonnegative profiles,
+\begin{equation}\label{eq:k9-test}
+ (H*K)(P)<C\ \Longrightarrow\
+ \exists Q\quad H(P-Q)<C,\qquad K(Q)<C ,
+\end{equation}
+by the definition of the infimum.
+
+\begin{proof}[Proof of Theorem~\ref{th:digit-tag}]
+We prove \eqref{eq:lift-coeff} for \(d_n\) by induction for \(n<r\).
+At \(n=r\) only the tag implication on \(s\ge\theta_r\ell\) is needed.
+Assume \(\ell\ge e_*\). Even \(\ell>1/3\) gives \(Z|P|>C\)
+by the norm bound above.
+In row zero \(d_0=y\) can lack holding support only in \(I_y\),
+where \(s\ge\ell/(1+\delta)>\sigma_0\).
+For \(0<n<r\) the second piece gives powers and every tag on
+\(s\le\theta_n\ell\). This includes \(s\le\sigma_n\), since
 \[
- d_\nu=L_{A'}/\Gamma-A'/\Gamma
+ r\Delta e_*\ge(1-2\rho)e_*>\tfrac12-2\rho>r\xi+3\chi .
 \]
-from \eqref{eq:pad}. Each of \(d_\nu,A',L_{A'}\) has support
-at least \(Z|Q|\) off the open sector of \(I_x\) by
-\eqref{eq:letter}. If \(l\in[\delta,16\delta]\), then
-\(l[u/4,8v]\subset\operatorname{int} S_i\) by \eqref{eq:padsband}.
-The speed \(V\) satisfies \(Vu/4>3/4\) for large \(m\) since
-\(K=4mH\) and \(H\) is polylogarithmic. Thus \eqref{eq:k9-seeds}
-gives tag 1 for \(L_{A'}\) throughout \([u/4,8v]\).
 
-Use the angular cells \(C\) with times \(t(C)\) of
-\eqref{eq:sample}. The boundary rays of \(I_w\) are cuts, and
-the cells between them are the end cells.
-Split first at \(\ell=0\), then on the positive side at each
-successive ray, retaining the unprocessed part for the next cut.
-The resulting linear maps \(D_C\) sum to the identity and
-confine each original failure set to its intersection with the
-closed cell \(C\). A cell of zero width can be assigned the zero
-map by using only the distinct separating rays. Write
-\(\mathbf D f=(D_C f)_C\) and \(\Sigma\) for summation of
-components. For a multiplier \(f\) put
-\(T_f=\mathbf D\,(\text{multiplication by } f)\,\Sigma\).
-For a cell vector \(v\), applying the two operators gives
+For \(1\le n\le r\) on \(s\ge\theta_n\ell\),
+use the same polynomial identity \eqref{eq:row-translations}
+at \(U=Y-\Gamma x=A-L_-\). This gives
+\begin{equation}\label{eq:lift-cut}
+ \mathcal D((T+Y)^n)=\mathcal S((T-L_-)^n).
+\end{equation}
+On the right \(s_n\) has every tag for \(n<r\) and \(s_r=0\).
+For \(a<n\) write \(h=n-a\) in this induction. If the ordinary bound for
+\((-L_-)^h\) fails at \(Q\), iterating \eqref{eq:k9-test}
+writes \(Q\) as a sum of \(h\) failure points. Thus
+\(s_Q<h\xi,\ |\ell(Q)|\le h\chi/r\). Hence
 \[
- T_fT_gv=\mathbf D\big(f\,\Sigma\mathbf D(g\,\Sigma v)\big)
-          =\mathbf D(fg\,\Sigma v)=T_{fg}v .
+ \ell(P-Q)\ge e_*-\chi>1/3,\qquad
+ s-s_Q-\theta_a\ell(P-Q)\ge h(\Delta e_*-\xi-3\chi/r)>0,
 \]
-This uses \(\Sigma\mathbf D=1\) on polynomials. No identity
-for \(\mathbf D\Sigma\) on arbitrary cell vectors is required.
-Thus these operators commute and \(T_{d_\nu}^2=T_{d_\nu}\).
-All polynomial identities used here require only finitely many
-applications of the same linear cuts.
+using \(\theta_n-\theta_a=h\Delta\) and \(\theta_a\le2\).
+Here the first piece \(s_a\) suffices, also for \(a=0\) since
+\(\theta_0>1\) excludes \(I_y\). Thus (iv) and \eqref{eq:k9-test}
+give every term on the right tag \(m\).
 
-\head{Realizing the matrix formula}
-Apply \eqref{eq:packetexpansion} to the maps \(T_f\).
-The identity \(\Sigma\mathbf D=1\) holds on polynomials with
-the formal cut symbols, since each cut writes its input as a
-sum. Both linearity and the product identities therefore apply
-before any choice of actual masks. One can perform the calculation
-by generating the cut symbols when first requested, once per
-cut and basis term. Unfolding all paths of length at most \(2K\)
-requires only finitely many such requests. In particular there
-is no assumption about a simultaneous solution to an infinite
-list of cut equations.
-
-The slow sum uses only displacements below \(2Ku\).
-Each path in a \(\Phi_e\) uses at most \(2K\) multiplications,
-including \(d_*\) designated occurrences, \(2m\) per scale.
-If \(e\notin\mathcal R\), fewer than \(m\) of them use
-\(A'/\Gamma\), so each scale has at least \(m\) occurrences of
-\(L_{A'}/\Gamma\). For one specified occurrence in \(W\)
-we may compute its coefficient by requiring displacement at
-least \(u\), or by requiring displacement below \(v\), by
-Lemma~\ref{lem:ordered}. We will use only one such restriction
-per coefficient.
-
-\head{Comparing the retained terms with their integer values}
-Keep one finite list of all actual integer splits used in the
-construction, including their intermediate components, the sets
-of sites holding them and the identities giving their sums.
-At a sum or a composition of two calculations take the union of
-the two lists. Take the union also over bits, summands and
-coordinates. This list records existing holdings, fixes the
-integer independently of \(p,l\), and adds no index to the table.
-
-In a retained term \(e\in\mathcal R\) use the block expression
-with the particular marked pad prescribed by \eqref{eq:markslot}.
-With the denominators cleared, start by splitting \(y\) into
-the cells. For each block multiply the input component, split the
-product in integers and retain the selected destination.
-Let \(R_e\) be the integer sum of the end components.
-To compare with the formal calculation divide each node by
-\(\Gamma\) to the power given by its number of scaled occurrences.
-These counts agree at each sum by Lemma~\ref{lem:windowcircuit}.
-An integer split of zero may have nonzero parts. With two cells
-the discrepancy in the first part is
-\(v_1-D_1(v_1+v_2)=D_2v_1-D_1v_2\). For example,
-\((v_1,v_2)=(1,-1)\) gives \(D_1(v_1+v_2)=0\) and
-\(D_2(1)-D_1(-1)=1\). Each term now combines
-a part from one cell and the cut to another. For an actual
-normalized split \((v_C)_C\) the same calculation gives
+On the left the coefficient of \(d_n\) is one. Thus
 \[
- v_C-D_C\Sigma v=\sum_{B\ne C}(D_B v_C-D_C v_B).
+ d_n=\mathcal S((T-L_-)^n)
+         -\sum_{a=0}^{n-1}\binom na Y^{n-a}d_a .
 \]
-Indeed expand \(v_C=\sum_B D_B v_C\) and cancel the term \(B=C\).
-Each term on the right uses a component held with support
-\(\ge Z|P|\) outside its open cell and a cut into a different
-closed cell. Thus its possible failure at tag \(m\) has
-\(|P|\le1/Z\), also for zero-width cells.
+Consider \(Y^h d_a\), \(h=n-a\). We claim that multiplying
+by one \(Y\) takes both estimates in \eqref{eq:lift-coeff}
+from row \(j\) to row \(j+1\). This gives the term tag
+\(\min(m,a+h)=\min(m,n)\).
 
-Every multiplier has possible failure confined to
-\(\ell\le\|\ell\|/Z\), since \(\ell\le0\) on its sector.
-The new discrepancy is the one just computed plus the preceding
-discrepancy multiplied and cut. Induction by the coarser product
-and sum rules bounds \(\ell\) on the failure set after \(i\)
-multiplications by \((i+1)\|\ell\|/Z\). For \(i\le2K\) this
-is below \(0.7\), whereas \(\ell(P)>0.7\) in \(\mathcal E\).
-Thus in this region the difference between
-\(\Gamma^{-d_*}R_e\) and the sum of the end components of
-\(\Phi_e\mathbf D y\) has tag \(m\). No linearity of the
-integer splits has been used.
+First use (iv) on the ordinary bound. A failure for \(H_f*K_Y\)
+at \(P\) gives a failure for \(K_Y\) at \(Q\), hence
+\(s_Q>\xi\) and \(\ell(Q)\le0\). When \(s\le\sigma_{j+1}\)
+this would give a failure for \(H_f\) at \(P-Q\), where
+\(\ell(P-Q)\ge e_*\) and \(s-s_Q<\sigma_j\).
 
-\head{Excluding the other terms}
-Suppose a block path can still fail at tag \(m\) at \(P\in\mathcal E\).
-Tracing the coarser product rule backwards gives points
-\(P_i\in C_i\) in the successive closed cells,
-\(P_h=P,\ P_i=P_{i-1}+Q_i\) for \(1\le i\le h\le2K\).
-The initial point \(P_0\) belongs to the failure set of \(y\).
-Each \(Q_i\) belongs to that of its multiplier.
+For the tagged bound use \(\min(L_f*K_Y,H_f*M_Y)\) by (v).
+At \(j=0\) use just the second term by (iv). Once the order reaches
+\(m\), use order \(m-1\) on \(f\), with the same convention
+if \(m=1\).
+For example the two multiplications in \(Y^2d_1\) give
+\(\min(L_{d_1}*K_Y*K_Y,H_{d_1}*M_Y*K_Y)\).
+Both failure tests still preserve \(\ell\ge e_*\).
+For \(s\le\sigma_j+\xi'\), a failure using \(K_Y\)
+would require \(L_f\) to fail at
+\(s-s_Q<\sigma_j+\xi'-\xi=\sigma_{j-1}+\xi'\).
+A failure using \(M_Y\) would require \(H_f\) to fail at
+\(s-s_Q<\sigma_j+\xi'-\xi'=\sigma_j\).
+Neither is possible by \eqref{eq:lift-coeff}.
+Sum at order \(\min(m,n)\) by (iii).
+For \(n<r\) take the maximum with the tag from the second
+piece, retaining its convex ordinary bound for the next row.
 
-Put \(s_i=s(P_i)\), \(b_i=\ell(P_i)\).
-In the sector \(I_x\) a step increases \(s\) and decreases
-\(\ell\) weakly. Every other step satisfies \(|Q_i|\le1/Z\).
-With \(\epsilon=2K(1+\|\ell\|)/Z=o(u)\), summing these bounds
-before and after step \(i\) gives
+\head{Multiplicity for the output integer}
+On \(|s-1|\le\chi\) in \(I_{xy}\) we have \(s\ge\theta_r\ell\)
+and \(\ell\ge(1-\chi)(1/2-2\chi)>1/2-3\chi\). Recall \eqref{eq:row-G},
 \[
-      s_0-\epsilon\le s_i\le s_h+\epsilon,\qquad
-      b_h-\epsilon\le b_i\le b_0+\epsilon .
+ G=\mathcal S(F)-\sum_{a=m}^r c_a d_a .
 \]
-Since \(b_h\ge0.9(1-2/q)\), we cannot have \(|P_0|\le M^{-10}\),
-which would give \(b_0\le 2M^{-8}\). Thus \(P_0\) belongs to the
-sector \(I_y\), so \(s_0\le b_0\le(1+q^{-2})s_0\).
-Using \(s_h\le1.1\) now puts all \(s_i,b_i\) in \([0.8,1.2]\).
-
-Set \(t_i=s_i/b_i\). The exact change along one step is
+The first term uses first pieces with fixed coefficients on this
+side. For \(m\le a<r\), \(c_a\) is one integer function of
+\(x,A\) with power profile \(H\). If \(H(Q)<C\), the bounds
+inside and outside \(I_x\) give \(s_Q\ge-\chi/r,\ \ell(Q)\le\chi/r\). Thus
 \[
-     t_i-t_{i-1}=\frac{s(Q_i)-t_{i-1}\ell(Q_i)}{b_i}.
+ \ell(P-Q)\ge1/2-4\chi>e_*,\qquad
+ s-s_Q\le1+2\chi<1+\rho\le\sigma_{a-1}+\xi' .
 \]
-In \(I_x\) we have \(-s(Q_i)/q^2\le\ell(Q_i)\le0\), so the
-change lies between \(s(Q_i)/2\) and \(2s(Q_i)\). On the other
-steps the sum of the absolute changes is at most \(2\epsilon\),
-since \(t_{i-1}\le1.5\) and \(b_i\ge0.8\).
-Hence all \(t_i\) lie between \(t_0-2\epsilon\) and \(t_h+2\epsilon\).
-By \eqref{eq:angularratios} we have
-\(1/(1+q^{-2})\le t_0\le1\) and
-\(1+1/(2q)\le t_h\le1+5/(2q)\). No ratio is clipped.
-The sampling errors in \eqref{eq:sample} lie in \([0,u/20]\).
-Any two therefore differ by at most \(u/20\). Since
-\(2\epsilon+2/Z<u/20\) for large \(m\), we get
-\begin{align*}
- t(C_h)-t(C_0)&\ge1/(3q)>2Ku,\\
- s(Q_i)/2-u/10&\le t(C_i)-t(C_{i-1})\le2s(Q_i)+u/10 .
-\end{align*}
+Thus (iv) and \eqref{eq:k9-test} give \(c_a d_a\) tag \(m\).
+Since \(c_r=[T^r]F\) is fixed, use \(d_r\) at \(P\) itself.
+Its one-sided bound completes the proof for \(G\).
 
-The first inequality excludes the slow sum in \eqref{eq:packetexpansion}.
-For \(e\notin\mathcal R\), take a scale \([\delta,16\delta]\)
-containing \(l\) and select \(m\) occurrences of the same
-\(L=L_{A'}/\Gamma\) there. Cut \(L\) once at \(s=3u/10\)
-and \(s=15v/2\) by rule (ii) of Section~\ref{sec:finite-cuts},
-giving \(L=L_-+L_0+L_+\) in increasing order.
-The three new multipliers still commute with all the others
-before block projection, since \(T_f T_g=T_{fg}\). Their failure
-sets are confined to those of \(L\) and to the respective closed
-strips, so the path estimates just proved continue to apply.
-
-Replace the selected occurrences by \(L_0\) one at a time.
-Write \(B_j\) for the resulting \(\Phi_e\) after \(j\) replacements.
-Then
+For \(a=\alpha,\beta\) combine the records for \(xy\) and
+\(G-\Lambda xy\) on the same ray by setting
 \[
-             \Phi_e=B_m+\sum_{j=1}^m(B_{j-1}-B_j).
+ R_a=\Lambda b_a+u_a,\qquad S_a=\Lambda f_a-v_a .
 \]
-By multilinearity each difference has two terms, with \(L_-\)
-or \(L_+\) in the slot being changed. For \(L_-\) impose the
-lower displacement bound of Lemma~\ref{lem:ordered} at this slot.
-A failure would require a step at most \(2u/3+u/10<u\).
-For \(L_+\) impose the upper bound instead. The step would be
-at least \(7v/2-u/10>v\). Thus after application to \(\mathbf D y\)
-each difference has tag \(m\) in \(\mathcal E\). Each use of the
-lemma restricts only one slot.
+Since \(R_a+S_a=G\) and \(f=b_\alpha-b_\beta,\ e=u_\beta-u_\alpha\),
+\begin{equation}\label{eq:pair-lift}
+ \Lambda f-e=R_\alpha-R_\beta=G-R_\beta-S_\alpha=S_\beta-S_\alpha .
+\end{equation}
+On \(|s-1|\le\chi\) both terms of \(R_a\) have support at least
+\(H_0(1-\chi)>C\) for \(\ell\le as\), and both terms of \(S_a\)
+do for \(\ell\ge as\). Since \(s>0\), use the three expressions
+for \(\ell/s\le\alpha,\ \alpha\le\ell/s\le\beta\) and
+\(\ell/s\ge\beta\), respectively.
+Take the maximum of the three tag bounds and multiply by the
+integer \(2^j/\Lambda\) to obtain \(z_{\rm pair}\) in \eqref{eq:correction}.
 
-For \(B_m\), the middle multiplier \(L_0\) has tag 1 everywhere.
-Indeed its possible failure is confined to \(3u/10\le s\le15v/2\),
-where \(L\) already has tag 1. Even its tag-\(m\) failure set
-misses \(O\). The first such multiplication gives tag 1 everywhere
-by the coarser rule. Given tag \(a<m\) everywhere, use
-\eqref{eq:k9-test} with \(j=a+1\) and lower tags \(a,1\).
-Both lower failure sets are empty and \(L_0\) excludes the
-exceptional split \(O+O\). Other multiplications and cuts preserve
-an everywhere valid tag. Thus the \(m\) middle factors give tag
-\(m\) for \(B_m\mathbf D y\), completing the estimate for
-\(\Phi_e\mathbf D y\).
-
-\head{Returning to a coordinate of the actual digit}
-Let \(R_\nu=\sum_{e\ {\rm retained}} C_e R_e\) for bit \(d_\nu\).
-Write \(\Sigma_{\rm end}\) for summation over the end cells and
-\(S=\sum_n a_n(S_u)_n\) for the slow part of
-\eqref{eq:packetexpansion}. Since the cuts sum to the identity and
-\(\mathbf D(d_\nu y)=T_{d_\nu}\mathbf D y\), that expansion gives
+Finally put
 \[
-\begin{aligned}
- d_\nu y-\Gamma^{-d_*}R_\nu
-  ={}&\sum_{C\ {\rm not\ end}} D_C(d_\nu y)
-     +\Sigma_{\rm end} S\mathbf D y\\
-   &+\sum_{e\notin\mathcal R} C_e\Sigma_{\rm end}\Phi_e\mathbf D y\\
-   &+\sum_{e\in\mathcal R} C_e
-       \big(\Sigma_{\rm end}\Phi_e\mathbf D y-\Gamma^{-d_*}R_e\big).
-\end{aligned}
+             \tau=1/(16m^{1200})\le\chi/16 ,
 \]
-Each term has tag \(m\) on \(\mathcal E\). In the first sum the
-possible failure set lies in the closed cell \(C\), disjoint from
-the interior of \(I_w\). The slow part cannot travel far enough.
-In the second line we used the displacement bounds and the
-\(m\) middle factors. The last line is the error from the actual
-integer splits. Multiplying by \(\Gamma^{d_*}\) now gives tag
-\(m\) on \(\Gamma^{d_*}d_\nu y-R_\nu\) in \(\mathcal E\).
-In \(\mathcal D\setminus\mathcal E\), including both boundary
-rays, the end components themselves have tag \(m\), by their
-holdings outside the open cells.
-
-We have \(r_\Gamma d_*=2mH^{401}=o(N)\), so
-\(c_*=q^{j-r_\Gamma d_*}\) is integral for large \(m\).
-The corrected integer in \eqref{eq:correction} has two expressions,
-\begin{align*}
- Z_j&=q^jw-c_*\sum_\nu c_\nu R_\nu\\
-    &=q^j(w-x^+y)+c_*\sum_\nu c_\nu
-                      (\Gamma^{d_*}d_\nu y-R_\nu).
-\end{align*}
-The equality follows from \(c_*\Gamma^{d_*}=q^j\) and the
-expansion of \(x^+\). The first line works outside
-\(\mathcal E\) in the strip, the second inside it. Intersect
-the two failure sets for \(Z_j\).
-
-The original signs and permutations are applied to these
-corrected integers. A permutation may depend on the assignment.
-The convex hull of its holding sites contains \(\pm1000D\),
-so its support at \(P'=(s',r')\) is at least \(1000|s'|\).
-Thus in a product contributing at \(s=1\),
-the first coordinate \(s'\) for that entry would have to satisfy
-\(1000|s'|\le3/4\). But \(1-s'\in[0.9,1.1]\), where the other
-factor already has tag \(m\). Summing over matrix entries and
-summands proves the claim for every late digit \(z_j\).
-Together with the early induction, this proves
-Theorem~\ref{th:digit}(ii).
+using \(B\le m^{100}\) from \eqref{eq:precision}.
+In the signed sum and permutation for \(z_j\), a permutation
+entry has power profile below \(7/8\) only at \(|s'|\le B^{-5996}<\chi/4\)
+by \eqref{eq:permshift}. Use \eqref{eq:k9-test}. If \(|s-1|\le\tau\), then
+\(|s-s'-1|<\chi\). Thus every \(z_j\) has tag \(m\)
+throughout \(|s-1|\le\tau\). This holds in all lanes and at all positions.
+\end{proof}
 
 \begin{corollary}\label{cor:finite-digits}
 For the integer table \(T\) of Section~\ref{sec:assembly},
-the outputs admit finite deductions from
-\eqref{eq:k9-seeds} excluding \(s=1\) at tag \(m\).
-The statement holds at each \(l\in I\) with the same \(l\)
-on every starting row.
+the outputs receive tag \(m\) throughout \(|s-1|\le\tau\)
+from \eqref{eq:k9-seeds}.
 \end{corollary}
 \begin{proof}
-The required range for the digits is only \(1.9\le r'\le3.1\)
-at \(s=1\). Indeed each output \(y\) is held at
-\(O,A_y=L_y(2,-1),B_y=L_y(-3,1)\) with \(L_y\ge20\).
-A possible failure forces \(L_y(2-r'),L_y(r'-3)\le3/4\),
-which gives that range. The three shares \(V_1=w_N-U_2-U_3,U_2,U_3\)
-are held at \(D=(1,0),2D-A_y,2D-B_y\), respectively.
-Their projections are \(1,\,2-L_y(2-r'),\,2-L_y(r'-3)\).
-At a possible failure the last two are each at least \(5/4\)
-by the two inequalities with right side \(3/4\).
-On the product of assignment sets, pull back the integer
-columns by the projections. Their holdings and identities
-persist. Run the same deductions on these columns with cut
-symbols indexed by the new assignment set. Use the exact
-integer identity
-\(y=V_1+U_2+U_3-\sum_{m\le j<N}z_j\)
-and intersect its failure set with that for the original holding.
+By Theorem~\ref{th:digit-tag} every \(z_j\) has tag \(m\)
+on the strip. At \(P=(s,r)\) with \(|s-1|\le\tau\), the projection of \(D\)
+is \(s\ge1-\tau>7/8\). For \(r\ge0\), use \eqref{eq:carry}
+in the form
+\[
+              y=\sum_j z_j-S'-q^w K_y .
+\]
+Here \(S'\) is held at \(D_+\) with projection \(s+H_*r\ge s\),
+and \(K_y\) at \(D\). Thus every term has
+the required tag. For \(r\le0\), \(y=S\bmod q^w\) is held
+at \(D_-\) with projection \(s-H_*r\ge s\).
+The earlier deductions apply on the full product by pulling
+back the starting records and keeping the same split variables.
 \end{proof}
 
-\subsubsection{A certificate for the coordinates selected by a prime}
+\subsection{A uniform multiplicity bound on an interval}
+A prime will be chosen at a point \(x\) with \(px\in L\).
+The estimate must remain valid when the argument moves a little
+to either side of \(x\), even if \(px\) is an endpoint of a cell.
 
 \begin{lemma}\label{lem:qualify}
-Suppose the previous system supplies a read of each \(x_i\)
-on a horizontal profile \(W_i\) satisfying \(W_i(s)\ge v_i s\)
-within logarithmic distance \(\rho>0\) of \(S_i\). Let \(p\ge X/b^5\),
-\(p>m\), and let \(K\) consist of positive coordinates \(s\) with
-\(|\log(ps/l)|\le\rho\) for some \(l\in I\), or any subset thereof.
-For each output \(y\) of Corollary~\ref{cor:finite-digits} some
-\(\eta>0\) works for every \(\epsilon>0\). A program of error at
-most \(\epsilon\) gives one tag-\(m\) profile for \(y\) at least
-\(3s/4+\eta\) throughout \(s\in K\).
+Use the table of Corollary~\ref{cor:finite-digits} with the
+held powers in \eqref{eq:k9-seeds}. Let \(r_0>0\).
+Suppose the starting system supplies each \(x_i\) at position
+\(j\) with a horizontal read \(W_i\), a finite maximum of
+two-line reads of rule (ii) before rescaling. Assume
+\[
+ W_i(y)\ge16my\quad\text{if}\quad
+ |\log(y/(\lambda u))|\le r_0,\quad
+ \lambda\in L,\quad \xi_j\le u\le\xi'_j .
+\]
+For each prime \(p\ge X/b^5\), each output has one tag-\(m\)
+profile reaching \(13s/16\) for all \(s>0\) such that
+\[
+             |\log(s/x)|\le r_0/2
+             \quad\text{for some }x>0\text{ with }px\in L .
+\]
+In particular it reaches \(3s/4+1/(16bp)\) when \(ps\in L\).
 \end{lemma}
 \begin{proof}
-Choose finitely many \(l\in I\) such that the intervals
-\(J_l=[le^{-\rho}/p,le^\rho/p]\) cover \(K\).
-For example, in each component of \(\log I\) take both endpoints and a mesh of
-spacing at most \(\rho\). For \(\log(ps)\) inside
-a component take a neighbouring mesh point.
+A closed cell \([a,b']\) of \(L\) gives the enlarged interval
+\([l,r]=[ae^{-r_0/2}/p,b'e^{r_0/2}/p]\).
+Take the points \(t=l+k\tau l\) for integers
+\(0\le k\le\floor{(r-l)/(\tau l)}\).
+Every \(s\) in the interval satisfies \(1\le s/t\le1+\tau\)
+at one of these points, since \(t\ge l\).
 
-For a point outside a qualifying component take its nearer endpoint.
-
-Fix \(l\). For \(t\in J_l\) apply the deduction to \(P/t\).
-For a holding use \(h_U(P)=t h_U(P/t)\). Since \(x_i\) is
-integer valued, \(x_i^p\equiv x_i\bmod p\) at each assignment.
-Rule (ii) of Section~\ref{sec:finite-tags} gives tag 1 on
-\(W_i(ps)/p\). If \(ls/t\in S_i\), then
+Fix \(t\). Choose \(\lambda\) to be \(pt\) if it lies in the
+cell and the nearer endpoint otherwise. Then
+\(|\log(pt/\lambda)|\le r_0/2\).
+At the scaled argument \(P/t\), the held powers have the same
+homogeneous supports. Convolution respects \(H(P)\mapsto tH(P/t)\).
+The split at \(\xi\) of height \(C\) becomes a split at
+\(t\xi\) of height \(tC\). Apply (ii) to the two-line reads
+and take their maximum by (iii). For each input coordinate
+\(\xi_j\le u\le\xi'_j\), the resulting tag-one profile at \(tu\) reaches
 \[
-                ps=(pt/l)(ls/t),\qquad |\log(pt/l)|\le\rho .
+             W_i(ptu)/p\ge16mtu>t ,
 \]
-The read gives \(W_i(ps)/p\ge v_i s\), above \(3t/4\)
-when \(v_i s/t>3/4\). Thus each starting failure set is
-contained in its prescribed dilate. This justifies
-\eqref{eq:k9-seeds} with the actual reads.
+since \(u\ge\xi_j>1/(16m)\). This supplies \eqref{eq:k9-seeds}
+at height \(7t/8\).
 
-Positive dilation preserves addition, intersections and \(O\).
-A cut at \(d\) becomes a cut at \(dt\). Multiplying every
-inequality by \(t>0\) keeps it affine in \((P,t)\).
-The output excludes \(s=t\) throughout \(J_l\).
-Apply Theorem~\ref{th:finite-transfer} with \(B=\R^2\).
-Divide the allowance over this finite list of \(l\)'s,
-concatenate the programs and take the maximum profile.
-The smallest of their positive margins works on \(K\).
+Thus Corollary~\ref{cor:finite-digits} at this scale gives
+\(7t/8\) on \(1\le s/t\le1+\tau\).
+This is at least \(13s/16\), since \(\tau\le1/16\).
+Use fresh split variables at each point and take the maximum
+over all points and cells. If \(ps\in L\), then \(s\ge1/(bp)\).
 \end{proof}
+
+It remains to supply the reads \(W_i\) on the enlarged intervals
+in Lemma~\ref{lem:qualify}. We do this in \eqref{eq:aux-tent}
+with one pair of affine functions for each interval.

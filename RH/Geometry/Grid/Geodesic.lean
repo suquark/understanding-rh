@@ -1,5 +1,6 @@
 module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
-import RH.Tensor.Edges.Crossing
+import RH.Tensor.Edges.Defs
+import RH.Tensor.Cost.Price
 public import RH.Tensor.Cost.Labels
 public import RH.Prices.Local.ApproxChart
 import Mathlib.Tactic.Linarith
@@ -36,6 +37,6 @@ lemma finite_source [Nonempty S] (x : Obj K S) :
   exact ⟨s, x.finite_supp.insert _, this, Subtype.val,
     lift_obj x _ (fun _ hi => ⟨⟨_, Or.inr hi⟩, rfl⟩)⟩
 
-/-! ### Joint convexity of price -/
+
 
 end OAI.NumberTheory.Transcendence.Schanuel.Cube.Geodesic

@@ -1,7 +1,6 @@
 module
 -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Coefficients.Masks.Basic
-import RH.Coefficients.Exchange.SimpleMask
 
 /-!
 # Perturbation into masks
@@ -18,7 +17,90 @@ namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Mask
 
 variable {ι : Type} [Finite ι] [Nonempty ι] {ε : ℝ}
 
-open Pressure.Exchange.SimpleMask
+noncomputable section
+
+/-- Indices record occurrences. Repeated real affine functions need no equality test. -/
+structure Rows where
+  I : Type
+  J : I → Type
+  [rows : Fintype I]
+  [entry : ∀ i, Fintype (J i)]
+  [nonempty : Nonempty I]
+  [has : ∀ i, Nonempty (J i)]
+  line : ∀ i, J i → Pair
+
+attribute [instance] Rows.rows Rows.entry Rows.nonempty Rows.has
+
+namespace Rows
+
+def Holds (s : Rows) (f : PL) : Prop :=
+  ∀ (P : Plane) (r : ℝ), r ≤ f P ↔ ∃ i, ∀ j, r ≤ s.line i j P
+
+def join (s t : Rows) : Rows where
+  I := s.I ⊕ t.I
+  J := Sum.elim s.J t.J
+  entry := by rintro (i|i) <;> simp <;> infer_instance
+  has := by rintro (i|i) <;> simp <;> infer_instance
+  line := fun i => match i with
+    | .inl i => s.line i
+    | .inr i => t.line i
+
+def meet (s t : Rows) : Rows where
+  I := s.I × t.I
+  J i := s.J i.1 ⊕ t.J i.2
+  line i := Sum.elim (s.line i.1) (t.line i.2)
+
+/-- A rational lower enclosure at each occurrence suffices. One may take the
+first index minimizing its rational lower endpoint. -/
+lemma pivots (s : Rows) {δ : ℝ}
+    (q : ∀ i, s.J i → ℚ)
+    (bounds : ∀ i j, (q i j : ℝ) ≤ (s.line i j).b ∧ (s.line i j).b ≤ q i j + δ) :
+    ∃ (p : ∀ i, s.J i) (a : s.I → ℚ),
+      (∀ i j, (a i : ℝ) ≤ (s.line i j).b) ∧ ∀ i, (s.line i (p i)).b ≤ a i + δ := by
+  choose p _ best using fun i => Finset.univ.exists_min_image (q i) Finset.univ_nonempty
+  refine ⟨p,fun i => q i (p i),fun i j => ?_,fun i => (bounds i _).2⟩
+  exact (Rat.cast_le.mpr (best i j (Finset.mem_univ j))).trans (bounds i j).1
+
+lemma lower (s : Rows) {δ : ℝ} (hd : 0 < δ) :
+    ∃ (p : ∀ i, s.J i) (a : s.I → ℚ),
+      (∀ i j, (a i : ℝ) ≤ (s.line i j).b) ∧ ∀ i, (s.line i (p i)).b ≤ a i + δ := by
+  choose q lo hi using fun i j => exists_rat_btwn
+    (sub_lt_self (s.line i j).b hd)
+  exact s.pivots q fun i j => ⟨(hi i j).le,by linarith only [lo i j]⟩
+
+end Rows
+
+/-- Max concatenates the row families. Min takes one row of each family and
+concatenates the two lists of tests. -/
+lemma tests (f : PL) : ∃ s : Rows, s.Holds f := by
+  induction f using PL.induction with
+  | pair p =>
+    exact ⟨{ I := Unit, J := fun _ => Unit, line := fun _ _ => p }, by simp [Rows.Holds]⟩
+  | sup f g hf hg =>
+    obtain ⟨s,hs⟩ := hf
+    obtain ⟨t,ht⟩ := hg
+    refine ⟨s.join t,fun P r => ?_⟩
+    rw [PL.sup_apply,le_max_iff,hs,ht]
+    constructor
+    · rintro (⟨i,h⟩|⟨i,h⟩)
+      · exact ⟨.inl i,h⟩
+      · exact ⟨.inr i,h⟩
+    · rintro ⟨i,h⟩
+      cases i with
+      | inl i => exact .inl ⟨i,h⟩
+      | inr i => exact .inr ⟨i,h⟩
+  | inf f g hf hg =>
+    obtain ⟨s,hs⟩ := hf
+    obtain ⟨t,ht⟩ := hg
+    refine ⟨s.meet t,fun P r => ?_⟩
+    rw [PL.inf_apply,le_min_iff,hs,ht]
+    constructor
+    · rintro ⟨⟨i,x⟩,⟨j,y⟩⟩
+      exact ⟨(i,j),by rintro (k|k); exact x k; exact y k⟩
+    · rintro ⟨⟨i,j⟩,h⟩
+      exact ⟨⟨i,fun k => h (.inl k)⟩,⟨j,fun k => h (.inr k)⟩⟩
+
+end
 
 private lemma lower_tap (s : Rows) {g : PL} (test : s.Holds (-g)) (r : s.I) (x : Plane) :
     ∃ j, s.line r j x ≤ -g x := by

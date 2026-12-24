@@ -1,3 +1,7 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -33,42 +37,49 @@ lemma cut_le {y : ℝ} (hy : 0 ≤ y) (k : ℕ) : cut y k ≤ 1 := by
 lemma cut_nn {y : ℝ} (hy : 0 ≤ y) (k : ℕ) : 0 ≤ cut y k :=
   sum_nonneg fun i _ => atom_nn hy i
 
-lemma atom_add (u d : ℝ) (i : ℕ) :
-    atom (u+d) i = ∑ j ∈ range (i+1), atom u j * atom d (i-j) := by
-  simp only [atom, neg_add, exp_add, add_pow, Finset.sum_div, Finset.mul_sum]
-  apply sum_congr rfl
-  intro j hj
-  have le : j ≤ i := by have := mem_range.mp hj; omega
-  have h : (i.choose j : ℝ) * j.factorial * (i-j).factorial = i.factorial := by
-    exact_mod_cast Nat.choose_mul_factorial_mul_factorial le
-  field_simp
-  rw [← h]
-  ring
+lemma cut_deriv (x : ℝ) (k : ℕ) :
+    HasDerivAt (fun z => cut z k) (-atom x k) x := by
+  induction k with
+  | zero =>
+    simpa [cut,atom] using (hasDerivAt_id' x).neg.exp
+  | succ n ih =>
+    have e : HasDerivAt (fun z => atom z (n+1)) (atom x n - atom x (n+1)) x := by
+      convert (hasDerivAt_id' x).neg.exp.mul
+        (((hasDerivAt_id' x).pow (n+1)).div_const ((n+1).factorial:ℝ)) using 1
+      · rfl
+      simp only [atom,Nat.factorial_succ, Pi.neg_apply, Pi.pow_apply,Nat.succ_sub_one]
+      push_cast
+      field_simp
+      ring
+    simpa only [cut, sum_range_succ,show -atom x n + (atom x n-atom x (n+1)) =
+       -atom x (n+1) by ring] using ih.fun_add e
 
-lemma add_cut (u d : ℝ) (k : ℕ) :
-    cut (u+d) k = ∑ i ∈ range (k+1), atom u i * cut d (k-i) := by
-    induction k with
-    | zero => simp [cut, atom_add]
-    | succ k ih =>
-      rw [show cut (u+d) (k+1) = cut (u+d) k + atom (u+d) (k+1) by
-        simp only [cut,sum_range_succ], ih, atom_add]
-      rw [sum_range_succ (fun i => atom u i * atom d (k+1-i)),
-          sum_range_succ (fun i => atom u i * cut d (k+1-i)), ← add_assoc,
-          ← sum_add_distrib]
-      congr 1
-      · apply sum_congr rfl
-        intro i hi
-        rw [← mul_add, show k+1-i=k-i+1 by have := mem_range.mp hi; omega]
-        simp only [cut, sum_range_succ]
-      · simp [cut]
+/-- Keep term k at exp v. The case v = 0 also bounds the ordinary slope. -/
+lemma atom_tilt {y : ℝ} (hy : 0 ≤ y) (v : ℝ) (k : ℕ) :
+    atom y k ≤ exp ((exp v-1)*y-k*v) := by
+  rw [exp_sub,exp_nat_mul,le_div_iff₀ (by positivity)]
+  exact (single_le_sum (f:=fun i => atom y i * (exp v)^i)
+    (fun i _ => mul_nonneg (atom_nn hy _) (by positivity)) (mem_range.mpr (Nat.lt_succ_self k))).trans
+    (sum_le_hasSum _ (fun i _ => mul_nonneg (atom_nn hy _) (by positivity)) (gen y (exp v)))
+
+/-- One point of the interval gives both signs and the estimate for either tail. -/
+lemma win_at {u d : ℝ} (hd : 0 ≤ d) (k : ℕ) :
+    ∃ y ∈ Set.Icc u (u+d), win u d k = d * atom y k := by
+  rcases hd.eq_or_lt with h | h
+  · subst d
+    exact ⟨u, by simp, by simp [win]⟩
+  obtain ⟨y,hy,e⟩ := exists_hasDerivAt_eq_slope (fun t => cut t k) (fun t => -atom t k)
+    (show u < u+d by linarith) (fun t _ => (cut_deriv t k).continuousAt.continuousWithinAt)
+    (fun t _ => cut_deriv t k)
+  rw [add_sub_cancel_left, eq_div_iff h.ne'] at e
+  exact ⟨y,Set.Ioo_subset_Icc_self hy, by unfold win; linarith⟩
+
+lemma win_nn {u d : ℝ} (hu : 0 ≤ u) (hd : 0 ≤ d) (k : ℕ) : 0 ≤ win u d k := by
+  obtain ⟨y,hy,e⟩ := win_at (u:=u) hd k
+  rw [e]
+  exact mul_nonneg hd (atom_nn (hu.trans hy.1) k)
 
 lemma decreasing {u d : ℝ} (hu : 0 ≤ u) (hd : 0 ≤ d) (k : ℕ) :
-    cut (u+d) k ≤ cut u k := by
-  rw [add_cut]
-  apply sum_le_sum
-  exact fun i _ => mul_le_of_le_one_right (atom_nn hu i) (cut_le hd _)
-
-lemma win_nn {u d : ℝ} (hu : 0 ≤ u) (hd : 0 ≤ d) (k : ℕ) : 0 ≤ win u d k :=
-  sub_nonneg.mpr (decreasing hu hd k)
+    cut (u+d) k ≤ cut u k := sub_nonneg.mp (win_nn hu hd k)
 
 end Disk

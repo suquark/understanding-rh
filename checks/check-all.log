@@ -1,0 +1,516 @@
+Python 3.12.14 pypdf 6.21.4
+Output written on build/paper.pdf (179 pages, 1729780 bytes).
+Verified printed contents and all numbered bookmark levels 144
+Confirmed title coordinates 146 and numbers at internal links 1098
+Running heads 168 part openings 6 reference sheet 1 contents links 60
+Pages 179 front matter 4 end of proof 161 first appendix page 163
+TeX files 80 parts 6 sections 22 labels 432 source reference calls 1110 number lookups 157
+Statement and example counts {'Theorem': 17, 'Proposition': 9, 'Lemma': 30, 'Corollary': 5, 'Remark': 0, 'Construction': 0, 'Example': 40, 'Definition': 0}
+Named destinations 723 bookmarks 228 figure bookmarks 37 embedded fonts 42
+Internal links 1195 external annotations 19 distinct URLs 17 (syntax checked offline)
+PDF SHA256 ff92e37f4b61345293882b73d32dde23e68285c7425efa76a2d4463fbb3324d0
+--- check_arithmetic.py
+The same prime count at the individual and common periods verified.
+Half-open intervals, scores, plotted prime sets and failed length log(252/221) verified.
+Integer threshold, ties and simultaneous rounding error exponents verified.
+rational example with initial tie and reversed second choice passed
+interval updates: 241, exact agreement with all dense scores and totals
+greedy t=1, X=5, C=32: 215 marks, 429 probes, 0 maximizing ties; max excess 0.4407075
+interval updates: 785, exact agreement with all dense scores and totals
+greedy t=1, X=12, C=64: 745 marks, 1489 probes, 0 maximizing ties; max excess 0.5737171
+interval updates: 877, exact agreement with all dense scores and totals
+greedy t=2, X=2, C=48: 754 marks, 1507 probes, 0 maximizing ties; max excess 0.1621701
+--- check_carries.py
+Both signed quotients, plotted steps and all one-position changes verified.
+1048576 splits checked, 878592 negative corrected sums, 16 possible decoded words.
+Uncorrected prefix changes, carry and current bits {(False, 0, 1): 176, (True, 0, 1): 3664, (False, 0, 0): 176, (True, 0, 0): 3664, (False, 1, 1): 208, (True, 1, 1): 4016, (False, 1, 0): 208, (True, 1, 0): 4016}
+Integer quotient cases including the negative extreme {(True, False): 9341, (True, True): 591, (False, False): 8700}
+Binary sum size and 16n margin checked on 8 examples.
+All requested bit positions and complete outputs: 56320 2046
+Multi-copy entries, equal totals, odd sectors, nonzero even sectors: 19600 4704 285 15
+--- check_choice.py
+Endpoint jumps, one-sided atom estimates and total drops: 417
+rational example with initial tie and reversed second choice passed
+interval updates: 241, exact agreement with all dense scores and totals
+greedy t=1, X=5, C=32: 215 marks, 429 probes, 0 maximizing ties; max excess 0.4407075
+interval updates: 785, exact agreement with all dense scores and totals
+greedy t=1, X=12, C=64: 745 marks, 1489 probes, 0 maximizing ties; max excess 0.5737171
+interval updates: 877, exact agreement with all dense scores and totals
+greedy t=2, X=2, C=48: 754 marks, 1507 probes, 0 maximizing ties; max excess 0.1621701
+--- check_commutator.py
+Block lengths, type counts and the factor a/(2n) checked.
+Even-index restriction [1, 16, 144, 100, 1764, 676]
+Independent shifts [32, 98304, 4374, 243, 125]
+Simultaneous list entries 11724
+Matched positions in two-coordinate examples [32, 243]
+Entries of the two independent wires [64, 324, 6561]
+One scale, one binary sum and the strict price inequality checked.
+--- check_copy.py
+Figure and zero test: 64 rows, 896 ordered pairs with unequal answers, two minimal hulls.
+Hull, directions, periods and the hidden coordinate: 256 instances on 120 inputs.
+Partial sums with a fixed total: 480 nonzero changes checked.
+Equal subset sums at n = 3 preserve all 64 counts. New multiplicities: [2, 0, 0, 2, 2, 0]
+n = 5. All 1024 input pairs agree, as do 32 adaptive strategies. Three position labels separate the two families.
+n = 3 permutations 6 representatives 3 assignments 48 cuts checked 32
+n = 4 permutations 24 representatives 12 assignments 384 cuts checked 32
+n = 5 permutations 120 representatives 60 assignments 3840 cuts checked 32
+n = 6 permutations 720 representatives 360 assignments 46080 cuts checked 32
+--- check_crossings.py
+Checked the boundary form, figures and 192 integer parameter tuples
+Simultaneous integer remainders 360
+--- check_cube.py
+common offset lists 66
+directed paths 47579
+distinct wires at repeated positions 30
+grids with repeated anchor locations 15
+independent order inequalities 3343
+paired faces 81
+projected zero wires 4053
+repeated vectors 2495
+rounded pair comparisons 90
+rounded placements 27
+simultaneous translations 49104
+unmoved faces caught 24
+unrounded placements 5
+wrong chain match caught 4
+wrong order caught 1
+Common scale, eta and least H 1 16849
+Common scale, eta and least H 1/1000000 16848000001
+Common scale, eta and least H 1/1000000000000000000000000 16848000000000000000000000001
+--- check_cut_columns.py
+Scalar rows, terminal factors and printed entries verified.
+Weighted multiplication and the distinction between projected and free columns checked.
+Separate polynomial regressions with a truncated transform
+Truncated transform on basis columns 66417
+Comparison cut coefficients in two variables 72177
+q, m, h, j, F_0=xy, f_0=xy mod q 3 3 1 3 False False
+q, m, h, j, F_0=xy, f_0=xy mod q 2 4 4 52 True False
+q, m, h, j, F_0=xy, f_0=xy mod q 2 16 4 209 False False
+Cut coefficients in the two variables 80436
+Polynomial example at q=3: z, error, z-q^j xy = 127 100 -35
+closed cell endpoints = 7992
+combined boundary cuts = 972
+convex power minima = 342
+coordinate comparisons including saturation = 28086
+cutoff counterexamples = 4
+earlier tags in the prefix = 100719
+fixed half-plane parameter sets = 36
+formal cut column coefficients = 111240
+formal cut weighted sums = 17685
+high coefficients matched before evaluation = 1103
+independent free-column specializations = 8821
+line-mask tests = 346
+monomial profile coefficients = 21000
+one cut, both inherited bounds = 1728
+one-cut monomial entries = 1933915
+one-cut row identities = 9215
+pairs of earlier and later rows = 33123
+printed scalar entries = 24
+raising the tag = 1359
+right-side cut inequalities = 552
+saturated single steps = 519
+saturating the tag = 3255
+scalar cuts at a common displacement = 9275
+scalar earlier rows = 11020
+scalar formal coefficients = 17727
+scalar manuscript formulas = 81
+scalar terminal rows = 2671
+signed order thresholds = 18410
+signed terminal rescalings = 656
+simultaneous bit checks = 637
+single large power points = 389079
+specializations of the common cut = 810
+starting the tag = 67
+tag domains for complete prefixes = 1300
+telescoping weighted rows = 5529
+terminal coordinates = 2671
+terminal entries with at least m factors = 4261
+terminal residue and quotient checks = 23814
+terminal tag regions = 60
+two-degree selections vs scalar sums = 164
+uncapped coordinates = 171
+unchanged order after a move = 4443
+weighted multiplication identities = 324
+OK
+320 old extreme means
+1600 oriented membership tests
+80 two degree choices and two terminal sides
+40 failures prevented by synchronizing the last line
+6 last-position integer endpoint checks
+--- check_digits.py
+Printed terms 4*4-9=7 and 64*1-2*20=24. Signed total -17, weighted sum 72, error -89.
+affine tests including degree zero = 76800
+algebraic checks on late rows = 1106
+assembled lane outputs = 30
+backward directions without an exterior guarantee = 896
+binary labels shared across partners = 60
+binary selected products = 120
+binary split histories = 6361
+changed last residues = 3339
+collinear base points = 588
+complete word early = 248
+complete word late = 256
+conditional full differences = 4
+conditional order tests = 529
+congruences that are not equalities = 3058
+counts exceeding the tag cap = 389
+earlier-row convex hulls = 8676
+exact fan endpoint and cost checks = 5
+extra bit needed = 2131
+extra factors at a shifted prime = 5
+extreme labels after permutation = 5364
+fixed-scale endpoint tests = 64
+incorrect shifts or cut orders rejected = 3
+independent terminal choices = 3204
+integer and residue recoveries at a missing sector = 45664
+joint transform estimates = 3257
+large parameter exponent checks = 3
+lower bits suffice = 99942
+lower exterior including ray = 557
+manuscript checks = 10
+negative adjusted pieces = 757
+negative carries in sector recovery = 34668
+negative horizontal site needed = 595
+negative modular inputs = 780
+negative site inclusion tests = 20
+negative terminal e = 2144
+negative terminal f = 1550
+nonzero even adjustments = 1789
+nonzero first pieces of zero inputs = 215
+ordinary cut larger than terminal bound = 1
+ordinary scalar cuts = 2945
+overlong truncations exposing row m-1 = 135
+parallel pairs of choices = 540
+permuted formal squares and actual bits = 36
+prescribed sums, including support overlaps = 19500
+prime identity coefficients = 149
+printed scalar mutations detected = 24
+retained bits different from xy = 63
+reversible one-bit updates on the computed tables = 7590
+scalar terms with conditional multiplicity = 41
+scalar translation and truncation tests = 144450
+short row reads = 733
+shortened late labels at both bits = 64
+signed subset sums = 29
+simultaneous error maxima = 14
+single-factor prime shifts = 20
+slope pairs (both implications) = 2200
+successive readings of a sum = 4368
+terminal boundaries in both orders = 448
+terminal pairs without earlier reads = 161
+two nonnegative differences = 4320
+two polynomial ranges = 7
+two-sided residue bits = 70209
+two-sided support tests = 1620
+upper and lower cuts including both axes = 4335
+upper exterior including ray = 557
+whole fan directions including boundaries = 289
+word transpositions and forced first packets = 5036
+OK
+--- check_disks.py
+Leaf disks and grouped products (tail, retained, even) 16 [288, 1716, 2448]
+--- check_divided.py
+Correct divided translation gives 1. Reusing the ordinary coefficient gives 3.
+Ordinary 225 convolutions and 3375 three-layer arrays with degree cuts and scores
+Divided 225 convolutions and 3375 three-layer arrays with degree cuts and scores
+72 weighted word counts with fixed group charges
+--- check_division.py
+Exact sine recurrence and endpoints, coefficients 8512
+Exact integer divisions and successive differences 1576
+All-length product counts at both cutoffs 815 and counterexample 257 > 256
+Squared divisor, boundary height and numerator bounds checked.
+--- check_endpoints.py
+Proof order, pressure margins, 432 labels and 179 pages checked.
+--- check_examples.py
+Checked the profile decrease criterion in 3,600 cases.
+Both signed row examples, sum -17 and all 1,024 choices of the second split checked.
+Verified the one-bit increments, both copy costs and the final surplus.
+Common rational logarithms and the finite list of coefficient rates checked.
+Plotted slopes, three intervals and the horizontal fraction verified.
+Both signed two-lane products agree with the printed ordered pairs.
+Signed products, sector slices, quotient and connecting bits passed.
+--- check_factorials.py
+remainder_test 59475
+exchange_test 41052
+pair_test 1664
+joint_power_test 40802
+signed_test 25300
+ordinary low weights, with contributions, retained [480, 450, 480]
+divided low weights, with contributions, retained [480, 450, 480]
+shifted positive cells 14976
+strip, boundaries, scaled savings 4884
+fixed-scale explicit bound and dyadic cutoff OK
+--- check_figures.py
+All 37 numbered figures match the printed order.
+Dependency graph on p. 162: 15 theorems, 35 nodes, 41 edges, unique sink Theorem 1, 56 checked links.
+Residue classes, ordered diagonal pairs, triangle and strict bounds verified.
+Prime intervals, digits and both price ranges agree.
+The arithmetic and geometry examples agree.
+Price bounds, four matched positions and all nine remainder entries checked.
+rational example with initial tie and reversed second choice passed
+Verified the three regions and both slopes at 4/3.
+Both rays give the same translated residue. Each translation permutes the full alphabet.
+Verified the 25-point image, 56 discarded pairs, both paths and their scores.
+Checked all 288 midpoint comparisons and both totals of 36.
+Checked the vertical word transfer, grid calculations and three-bit contraction.
+Signed coefficients, the digit split, reading supports and the outline agree.
+Paired powers, input weight 12 and coefficient of weight 9 verified.
+The moving intersection, row loss, tangent disks and the common dilation agree.
+--- check_finite.py
+The common-column test includes the weak failure boundary.
+Repeated prices, arbitrary copy numbers and the simultaneous upper tests checked.
+--- check_gray.py
+Hypercube addresses and bit flips 32764 212992
+Exhaustive binary sorts up to 16 slots: 65814 rejected mutations: 1032
+--- check_grid_counts.py
+7737 coefficient identities checked, j=0,...,5, including signed, zero and rational entries.
+First difference, coefficient extraction and non-unit sequences
+7736 coefficient entries from local permutations checked, including both endpoint counts.
+Signed digits reconstructed 5324 rows with ties, zeros and negative entries.
+--- check_grid_evaluation.py
+Rounded chains and boundary counts: 196
+Full boundary 65536 coordinates. Projection 4096 nonzero 64
+Integer grid expansions: 64 two-block tests with 4096 entries
+Full batches at 2 and 3: [24, 24]
+Upper scale: 144 lists, 20736 rows, 5184 at zero scale
+Supply lengths: {'pairs': 21168, 'padded': 2160, 'one-long': 2592, 'discarded': 14688, 'wrong-rounding': 864}
+Strict budget: s = 1048576 b = 32 N = 33554432 J = 33554432 L = 1048576 r bits = 113 ell = 1813388729421943762059264 movement = 15/256 delta = 1/4 j = 1,2,3
+--- check_height.py
+Averaging a step of length b {'all widths': 120, 'coupled lists': 35, 'axis lists': 5075, 'boundary lists': 35, 'common layouts': 36}
+Chain pairs with both indices retained 2952
+Additional check of joins and local maps {'nonzero unequal ends': 761, 'off-diagonal outputs': 48, 'nonzero forms': 24, 'joined entries': 1536}
+Positive batch powers at all occupied cells {'branch groups': 910, 'power norms': 408}
+Per-letter error, motion and product budgets {'negative G entries': 144, 'words': 960, 'wire-only words': 192}
+Distant pairs, exact grid steps and shared offsets {'joint changes': 4326, 'shifted ends': 27892, 'empty chains': 2333, 'directions': 14}
+Support and untouched factors {'individual images': 5364, 'off-diagonal images': 5024, 'matching output entries': 340, 'detected spectator permutations': 3}
+Two branch counts and prime norms {'terms': 2970, 'nonintegral at prime': 462, 'trees': 270}
+Integer supply lengths {'not divisible by r': 64, 'prices': 2016, 'retained': 16992, 'retained with long factor': 13248, 'discarded': 21312}
+multi-indices and no permissible decrease 50483 4232
+Separate integer offset test {'node entries': 8664, 'root grade entries': 522, 'trees': 48}
+Finite predecessor exclusions {'finite rejections': 580, 'predecessor uses': 1058, 'forced lower bounds': 18, 'first exact fits': 6}
+Predecessor margins {'excluded enlarged rows': 54, 'long inputs': 54, 'zero caps': 18}
+Height rule and selection at a common shift {'height tests': 288, 'common batch sizes': 216, 'ties': 48, 'exclusions': 72, 'one cell for all primes and wires': 324}
+Integer power comparisons {'strict drops': 543, 'ties': 20, 'keep': 625, 'signed comparisons': 4536}
+Single-target replacement tree {'states': 224, 'zero caps': 5, 'reached operation limit': 0, 'product steps': 11664, 'missing on failure': 288}
+Joined grid, all chains, one-norm exponent 27 18 36
+Joined grid, all chains, one-norm exponent 216 72 144
+Contracted words and prime norms 1022
+--- check_height_formulas.py
+Height checks. 140 linked expressions, 0 inconsistent relations
+Rejected all 140 single changes in memory.
+Marked arrays, joined ends, lines 9556 13130 8762
+Verified the two counts of fixed blocks and tails for 360 choices.
+Disjoint translates of original segments 4356
+Dyadic translation support and midpoint alignments verified
+Power coefficients grouped by total exponent 210
+Bounded integer products split at nonnegative sums 5485
+Both implications of the block rounding inequalities checked.
+One column supplies each full product 16075
+Entries checked after rational tensor powers and arbitrary binary maps 5460
+Families separated by height-zero forms in the unrestricted example 32916
+Two rounded connecting lengths and the common translation checked.
+--- check_interval_weights.py
+Columns before and after substitution, both bit values and both labels: 15408
+Individual prime scores, damping and two-sided interpolation: 3456
+Absolute coefficient products grouped by sector: 1 27
+Absolute coefficient products grouped by sector: 2 125
+Absolute coefficient products grouped by sector: 3 343
+Piece crossing, row-shift negative control and reference shoulders: OK
+Prefix tests and open intervals: 4165 single step: 784 two prime endpoints: 13
+Gap boundaries, both certificates and the larger Lean interval: 18
+Equal grid intervals and the last falling side: 6106
+Exponent bounds, including 2t=C0: OK
+Plateau, exterior zeros and a common finite error allowance verified.
+Rational cost and search margins: OK
+nearest-sample cells including ties	1945
+coefficient sums	3024
+score identities	17496
+rounded open intervals	1290
+prefix steps	269
+affine endpoint and interior probes	2834
+strict gaps from one extra half-offset	1405
+active raised masks	1146
+finite maxima	8019
+final charges	15
+--- check_lengths.py
+mixed lists 70756 at equality 16426 strict exclusions 205732
+heterogeneous supplies and heights 110160
+height counterexample 840 vs 864 entries 37 columns 36
+marking every singleton would list 4097 instead of at most 256
+crossing constants at both endpoints passed
+Fixed blocks, arbitrary heights and both contractions passed
+--- check_local_prices.py
+Cap tests {'drop': 120, 'keep': 1648, 'tie': 54}
+Preservation for cleared norms 13 and 3, including a zero cap
+Translated chains by length {1: 118, 2: 49, 3: 67, 4: 3, 5: 2, 6: 2, 7: 2, 8: 2, 9: 1}
+Joint scores 1/2, 1, 1/2, 0. Mixed target loss 1 exceeds 1/2.
+--- check_local_totals.py
+whole-box entries 153600
+valuation tests 17472
+score comparisons 336
+inherited bounds 2952
+intercept differences 36
+--- check_masks.py
+Omitted minima, union profiles and scaled rays 3905 5240 5628
+Collinear masks and finite transfers 198 990
+--- check_matrix_price.py
+Nonsingular matrices, determinant, rank and minimum valuation: 13920
+Exact grouped sums and binary projection bounds: 210
+V and U at 2, scale and distance one: log(13/8), log(3/2)
+--- check_pair.py
+Four ray coordinates, the 3-4-5 triangle and rectangle coordinates checked.
+Clipped profiles and reflected pairs 630 right column bounds 490
+Formal two-product replacement checked on 4096 polynomial inputs.
+Telescoping, seams and failures outside the price cutoff 420 33 41
+Fixed midpoint, clipped support, inner rectangle and reflection 1080
+--- check_palette.py
+Checked inks outside 37 diagrams in the loaded TeX files.
+Visible blue text in all 1214 link regions on the 179 rendered pages.
+--- check_power_lists.py
+225 convolutions and 3375 three-layer arrays passed.
+Finite prefix counts and the common wire cutoff passed.
+288 uniform comparisons for the first passing finite list.
+64 minimum bounds checked, including 7 sharp examples on cycles.
+--- check_prime.py
+Exact binary exponents and both branches of the scale formula: 24
+Period products, m^32 test and four exact prime intervals passed.
+Endpoint representatives: 336 including the shared mark 12/11.
+The closed example has just one successful point, 9/7.
+Prime weights and real pole checked. Recovered 480 pairs, 112 with a zero observation.
+Certified 201 rounded ordinates for the prime deficit.
+Certified 201 rounded ordinates for prime squares.
+Block endpoints and common degree range passed.
+Degree rounding and both tail inequalities passed.
+--- check_radius.py
+References and order checked.
+Formal polynomial evaluations, tests on powers 7140 192
+Triangle triples, copy trials, false positives mod two 22050 127687 2730
+Linear pieces and exact support increments 553 13825
+Support integrals, half-perimeters and endpoints 511 2044
+--- check_recovery.py
+Matched all 6 prime-power rows and 6635 terms.
+Matched all 5 Euler rows at 16 places.
+certified: |eta| < 2^-85, |eta prime| > 1/2, one zero in radius 2^-80
+--- check_reflection.py
+Vertical word tensors and wire contraction: 1024 slots, 8 terms.
+Numbered lists with independent copies: 20244 tuples including repeated permutations.
+Printed arrows: 2, 4, 1, 3. Bundled letters: 3, 4, 7, 8, 1, 2, 5, 6.
+Normalised rows recovered on both sides 23595
+70240 translated tensor coefficients verified.
+Matching: 66883 indexed pairs of lists, 15385 directly expanded coefficients.
+19440 top-edge list comparisons and cancellations verified.
+Fixed length, list price per row and the digit margins checked.
+131031 paired score comparisons and 4047 midpoint thresholds verified.
+3 exact tied pairs and 30 numerical double counts checked.
+5181 oriented displacements, 3960 nonzero errors and two strict obstructions.
+4329 parallel displacements and division points checked.
+Balanced divisions by selected site and ties {1: 805555, 'tie': 245905, 3: 32464}
+2282 chord systems, 174 strict changes of longer chord.
+3600 exact distance checks on fixed placements, including repeated sites.
+Binary fork, both endpoint fractions and 1152 lane identities verified.
+Both fan ranges, polygon boundaries and remaining margins checked.
+--- check_reports.py
+Gaps, order, repeated ranks and independent keys checked.
+Rejected changes to cable histories 5952
+Verified uniqueness of the computation for each input with one allowed list
+Opposite histories add 21 distinct sites
+Sites, vertices, parts, cut edges and off-part ranks 64 5632 648 747 2147
+Sites, vertices, parts, cut edges and off-part ranks 64 1600 256 415 896
+Signed assignments and cancelling pairs 512 128 {0: Fraction(32, 1), 1: Fraction(-32, 1)}
+Ordered multisets with repeated rows, group names and distinct input slots 70
+Checked fixed exponents for lengths, volumes and address encodings
+--- check_row_identity.py
+G, Y, B, (v_beta,v_alpha), common residues, e0 [(21, -9, 8, (-4, -13), (4, 3), 1), (15, -7, 4, (2, -7), (6, 5), 1), (18, 14, 0, (35, 15), (35, 15), 20), (21, -9, 8, (-13, -4), (3, 4), 7)]
+counts {'independent tail checks': 592, 'entry_equalities': 16095, 'formal_prime_coefficients': 11139, 'tag_index_bounds': 26308, 'terms above the degree cutoff': 1229, 'inner_reads': 1679, 'short': 535, 'terminal-only reads': 114, 'long': 57}
+--- check_sectors.py
+Common sums, simultaneous shifts and the reference pressure check out.
+Two-clause and three-clause masks: 720 exact tests and 30 enclosure checks OK
+Integer alphabets, common modulus and half-perimeter bound OK
+1 planes, 1 distinct index sets, 625 checked points, 0 with ties
+3 planes, 2 distinct index sets, 625 checked points, 50 with ties
+4 planes, 3 distinct index sets, 625 checked points, 75 with ties
+7 planes, 12 distinct index sets, 625 checked points, 250 with ties
+--- check_selection.py
+first accepted toy grid m=2, M=8, octaves=1: A=64, failures=[6, 3, 2, 0]
+first accepted toy grid m=3, M=8, octaves=1: A=256, failures=[6, 3, 2, 4, 2, 0]
+first accepted toy grid m=4, M=16, octaves=1: A=2048, failures=[11, 9, 4, 9, 4, 2, 3, 0]
+first accepted toy grid m=2, M=8, octaves=2: A=64, failures=[9, 5, 2, 0]
+Closed and half-open counts 1584 right 405 left 267 empty 141 both 63
+maximizers at endpoints and intersections 3202 all mark gaps and the common output interval checked
+actual-size inputs checked by exponents; no construction of 2^w
+--- check_separator.py
+{'load levels': 8340, 'mergers': 4942, 'whole parts replayed': 1883, 'corrupted histories rejected': 126, 'centres with more than R earlier neighbours': 1, 'small multigraphs': 431, 'arbitrary rotations': 136}
+--- check_share.py
+Local inverse of the selected bijection 5039
+Reversible translation of both lists of shares 3024
+Recovered bits and failures omitting either input 32736 16368 16368
+Reflected rays, both boundary slopes and error allowances 300
+Failed subtractions after moving the carry to the interpolated site 210
+--- check_subsets.py
+Subset operator pairs on basis elements 25698
+Signed tensor entries from the two transmission orders 1104
+Adjacent level bounds, including ties 2793
+Two-row probability tables, nonproduct cases, signs of the change 728 636 {-1: 1908, 0: 1908, 1: 1908}
+Synchronous comparisons, signs and power normalization 1620
+Paid projection bounds and the three segment supports checked.
+--- check_terminal_order.py
+Local proposals, accepted, free outer ports used 5172632 66 33
+Uniqueness needs the root count and both directions
+Order, faces, genus (2, 1, 0) [1, 2, 3] 0
+Order, faces, genus (0, 1, 2) [1, 2, 1] 1
+--- check_top_digit.py
+One total, whole residues and centred integer recovery 5258 small cases and two long sums
+440 partial sums and 4320 changes of interval. 64 three-expression assignments.
+Field-index power readout and degree counts for q=2,3,5,7,11.
+Vertical support and packet cutoffs: 120
+Permutation and separated products verified.
+Sum of the degree losses and the comparison tolerances OK.
+16 degree and terminal budget endpoints checked.
+152 shift lists checked against both high-digit band constructions.
+2268 conditional supports, 900 target endpoints and 288 scalar tag transitions verified.
+5376 terminal support comparisons in both orders.
+81920 label and integer recoveries from a single total.
+Both orders of the endpoint test and the triangle side lengths checked.
+--- check_total_price.py
+Integer targets {'ordinary entries': 64, 'clearing and scaling': 112, 'grouped terms': 108}
+Conditional implications {'batch comparisons': 576, 'zero caps': 48, 'selected cells': 48, 'excluded low wires': 64}
+Joint translates (including zero and repeated displacements) 909
+--- check_vandermonde.py
+Printed V, W, reductions, reversible integer operations, selectors and three-site labels checked.
+Signed points, prime-power collisions and odd triples: {'groups': 1485, 'valuations': 7425, 'deeper examples': 15, 'odd triples': 560}
+Rational shift and all coefficients of the binomial rows: 1368
+Three coefficient columns, geometric sums and the prime weight bound checked.
+--- check_waves.py
+10496 exact weighted maps and inverses, 12 long two-mesh counts
+960 two-row transfer entries including the empty old list
+268 sphere projections for the three changes of slope, including the disk boundary
+336 dyadic projected samples and 22815 discarded and retained thresholds, including equality
+27 finite plane grids, with both endpoints and negative shifts
+3125 exact secant decompositions, including equal endpoints, and 3325 polygonal evaluations
+1540 band identities checked. Maximum numerical error 1.1437854315430153e-12
+2856 derivative sums on the two rays including endpoints
+16 grid averages of the maximum of three affine functions
+99 exact rational doubling identities
+12 scales and thresholds for annuli, tails, and wire integrals. Plane factor 1/2.
+--- check_windows.py
+Multiplicity tables: 19683 with changes across pieces: 16308
+Shifted closed partitions, late bit payments: 190 1520
+Shifted masks: 120 exact probes: 44168 degree charges: 5508
+Consecutive rational gaps: 2356 prefix and open endpoint tests: (192, 1173) closed hits and points requiring the enlarged cell: (1901, 1)
+Common output interval and powers for every bit: 686
+Two-shift budgets and repeated-charge counterexamples verified.
+Two bounds on a fixed sector and the maximum over a pair 486
+Groups, changes of best row and failures when only one reference is paid 46875 1875 37635
+first accepted toy grid m=2, M=8, octaves=1: A=64, failures=[6, 3, 2, 0]
+first accepted toy grid m=3, M=8, octaves=1: A=256, failures=[6, 3, 2, 4, 2, 0]
+first accepted toy grid m=4, M=16, octaves=1: A=2048, failures=[11, 9, 4, 9, 4, 2, 3, 0]
+first accepted toy grid m=2, M=8, octaves=2: A=64, failures=[9, 5, 2, 0]
+Closed and half-open counts 1584 right 405 left 267 empty 141 both 63
+maximizers at endpoints and intersections 3202 all mark gaps and the common output interval checked
+actual-size inputs checked by exponents; no construction of 2^w
+--- check_wires.py
+Identity chain lengths 1–5 contracted exactly
+Multinomial multiplicities and group counts verified for m ≤ 4, n ≤ 6
+Renumbering at two sites OK
+Translated wire counts, repeated positions and long-wire endpoints agree.
+Completed 49 scripts and checked the page allocation.

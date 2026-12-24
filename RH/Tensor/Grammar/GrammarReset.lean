@@ -70,13 +70,6 @@ def overhead (K e n Z d : ℕ) : ℕ :=
   let label := prof * ((n+n+2)^1000 * (n+2)^e)
   (label * (label * 4)^4 + 2)^K
 
-theorem overhead_mono {e n' Z' d d' : ℕ}
-    (hn : n ≤ n') (hZ : Z ≤ Z') (hd : d ≤ d') :
-    overhead K e n Z d ≤ overhead K e n' Z' d' := by
-  unfold overhead
-  dsimp only
-  gcongr <;> omega
-
 section
 
 variable [NeZero b] {U : Kit b D}
@@ -563,27 +556,6 @@ def Budgeted (U : ∀ i, Kit (b i) D) (G : CostGate D)
 
 variable {G : CostGate D} {j : ℤ} {q N : ℕ} {P : ℤ → Prop}
 
-theorem Budgeted.of_proj {U L : ∀ i, Kit (b i) D}
-    (h : Budgeted L G x j q N P)
-    (p : ∀ i, (U i).toKnit.Proj (L i).toKnit) :
-    Budgeted U G x j q N P := by
-  intro u
-  rw [← volume_proj p, ← bill_proj p]
-  exact h _
-
-/-- The volume upper bound at a structural configuration of nonzero weight. -/
-theorem Budgeted.on_deck {L : ∀ i, Deck (b i) D}
-    (h : Budgeted (fun i => (L i).full) G x j q N P) (c : ∀ i, (L i).Cfg (x i))
-    (hc : G.Accept j (bill c))
-    (hw : ∏ i, (L i).weight (c i) ≠ 0) :
-    volume q c ≤ N := by
-  rw [Finset.prod_ne_zero_iff] at hw
-  choose u hu using fun i => (L i).lift_weight (hw i (Finset.mem_univ _))
-  obtain rfl := funext hu
-  rw [bill_proj] at hc
-  rw [volume_proj]
-  exact (h u hc).1
-
 namespace Init
 
 variable {u : ℕ} (S : ∀ i, Slab (b i)) (hb : ∀ i, 0 < b i)
@@ -598,14 +570,6 @@ theorem bundle (hj : j ≤ 0) :
   simp_rw [fun i => value (S i) (hb i) (hs i)]
   rw [Fintype.prod_sum, Int.cast_sum, Finset.mul_sum]
   simp [CostGate.exponent]
-
-theorem budgeted (h : (∑ i, b i) * n ≤ N) (hP : ∀ e, P e) :
-    Budgeted (fun i => kit (S i) (hb i) (hs i)) gate x j q N P := by
-  intro c _
-  refine ⟨le_trans ?_ h,hP _⟩
-  rw [Finset.sum_mul]
-  exact Finset.sum_le_sum fun i _ =>
-    (mass _ _ _ q (c i)).trans (Nat.le_mul_of_pos_left _ (hb i))
 
 end Init
 

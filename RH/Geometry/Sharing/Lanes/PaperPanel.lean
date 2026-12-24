@@ -1,6 +1,10 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
-public import RH.Geometry.Sharing.Lanes.PaperVisible
-public import RH.Geometry.Sharing.Lanes.PaperJointView
+public import RH.Bounds.Demand.FiniteCosts
+public import RH.Prices.Station.TrialBasic
+public import RH.Prices.Views.Restrictions
+public import RH.Geometry.Sharing.Bounds.PaperRateRow
+public import RH.Coefficients.Bose.Press
 
 /-! Compare families of readings by their finite tests. A proof of equality
 provides finite lists in both directions, for every requested accuracy. -/

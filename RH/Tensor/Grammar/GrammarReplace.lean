@@ -162,10 +162,6 @@ theorem realize {V : Type} [Finite V] {f : V → L.R}
   have lift : Nonempty (H.OpenLift (List.ofFn stub)) := by
     rw [show stub = l.get by rfl, List.ofFn_get]
     exact lift
-  have sep (v : Subtype p) (ht : L.terminal (g v) ≠ none) :
-      p (G.flip (v,0)).1 := by
-    rw [hp.stub v.1 ht]
-    exact v.2
   obtain ⟨v,hv⟩ := hi
   let W : Window b k := {
     V := Subtype p
@@ -177,11 +173,6 @@ theorem realize {V : Type} [Finite V] {f : V → L.R}
     inj := inj
     fixed := fun s => fixed _ ((range _).mp ⟨_,rfl⟩)
     terminal := L.terminal ∘ g
-    term_fixed := by
-      intro u ht
-      rw [show H = G.induce p from rfl, G.induce_flip_of_pos _ _ (sep u ht)]
-      simp [hp.stub u.1 ht]
-    sep := fun u ht h => (range _).mp h (sep u ht)
   }
   refine ⟨⟨Multiset.tab g, ⟨{
     k := k

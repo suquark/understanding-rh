@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Station.FinitePrice
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.Ring
@@ -44,10 +44,6 @@ theorem sub (hf : Affine f) (hg : Affine g) : Affine (fun x => f x - g x) := by
 theorem neg (hf : Affine f) : Affine (fun x => -f x) := by
   obtain ⟨a,ha⟩ := hf
   exact ⟨fun i => -a i,fun i x t => by dsimp only; rw [ha]; ring⟩
-
-theorem scale (c : ℝ) (hf : Affine f) : Affine (fun x => c * f x) := by
-  obtain ⟨a,ha⟩ := hf
-  exact ⟨fun i => c * a i,fun i x t => by dsimp only; rw [ha]; ring⟩
 
 theorem test (hf : Affine f) : FiniteTest (fun ε x => f x ≤ ε) := by
   obtain ⟨a,ha⟩ := hf

@@ -1,0 +1,373 @@
+\clearpage
+\bookmarksetup{startatroot}
+\section{Free copying and bipartite comparisons}\label{sec:copy-criterion}
+
+\subsection{A convex hull criterion for free copying}\label{sec:copy-hulls}
+Proposition~\ref{prop:partition} lets us copy a sum to a point \(v\)
+if we can form it on each of two opposite rays from that point.
+When the original records are additive, we can decide which
+functions can be copied by comparing pairs of rows.
+
+Use the centred tables of Section~\ref{sec:reads}.
+The origin \(O\) holds the row index \(x\) in a finite abelian group \(E\).
+Site \(p_i\) holds \(f_i(x)\), where \(f_i:E\to A\) is a homomorphism,
+\(1\le i\le m\). We can use a common finite abelian group \(A\) by
+taking a direct product. Let \(z\) be any function on \(E\).
+
+Fix a family of residue prices as in Sections~\ref{sec:rows}
+and~\ref{sec:reads}, with a solution to every finite set of
+its tests. We call \(z\)
+\emph{free to copy} at \(v\) if the following holds for every
+table obtained by adjoining finitely many records. For each
+\(\epsilon>0\), finite tests force the cost of adding \(z(x)\)
+at \(v\) to be at most \(\epsilon\). These tests may depend on
+the enlarged table and on \(\epsilon\). All old records are retained.
+
+\begin{theorem}\label{th:free-copy}
+Copying \(z\) to \(v\) is free if and only if
+\[
+ v\in\conv\bigl(\{O\}\cup\{p_i:f_i(x)\ne f_i(y)\}\bigr)
+ \qquad\text{whenever }z(x)\ne z(y).
+\]
+If this holds, the same conclusion applies to any nonempty finite
+list of rows from \(E\), with repetitions allowed and the list
+position recorded at \(O\).
+\end{theorem}
+
+\head{The zero test for a sum modulo eight}
+Take \(x=(a,b)\) modulo \(8\), put \(u=a+b\bmod 8\) and ask for
+\(z(x)=[u=0]\). Record \(u\) at \(R=(1,-1)\) and \(S=(0,1)\),
+\(a\) at \(A_1=(1,1)\) and \(b\) at \(A_2=(2,-1)\).
+If \(z\) changes, both copies of \(u\) change and at least one
+of \(a,b\) changes. Both possibilities occur. Compare \((0,0)\)
+first with \((1,0)\), then with \((0,1)\). Thus the exact region
+is the intersection of the first two hulls in Figure~\ref{fig:copy-region}.
+
+\art{fig:copy-region}{\pic{site/.style={font=\footnotesize,inner sep=3pt}}
+\foreach \dx/\caseNo/\titleText in {0/1/{\((0,0)\) and \((1,0)\)},149/2/{\((0,0)\) and \((0,1)\)},298/3/{Intersection}}{
+\begin{scope}[shift={(\dx,0)}]
+\node[tagx] at (24,55) {\titleText};
+\coordinate (o) at (0,0);
+\coordinate (r) at (35,-35);
+\coordinate (s) at (0,35);
+\coordinate (a) at (35,35);
+\coordinate (b) at (70,-35);
+\coordinate (v) at (35,0);
+\ifnum\caseNo=1
+\draw[fill=pale] (o)--(r)--(a)--(s)--cycle;
+\draw[thick] (r)--(a);
+\fill (a)circle(1.6) node[site,right]{\(A_1:a\)};
+\else\ifnum\caseNo=2
+\draw[fill=pale] (o)--(r)--(b)--(s)--cycle;
+\draw[thick] (s)--(b);
+\fill (b)circle(1.6) node[site,right]{\(A_2:b\)};
+\else
+\fill[pale] (o)--(r)--(s)--cycle;
+\fill[midfill] (s)--(v)--(r)--cycle;
+\draw (o)--(r)--(v)--(s)--cycle;
+\draw[densely dashed] (r)--(s);
+\fill (17.5,0)circle(1.55);
+\fi\fi
+\draw[ln] (-4,0)--(71,0);
+\fill (o)circle(1.6) node[site,left]{\(O\)};
+\fill (s)circle(1.6) node[site,left]{\(S:u\)};
+\fill (r)circle(1.6) node[site,below]{\(R:u\)};
+\fill[accent] (v)circle(2.25) node[site,above right,text=accent]{\(v\)};
+\end{scope}}
+\stoppic}{Each of the first two hulls uses \(O\) and the sites whose
+records change for the indicated pair. Their intersection contains
+\(v=(1,0)\), the midpoint of both \(RA_1\) and \(SA_2\). Using the two copies
+of \(u\) alone gives \(ORS\), which reaches the black dot at \((1/2,0)\).}
+
+One can also recover the two summands at \(v\) directly. On
+the vertical line through \(v\), the upper ray has \(a\) at
+\(A_1\). The lower ray gives \(u-b\) using \(R\) and
+\(A_2/2\), since \(b\) is free along \(OA_2\).
+On \(SA_2\) the two rays give \(b\) and \(u-a\), using
+\(A_2\) on one side and \(S,A_1/2\) on the other.
+Proposition~\ref{prop:partition} gives both summands at \(v\).
+Deleting the record at \(A_2\) leaves only \(O,R,S\) in the
+second hull, so even the zero test fails to be free at \(v\).
+
+For rational sites, enumerate the pairs with distinct outputs and
+test membership in the hulls by rational arithmetic. Points,
+segments and triangles suffice by triangulation.
+
+\begin{proof}[Proof of Theorem~\ref{th:free-copy}]
+Let \(L=\{b\in E:z(x+b)=z(x)\text{ for all }x\}\) and
+\(h(x)=x+L\) in \(G=E/L\). The value of \(h\) is equivalent
+to the tuple \((z(x+a))_{a\in E}\), since two such tuples agree
+exactly when the row indices differ by a period.
+
+If copying \(z\) is free on the full table, so is copying each translate.
+Reindex the enlarged table by translation. At site \(p_i\)
+the change is addition of the fixed element \(f_i(a)\),
+a local relabelling. Append the translates in turn, dividing the
+tolerance among them. This is where we need freedom to retain
+additional records. We obtain \(h\), and conversely \(h\) gives
+\(z\) locally. The hull test is also the same for \(h\) and \(z\).
+If \(h(x)\ne h(y)\), some translate distinguishes the two rows,
+and translation preserves the set of sites where they differ.
+
+For a vector \(P\) with \(v\cdot P>0\), set
+\(S_P=\{i:p_i\cdot P\ge v\cdot P\}\). The hull test for \(h\)
+is equivalent to
+\[
+                \bigcap_{i\in S_P}\ker f_i\subseteq\ker h
+                \quad\text{for every such }P.
+\]
+Indeed, if \(h(x)\ne h(y)\) and \(x-y\) belongs to this
+intersection, every point of the pair's hull projects strictly
+below \(v\). Conversely, for a hull missing \(v\), let \(P\)
+point from its nearest point to \(v\). All sites where the
+records differ project strictly below \(v\), so \(x-y\)
+violates the inclusion.
+
+\emph{Sufficiency.}
+For each \(S\) satisfying the inclusion, its records
+together determine \(h\). To turn this determination into
+an additive identity, take one copy of \(A^S\) for
+each such \(S\). In \(G\oplus\bigoplus_S A^S\) impose the relations
+\[
+          \iota_G h(x)=\sum_{i\in S}\iota_{S,i}f_i(x)
+             \qquad(x\in E),
+\]
+where the \(\iota\)'s are the coordinate inclusions.
+The natural map from \(G\) to the quotient is injective.
+In an integer combination of relations, those for a fixed \(S\)
+combine by additivity into one for some \(x_S\). If all the
+\(A^S\) coordinates vanish, every \(f_i(x_S)\) for \(i\in S\)
+vanishes. Hence every \(h(x_S)\) vanishes as well.
+
+Write \(\bar h\) for the image of \(h\) in the quotient.
+Taking \(S=S_P\) expresses \(\bar h\) as a sum supplied by
+the sites with \(p_i\cdot P\ge v\cdot P\).
+We show how to compare these expressions on a line.
+For \(v=O\) the row index already gives \(h\).
+Otherwise put \(P(t)=v+t v^\perp\), where
+\(v^\perp=(-v_2,v_1)\). For \(i\in S_{P(t)}\), the segment
+\([O,p_i]\) meets the line through \(v\) normal to \(P(t)\).
+Copy the summand to this intersection. The sign of
+\(p_i\cdot v^\perp\) determines its ray from \(v\).
+
+Sort the finitely many thresholds in
+\(p_i\cdot v+t(p_i\cdot v^\perp)\ge |v|^2\).
+Choose the expression for each intervening interval before taking
+prices. By the weak inequalities it also works at either end.
+Write \(\bar h=u_++u_-\) according to the two rays. At a threshold
+the expressions on the two sides give
+\[
+       u_+^{\rm new}-u_+^{\rm old}=u_-^{\rm old}-u_-^{\rm new}.
+\]
+Proposition~\ref{prop:partition} makes this difference readable at \(v\).
+For sufficiently negative \(t\) there is no positive sign, and
+for sufficiently positive \(t\) no negative one. Terms with zero
+sign are already at \(v\). Assign them to the negative ray at the
+start and to the positive ray at the end. If there is no threshold,
+every summand is already at \(v\). Otherwise summing the changes
+gives \(\bar h\) at \(v\). Injectivity recovers \(h\), which
+determines \(z\). These identities persist on restricting
+or repeating rows.
+
+\emph{Necessity.}
+If the inclusion fails for \(S=S_P\), put \(H=\bigcap_{i\in S}\ker f_i\)
+and \(Z=h(H)\). Then \(|Z|>1\). For each tuple \(F(x)=(f_i(x))_{i\in S}\)
+choose a row \(r(F(x))\) with that tuple and for \(w\in Z\) choose
+\(k_w\in H\) with \(h(k_w)=w\), taking \(k_0=0\). Put
+\[
+             w(x)=h(x-r(F(x))),\qquad c(x)=x-k_{w(x)}.
+\]
+Here \(w(x)\in Z\), \(F(c(x))=F(x)\) and \(w(c(x))=0\).
+Thus \(x\mapsto(c(x),w(x))\) is a bijection onto
+\(w^{-1}(0)\times Z\), with inverse \((c,w)\mapsto c+k_w\).
+
+Give each site, including \(v\), the record \(c\), and give
+\(w\) to \(U=\{O\}\cup\{p_i:i\notin S\}\). The sites in \(S\) recover their
+old records from \(c\), and those in \(U\) recover the whole row.
+At \(v\), adding \(h(x)=h(c)+w\) amounts
+to adding \(w\). The two coordinates vary independently, so
+product additivity and \eqref{eq:finlabels} give the increment
+\[
+              [W(U\cup\{v\})-W(U)]\log |Z|>0.
+\]
+Indeed \(v\cdot P\) strictly exceeds every projection of \(U\),
+hence the support function increases on an open arc.
+The increment is therefore bounded away from zero on this
+extension. This rules out free copying of \(h\), hence of \(z\).
+\end{proof}
+
+For instance, suppose \(x_i\) is readable on \(K_i\) for
+\(i\in I\) and \(\sum_{i\in I}x_i\) on \(K\), with values in
+a finite abelian group \(G\). For \(A\subseteq I\) we can
+read \(\sum_{i\in A}x_i\) on \(K\) if
+\[
+             K\subseteq K_i\vee K_j\qquad(i\in A,\ j\notin A).
+\]
+Adjoin the given records at the vertices and apply
+Theorem~\ref{th:free-copy} to the coordinates and total on
+\(G^I\). When the partial sum changes, either the total changes
+or some coordinate on each side of the partition changes.
+In both cases the hull of the changed sites with \(O\) contains \(K\).
+The last assertion of the theorem lets us use just the rows
+that occur, with their multiplicities.
+
+For tables indexed by a subgroup of a product of finite abelian
+groups, \cite[Theorem~A.1]{arith} gives a price formula in terms
+of ranks. Stability under
+extra records also enters the marginal bound and knowledge
+rules for cyclic prime-power groups in
+\cite[Lemma~6.5 and Theorem~6.6]{dedekind}.
+
+\subsection{Bipartite matrices and the cost of a permuted word}\label{sec:copy-cuts}
+The hull test compares the \emph{same pair} of rows at different
+sites. Now divide the sites into two groups and use their joint
+indices as the rows and columns of a matrix. Suppose we know
+each such matrix only up to row and column permutations that
+can change with the division.
+
+Use \(A_n\) of Proposition~\ref{prop:vertical} with \(q=2\).
+At \(O\) each pair of a permutation \(\pi\in S_n\) and an \(n\)-bit
+word \(Y\) occurs once. The sites \(A=(-3H,0)\), \(B=(3H,0)\)
+and \((0,-4H)\) record \(\pi\), and \(Q=(0,H)\) records \(Y\).
+For a map \(\sigma:S_n\to S_n\), append the word
+\(\sigma(\pi)Y\) at \(V=(0,1)\), retaining \(\pi\) at the old sites.
+Write \(A_n(\sigma)\) for the new table and measure its increment
+in bits,
+\[
+ D(\sigma)=J(A_n(\sigma))-J(A_n),\qquad A_n(\mathrm{id})=A_n^+.
+\]
+Use the same base-two prices \(J\) for both tables, with the
+finite tests of Section~\ref{sec:rows-reflection}.
+
+\begin{theorem}\label{th:copy-cuts}
+Let \(T\ge3\) and \(k\ge(2T)^6\) be integers. Put \(H=T^2\),
+\(d=2^k\) and \(n=2^{d(d+1)/2+d}\).
+There is a map \(\sigma:S_n\to S_n\) with at most \(8^n\) values
+such that, for all words \(y,z\),
+\begin{equation}\label{eq:copy-counts}
+ \#\{\pi:\pi y=z\}=\#\{\pi:\sigma(\pi)y=z\}.
+\end{equation}
+For each bipartition of the sites, the matrices of \(A_n^+\)
+and \(A_n(\sigma)\) agree up to row and column permutations.
+These permutations may depend on the bipartition. The costs satisfy
+\[
+           D(\mathrm{id})>\left(1-\frac{3}{2T}\right)n,
+           \qquad D(\sigma)\le \frac{n}{2T^2}.
+\]
+\end{theorem}
+
+\begin{proof}
+For each \(\rho\in S_n\) form the \(4^n\)-entry column
+\(a_\rho(y,z)=[\rho y=z]\). Starting with \(c_\rho=1\),
+reduce the number of positive integer multiplicities while
+preserving \(\sum_\rho c_\rho a_\rho\). We use the subset-sum
+argument for integer cones of Eisenbrand and Shmonin~\cite{cones}.
+
+Set \(K=8^n\). If at least \(K\) multiplicities are positive,
+take the first \(K\) such columns in lexicographic order.
+The \(2^K\) subsets give at most \((K+1)^{4^n}\) distinct sums. Indeed,
+\((K+1)^{4^n}<2^{(3n+1)4^n}<2^K\) for \(n\ge4\). Enumerate subsets to find an equality and cancel
+the common columns. Both remaining sets are nonempty, as each
+column has \(2^n\) ones. Subtract the least multiplicity on one
+side from all its multiplicities and add it to those on the other
+side. No new column enters the support, and at least one leaves.
+
+This terminates. The multiplicities still sum to \(n!\), by
+summing over \(z\) for any fixed \(y\). Assign \(c_\rho\)
+consecutive indices \(\pi\) to each \(\rho\) in lexicographic
+order and put \(\sigma(\pi)=\rho\) on that block.
+This proves \eqref{eq:copy-counts}.
+
+For a fixed bipartition, use the side containing \(O\) for
+columns. Each used column contains a single one because its
+index includes \((\pi,Y)\). Hence it suffices to match the
+numbers of ones in the rows, in any order. Match the incident
+columns row by row, then match the unused columns.
+
+The row side sees some of \(\pi,Y,Z\), where \(Z\) is the
+output. Repeated copies of \(\pi\) add only unused rows.
+\par\smallskip\noindent
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Row data & Reason the row counts match\\
+\midrule
+\(Z\) absent & The old records are identical.\\
+\(Z\) present, \(\pi\) absent & Use \eqref{eq:copy-counts}, summing over \(Y\) if absent.\\
+\(\pi,Z\) only & Each fixed \(\pi\) acts by a bijection under either rule.\\
+\(\pi,Y,Z\) & Every used row has exactly one entry equal to one.\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+
+In the last case the joint row index allows a relabelling of
+\(Z\) that depends on both \(\pi\) and \(Y\). At the individual
+sites \(A\) and \(B\) only \(\pi\) is available.
+
+Proposition~\ref{prop:vertical} gives the lower bound. For the
+upper bound, both \(A\) and \(B\) can compute
+\(\sigma(\pi)\). The extra half-perimeter for copying this
+index to \(V=(0,1)\) is
+\[
+ W(\{A,B,V\})-W(\{A,B\})=\sqrt{9H^2+1}-3H<1/(6H).
+\]
+At \(V\in[O,Q]\) the original word is free. Apply the indicated
+permutation there and forget the temporary index. By
+\eqref{eq:fincopy-price} the increase is at most
+\((\log_2 8^n)/(6H)=n/(2T^2)\).
+\end{proof}
+
+For \(T=10\), adding the original output costs more than \(0.85\)
+bits per position. Adding the other costs at most \(0.005\).
+Both increments are measured from the same \(A_n\).
+
+\subsection{Adaptive queries to the same permutation}\label{sec:copy-queries}
+For three positions, use the three cyclic shifts twice each
+in place of the six permutations. Both lists fix \(000,111\)
+and send \(100\) twice to each of \(100,010,001\). By cyclic
+symmetry and complementation this gives \eqref{eq:copy-counts}
+for every input. Only the full list can send \(100\) to \(100\)
+and \(010\) to \(001\) with the same permutation. This example concerns
+counts alone. For several queries we must preserve joint counts.
+
+\begin{corollary}\label{cor:copy-queries}
+Under the hypotheses of Theorem~\ref{th:copy-cuts}, fix \(r\ge1\).
+One can choose a map \(\sigma\) with at most \(8^{nr}\) values
+independently of the query rule. Keep the index \(\pi\) hidden
+and fixed for \(r\) queries. At each step the rule submits a word
+\(y\) as a function of the earlier answers. The two experiments
+return \(\pi y\) and \(\sigma(\pi)y\), respectively.
+For every rule, each prescribed sequence of answers occurs
+for the same number of indices in the two experiments.
+
+The matrices still agree up to the permutations of
+Theorem~\ref{th:copy-cuts}, and the cost of appending \emph{one}
+word satisfies \(D(\sigma)\le rn/(2T^2)\).
+If \(2^r\ge n\), any map preserving all the answer counts must
+be bijective.
+\end{corollary}
+
+\begin{proof}
+Repeat the construction with ordered lists of \(r\) words.
+A column now has \(4^{nr}\) entries, so \(8^{nr}\) representatives
+suffice. Fix a sequence of answers. The rule now specifies every
+input word, so the number of indices giving these answers is
+one of the preserved entries. Repeating one word gives
+\eqref{eq:copy-counts}. The same matrix proof applies, and
+copying the representative index costs at most \(3nr/(6H)\).
+
+Conversely, if \(2^r\ge n\), label the \(n\) positions by
+distinct \(r\)-bit strings. Use the \(r\) rows of this array as
+queries. Each output column identifies its original position.
+Every permutation therefore has its own answer sequence, with
+count one. Preserving these counts forces bijectivity.
+\end{proof}
+
+In particular, as \(T\to\infty\) with \(r=o(T^2)\), the second cost per position
+tends to zero. The first tends to one, since sending a word
+directly from \(O\) to \(V\) costs at most \(n\) bits.
+
+The introduction to \cite{arith} gives tensors with equal ranks
+across all cuts and different prices. For the ranks and prices
+of the hidden permutation see Chessa~\cite[Lemma~10]{chessa},
+\cite[Section~3]{hidden}. In Theorem~\ref{th:copy-cuts} each
+entire matrix is preserved up to its own row and column permutations.

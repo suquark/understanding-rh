@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Coefficients.Wires.FireProduct
 public import RH.Coefficients.Wires.FireFace
@@ -22,27 +23,26 @@ include hnv
 variable [Finite L] [Finite X] (T : Bose R L X)
   (r : Y → Pair) (a : I → Pair) (A : I → Y → R)
 
-lemma fire_add_model (w : BoseWeight K L X) :
-    ((T.addRows r).addTaps a (fun i => Signal.lin (A i) (fun y => Signal.var (.inr y)))).fire P j₀ t (BoseWeight.rename Sum.inl w) =
-      T.fire P j₀ t w + (model r a A).fire P j₀ t 1 := by
-  rw [← prod_model, ← comap_weight_one, fire_comap P j₀ hnv, fire_prod P j₀ hnv]
+lemma fire_add_model :
+    ((T.addRows r).addTaps a (fun i => Signal.lin (A i) (fun y => Signal.var (.inr y)))).fire P j₀ t =
+      T.fire P j₀ t + (model r a A).fire P j₀ t := by
+  rw [← prod_model, fire_comap P j₀ hnv, fire_prod P j₀ hnv]
 
-lemma fire_affine_lower (z : I → Signal R L X) (w : BoseWeight K L X) :
-    T.fire P j₀ t w + (model r a A).fire P j₀ t 1 ≤
+lemma fire_affine_lower (z : I → Signal R L X) :
+    T.fire P j₀ t + (model r a A).fire P j₀ t ≤
       ((T.addRows r).addTaps a (fun i =>
         Signal.lin (A i) (fun y => Signal.var (.inr y)) +
-        Signal.rename Sum.inl (z i))).fire P j₀ t (BoseWeight.rename Sum.inl w) := by
+        Signal.rename Sum.inl (z i))).fire P j₀ t := by
   rw [← fire_add_model P j₀ hnv]
   let p (i : I) : Signal R L (X ⊕ Y) := Signal.lin (A i) (fun y => Signal.var (.inr y))
   let u : X ⊕ Y → ℝ := Sum.elim (fun _ => 0) (fun _ => -1)
   have h (x) : u (.inl x) = 0 := rfl
   refine fire_face P j₀ t ((T.addRows r).addTaps a (fun i => p i + Signal.rename Sum.inl (z i)))
-    u (Sum.elim (fun _ => 0) (fun _ => -1)) (((T.addRows r).addTaps a p).tap) ?_ _ _ ?_
-  case refine_2 => exact fun l => .rename_zero h (w l)
+    u (Sum.elim (fun _ => 0) (fun _ => -1)) (((T.addRows r).addTaps a p).tap) ?_
   rintro l (j | i)
   · simpa using! plain_face_rename j₀ l h (T.tap j)
-  · change IsFace u (-1) (plainSeries j₀ l (p i + Signal.rename Sum.inl (z i))) (plainSeries j₀ l (p i))
-    have hp : IsFace u (-1) (plainSeries j₀ l (p i)) (plainSeries j₀ l (p i)) :=
+  · change IsFace u (-1) (Signal.atLabel j₀ l (p i + Signal.rename Sum.inl (z i))) (Signal.atLabel j₀ l (p i))
+    have hp : IsFace u (-1) (Signal.atLabel j₀ l (p i)) (Signal.atLabel j₀ l (p i)) :=
       plain_face_lin j₀ l (A i) (f := Sum.inr) (fun _ => rfl)
     rw [map_add]
     simpa using hp.add ((plain_face_rename j₀ l h (z i)).zero_lower (by norm_num))

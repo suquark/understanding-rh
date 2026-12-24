@@ -5,10 +5,9 @@ public import RH.Prices.Height.Powers
 /-!
 # Finite height expansion
 
-Group the words in a binary power by their number of true letters.
-Words in one group have the same grade. The factor lost by summing
-a group is at most two to the power n. The local bounds on the two
-letters reserve one bit per letter for this sum.
+Use all the coefficients of the finite sum at each place. If its
+exponents lie in [-D,D], the nth power has at most 2nD+1 terms,
+including zero coefficients. The same indices serve all places.
 -/
 
 @[expose] public noncomputable section
@@ -24,68 +23,7 @@ variable {K S X Y : Type} [Field K] [Fintype X] [Fintype Y]
 
 variable [NumberField K] [Rows K] {t : LocalIndex K}
 
-lemma LocalBound.sum {v : Y → X → K} {a : ℝ}
-    (h : ∀ y, LocalBound t (v y) a) :
-    LocalBound t (∑ y, v y) (a + bits Y) := by
-  cases t with
-  | inl place =>
-    intro x
-    rw [Finset.sum_apply]
-    exact (RowBound.sum _ _ (fun y _ => h y x)).mono
-      (le_add_of_nonneg_right (bits_nonneg _))
-  | inr =>
-    let σ := Rows.arch K
-    have entry (x : X) :
-        ‖σ ((∑ y, v y) x)‖ ^ 2 ≤ 2 ^ bits Y * ∑ y, ‖σ (v y x)‖ ^ 2 := by
-      rw [Finset.sum_apply, map_sum]
-      refine (pow_le_pow_left₀ (norm_nonneg _) (norm_sum_le _ _) 2).trans ?_
-      have cs := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun _ => (1:ℝ))
-        (fun y => ‖σ (v y x)‖)
-      simp only [one_mul, one_pow, Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
-        mul_one] at cs
-      exact cs.trans (mul_le_mul_of_nonneg_right (card_le_rpow_bits Y) (by positivity))
-    refine (Finset.sum_le_sum (fun x _ => entry x)).trans ?_
-    rw [← Finset.mul_sum, Finset.sum_comm]
-    refine (mul_le_mul_of_nonneg_left
-      (Finset.sum_le_sum (fun y _ => (show ∑ x, ‖σ (v y x)‖ ^ 2 ≤ _ from h y)))
-      (by positivity)).trans ?_
-    rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, add_comm, two_add,
-      mul_pow, pow_two ((2:ℝ)^bits Y), mul_assoc]
-    gcongr
-    exact card_le_rpow_bits _
-
-omit [Rows K] in
-lemma RowBound.prod {place : Arith.FinPlace K} {I : Type*} (s : Finset I)
-    (a : I → ℝ) (v : I → K) (h : ∀ i, RowBound place (a i) (v i)) :
-    RowBound place (∑ i ∈ s, a i) (∏ i ∈ s, v i) := by
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty, Finset.prod_empty]; exact .of_int _ isIntegral_one
-  | insert i s hi ih =>
-    rw [Finset.sum_insert hi, Finset.prod_insert hi]
-    exact (h i).mul ih
-
-lemma LocalBound.pi [DecidableEq Y] {v : Y → X → K} {a : Y → ℝ}
-    (h : ∀ y, LocalBound t (v y) (a y)) :
-    LocalBound t (tpi v) (∑ y, a y) := by
-  cases t with
-  | inl place => exact fun x => .prod _ _ _ (fun y => h y _)
-  | inr =>
-    let σ := Rows.arch K
-    simp only [LocalBound, tpi_apply, map_prod, norm_prod,
-      Real.rpow_sum_of_pos (by norm_num : (0:ℝ)<2), ← Finset.prod_pow]
-    rw [← Fintype.prod_sum (fun y x => ‖σ (v y x)‖ ^ 2)]
-    exact Finset.prod_le_prod₀ (fun _ _ => by positivity) (fun y _ => h y)
-
 variable {L : Layout S X}
-
-private lemma fiber_count {n : ℕ} (a : Fin (n+1)) :
-    bits (BinaryWords a) ≤ n := by
-  have : Nonempty (BinaryWords a) := BinaryWords.inhabited a
-  rw [bits_le_iff]
-  have hh := Fintype.card_le_of_injective (fun f : BinaryWords a => f.val) Subtype.val_injective
-  rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_bool] at hh
-  rw [Real.rpow_natCast]
-  exact_mod_cast hh
 
 /-- A word of pairs is two words. Use this identification directly so
 that the row sent to the next calculation has a prescribed order. -/
@@ -99,11 +37,11 @@ def flatten (X : Type) (m n : ℕ) : (Fin n → Fin m → X) ≃ (Fin (m*n) → 
   left_inv f := by funext j i; simp
   right_inv f := by funext i; exact congrArg f (finProdFinEquiv.apply_symm_apply i)
 
-def binary (w : LocalIndex K → Bool → X → K) (j : LocalIndex K → Bool → ℤ)
-    (n : ℕ) : Columns K (Fin n → X) where
-  I := Fin (n+1)
-  row t := binaryPart (w t)
-  grade t r := r.val * j t true + ((n:ℤ)-r.val) * j t false
+def graded (w : LocalIndex K → GradedSum K X) (n : ℕ) : Columns K (Fin n → X) :=
+  let D := (Finset.univ.sup fun t => (w t).limit)
+  { I := ↥(Finset.Icc (-(↑(n*D:ℕ):ℤ)) (↑(n*D:ℕ):ℤ))
+    row := fun t i => (w t).term n i.val
+    grade := fun _ i => i.val }
 
 def merge {n} (A : Columns K (Fin n → X)) (B : Columns K (Fin n → Y)) :
     Columns K (Fin n → X × Y) where
@@ -138,46 +76,42 @@ def Basis.rows {v : X → K} {d : ℕ} {a : ℝ} (r : Basis L v d a) :
     (n : ℕ) → Columns K (Fin n → X) := by
   induction r with
   | @plain X _ _ w _ _ _ _ _ => exact fun n => ⟨Unit, fun _ _ => tpow w n, fun _ _ => 0⟩
-  | @two _ _ _ _ _ _ _ _ w j _ _ => exact binary w j
+  | graded _ _ _ w _ _ => exact TensorHeight.graded w
   | raise _ _ ih => exact ih
   | pair _ _ ih jh => exact fun n => merge (ih n) (jh n)
   | copies _ m _ ih => exact fun n => Columns.repeated m n (ih (m*n))
 
-private lemma binary_rows {v : X → K} {u : LocalIndex K → ℝ} {a : ℝ}
+lemma term_count (n D : ℕ) : 2*(n*D)+1 ≤ (n+1)^(2*D) := by
+  have h := one_add_mul_le_pow (show (-2:ℝ) ≤ n by linarith) (2*D)
+  rw [add_comm 1 (n:ℝ)] at h
+  have e : (↑(2*(n*D)+1:ℕ):ℝ) ≤ (↑(n+1:ℕ):ℝ)^(2*D) := by
+    push_cast at h ⊢
+    linarith
+  exact_mod_cast e
+
+private lemma graded_rows {v : X → K} {u : LocalIndex K → ℝ} {a : ℝ}
     (hv : IntegralEntries v) (hu : tax u ≤ a)
-    (rows : LocalIndex K → Bool → X → K) (grades : LocalIndex K → Bool → ℤ)
-    (total : ∀ t, v = ∑ i, rows t i)
-    (ok : ∀ t i, LocalBound t (rows t i) (u t - 1 + grades t i)) (n : ℕ) :
-    (binary rows grades n).Valid (tpow v n) (n*a) (charge 1 n) := by
-  have g (t : LocalIndex K) (r : Fin (n+1)) :
-      let z := binaryPart (rows t) r
-      let cost : ℤ := r.val * grades t true + ((n:ℤ)-r.val) * grades t false
-      LocalBound t z (n * u t + cost) := by
-    dsimp only
-    let w := rows t
-    let j := grades t
-    have e := ok t
-    let wt (r : Fin (n+1)) : ℤ := r.val * j true + ((n:ℤ)-r.val) * j false
-    let word (f : Fin n → Bool) := tpi (fun i => w (f i))
-    let F := BinaryWords r
-    have wt_eq (f : F) : ∑ i, (grades t (f.val i) : ℝ) = (wt r : ℝ) := by
-      rw [← Int.cast_sum, sum_bool_word, f.property,nsmul_eq_mul,nsmul_eq_mul,
-        Nat.cast_sub (Nat.le_of_lt_succ r.isLt)]
-    have low : bits F ≤ _ := fiber_count r
-    have each (f : F) : LocalBound t (word f.val) (n * (u t - 1) + wt r) := by
-      simpa only [Finset.sum_add_distrib, wt_eq f,
-        Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-        using LocalBound.pi (fun i => e (f.val i))
-    exact (LocalBound.sum each).mono (by linarith only [low])
-  refine ⟨hv.pow n, ?_, (fun t => n*u t), by rw [tax_scale]; gcongr, ?_,g⟩
-  · change (Fintype.card (Fin (n+1)) : ℝ) ≤ _
-    rw [two_charge]
-    simp
-  · intro t
-    let w := rows t
-    have eq : v = ∑ i,w i := total t
-    rw [eq]
-    exact sum_parts w n
+    (w : LocalIndex K → GradedSum K X) (total : ∀ t, (w t).value = v)
+    (ok : ∀ t, (w t).Fits t (u t)) (n : ℕ) :
+    (graded w n).Valid (tpow v n) (n*a)
+      (charge (2 * Finset.univ.sup fun t => (w t).limit) n) := by
+  let D := Finset.univ.sup fun t => (w t).limit
+  let s := Finset.Icc (-(↑(n*D:ℕ):ℤ)) (↑(n*D:ℕ):ℤ)
+  refine ⟨hv.pow _,?_,fun t => n*u t,by rw [tax_scale]; gcongr,fun t x => ?_,fun t i => ?_⟩
+  · change (Fintype.card ↥s:ℝ) ≤ (2:ℝ)^charge (2*D) n
+    rw [Fintype.card_coe,two_charge]
+    have e : s.card = 2*(n*D)+1 := by unfold s;rw [Int.card_Icc];omega
+    rw [e]
+    exact_mod_cast term_count n D
+  · have lt : (w t).limit ≤ D := Finset.le_sup (f:=fun t => (w t).limit) (Finset.mem_univ t)
+    have good : ∀ i : ℤ, i.natAbs ≤ n*(w t).limit → i ∈ s := by
+      intro i hi
+      have := hi.trans (Nat.mul_le_mul_left n lt)
+      exact Finset.mem_Icc.mpr (by omega)
+    change tpow v n x = ∑ i : ↥s, (w t).term n i.val x
+    simpa only [Finset.sum_subtype (p:=fun j => j ∈ s) s (fun _ => Iff.rfl) (fun j => (w t).term n j x),total] using
+      ((w t).collect n s good x).symm
+  · exact (w t).norm (ok t) n i.val
 
 section Evaluation
 variable {M : Layout S Y} {v : X → K} {z : Y → K} {d : ℕ} {a : ℝ}
@@ -218,7 +152,7 @@ theorem Basis.expand (t : Basis L v d a) :
     · change _ = ∑ _ : Unit, tpow v n x
       simp
     · simpa only [Basis.rows,Int.cast_zero,add_zero] using (loc t).pow n
-  | two hv u hu w j eq ok => exact binary_rows hv hu w j eq ok
+  | graded hv u hu w eq ok => exact graded_rows hv hu w eq ok
   | raise _ ha ih =>
     intro n
     obtain ⟨hv,size,u,hu,eq,ok⟩ := ih n

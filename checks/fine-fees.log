@@ -1,0 +1,3 @@
+'WireStock.Arithmetic.side_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WireStock.Arithmetic.scalar_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WireStock.Arithmetic.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]

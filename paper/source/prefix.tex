@@ -1,112 +1,57 @@
-\subsubsection{The inequalities certified by a finite prefix}
-Fix a finite list of rational columns to be retained. A global column contains the finite index sets, rational sites
-and rational array. A local or residue column also specifies a task
-and a prime. The task gives its scale, target and prime set.
-The prefix has to be reproducible from its depth. In particular,
-how do we check a comparison before adding its inequality?
-
-For the geometric price we use only the rules listed in
-Theorem~\ref{th:prefix}. A restriction supplies its local matrices.
-Multiply them into the proposed input and compare every entry with
-the proposed output. At a prime check integrality as well, and for
-a residue calculation do the multiplication in the finite field.
-For instance a proposed \(X=L_1Y_1+L_2Y_2\) in \eqref{eq:rsum}
-supplies both sets of matrices. The test is one inequality with a
-choice of two right sides. The packet comparisons
-\(U\sqsubseteq V\) of Section~\ref{sec:fees} occurred in the proof
-that the tables exist. The program never has to decide a statement
-about all powers of \(U\) and \(V\).
-
-Use the encoding and elimination of Section~\ref{sec:mirror-prefix}.
-At depth \(l=1,2,\ldots\) read all descriptions of at most
-\(l\) bits. Number the rules. Encode
-each task by its data and a natural number, so that two tasks with
-the same data can still have separate local columns. Discard
-malformed descriptions. Check the task primes and
-denominators by trial division. Recompute products, translates,
-reductions and the blocks and multiplicities in (iii) from their
-inputs. Include
-the resulting tests with outward errors at most \(2^{-l}\), keeping
-the previous inequalities. Every fixed finite list of valid tests
-then occurs with arbitrarily small errors. The additional batch consists of tests of the kinds in
-Theorem~\ref{th:prefix}, with arrays over \(\Q\) or the specified
-residue fields. In each existing task keep its scale, target with its placement,
-and prime set fixed. New positions and the positive scale
-parameters of new tasks may be real. We also allow real
-interpolation fractions in \([0,1]\) and real positive
-dilation factors in (ii). Equal occurrences of a column in a task must agree. Distinct tasks have separate local columns, even if they use identical parameters.
-
-\keepspace{6}
 \begin{corollary}\label{cor:prefix}
-Every finite prefix of the price tests just described has a solution. For any fixed additional batch and any \(\eta>0\), a sufficiently long prefix has the following property. Every vector obtained by projecting a solution onto the retained columns has a completion on this batch to error at most \(\eta\) per relation. This includes direct sums evaluated by the exponential formula. The retained values are unchanged. For rational data one can choose the requests for this accuracy directly.
+Every finite list in Theorem~\ref{th:prefix} has a solution
+also at real sites, positive real scales and real fractions in \([0,1]\).
+Given the list and \(\eta>0\), finitely many input tests with
+positive allowances suffice to obtain a solution within \(\eta\)
+from \emph{every} solution of those tests, keeping the
+\(\mathcal H,P_v\) columns with rational data unchanged.
 \end{corollary}
 \begin{proof}
-Theorem~\ref{th:prefix} gives feasibility before relaxing the linear tests outwards. Use natural units throughout the computation, writing
-\(\mathcal H=(\log2)p\) for the geometric columns. Use outward
-tolerances \((\log2)/m\), \(m\) a positive integer, or smaller
-rational multiples of \(\log2\). For rational parameters the
-constants of the relaxed tests can then be stored as \((\log r)/h\) with \(r>0\) rational and \(h\) a positive integer. Distances and widths multiplying logs are enclosed by rationals.
-At infinity use half the log of the rational sum of squares.
-Use the first feasible branch as before.
-
-First reduce every request for the exponential direct sum price to
-a finite list of affine tests. With \(m\) blocks and width \(W\)
-take the two bounds in Theorem~\ref{th:prefix}(iii) at an
-integer \(n\). If the error in each bound for \(ny\) is at most
-\(e\), both \(y\) and the required value lie between
-\((D_n-e)/n\) and \((D_n+W\log q_n+e)/n\). More precisely the
-required value lies in the interval before relaxation. Hence
-the discrepancy is at most
-\[
-                     (W\log q_n+e)/n.
-\]
-Choose an upper bound \(u\ge W\) and take \(n=2^a\) with
-\(um(a+1)/2^a<\eta/2\), since \(q_n\le(n+1)^m\).
-Spend less than \(\eta/2\) on the affine tests. Keep any previously
-requested powers. For rational data, any fixed finite list of such
-tests occurs to the required precision by increasing the depth.
-The columns of a solution already supply the completion.
-
-For real data, fix a small \(\delta\in(0,1]\) and round each
-distinct site within \(\delta\) to a rational point, keeping
-rational sites fixed and distinct sites distinct. Use the same
-rounded placement for every occurrence of a column. Keep existing
-tasks fixed, and approximate each new scale by a positive rational
-within \(\delta\). Positions affect the width by at most
-\(4\delta\), since each hull lies in the sum of the other with
-the square of half side \(\delta\). Thus a width multiplying
-\(\log b\) in a finite test changes its constant by at most
-\(4\delta|\log b|\). A task scale multiplying a log changes
-its term by at most \(\delta\) times the absolute log.
-
-For operations on sites use both sides of a rational enclosure.
-For example, if \(y=sx\), choose positive rationals
-\(s_-\le s\le s_+\) within \(\delta\) of \(s\).
-With hats for rounded points, each of
-\(s_\pm\widehat x\) lies within \((2+s+|x|)\delta\) of
-\(\widehat y\). Request both rational dilations and the movements
-from their output placements to the same rounded output, in
-both directions. A wire and two contractions bound the cost of
-moving an index of dimension \(r\) by the distance times
-\(\log r\). If \(X,Y\) are the two rounded column values and
-\(E\) bounds the sum of the movement costs and test errors,
-we obtain
-\[
- |Y-s_-X|\le E,\qquad |Y-s_+X|\le E
-                \quad\Longrightarrow\quad |Y-sX|\le E .
-\]
-Indeed \(s\) is a convex combination of the two endpoints.
-
-For \((1-s)x+sz\) use endpoints in \([0,1]\). The position
-error is at most \((2+|x-z|)\delta\), and the same combination
-of the two upper bounds gives the weights \(1-s,s\) exactly.
-A translation uses a single rational shift with position error
-at most \(3\delta\). Sum the movement costs over the finitely
-many affected indices. Choose \(\delta\) small enough to spend
-less than half the allowance for each affine test on these
-changes, then request the rational tests with the remaining
-allowance divided among their terms. The retained rational columns
-have kept their values throughout.
+The preceding proof already gives exact feasibility on any
+fixed list with real data. To retain specified rational columns,
+use the estimates before the last affine elimination.
+For the residue columns use the chosen lifts above. Fix \(r\)
+first to spend less than half the allowance on changes of lift.
+The remaining requirements on \(\mathcal H,P_v\), including
+the auxiliary task, are a finite list on the corrected family.
+Use enough accuracy for the remaining half, since only fixed
+linear combinations and maxima occur. By the definition of
+correction, finitely many uncorrected real requests force
+this accuracy. Round just those requests as in
+Section~\ref{sec:wires}, fixing the specified rational data.
+For any solution of the resulting input tests, read the
+\(J_v\) values from the lifts before eliminating any price
+variables. The same mesh fixes every prescribed rational
+column, since the positions stay fixed and \(\theta=1\)
+on those tasks.
 \end{proof}
 
-The order of the quantifiers matters here as well. The batch and error precede the choice of a prefix. The corollary gives no one prefix for every future batch and no exact completion to all tests at once.
+\subsubsection{Deciding a finite system of price inequalities}\label{sec:price-computation}
+Corollary~\ref{cor:prefix} reduces the accuracy requirement to
+finitely many input tests. Given such a list on rational data,
+take each allowance to be a positive rational multiple of \(\log2\).
+Then integer arithmetic decides feasibility of the relaxed inequalities. For a restriction we check the given local matrices
+entry by entry against the tensor identity and, at a prime,
+check their integrality there. A comparison \(x\sqsubseteq V\)
+at all precisions cannot itself serve as one input test.
+
+A wire with \(k\ge2\) letters at distance \(x\)
+costs \(x\log k\). Choose an integer \(L\) with \(k\le2^L\).
+For a rational tolerance \(\delta>0\), enclose \(x\) in a
+rational interval of length at most \(\delta/L\) by comparing
+squares. Using the two endpoints relaxes the price constraint
+by at most \(\delta\log2\). All constants in the resulting
+system in natural units have the form \((\log r)/h\) with
+\(r>0\) rational and \(h\) a positive integer. Indeed,
+\[
+ \frac{\log r}{h}+\frac{\log s}{k}
+           =\frac{\log(r^k s^h)}{hk},\qquad
+ \frac{\log r}{h}\le\frac{\log s}{k}\iff r^k\le s^h .
+\]
+Rational scaling preserves this form. Split maxima into
+alternatives and eliminate the price variables as in
+Lemma~\ref{lem:fees}. In the first feasible branch substitute
+back in reverse order. For each variable take the admissible
+value closest to zero. This gives zero whenever the variable
+is unrestricted. Appendix~\ref{sec:certificate} uses this
+procedure to certify a lower bound for digit recovery.

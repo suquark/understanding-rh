@@ -1,8 +1,10 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Certificates.Logarithms.LogLaws
 
-/-! A mass is the squared length of a fixed integral array. The product
-condition asks that the sum of local discounts be at most log(mass)/2. -/
+/-! For an integer target the mass is the sum of the absolute entries.
+The total local discount is at most the logarithm of this sum. A wire
+uses mass one and hence has zero budget. -/
 @[expose] public section
 namespace ExactPrice
 open OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.Setting
@@ -16,18 +18,18 @@ theorem total_ok (f : I → Lin X) (l : List I) (x : X → ℝ) :
     (total f l).eval x = (l.map fun i => (f i).eval x).sum := by
   induction l <;> simp_all [total,Lin.eval]
 
-def budget (H : A → X) (P : I → A → X) (places : List I) (a : A) (m : ℕ) : Test X :=
-  .le .zero ((total (fun i => (Lin.var (P i a)).minus (.var (H a))) places).plus
-    ((Lin.log m).mul (1/2)))
+def budget (rate : ℚ) (H : A → X) (P : I → A → X) (places : List I) (a : A) (m : ℕ) : Test X :=
+  .le .zero ((total (fun i => (Lin.var (P i a)).minus (globalAt rate (H a))) places).plus
+    (Lin.log m))
 
-theorem budget_ok [Fintype I] (H : A → X) (P : I → A → X) (a : A) (m : ℕ)
+theorem budget_ok [Fintype I] (rate : ℚ) (H : A → X) (P : I → A → X) (a : A) (m : ℕ)
     (x : X → ℝ) (δ : ℝ) :
-    (budget H P Finset.univ.toList a m).holds δ x ↔
-    -δ ≤ recorded (x ∘ H) (fun i => x ∘ P i) a m := by
-  simp only [budget,Test.le_ok,Lin.eval_zero,Lin.eval,total_ok,Lin.eval_minus,
+    (budget rate H P Finset.univ.toList a m).holds δ x ↔
+    -δ ≤ recorded (fun a => x (H a) / (rate:ℝ)) (fun i => x ∘ P i) a m := by
+  simp only [budget,Test.le_ok,Lin.eval_zero,globalAt_eval,Lin.eval,total_ok,Lin.eval_minus,
     Finset.sum_map_toList,Lin.eval_log,
-    recorded,Function.comp_apply,zero_sub,one_div]
-  constructor <;> intro h <;> linarith only [h]
+    recorded,Function.comp_apply,zero_sub]
+  exact neg_le
 
 namespace Test
 

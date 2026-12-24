@@ -1,12 +1,12 @@
+-- Modified for the binary proof of ordinary RH. See NOTICE and inventory/draft-changes.tsv.
 import RH.Geometry.Reflection.Lanes.IceBlock
-import RH.Geometry.Reflection.Lanes.PairTest
 open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope TensorRate Reflection.Mirror
 open PriceDescent.Window Filter Topology Real Equiv
 open scoped Classical
 noncomputable section
 namespace LocalMirror.IceLane
-open Twist AffineRows
+open Twist
 variable {K : Type} [Field K] {Ω : Type*} {G : Filter Ω} (J : Ice G K)
 
 variable {S : Finset Plane} [Nonempty ↥S] {N : ℕ}
@@ -44,22 +44,6 @@ lemma per_factor (hN : 0 < N) {x : Obj K (Pages S)} {y} (hx : x ≠ 0) (hy : y �
     ∀ᶠ a in G, perLane J a N (x * Obj.map f y) = perLane J a N x + J.score a y := by
   filter_upwards [cost_factor J (full (Fin N)) hx hy hf] with u e
   rw [perLane,perLane,e,Fintype.card_fin,add_div,mul_div_cancel_left₀ _ (by positivity)]
-
-lemma per_route (hN : 0 < N) :
-    ∀ᶠ a in G, perLane J a N (route K S) = 2 := by
-  let x := (Raw.edge K tip 0 (Fin 2)).obj
-  let y := (Raw.edge K 0 tip (Fin 2)).obj
-  have nx : x ≠ 0 := Raw.edge_ne _ _ _ _
-  have ny : y ≠ 0 := Raw.edge_ne _ _ _ _
-  have n₁ : Obj.map (page1 S) x ≠ 0 := by simpa using nx
-  filter_upwards [per_factor J hN n₁ ny (.inr rfl),per_factor J hN (S:=S) one_ne_zero nx (.inl rfl),
-    per_unit J (S:=S) (N:=N),J.score_edge tip 0,J.score_edge 0 tip] with u b c z d e
-  rw [one_mul,z,zero_add] at c
-  change perLane J u N (Obj.map (page1 S) x * Obj.map (page2 S) y) = _
-  rw [b,c]
-  unfold x y
-  rw [d,e,dist_comm]
-  norm_num
 
 end LocalMirror.IceLane
 end

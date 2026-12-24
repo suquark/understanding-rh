@@ -113,20 +113,6 @@ theorem ires_equiv (R : Subring K) {T : X → K} {U : Y → K}
   rw [hU]
   exact ires_push R T e h
 
-/-- Scale summands locally. -/
-theorem ires_mul (T : X → K) {m : X → R} (hm : V.Pure m) :
-    V.IRes R T V (fun x => T x * m x) := by
-  classical
-  let := Fintype.ofFinite X
-  apply Layout.ires_push_kernel
-    (k := fun p => m p.1 * if V.encode p.1 = p.2 then 1 else 0)
-  · rw [comap_encode]
-    exact (hm.pull le_sup_left).mul (pure_eq V.layout.separates_view
-      (fun s _ _ h => (V.rel_layout_encode s _ _).mpr h.1) le_sup_right)
-  · intro z
-    rw [expand, push_apply]
-    exact Finset.sum_congr rfl fun x _ => by by_cases hx : V.encode x = z <;> simp [hx]
-
 end
 
 /-- Extend each summand by local outputs indexed in layout L, retaining
@@ -169,21 +155,6 @@ theorem ires_kernel_image [Fintype X] [Finite Y] [Finite Z] {R : Subring K}
     exact h y z
   rw [e]
   exact (ires_append T hk).trans (ires_push R _ _ (prod_mono hf le_rfl))
-
-/-- Kernel comparison for a mixed system with some labels preserved. -/
-theorem ires_kernel [Finite X] [Fintype Y] [Finite Z] {R : Subring K}
-    {V : View S X} {W : View S Y} {L : Layout S Z}
-    {T : X × Y → K} {U : X × Z → K} {k : X × Y × Z → R}
-    (hk : (V.prod (W.prod L.view)).Pure k)
-    (h : ∀ x z, U (x, z) = ∑ y, T (x, y) * k (x, y, z)) :
-    (V.prod W).IRes R T (V.prod L.view) U := by
-  classical
-  let := Fintype.ofFinite X
-  apply ires_kernel_image (f := Prod.fst) (k := fun p => k (p.1.1, p.1.2, p.2))
-    le_sup_left (hk.pull (fun _ _ _ h => ⟨h.1.1, h.1.2, h.2⟩))
-  intro x z
-  rw [← push_apply_filter Prod.fst _ x, push_fst]
-  exact h x z
 
 /-- At a center, pull back the coefficients nondeterministically
 along *any* map of labels, summing unrestrictedly over the preimages.

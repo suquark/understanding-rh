@@ -1,4 +1,5 @@
 cff-version: 1.2.0
+version: "2"
 message: "Please cite the manuscript and identify the Git commit when referring to the Lean proofs or verification logs."
 title: "Understanding the Riemann hypothesis: Lean proofs and verification records"
 authors:
@@ -9,10 +10,10 @@ repository-code: "https://github.com/suquark/understanding-rh"
 url: "https://github.com/suquark/understanding-rh"
 preferred-citation:
   type: unpublished
-  title: "An elementary bound for weighted prime sums in the tensor proof of the Riemann hypothesis"
+  title: "A constructive bound for weighted prime sums in the tensor proof of the Riemann hypothesis"
   authors:
     - family-names: Zhuang
       given-names: Siyuan
   year: 2026
   url: "https://github.com/suquark/understanding-rh"
-  notes: "Manuscript and Lean formalization. See the source ledger identified in Appendix B."
+  notes: "Manuscript and Lean formalization. Version 2. The source manifest is identified in Appendix E."

@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Places.Extension.PrimeBase
 public import RH.Tensor.Layout.CountableOrder
 public import RH.Prices.Program.IntegralMass
@@ -9,8 +9,7 @@ public import RH.Prices.Rules.Defs
 public import RH.Tensor.Cost.Tensor
 public import RH.Prices.Joint.Cost
 public import RH.Prices.Height.Spec
-public import RH.Prices.Rules.Arch
-public import RH.Geometry.Grid.Plane
+public import RH.Geometry.Grid.Geodesic
 public import RH.Tensor.Layout.Geometry
 public import RH.Tensor.Layout.Defs
 public import RH.Tensor.Cost.Sums

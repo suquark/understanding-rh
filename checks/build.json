@@ -1,0 +1,19 @@
+{
+  "checked": 1343,
+  "modules_with_warnings": 0,
+  "object_parts": 5459,
+  "batches": {
+    "clean": {
+      "max_project_processes": 6,
+      "start": "2026-12-23T18:30:46.646732-08:00",
+      "finish": "2026-12-23T18:50:02.457759-08:00",
+      "elapsed_seconds": 1155.811,
+      "success": 1343,
+      "guard_stops": 0,
+      "other_nonzero": 0,
+      "rss_bytes": 15231369216,
+      "footprint_bytes": 2436706096
+    }
+  },
+  "modules_reused_from_prior_builds": 0
+}

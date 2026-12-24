@@ -1,10 +1,11 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Certificates.Unified.UnifiedBase
 
 /-! A request fixes every test before the prices are chosen.
 Adding coordinates never requires changing the statement of a previous test. -/
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open Certified Certified.Watch OneTarget Filter Topology
 open scoped Classical
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.Unified
@@ -25,9 +26,9 @@ abbrev Local (d : Task K) := ↥d.primes → Page K
 
 def Asked (d : Task K) (I : Finset (Item d)) (E : Finset Edge)
     (δ : ℝ) (H : Page K) (P : Local d) :=
-  -δ ≤ recorded H P d.target d.mass ∧
-  (∀ e ∈ E, -δ ≤ recorded H P (segment K e.val) 1) ∧
-  ∀ i ∈ I, i.t.loss i.v.val.resPrime.val H (P i.v) ≤ δ
+  -δ ≤ recorded (d.hat H) P d.target d.mass ∧
+  (∀ e ∈ E, -δ ≤ recorded (d.hat H) P (segment K e.val) 1) ∧
+  ∀ i ∈ I, i.t.loss i.v.val.resPrime.val (d.hat H) (P i.v) ≤ δ
 
 open Words in
 theorem local_supply (Z : Kit K) (funded : PanelFunded Z) (d : Task K)
@@ -58,7 +59,7 @@ theorem local_supply (Z : Kit K) (funded : PanelFunded Z) (d : Task K)
   have loc : a.L.supp ⊆ D := sites.trans inB
   let u := ⌈1/δ⌉₊
   let n := Words.length u a.mass (Fintype.card ↥E)
-  let k := Words.weight u a.mass
+  let k := Words.weight u a.mass (Fintype.card ↥E)
   have cap : 1 ≤ (u:ℝ)*δ := (div_le_iff₀ hd).mp (Nat.le_ceil _)
   obtain ⟨hn,hk,cost⟩ := Words.setup a.positive (Fintype.card ↥E) hd cap
   -- Cover the translates of the target, the two ends of every wire and
@@ -73,6 +74,12 @@ theorem local_supply (Z : Kit K) (funded : PanelFunded Z) (d : Task K)
       ⟨Finset.mem_image_of_mem _ (Finset.mem_univ v),hi⟩,rfl⟩
   obtain ⟨t,cover,gain⟩ := collect l a n k hn inc loc old
   obtain ⟨coords,same⟩ := ok.coordinates
+  -- One integral cap covers the original sites and their normalized costs.
+  let R := Depth.factorQ d.rate
+  have factor : 1 ≤ d.rate * (R:ℚ) := by
+    apply (div_le_iff₀' d.rate_pos).mp
+    exact Depth.inv_le_factorQ _
+  have box := RationalSites.radius_spec coords Subtype.val same
   let desk : Desk K :=
     { X := t.X
       L := t.L
@@ -81,9 +88,14 @@ theorem local_supply (Z : Kit K) (funded : PanelFunded Z) (d : Task K)
       S := S
       y := ⟨0,Finset.mem_insert_self ..⟩
       cover := cover
-      M := RationalSites.radius coords
-      box := RationalSites.radius_spec coords Subtype.val same
-      s := d.primes }
+      M := RationalSites.radius coords * R
+      box := box.trans (Nat.cast_le.mpr (Nat.le_mul_of_pos_right _ (Depth.one_le_factorQ _)))
+      s := d.primes
+      rate := d.rate
+      rate_pos := d.rate_pos
+      scaled_box := box.trans (by
+        rw [Nat.cast_mul,mul_left_comm]
+        exact le_mul_of_one_le_right (Nat.cast_nonneg _) (by exact_mod_cast factor)) }
   have paid : Under (desk.requests Z) (fun _ => 0) (fun u => t.pay u) := by
     intro _ h
     filter_upwards [desk.score Z h] with u ok'
@@ -92,9 +104,13 @@ theorem local_supply (Z : Kit K) (funded : PanelFunded Z) (d : Task K)
   have tests := eventually_all.mpr fun w : ↥E → Fin n => eventually_all.mpr fun i : ↥I =>
     desk.move_test Z i.val.v (shift l w) (fun j hj => inc w j (inTest i hj)) i.val.real hd
   filter_upwards [desk.obtain_page Z funded (win.and tests)] with p ⟨page,e,⟨w,goal,lines⟩,rules⟩
-  subst p
-  exact ⟨fun v => page.P v ∘ Desk.translate (shift l w),
-    by rw [Task.target,Task.mass,target,m]; exact neg_le.mp goal,
+  have sameH : page.H = d.hat (fun i => p i * Real.log 2) := by
+    funext i
+    rw [Desk.PageData.H,e,Desk.inUnits,div_mul_eq_mul_div]
+    rfl
+  refine ⟨fun v => page.P v ∘ Desk.translate (shift l w), ?_⟩
+  rw [Asked,←sameH]
+  exact ⟨by rw [Task.target,Task.mass,target,m]; exact neg_le.mp goal,
     fun i hi => neg_le.mp (lines ⟨i,hi⟩),fun i hi => rules w ⟨i,hi⟩⟩
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.Unified

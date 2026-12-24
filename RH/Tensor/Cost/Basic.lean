@@ -3,19 +3,11 @@ module
 public import RH.Tensor.Cost.Price
 public import RH.Tensor.Layout.Restrictions
 
-/-! # Basic tensor price calculus
+/-! # Sizes of finite formats in bits
 
-No obstruction assumptions are required. Even the distances can be
-arbitrary for many of the upper bounds (we then use just `[Dist S]`).
-
-For network upper bounds one useful pattern is:
-
-* enlarge the layout with pairs of wire indices as needed
-  (`.prod (Layout.wire a b X)`, etc.);
-* establish TP there using local factors (`Layout.At.tp`), local reindexing
-  (`TP.pull`) and multiplication (`TP.mul`);
-* contract, paying for the wires (`TP.trace`, `TP.send`);
-* or sum out variables for free (`TP.contract`).
+`bits_le_iff` converts a bit bound for a nonempty finite type to a
+cardinality bound. The product and function-space formulas account
+for independent coordinates and lists of letters.
 -/
 
 @[expose] public section
@@ -71,6 +63,6 @@ theorem bits_prod (X Y : Type) [Finite X] [Finite Y] [Nonempty X] [Nonempty Y] :
     (Nat.cast_ne_zero.mpr Nat.card_pos.ne') (Nat.cast_ne_zero.mpr Nat.card_pos.ne')]
   rfl
 
-/-! ## Wires -/
+
 
 end OAI.NumberTheory.Transcendence.Tensor

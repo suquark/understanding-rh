@@ -1,9 +1,10 @@
+-- Modified for the v2 source cleanup. See NOTICE.
 module
 public import RH.Bounds.Upper.ChillLaws
 public import RH.Prices.Places.Projection.PriceRows
 import Mathlib.Tactic.Linarith
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope Unified Setting FiniteRows PriceDescent
 open Certified Certified.Watch OneTarget Filter Topology Real NumberField
 open Envelope.Unified.Ceiling
@@ -39,7 +40,6 @@ lemma under_residue (nz : b.ρ ∘ T ≠ 0) (hd : 0 < δ) :
     exact (sub_le_iff_le_add'.mp (abs_le.mp a).2).trans (add_le_add h le_rfl)
   filter_upwards [Patch.over.eventually cmp,Patch.close e] with z h c
   linarith only [h,(abs_le.mp (c x)).2]
-
 
 end Sheet
 end Certified.RationalRead.LocalBound.FiniteDemand.Visit

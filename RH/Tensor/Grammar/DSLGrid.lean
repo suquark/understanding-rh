@@ -184,16 +184,33 @@ theorem terminal_iff (hb : b ≤ m+1) (v : V n m) (k : Fin b) :
   · rintro rfl
     simp [terminal, start]
 
+theorem top_path (hb : b ≤ m+1) : (grid n m).PathOK (terminal b) := by
+  intro v i hi
+  change terminal b v = some i at hi
+  have hv := (terminal_iff hb v i).mp hi
+  subst v
+  let z (j : Fin b) := start (n := n) hb j
+  have step (i j : Fin b) (e : i.val + 1 = j.val) :
+      (grid n m).flip (z i,1) = (z j,3) := by
+    let k : Fin m := ⟨i.val, by omega⟩
+    have h₁ : z i = (0,k.castSucc) := rfl
+    have h₂ : z j = (0,k.succ) := Prod.ext rfl (Fin.ext e.symm)
+    rw [h₁,h₂,flip,turn_right]
+  refine ⟨by simp [start,terminal], ?_, ?_⟩
+  · intro j e
+    rw [Map.env_nbr, step i j e]
+    exact Prod.ext ((terminal_iff hb _ j).mpr rfl) rfl
+  · intro j e
+    have h := congrArg (grid n m).flip (step j i e)
+    rw [Map.flip_flip] at h
+    rw [Map.env_nbr, ← h]
+    exact Prod.ext ((terminal_iff hb _ j).mpr rfl) rfl
+
 theorem panel (hb : b ≤ m+1) : (grid n m).Panel (terminal b) where
   preconn := connected
   each k := by simp [terminal_iff hb]
-  stub := by
-    rintro ⟨i,j⟩ h
-    simp [terminal] at h
-    simp [h.1]
-  disk_of r hr := by
-    rw [show r = start hb from funext (fun k => (terminal_iff hb _ _).mp (hr k))]
-    exact disk hb
+  path := top_path hb
+  closed := by simpa using (disk (n:=n) (b:=0) (m:=m) (Nat.zero_le _))
 
 /-! ### Installing a loom -/
 

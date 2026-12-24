@@ -1,0 +1,23 @@
+{
+  "integer": {
+    "modules": 1307,
+    "physical": 129663,
+    "declarations": 18153,
+    "reachable_modules": 1297,
+    "attributed": 86953
+  },
+  "rh": {
+    "modules": 1335,
+    "physical": 132413,
+    "declarations": 18453,
+    "reachable_modules": 1334,
+    "attributed": 89520
+  },
+  "joint": {
+    "modules": 1343,
+    "physical": 133061,
+    "declarations": 18508,
+    "reachable_modules": 1342,
+    "attributed": 90029
+  }
+}

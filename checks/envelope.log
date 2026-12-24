@@ -1,0 +1,18 @@
+reachable UniformDigits.Whole.End.Single.no_initial
+reachable UniformDigits.Whole.End.Single.shared
+reachable UniformDigits.Whole.End.Single.row_count
+reachable UniformDigits.Whole.End.Single.interval_count
+reachable UniformDigits.Whole.End.Single.plan
+reachable UniformDigits.Whole.End.Single.lines
+reachable UniformDigits.Whole.End.Single.first
+reachable UniformDigits.Whole.End.Single.at_sensor
+reachable UniformDigits.Whole.End.Single.left
+reachable UniformDigits.BinaryAngles.signal_count
+reachable UniformDigits.BinaryAngles.bottom_left
+reachable UniformDigits.BinaryAngles.bottom_card
+reachable UniformDigits.BinomialRead.shared
+reachable UniformDigits.BinomialRead.Intervals.validCut
+reachable Certified.RationalRead.LocalBound.FiniteDemand.by_signal
+reachable OAI.NumberTheory.ExtendedRiemannHypothesis.BinarySensorDepth.log_room
+'UniformDigits.Whole.checked_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Whole.End.Single.shared' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,25 +1,15 @@
 module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
-public import RH.Tensor.Diagonal.Final
-
 public import RH.Tensor.Separation.SeparatorConstruction
 
 public import RH.Tensor.Grammar.GrammarExpand
 public import RH.Tensor.Planar.PatchFinish
 
 /-!
-# A round on a bundle
+# One step on a bundle and the common scale
 
-All slabs use the same public gate and parameters. We analyze the catalog
-outputs jointly; the volume filter in the new gate ensures we come from
-old accepted structural configurations within the volume bound. In going
-forward we can restrict to those inputs because any nonzero contribution
-comes from a lift, on which the old volume bound is assumed. Even at
-zero input weight (e.g. empty numerical lift), the clipped evaluation
-holds for the whole fiber.
-
-This file is also where we pay for unions over all data and configurations.
-Finally we give the schedule for iterating, verify explicit integer
-bounds, and assemble the compressor.
+Each old tuple has one family of lifts. The public gate bounds their
+total volume and their numerical exponents. The marked iteration keeps
+the same bounds when the displayed fields at the cut are prescribed.
 -/
 
 @[expose] public section
@@ -113,7 +103,7 @@ include h
 
 theorem bill_next (z : Choices A P) :
     bill (nextTuple A P z) =
-      ∑ s, p.tariff w G (desc P s).cost ((desc P s).mass p.q) (alt A P s (z s)).e := by
+      ∑ s, Params.tariff G (desc P s).cost ((desc P s).mass p.q) (alt A P s (z s)).e := by
   rw [Fintype.sum_sigma]
   exact Finset.sum_congr rfl fun i _ =>
     ((A i).cost (P i) (fun s => z ⟨i,s⟩)).trans
@@ -122,7 +112,7 @@ theorem bill_next (z : Choices A P) :
 theorem accept_next (z : Choices A P) :
     (p.gate w N G).Accept j (bill (nextTuple A P z)) ↔
       G.Accept j (bill c) ∧ volume p.q c ≤ N ∧
-      Combined p.B p.C p.L (patchBits w) N (G.exponent j (bill c))
+      Combined p.C (patchBits w) N (G.exponent j (bill c))
         (fun s => (alt A P s (z s)).e) := by
   rw [bill_next P h, p.accept_sum, sum_mass, sum_cost]
 
@@ -180,9 +170,8 @@ theorem bound_next (hg : GateOK G S) (hw : 0 < w)
     (fun s => (desc P s).terms)
     (fun s => (alt A P s (z s)).mass p.q)
     (G.exponent j (bill c)) (fun s => (alt A P s (z s)).e)
-    hw ((parts_le P).trans hv) (by rwa [sum_mass]) ((arity P).trans hv)
+    hw (by rwa [sum_mass]) ((arity P).trans hv)
     (by rwa [sum_terms]) (hg.nonpos h0) hclip
-    (fun s => ((h s.1).alt _ (z s)).lower)
     (fun s => ((h s.1).alt _ (z s)).shrink)
 
 theorem descend (u : Fiber A c)
@@ -214,52 +203,6 @@ theorem budgeted (hg : GateOK G S) (hw : 0 < w) (ht : 4*p.a*p.K * ∑ i, b i ≤
     (fun i => ⟨(pr i).cfg (u i),rfl⟩) ha
   exact ⟨Nat.le_of_mul_le_mul_left (hv.trans hf) p.apos, le_trans (by omega) he⟩
 
-omit h in
-private theorem sum_near {X : Type} [Fintype X] {f g : X → ℝ}
-    {n m k : ℕ} (B : Finset X) (hf : ∀ x, x ∉ B → f x = 0)
-    (hg : ∀ x, x ∉ B → g x = 0)
-    (hb : ∀ x ∈ B, Near (err n) (f x) (g x))
-    (hc : B.card ≤ 2^k) (hm : k + m ≤ n) :
-    Near (err m) (∑ x, f x) (∑ x, g x) := by
-  rw [← Finset.sum_subset (B.subset_univ) (fun x _ => hf x),
-    ← Finset.sum_subset (B.subset_univ) (fun x _ => hg x)]
-  exact Near.sum_budget hb hc hm
-
-theorem near {P : ℤ → Prop}
-    (hw : 0 < w)
-    (hb : Budgeted (fun i => (L i).full) G x j p.q N P) :
-    Near (err (2*N))
-      (bundleValue (fun i => (L i).full) G x j)
-      (bundleValue (fun i => (A i).output.full) (p.gate w N G) x j) := by
-  rw [Deck.bundle_eq, Deck.bundle_eq, sum_pi_fiber (fun i => (A i).back)]
-  let B := Finset.univ.filter (fun c : ∀ i, (L i).Cfg (x i) =>
-    G.Accept j (bill c) ∧ volume p.q c ≤ N)
-  have hB (c) : c ∈ B ↔ G.Accept j (bill c) ∧ volume p.q c ≤ N := by simp [B]
-  refine sum_near (n := 4 * patchBits w * N) (k := 2*w*N) B ?_ ?_ ?_ ?_ ?_
-  · intro c hc
-    unfold CostGate.coeff
-    split
-    · rename_i ha
-      have hz : ∏ i, (L i).weight (c i) = 0 := by
-        by_contra hz
-        exact hc ((hB c).mpr ⟨ha,hb.on_deck c ha hz⟩)
-      rw [hz, Int.cast_zero, mul_zero]
-    · rw [zero_mul]
-  · intro c hc
-    refine Finset.sum_eq_zero fun u _ => ?_
-    unfold CostGate.coeff
-    split
-    · rename_i ha
-      exact False.elim (hc ((hB c).mpr (descend h u ha)))
-    · rw [zero_mul]
-  · intro c hc
-    obtain ⟨ha,hv⟩ := (hB c).mp hc
-    exact fiber (fun i => Classical.choice (exhibit (c i))) h hw ha hv
-  · exact Ready.count (fun i => (h i).ready) p.qpos p.kpos hw B
-      (fun c hc => ((hB c).mp hc).2)
-  · rw [← add_mul]
-    exact Nat.mul_le_mul_right _ (by unfold patchBits; omega)
-
 end Step
 
 /-! ## The round schedule -/
@@ -275,7 +218,6 @@ def width (t : ℕ) (s : Scale) (r : ℕ) := 4096^r * s.B (t+1)
 
 def cap (t : ℕ) (s : Scale) (r : ℕ) := (p.K+2)^r * s.B (t+50)
 
-def dim (r : ℕ) := 1 + 3*r
 
 def terminals (z : ℕ) (s : Scale) := s.N * s.B z
 
@@ -284,8 +226,7 @@ def quota (z : ℕ) (s : Scale) (r : ℕ) :=
 
 /-- All fixed-scale conditions we will need, on top of the graphical inputs
 and patch and separator rules. The shrink factor will be `2^(m+1)`.
-Depth, buffer (lower bound on charge cap), overhead of certificates
-are checked at worst parameter settings. -/
+Depth and charge capacity are checked at worst parameter settings. -/
 structure Sizes (m z t : ℕ) (s : Scale) (e : ℕ) : Prop where
   shrink : p.a = 2^(m+1)
   reserve : 4*p.a*p.K ≤ s.B 1
@@ -293,15 +234,8 @@ structure Sizes (m z t : ℕ) (s : Scale) (e : ℕ) : Prop where
   basic : 12*p.K ≤ s.B (t+1)
   buffer : p.buffer (width t s s.T) ≤ s.B (t+50)
   depth : p.depth (width t s s.T) (p.quota z s 0) ≤ s.D
-  labels :
-    overhead p.K e (area m s s.T) (p.cap t s s.T) (dim s.T) ≤ 2^(s.B (t+1))
-  dimensions : dim s.T ≤ s.B 1
   final_width : (p.K+1) * width t s s.T ≤ s.B (t+100)
   final_cap : p.cap t s s.T ≤ 2^(s.B 1)
-
-/-- Only one patch width per actual round. -/
-structure Plan (m z t : ℕ) (s : Scale) (e : ℕ) : Prop extends p.Sizes m z t s e where
-  patch (r : ℕ) : r < s.T → p.CanPatch (width t s r)
 
 variable (m z t : ℕ) (s : Scale)
 
@@ -313,18 +247,9 @@ theorem width_mono : Monotone (width t s) := by
 theorem start_width (r) : s.B (t+1) ≤ width t s r := by
   simpa [width] using width_mono t s (Nat.zero_le r)
 
-theorem area_mono : Monotone (area m s) := by
-  intro x y h
-  unfold area
-  gcongr
-
 theorem cap_mono : Monotone (p.cap t s) := by
   intro x y h
-  unfold cap
-  gcongr
-  omega
-
-theorem dim_mono : Monotone dim := by intro x y h; unfold dim; omega
+  exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (Nat.succ_pos _) h)
 
 theorem quota_anti : Antitone (p.quota z s) := by
   intro x y h
@@ -332,210 +257,6 @@ theorem quota_anti : Antitone (p.quota z s) := by
   gcongr
   exact p.apos
 
-theorem quota_pos (r) : 0 < p.quota z s r :=
-  Nat.mul_pos (Nat.pow_pos p.apos)
-    (Nat.mul_pos (Nat.mul_pos s.N_pos (s.B_pos _)) (s.B_pos _))
-
-theorem quota_step {r} (hr : r < s.T) :
-    p.quota z s r = p.a * p.quota z s (r+1) := by
-  rw [quota, quota, show s.T-r = s.T-(r+1)+1 by omega, pow_succ', mul_assoc]
-
-theorem quota_end : p.quota z s s.T = s.N * s.B z * s.B 1 := by
-  simp [quota, terminals]
-
-namespace Plan
-
-variable {p m z t s} {e : ℕ} (π : p.Plan m z t s e)
-include π
-
-theorem quota_drop {r} (hr : r < s.T) :
-    p.quota z s (r+1) < p.quota z s r := by
-  have ha : 1 < p.a := by rw [π.shrink]; exact Nat.one_lt_two_pow (by omega)
-  rw [quota_step p z s hr]
-  simpa using Nat.mul_lt_mul_of_pos_right ha (p.quota_pos z s (r+1))
-
-theorem quota_start : terminals z s * s.B m ≤ p.quota z s 0 := by
-  rw [quota, Nat.sub_zero, π.shrink, ← pow_mul, ← s.B_eq, mul_left_comm]
-  apply Nat.mul_le_mul_left
-  rw [← s.B_add]
-  exact s.B_mono (by omega)
-
-theorem terminals_le_quota (r) : 4*p.a*p.K * terminals z s ≤ p.quota z s r := by
-  rw [mul_comm]
-  exact (Nat.mul_le_mul_left _ π.reserve).trans
-    (Nat.le_mul_of_pos_left _ (Nat.pow_pos p.apos))
-
-theorem basic_width (r) : 12*p.K ≤ width t s r :=
-  π.basic.trans (start_width t s r)
-
-theorem buffer_le_cap {r} (hr : r ≤ s.T) :
-    p.buffer (width t s r) ≤ p.cap t s r := by
-  have h : s.B (t+50) ≤ p.cap t s r := by
-    simpa [cap] using p.cap_mono t s (Nat.zero_le r)
-  refine le_trans ?_ (π.buffer.trans h)
-  unfold Params.buffer patchBits
-  gcongr
-  exact width_mono _ _ hr
-
-theorem labels_ok {r d} (hr : r ≤ s.T) (hd : d ≤ dim r) :
-    overhead p.K e (area m s r) (p.cap t s r) d ≤ 2^(width t s r) :=
-  (overhead_mono (area_mono _ _ hr) (p.cap_mono _ _ hr) (hd.trans (dim_mono hr))).trans
-    (π.labels.trans (Nat.pow_le_pow_right (by decide) (start_width _ _ _)))
-
-theorem depth_ok {r} (hr : r ≤ s.T) :
-    p.depth (width t s r) (p.quota z s r) ≤ s.D := by
-  refine le_trans ?_ π.depth
-  unfold Params.depth patchBits
-  gcongr
-  · exact width_mono _ _ hr
-  · exact p.quota_anti _ _ (Nat.zero_le r)
-
-end Plan
-
-/-! ## Iteration
-
-All schedules depend only on parameters and round. We iterate simultaneously
-over a library of slabs, but require the inequalities for *any* bundle from
-that library.
--/
-
-variable {X : Type} {b : X → ℕ}
-  (S : ∀ x, Slab (b x))
-
-structure Stage (r : ℕ) where
-  D : Type
-  [finite : Finite D]
-  dim_le : Nat.card D ≤ dim r
-  G : CostGate D
-  ok : GateOK G s.D
-  U : ∀ x, Kit (b x) D
-  well (x : X) : Well (U x) p.K (width t s r) (p.cap t s r) (area m s r)
-  invariant {I : Type} [Fintype I] (a : I → X)
-      (ha : ∑ i, b (a i) ≤ terminals z s)
-      (x : ∀ i, Fin (b (a i)) → Bool) (j : ℤ) (hj : j ≤ 0) :
-    Near (err (p.quota z s r)) ((2:ℝ)^j * ((∏ i, (S (a i)).value (x i) : ℤ) : ℝ))
-      (bundleValue (fun i => U (a i)) G x j) ∧
-    Budgeted (fun i => U (a i)) G x j p.q (p.quota z s r)
-      (if r = 0 then fun _ => True else fun v => -(s.D:ℤ) ≤ v)
-
-attribute [instance] Stage.finite
-
-namespace Plan
-
-variable {p m z t s S} {e : ℕ} (π : p.Plan m z t s e)
-include π
-
-theorem start (hb : ∀ x, 0 < b x) (hs : ∀ x, (S x).Small (s.B m) (s.B t)) :
-    Nonempty (p.Stage m z t s S 0) := by
-  refine ⟨{
-    D := Unit
-    dim_le := by simp [dim]
-    G := Init.gate
-    ok := ⟨fun _ => by simp [Init.gate], fun _ => by simp [Init.gate], rfl, rfl⟩
-    U := fun x => Init.kit (S x) (hb x) (hs x)
-    well := fun x => ?_
-    invariant := ?_
-  }⟩
-  · simpa [width, area] using
-      Init.well (K := p.K) (Z := p.cap t s 0) (S x) (hb x) (hs x) π.initial
-  · intro I _ a ha x j hj
-    constructor
-    · rw [Init.bundle _ _ _ hj]
-      exact (Near.refl _).mono (err_nonneg _)
-    · exact Init.budgeted _ _ _
-        ((Nat.mul_le_mul_right _ ha).trans π.quota_start) (by simp)
-
-theorem advance
-    {r : ℕ} (hr : r < s.T) (u : p.Stage m z t s S r)
-    (hb : ∀ x, b x ≤ area m s r)
-    (sep : SepScheme (area m s r) p.rate p.K)
-    (hsep : Nat.card sep.alphabet ≤ (area m s r + 2)^e) :
-    Nonempty (p.Stage m z t s S (r+1)) := by
-  have hw := π.basic_width r
-  have h4 : 4 ≤ width t s r := by have := p.kpos; omega
-  have hpos : 0 < width t s r := by omega
-  choose L ref ready using fun x =>
-    reset (u.well x) h4 (hb x) sep hsep (π.labels_ok hr.le u.dim_le)
-  choose A h using fun x =>
-    p.catalog (ready x) (π.patch r hr) u.G
-  let refines x := Classical.choice (ref x)
-  let := Fintype.ofFinite u.D
-  refine ⟨{
-    D := Extended u.D
-    dim_le := ?_
-    G := p.gate (width t s r) (p.quota z s r) u.G
-    ok := p.gate_ok u.ok hpos (π.depth_ok hr.le)
-    U := fun x => (A x).output.full
-    well := ?_
-    invariant := ?_
-  }⟩
-  · rw [extended_card]
-    exact (Nat.add_le_add_right u.dim_le 3).trans (by unfold dim; omega)
-  · intro x
-    unfold width cap area
-    rw [pow_succ', pow_succ', pow_succ', mul_assoc, mul_assoc, mul_assoc]
-    exact (h x).well hw (π.buffer_le_cap hr.le)
-  · intro I _ a ha x j hj
-    obtain ⟨hn,hb⟩ := u.invariant a ha x j hj
-    have hb' := hb.of_proj (fun i => (refines (a i)).toProj)
-    have ht : 4*p.a*p.K * ∑ i, b (a i) ≤ p.quota z s r :=
-      (Nat.mul_le_mul_left _ ha).trans (π.terminals_le_quota r)
-    constructor
-    · rw [← Kit.Refines.value (fun i => refines (a i))] at hn
-      have drop := π.quota_drop hr
-      exact hn.trans_budget (Step.near (fun i => h (a i)) hpos hb') drop (by omega)
-    · rw [ite_eq_right (by omega)]
-      exact Step.budgeted (fun i => h (a i)) u.ok hpos ht (p.quota_step _ _ hr).le
-        (π.depth_ok hr.le)
-
-theorem finish (u : p.Stage m z t s S s.T) :
-    Nonempty (Compression s z t S) := by
-  refine ⟨{
-    D := u.D
-    dim := u.dim_le.trans π.dimensions
-    costGate := u.G
-    slope := u.ok.slope
-    limit := u.ok.limit
-    top := u.ok.top
-    zero := u.ok.zero
-    kit := u.U
-    records x := (u.well x).card.trans (Nat.pow_le_pow_right (by decide) π.final_width)
-    charge x r d := ((u.well x).charge r d).trans (by exact_mod_cast π.final_cap)
-    near := ?_
-    bounds := ?_
-  }⟩
-  · intro I _ a ha x j hj
-    rw [← p.quota_end]
-    exact (u.invariant a ha x j hj).1
-  · intro I _ a ha x j hj c
-    change u.G.Accept j (bill c) → _
-    intro h
-    have hb := (u.invariant a ha x j hj).2
-    rw [ite_eq_right s.T_pos.ne', quota_end] at hb
-    obtain ⟨hv,hd⟩ := hb c h
-    exact ⟨(size_le_volume p.qpos c).trans hv, hd, u.ok.nonpos h⟩
-
-theorem compress
-    (sep : ∀ n, ∃ s : SepScheme n p.rate p.K, Nat.card s.alphabet ≤ (n+2)^e)
-    (hb : ∀ x, 0 < b x) (hs : ∀ x, (S x).Small (s.B m) (s.B t)) :
-    Nonempty (Compression s z t S) := by
-  suffices h : ∀ r ≤ s.T, Nonempty (p.Stage m z t s S r) from
-    π.finish (Classical.choice (h s.T le_rfl))
-  intro r hr
-  induction r with
-  | zero => exact π.start hb hs
-  | succ r ih =>
-    obtain ⟨u⟩ := ih (by omega)
-    obtain ⟨sp,hsp⟩ := sep (area m s r)
-    refine π.advance hr u ?_ sp hsp
-    intro x
-    calc
-      b x ≤ Nat.card (S x).V := by
-        simpa using Nat.card_le_card_of_injective _ (S x).panel.root_injective
-      _ ≤ s.B m := (hs x).size
-      _ ≤ _ := by simpa [area] using area_mono m s (Nat.zero_le r)
-
-end Plan
 /-! ## Bounds at one explicitly chosen scale -/
 
 /-- At this scale, d records a bound on the exponent of the cost x. -/
@@ -554,33 +275,18 @@ theorem B {i : ℕ} (h : i ≤ s.T) : Cost s 2 (s.B i) := by
   exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_right _ h)
 
 set_option exponentiation.threshold 5000 in
-private theorem budget (hx : Cost s d x) (hy : Cost s e y) :
-    Cost s (d+e+1) (max (x+y) (x*y)) := by
+
+theorem mul (hx : Cost s d x) (hy : Cost s e y) : Cost s (d+e+1) (x*y) := by
   unfold Cost at *
-  have hs : 2 ≤ s.T := lt_of_le_of_lt (Nat.one_le_pow _ _ (by decide : 0 < 10) : 1 ≤ horizon) s.horizon_lt_T
-  let m := s.T^(d+e)
-  have hm : 2 ≤ 2^m := by
-    simpa using Nat.pow_le_pow_right (show 0 < 2 by decide)
-      (show 1 ≤ m from Nat.pow_pos s.T_pos)
-  have hx' : x ≤ 2^m := hx.trans (Nat.pow_le_pow_right (by decide)
-    (Nat.pow_le_pow_right s.T_pos (by omega)))
-  have hy' : y ≤ 2^m := hy.trans (Nat.pow_le_pow_right (by decide)
-    (Nat.pow_le_pow_right s.T_pos (by omega)))
-  calc
-    _ ≤ 2^m * 2^m := by
-      refine max_le ?_ (Nat.mul_le_mul hx' hy')
-      refine (Nat.add_le_add hx' hy').trans ?_
-      rw [← two_mul]
-      exact Nat.mul_le_mul_right _ hm
-    _ ≤ _ := by
-      rw [← pow_add, ← mul_two, pow_succ]
-      exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left _ hs)
-
-theorem add (hx : Cost s d x) (hy : Cost s e y) : Cost s (d+e+1) (x+y) :=
-  (le_max_left ..).trans (budget hx hy : max _ _ ≤ _)
-
-theorem mul (hx : Cost s d x) (hy : Cost s e y) : Cost s (d+e+1) (x*y) :=
-  (le_max_right ..).trans (budget hx hy : max _ _ ≤ _)
+  have hs : 2 ≤ s.T := lt_of_le_of_lt
+    (Nat.one_le_pow _ _ (by decide : 0 < 10) : 1 ≤ horizon) s.horizon_lt_T
+  have left := hx.trans (Nat.pow_le_pow_right (by decide)
+    (Nat.pow_le_pow_right s.T_pos (Nat.le_add_right d e)))
+  have right := hy.trans (Nat.pow_le_pow_right (by decide)
+    (Nat.pow_le_pow_right s.T_pos (Nat.le_add_left e d)))
+  refine (Nat.mul_le_mul left right).trans ?_
+  rw [← pow_add, ← mul_two, pow_succ]
+  exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left _ hs)
 
 theorem pow_aux (hx : Cost s d x) (hy : y ≤ s.T^e) : Cost s (d+e) (x^y) := by
   unfold Cost at *
@@ -629,8 +335,8 @@ theorem initial_slack (h : m ≤ s.T) :
 
 /-- All constants needed before any patch or integer test is inspected. -/
 def threshold (e : ℕ) : ℕ :=
-  max 1000 (max m (max z (max (t+50) (max e (max (p.K+4) (max p.a (max (2*p.L)
-    (max (4*p.a*p.K) (max (12*p.K) (p.K*p.q^p.K + p.B + (p.H+p.H)*2))))))))))
+  max 1000 (max m (max z (max (t+50) (max e (max (p.K+4) (max p.a (max (4*(p.C+2))
+    (max (4*p.a*p.K) (max (12*p.K) (p.K*p.q^p.K + p.B + (p.L+p.L)*2))))))))))
 
 set_option exponentiation.threshold 1000 in
 theorem sizes (e : ℕ) (ha : p.a = 2^(m+1)) (large : p.threshold m z t e ≤ s.T) :
@@ -639,28 +345,14 @@ theorem sizes (e : ℕ) (ha : p.a = 2^(m+1)) (large : p.threshold m z t e ≤ s.
   obtain ⟨h1000,hm,hz,ht,he,hK,ha',hL,hres,hbasic,hbuf⟩ := large
   have h1 : s.T ≤ s.B 1 := by rw [s.B_one]; exact Nat.lt_two_pow_self.le
   have ht' : t+13 ≤ s.T := by omega
-  have dim_bound : dim s.T ≤ s.T^2 := by
-    rw [pow_two]
-    exact le_trans (show dim s.T ≤ 5*s.T by unfold dim; omega) (Nat.mul_le_mul_right _ (by omega))
-  have h4 : 4 ≤ s.T := by omega
-  have one := Cost.const (show 1 ≤ s.T from s.T_pos)
   have two := Cost.const (show 2 ≤ s.T by omega)
   have cap := ((Cost.const (show p.K+2 ≤ s.T by omega)).pow (le_refl s.T)).mul (Cost.B ht)
-  have area := ((Cost.const (show 12 ≤ s.T by omega)).pow (le_refl s.T)).mul (Cost.B hm)
-  have profile :=
-    (area.add one).mul (two.mul
-      ((Cost.const (show p.K+1 ≤ s.T by omega)).mul (((two.mul cap).add one).pow_aux dim_bound)))
-  have cert := (((area.add area).add two).pow h1000).mul ((area.add two).pow he)
-  have label := profile.mul cert
-  have hl := (((label.mul ((label.mul (Cost.const h4)).pow h4)).add two).pow
-    (show p.K ≤ s.T by omega)).close (by decide)
   have x := (Cost.const hL).mul (two.mul (Cost.B ht'))
   have y := ((Cost.const ha').pow (le_refl s.T)).mul ((Cost.B hz).mul (Cost.B (show 1 ≤ s.T from s.T_pos)))
   have hdep := (x.mul y).close (by decide)
   have hb : s.B 1 ≤ s.B (t+1) := s.B_mono (by omega)
   refine ⟨ha,hres.trans h1,initial_slack m t s hm,hbasic.trans (h1.trans hb),?_,?_,
-    hl.trans (Nat.pow_le_pow_right (by decide) hb),
-    dim_bound.trans (Cost.below s (by decide)).le,?_,cap.close (by decide)⟩
+    ?_,cap.close (by decide)⟩
   · rw [buffer, patchBits, ← mul_assoc]
     exact (width_slack t s _ _ (hbuf.trans h1)).trans (s.B_mono (by omega))
   · have h' : 2^(s.B 1) ≤ s.N :=
@@ -683,7 +375,7 @@ def window (m : ℕ) : Grammar.Params :=
 def needed (m : ℕ) : ℕ :=
   let K := Separator.cutCap (12 * 2^(m+1))
   let p := window m
-  Patch.required K p.H
+  Patch.required K p.L
 
 open Grammar.Params
 
@@ -692,59 +384,17 @@ def baseRounds (m : ℕ) :=
   let p := window m
   let e := Separator.labelExponent (12*2^(m+1))
   max (powerCap 1 horizon)
-    (max (p.threshold m (peak+10^10) 100 e) (p.threshold m Recut.recutIndex 10000 e))
+    (max (p.threshold m (peak+10^10) 100 e) (p.threshold m (peak - gap / 2) 10000 e))
 
 def chosen (m initial : ℕ) : Scale :=
   ⟨max (baseRounds m) (Nat.log 2 initial + 1), (le_max_left ..).trans (le_max_left ..)⟩
 
-theorem one_window (m initial : ℕ) :
-    let s := chosen m initial
-    (∀ t, t = 100 ∨ t = 10000 → ∀ r, r < s.T →
-        (window m).CanPatch (width t s r)) → TwoCuts m := by
-  let p := window m
-  let e := Separator.labelExponent (12*2^(m+1))
-  let s := chosen m initial
-  have both : max (p.threshold m (peak+10^10) 100 e)
-      (p.threshold m Recut.recutIndex 10000 e) ≤ s.T :=
-    (le_max_right _ _).trans (le_max_left (baseRounds m) _)
-  obtain ⟨u,v⟩ := max_le_iff.mp both
-  have sa := p.sizes m (peak+10^10) 100 s e rfl u
-  have sb := p.sizes m Recut.recutIndex 10000 s e rfl v
-  have sep := (Separator.log_scheme (12*2^(m+1))).2
-  intro _ ready
-  have a : p.Plan m (peak + 10^10) 100 s e := ⟨sa,ready 100 (.inl rfl)⟩
-  have b : p.Plan m Recut.recutIndex 10000 s e := ⟨sb,ready 10000 (.inr rfl)⟩
-  refine ⟨s,fun z small => ?_,fun S small => b.compress sep Recut.terminals_pos small⟩
-  have hp : 0 < s.arity := (Nat.mul_pos s.L_pos s.n_pos).trans_le (Nat.le_add_left ..)
-  exact a.compress sep (fun _ : Unit => hp) (fun _ => small)
-
-/-- The two cuts ask for counts of complete blocks. -/
+/-- Count the complete blocks at the width requested in this round. -/
 def wireBlocks (m step : ℕ) (s : Scale) (t r : ℕ) :=
   Patch.Polygon.blocksAt (4*Separator.cutCap (12*2^(m+1))) step (Grammar.patchBits (width t s r))
 
 def trialScale (m step start : ℕ) : Scale :=
   let K := Separator.cutCap (12 * 2^(m+1))
   chosen m (Patch.minWidth K step start)
-
-theorem Patch.Ready.twoCuts (m step start : ℕ) (hp : 0 < step) :
-    let s := trialScale m step start
-    (∀ t, t = 100 ∨ t = 10000 → ∀ r, r < s.T →
-        let a := wireBlocks m step s t r
-        let D := branchDenom (4*Separator.cutCap (12 * 2^(m+1)))
-        start ≤ a → Layer D (needed m) (D*step*a)) → TwoCuts m := by
-  let K := Separator.cutCap (12 * 2^(m+1))
-  let p := window m
-  intro s cross
-  have hs : Nat.log 2 (Patch.minWidth K step start) + 1 ≤ s.T := le_max_right (baseRounds m) _
-  refine one_window m (Patch.minWidth K step start) fun t ht r hr => ?_
-  have low : Patch.minWidth K step start ≤ s.B (t+1) := by
-    refine le_trans ?_ (s.B_mono (show 1 ≤ t+1 by omega))
-    rw [s.B_one]
-    exact (Nat.lt_pow_succ_log_self (by decide : 1 < 2) _).le.trans (Nat.pow_le_pow_right (by decide) hs)
-  have hw : Patch.minWidth K step start ≤ Grammar.patchBits (width t s r) :=
-    (low.trans (start_width t s r)).trans (Nat.le_mul_of_pos_left _ (by decide))
-  intro V inst hV
-  exact Patch.Ready.expand (K := K) (L := p.L) (H := p.H) hp hw
-    (cross t ht r hr) p.window_size p.LH hV
 
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal

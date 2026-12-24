@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Certificates.Tables.PageTask
 
@@ -8,11 +9,11 @@ open Certified Certified.Watch OneTarget
 
 namespace Certified.RationalRead
 
-/-- A mixed-radix index labels one entry of the 3 by 3 identity. -/
-def wireIndex : Fin 9 ≃ (Fin 3 × Fin 3) := (@finProdFinEquiv 3 3).symm
+/-- A mixed-radix index labels one entry of the 2 by 2 identity. -/
+def wireIndex : Fin 4 ≃ (Fin 2 × Fin 2) := (@finProdFinEquiv 2 2).symm
 
 def gridWire (a b : Grid) : RawCode where
-  n := 9
+  n := 4
   m := 2
   site i := if i = 0 then a else b
   color i k := if i = 0 then (wireIndex k).1.val else (wireIndex k).2.val
@@ -34,7 +35,7 @@ theorem gridWire_eq {K : Subfield ℂ} (w : ℚ ≃+* K) (a b : Grid) :
     exact ⟨fun h => Fin.ext (hij a h.symm (0:Fin 2) rfl),fun h => Fin.ext (hij b h.symm (1:Fin 2) rfl)⟩
   · intro k
     change w (if (wireIndex k).1 = (wireIndex k).2 then 1 else 0) =
-      Tensor.wire (Fin 3) K (wireIndex k)
+      Tensor.wire (Fin 2) K (wireIndex k)
     by_cases h : (wireIndex k).1 = (wireIndex k).2 <;> simp [h, Tensor.wire]
 
 end Certified.RationalRead

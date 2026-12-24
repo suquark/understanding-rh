@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Certificates.Detection.RationalCarry
 import Mathlib.Tactic.Linarith
@@ -5,7 +6,7 @@ import Mathlib.Tactic.Linarith
 /-! Print the two rational coefficients exactly. Only the sites
 are rounded, so the sole approximation is a displacement. -/
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope Unified Setting FiniteRows
 open Certified Certified.Watch OneTarget Filter Topology Real
 open scoped Classical
@@ -18,7 +19,7 @@ variable {G : Filter (Unified.Row K)} (h : Price G)
 include h
 
 theorem blend {A : Type} [Nonempty A] (x : Obj K A) (f g : A → Plane)
-    {a b : ℚ} (ha : 0 ≤ a) (hb : 0 ≤ b) {δ : ℝ} (hd : 0 < δ) :
+    {a b : ℚ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hs : a+b ≤ 1) {δ : ℝ} (hd : 0 < δ) :
     ∀ᶠ n in atTop, ∀ᶠ u in G,
       u.H (Obj.map (site n) (Obj.map ((a:ℝ) • f + (b:ℝ) • g) x)) ≤
         (a:ℝ) * u.H (Obj.map (site n) (Obj.map f x)) +
@@ -38,7 +39,7 @@ theorem blend {A : Type} [Nonempty A] (x : Obj K A) (f g : A → Plane)
   have cmd : (Request.blend c₀ u a b).emit = some
       (.le (.var (RationalRead.RawMove.relocate c₀ (a • c₀.site + b • u)))
         (.plus (.mul a (.var c₀)) (.mul b (.var (RationalRead.RawMove.relocate c₀ u))))) := by
-    rw [Request.blend,Request.emit,ite_eq_left (And.intro ha hb)]
+    rw [Request.blend,Request.emit,ite_eq_left (And.intro ha (And.intro hb hs))]
   filter_upwards [le,h.ask _ cmd] with u h₁ h₂
   simp only [Test.le_ok,sub_nonpos,Lin.eval,Function.comp_apply,mi,xh,yh] at h₂
   rw [Obj.map_map,Obj.map_map,Obj.map_map]

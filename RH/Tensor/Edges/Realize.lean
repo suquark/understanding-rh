@@ -14,8 +14,4 @@ public theorem IsPseudo.nonneg {d : Distance I} (h : IsPseudo d) (x y : I) : 0 â
   let := h.space
   exact @dist_nonneg I _ x y
 
-public theorem Distance.of_pull_eq {d : Distance J} {e : Distance I} {f : I â†’ J}
-    (h : d.pull f = e) (x y : I) : d (f x) (f y) = e x y :=
-  congrFun (congrFun h x) y
-
 end OAI.NumberTheory.Transcendence.Tensor.WireGeometry

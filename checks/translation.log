@@ -1,0 +1,9 @@
+'UniformDigits.Weight.Half.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Weight.Program.old_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Weight.requested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Weight.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Weight.Read.terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Weight.Holds.strip_of_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Weight.Half.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Weight.Half.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+Required declarations reached from Read.terms: 23.

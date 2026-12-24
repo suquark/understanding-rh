@@ -1,347 +1,322 @@
-\clearpage
-\section{A lower bound for the cost of recording digits}\label{sec:lower}
-We now construct the integer table \(T\) used in the prime
-estimate. We must be able to recover its digits and to prove
-divisibility for the very same construction. This is why we
-select particular products of summands at each digit position.
+\section{A lower bound for the cost of recording successive bits}\label{sec:lower}
+We bound the cost of recording the low \(w=m+a\) bits of a sum at
+\(D/16\), where \(D=(1,0)\). We first price the bits of a related
+sum at \(D\), then show how to recover them from the quotient and the remainder.
 
-The table has \(n\) integer outputs. Write \(T^+\) for the table
-with the outputs and certain auxiliary residues recorded at
-their prescribed destinations. We calculate an allowance
-\(\BB\) for the auxiliary records. Proposition~\ref{prop:assembly}
-will give, to arbitrarily small error,
+\subsection{The quotient and the remainder}\label{sec:k8-digit}
+Use \(q=2,\ c=\log q,\ b=q^t,\ m=b^J\) from
+Section~\ref{sec:opening}. Work coordinatewise in \(n\) lanes
+with least nonnegative remainders. Put \(N=mb^2\). Each
+position \(m\le j<N\) supplies an independent table and an
+integer contribution in each lane, split into two shares
+modulo \(2^N\). We sum the first shares.
+Each of the \(N-m\) positions will give a price increase close to
+\(c/2\) per lane. The choice \(w=m+a\) leaves the following margin
+in the comparison of Section~\ref{sec:assembly}:
 \[
-       \JJ(T^+)-\HH(T)-\BB\ge n\log q .
+ \underbrace{(N-m)c/2}_{\text{increase}}
+ -\underbrace{(N-w)c/2}_{\text{high bits of the sum}}
+ -\underbrace{15ac/32}_{\text{extra bits of the remainder}}
+ =ac/32 .
 \]
-Here \(\HH\) is the rational price and \(\JJ\) is the price after
-reducing entries modulo \(q\). The output integers still index
-separate columns. The proof adds the contributions of permuted
-digits while accounting for carries.
-
-\subsection{The price of a digit and its multiplicity test}\label{sec:k8-digit}
-Each update will specify which coefficients receive a contribution
-at a selected prime. It need not make the value of the update
-itself divisible by that prime. Section~\ref{sec:k9-input}
-checks the divisibility conditions for the completed table.
-
-\head{The table and its target price}
-Use \(q=1\,000\,003\), \(b=q^t\), \(m=b^J\) and
-\(X=m^2b^{100}\) as in Section~\ref{sec:opening}. The base \(q\)
-is prime by trial division up to 1000, since \(1001^2>q\).
-We shall use that \(m\) is a power of \(q\) and that
-\(X/b^5=m^2b^{95}>m\).
-At the last digit we will bound the logarithm of the number of
-possible carries in each coordinate by a constant \(P_0+4\). The \(a\) extra input digits will supply a larger price increase. Set
-\[
- c=\log q,\qquad P_0=2^{10\,000\,000},\qquad
- a=1250P_0+165000,\qquad N=mb^2 .
-\]
-Let \(n\ge1\) be the number of coordinates, called lanes. Take \(y=Y_0+q^m Y_1\) with independent free vectors \(Y_0\in[0,q^m)^n\cap\Z^n\) and \(Y_1\in[0,q^a)^n\cap\Z^n\). We will put the blocks on one triangle and their corrected sum on three segments. As in Section~\ref{sec:reads}, \(O=(0,0)\) and \(D=(1,0)\).
-With \(L_y=20+8N\), set
-\[
- A_y=L_y(2,-1),\quad B_y=L_y(-3,1),\qquad
- K_y=\conv\{O,A_y,B_y\}.
-\]
-Store \(Y_0,Y_1\) at the vertices of \(K_y\). The three segments run from \(O\) to \(D,2D-A_y,2D-B_y\) respectively. Their minimum support at \(P=(s,r)\) is
-\begin{equation}\label{eq:aperture}
- F(P)=\min\{s_+,(2s-A_y\cdot P)_+,(2s-B_y\cdot P)_+\}.
+The margin \(ac/32\) must cover the sign and size of
+the quotient and the errors in the individual steps. We take
+\(P_0=2^{128}\) and \(a=1024P_0=2^{138}\).
+The size estimate in Section~\ref{sec:clock} uses
+\(\sqrt{P_0}=2^{64}\).
+By \eqref{eq:start-binary} we have \(\log_2 m=Jt\) and
+\begin{equation}\label{eq:binary-room}
+ Jt\ge 2\cdot10^7,\qquad 2^{35}Jt<b\le m .
 \end{equation}
-On \(\Omega=\{s>0,\ 2s\le r\le3s\}\) we have \(h_{K_y}=0\) and \(F=s\). Put
-\begin{equation}\label{eq:delta}
- \Delta=\int_{\Omega\cap\sph}s\dd\mu
- =\frac12\int_2^3\frac{du}{(1+u^2)^{3/2}}
- =\frac12\left(\frac3{\sqrt{10}}-\frac2{\sqrt5}\right)>1/100.
+Indeed \(J\ge10^5,\ t\ge200\). For \(d=\floor{t/16}\ge12\),
+\eqref{eq:start-binary} gives \(J\le2^d\), and
+\(t\le16(d+1)\le2^d\) by induction from \(d=12\).
+Thus \(2^{35}Jt\le2^{35+2d}<2^t=b\).
+Also \(m=2^{Jt}\ge4096P_0>a\).
+In particular \(64m\le N\le m^2\) and \(w<2m<N/2\).
+
+The size bound on the contribution \(z_j\) must decrease
+geometrically as we move back from \(N-1\). Set
+\begin{equation}\label{eq:precision}
+ u_j=N-j+P_0+1,\qquad R_j=u_j^{40}.
 \end{equation}
-Here \(u=r/s=\tan\theta\), so \(s\dd\mu=\dd u/(2(1+u^2)^{3/2})\) on the right half-circle. For \(s>0\), \(h_{K_y}/s=L_y\max(0,2-u,u-3)\) and \(F/s=\min(1,(2-h_{K_y}/s)_+)\). Outside the interval \(2\le u\le3\) the only extra positive parts of \(F\) occur within \(2/L_y\) of either endpoint. Since \(0\le F\le s_+\), its mass \(I_F=\int_{\sph}F\dd\mu\) is at most 1 and \(N(I_F-\Delta)\le 8N/L_y\le1\).
+Our target \(|z_j|\le q^j\exp(u_j/4)\) decreases by a factor
+\(\mathrm e^{1/4}/2\le2/3\) per step back.
+The precision parameter \(R_j\) satisfies \(R_j\le m^{100}\)
+since \(j\ge m>P_0\) and \(P_0<u_j\le N\le m^2\).
+Use the same height \(H_*=R_m^{6000}\) at every position.
+Here \(u_m>N/2\), so \(R_m>N\).
 
-In particular \(F\) vanishes outside \(\Omega^+=\{s>0,\ 1.9s\le r\le3.1s\}\), since \(2/L_y\le1/10\). This is the only region in which an estimate from the digit correction will be needed. The calculation at a prime will use a threshold \(3/4\)
-at \(s=1\). Above it the original copies of \(y\) suffice.
-If \(h_{K_y}\le3/4\), both \(2-A_y\cdot P\) and \(2-B_y\cdot P\)
-are at least \(5/4\), so all three segment supports reach 1.
-The choice depends on \(h_{K_y}\), even where \(F\) is constant.
-For example, take \(L_y=5\) just for the drawing. At \(u=1.82\)
-and \(1.85\) we have \(F=1\) for \(h_{K_y}\le1\) in both cases, but
-\(h_{K_y}=5(2-u)\) changes from \(0.9\) to \(0.75\).
+\head{Splitting each contribution}
+For each \(m\le j<N\) the construction will first give integer
+vectors \(o_j,z_j\). Put
+\begin{equation}\label{eq:reform}
+ E_j=z_j-q^jo_j,\quad Z_\Sigma=\sum_j z_j,\quad
+ M_\Sigma=q^N,\quad D_\pm=(1,\pm H_*).
+\end{equation}
+Finish the table \(T_j\) by taking every vector
+\(U_j^-\in[0,M_\Sigma)^n\) of integers, once in lexicographic
+order for each preceding assignment. Retain it at \(O,D_-\),
+and put \(U_j^+=(z_j-U_j^-)\bmod M_\Sigma\) at \(D_+\).
+Keep these choices independent across positions.
+For fixed \(z_j\) each value of \(U_j^+\) occurs once as well.
+The large separation of \(D_-,D_+\) makes the variation in the
+price of this split small.
 
-\art{fig:aperture}{\pic{}
-\begin{scope}[shift={(36,57)},x=164pt,y=36pt]
- \node[tagx,anchor=west]at(-.16,2.88){Supports at \(s=1\), with \(L_y=5\)};
- \node[lab,anchor=east]at(2.37,2.88){\(u=r/s\)};
- \foreach \x/\t in {.2/{1.6},.6/2,1.6/3,2/{3.4}}{
-  \draw[ln](\x,0)--(\x,-.1);
-  \node[lab,below]at(\x,-.1){\(\t\)};}
- \draw[->,graphite](-.08,0)--(2.32,0)node[right]{\(u\)};
- \draw[->,graphite](-.06,0)--(-.06,2.55);
- \foreach \y/\v in {.75/{\tfrac34},1/1,2/2}{
-   \draw[ln](-.06,\y)--(2.23,\y);
-   \ifdim\y pt=0.75pt\node[below left=0pt and 1pt]at(-.06,\y){\(\v\)};
-   \else\node[left=2pt]at(-.06,\y){\(\v\)};\fi}
- \draw[ink,line width=1pt] (.1,2.5)--(.6,0)--(1.6,0)--(2.1,2.5);
- \draw[second,thick,densely dashed] (0,0)--(.2,0)--(.4,1)--(1.8,1)--(2,0)--(2.2,0);
- \node at(.48,2.15){\(h_{K_y}\)};
- \node at(1.10,1.33){\(F=1\) for \(h_{K_y}\le1\)};
- \draw[accent,densely dashed] (-.06,.75)--(2.2,.75);
- \foreach \x in {.45,1.75}{
-  \draw[accent,densely dotted](\x,.75)--(\x,-.78);
-  \fill[accent](\x,.75)circle(2.1pt);}
- \draw[graphite](.6,.07)--(.6,.25)--(1.6,.25)--(1.6,.07);
- \node[lab,fill=white] at(1.1,.25){\(\Omega\), where \(h_{K_y}=0\)};
- \draw[graphite,thin](0,-.8)--(2.2,-.8);
- \draw[accent,line width=1.9pt](.45,-.8)--(1.75,-.8);
- \foreach \x/\t in {.45/{1.85},1.75/{3.15}}{
-  \fill[accent](\x,-.8)circle(2pt);
-  \node[lab,text=accent,fill=white,above]at(\x,-.77){\(\t\)};}
- \node[lab]at(.15,-1.23){copies of \(y\)};
- \node[lab,text=accent]at(1.1,-1.23){three shares for \(h_{K_y}\le3/4\)};
- \node[lab]at(2.05,-1.23){copies of \(y\)};
-\end{scope}
-\stoppic}{The solid graph \(h_{K_y}\) meets \(3/4\) at
-\(u=1.85,3.15\). The lower bar marks the closed interval on which
-Section~\ref{sec:k9-input} uses the three shares. The dashed
-graph \(F\) equals 1 on the larger interval \([1.8,3.2]\).
-For the proof \(L_y=20+8N\), so both transition regions
-have width of order \(1/N\).}
+Compute at the respective ends
+\[
+ S=\Big(\sum_j U_j^-\Big)\bmod M_\Sigma,\qquad
+ S'=\Big(\sum_j U_j^+\Big)\bmod M_\Sigma.
+\]
+Since \(Z_\Sigma-S'\equiv S\bmod M_\Sigma\), the output
+\(y=S\bmod q^w\) also satisfies
+\[
+   y=Z_\Sigma-S'-q^wK_y,\qquad
+   K_y=\floor{(Z_\Sigma-S')/q^w}.
+\]
+Record this signed quotient at \(D\). The two expressions for
+\(y\) will serve on opposite sides of the horizontal axis.
 
 \head{The integer update at each position}
-For each \(m\le j<N\) take an independent table \(T_j\).
-Each assignment gives two vectors \(o_j,z_j\in\Z^n\) and a list
-of auxiliary integers \(x_i\) held on polytopes \(K_i\ni O\).
-The index \(i\) distinguishes the individual signals, including
-their digit position \(j\). Each such signal has destination \(V_i=v_iD\) with \(v_i>0\). To form \(T_{j*}\), reduce the entries of \(T_j\) modulo \(q\),
-keeping all its indices distinct. At \(V_i\) append the residue
-\(x_i\bmod q\) as a new index. Set
+At \(D\) we need the correction \(E_j=z_j-q^jo_j\).
+The auxiliary integers \(x_i\), one per lane, will supply
+the residues needed to compute \(E_j\).
+For the lower bound we need only the parity of \(o_j\).
+Section~\ref{sec:filter} splits two words into partial sums
+and selects products by slope. For each product the difference
+between the first pieces at two cuts gives its contribution
+modulo two. A signed sum with a permutation gives the parity
+of \(o_j\). Section~\ref{sec:increment} compares the selected
+products with the square of a bit.
+
+Let \(i\) specify position \(j\) and lane before the permutation.
+Section~\ref{sec:extraction} needs \(x_i\) to the left of \(O\)
+and its residue to the right. Put
+\begin{equation}\label{eq:aux-sites}
+ \begin{gathered}
+ v_0=32m,\quad h_*=m^{10},\quad P_\pm=(v_0\pm h_*)D,\quad
+ V_*=v_0+h_*,\\
+ Q_i=q^{r_i},\qquad r_i=1\ (2j<N),\quad r_i=2Jt\ (2j\ge N).
+ \end{gathered}
+\end{equation}
+In \(T_j\) record \(x_i\) at \(O,P_-\). For \(T_{j*}\)
+reduce entries modulo two without merging indices and append
+\(x_i\bmod Q_i\) at \(P_+\). Extending a free label from
+\([P_-,O]\) to \([P_-,P_+]\) adds length \(V_*\). Set
 \begin{equation}\label{eq:budget}
- \BB_j=c\sum_{i\text{ in }T_j}\big(W(K_i\vee\{V_i\})-W(K_i)\big),\quad
- L_j=\HH(T_j)+\BB_j-\JJ(T_{j*}) .
+ \BB_j=V_*\sum_{i\text{ in }T_j}\log Q_i,\qquad
+ \BB=\sum_j\BB_j,\qquad \Pi_j=\HH(T_j)+\BB_j.
 \end{equation}
-Here \(\JJ\) uses \(\F_q\). Put \(\BB=\sum_j\BB_j\) and \(w_m=y,\ w_{j+1}=w_j+z_j\). The table \(T\) is the product of the block and digit tables with an additional choice of free \(U_2,U_3\in[0,q^N)^n\cap\Z^n\) at the centre. Record the integers
-\[
-                 w_N-U_2-U_3,\ U_2,\ U_3
-\]
-at the three respective endpoints. The enlarged table \(T^+\) appends all auxiliary residues at their destinations and the exact outputs \(y\) at \(D/100\). We seek the lower bound \(\HH(T)+\BB+nc\preceq\JJ(T^+)\). The value of \(n\) will be common to all the digit positions.
+The table \(T\) includes all \(T_j\), their sums \(S,S'\)
+and the signed quotient \(K_y\).
+Its reduction enlarged by the residues at \(P_+\) and
+\(y\) at \(D/16\) gives \(T^+\). Proposition~\ref{prop:assembly}
+will give \(\HH(T)+\BB+20nP_0+16n\preceq\JJ(T^+)\).
+Section~\ref{sec:extraction} will account for \(\BB\)
+partly in the integer reads and partly in copying the bits.
 
-\subsubsection{The estimates for a digit}
-The contribution to a quotient by \(q^N\) from a term of size \(q^j e^h\)
-is at most \(q^{j-N}e^h\) before rounding. Thus early positions can use much
-larger summands. We use two choices of degree, and a different error
-allowance for every position near the end. Define
-\begin{equation}\label{eq:precision}
- u_j=\begin{cases}m^5&2j<N,\\ N-j+P_0+1&2j\ge N,\end{cases}
- \qquad R_j=u_j^{20},\qquad \tau_j=u_j^{-10}=R_j^{-1/2}.
-\end{equation}
-We call the positions early and late, respectively. In both ranges \(P_0^{20}\le R_j\le m^{100}\) for large \(t\). Indeed, in the late range \(u_j\le N+P_0+1\le m^5\). A digit at \(j\) will supply two vectors \(o_j,z_j\). The vector \(o_j\) will give a large increment modulo \(q\).
-The update \(z_j\) enters the coefficient estimates at the primes
-selected by the intervals. To use both facts, at \(D\) we will
-obtain \(z_j-q^j o_j\bmod q^{j+1}\) at zero extra cost. Subtracting
-this difference from the first share lets us use \(q^j o_j\) in
-the price calculation for this digit. The running sum still receives
-the entire \(z_j\).
-
-
-The original scale \(t\) will grow with \(J,A\) fixed. Henceforth all estimates
-for large \(m=b^J\) are along these parameters. Let \(L\) be the union of the
-untrimmed cells in Section~\ref{sec:opening}. In \eqref{eq:bands} only, \(z_i\) is a cell endpoint,
-whereas \(z_j\) in the table is an integer vector. The cells for
-\(L\) and for the trimmed set \(I\) are respectively
+\subsubsection{Parameters for the digit estimates}
+For a shift vector \(e\) in Section~\ref{sec:opening} close
+each of the \(C\) translated cells \((l,d]\) separately. Keep the
+list of closed cells, even when consecutive cells touch. Its union is
 \begin{equation}\label{eq:bands}
- [q^{e_i}z_i,q^{e_i}z_{i+1}],\qquad
- [r_0 q^{e_i}z_i,q^{e_i}z_{i+1}/r_0],\qquad r_0=1+m^{-32}.
+ L=\overline{I_e^+}\subset[1/b,b].
 \end{equation}
-Thus by Section~\ref{sec:opening}, \(q^\Z L=(0,\infty)\)
-and \(|L|_{\log}=c\). The closed \(m^{-100}\) neighbourhood
-of \(I\) is inside \(L\). We will use this margin at the
-early positions.
+Their interiors are disjoint. Multiplying both endpoints by the
+same number preserves \(\log(d/l)\). Thus \(|L|_{\log}=c\).
+For \(x>0\) take the pair \((i,j)\) from Section~\ref{sec:opening}.
+Then \(q^{e_i-j}x\in L\), giving \(q^\Z L=(0,\infty)\).
 
 For every auxiliary coordinate \(x_i\), write \(h_i=\log\max(1,\max|x_i|)\),
 where the maximum runs over assignments.
-It will use a finite union \(S_i\) of closed positive intervals,
-with \(s_i=\min S_i\), satisfying \(q^\Z S_i=(0,\infty)\)
-and \(\int_{S_i}\dd s/s=c\). On the unit circle \(s\) denotes the horizontal
-coordinate. For the later prime estimates we have to control the sum
-\begin{equation}\label{eq:k8-single-budget}
- \sum_{i\text{ in } T_j}\frac{1+h_i}{s_i}
-    \int_{\{s>0,\ h_{K_i}\le 2v_i s\}\cap\sph}s\,\dd\mu .
-\end{equation}
-Only these directions can contribute to the cost of moving the record from \(K_i\) to \(V_i\). The factor two permits a small change of the slope.
+For the prime test assign \(x_i\) a list \(\mathcal I_i\)
+of closed intervals in \((0,\infty)\) with disjoint interiors.
+Their union \(S_i\) will have log length \(\log Q_i\).
+Put \(s_i=\min S_i\).
 
-For \(T_{j*}\) put \(\mathcal R_j(vF)\) equal to the normalized increase in
-\(\JJ\) from reading \(o_j\bmod q\) by the three segments of \eqref{eq:aperture},
-each scaled by \(v\). The group of signals for this read is \(\F_q^n\).
-As in Section~\ref{sec:reads}, each price assertion is made to arbitrary
-positive precision by finitely many tests.
-
-\begin{theorem}[One table for each position]\label{th:digit}
-For all sufficiently large \(m\), the integer tables \(T_j\) and vectors
-\(o_j,z_j\) can be constructed with one common length \(n\) before the
-interval choices in Section~\ref{sec:opening}. Only the sets \(S_i\)
-need the intervals. For each choice the following hold.
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item The sum \eqref{eq:k8-single-budget} is at most \(nmb^{10}\).
-The number of auxiliary signals divided by \(n\), all \(v_i,1/s_i\),
-and the number of components per signal are at most
-\(\exp((\log m)^{C_1})\) for a fixed \(C_1\).
-The sites and interval endpoints are rational. In each coordinate,
+\head{The bits of a corrected sum}
+We want position \(j\) to determine one bit which all later
+positions leave unchanged. The integer \(z_j-U_j^+\) represents
+\(U_j^-\) modulo \(q^N\), but need not be divisible by \(q^j\).
+Its low \(j\) bits agree with those of
+\(C_j=E_j-(U_j^+\bmod q^j)\), since
 \[
- \log\max(1,|z_j|)\le jc+
- \begin{cases}
- m(\log R_j)^6 & 2j<N,\\
- (\log R_j)^6 & 2j\ge N .
- \end{cases}
+ z_j-U_j^+-C_j=q^j\big(o_j-\floor{U_j^+/q^j}\big).
 \]
-\item For each prime \(p\ge X/b^5\) and each fixed \(l\in I\),
-the finite test of Section~\ref{sec:k9-input} starts from
-\eqref{eq:k9-seeds} and gives multiplicity \(m\) to each coordinate
-of \(z_j\) at \(P=(1,r)\), \(1.9\le r\le3.1\). This means that the
-computed set of possible failures at level \(m\) misses the whole
-segment. The same \(l\) is used in every starting condition.
-\item In \(T_{j*}\) one can record the residue
-\(z_j-q^jo_j\bmod q^{j+1}\) at \(D\) at zero cost, also with the
+Once \(D\) can read \(E_j\), it can also read \(C_j\) for free.
+The two shares sum to \(E_j\) modulo \(q^j\), so
+Proposition~\ref{prop:partition} supplies \(U_j^+\bmod q^j\)
+at their midpoint \(D\).
+
+Put \(A_j=\sum_{m\le i<j}(z_i-U_i^+-C_i)\) and
+\(C_\Sigma=\sum_{m\le i<N}C_i\). Thus \(A_N\equiv S-C_\Sigma\bmod q^N\).
+Write \([x]_j=\floor{x/q^j}\bmod q\) for bit \(j\) of any integer
+\(x\), counting from zero. Each summand after position \(j\) is a
+multiple of \(q^{j+1}\), so \([A_N]_j=[A_{j+1}]_j\).
+Dividing \(A_{j+1}-A_j\) by \(q^j\) gives
+\begin{equation}\label{eq:actual-bit}
+ \rho_j=[A_N]_j=(\omega_j+o_j-d_j)\bmod q,\qquad
+ \omega_j=[A_j]_j,\qquad d_j=[U_j^+]_j .
+\end{equation}
+The carry \(\omega_j\) is computed at \(O\) from earlier positions.
+The current table supplies \(d_j\) at \(D_+\).
+Let \(\mathcal P_j\) be the product of \(T_{i*}\) for
+\(m\le i<j\) with the corresponding bits \(\rho_i\) at \(D\).
+Starting with the unit \(\mathcal P_m\), measure the cost above
+the budget in \eqref{eq:budget} by
+\(\Delta_j=\JJ(\mathcal P_{j+1})-\JJ(\mathcal P_j)-\Pi_j\).
+
+\begin{example}[Changing the split at position 3]\label{ex:quotient}
+For this calculation alone take one lane and \(m=1,\ a=2,\ w=3,\ N=5\).
+In order \(j=1,2,3,4\), let \(o=(3,2,2,0)\),
+\(z=(3,4,8,-24)\), so \(E=(-3,-4,-8,-24)\) and \(Z_\Sigma=-9\).
+Taking \(U^+=(1,3,13,15)\) gives \(U^-=(2,1,27,25)\),
+\(S=23,\ S'=0\) and \(C_\Sigma=-4-7-13-39=-63\).
+Change \(U_3^+\) to 7, keeping \(z\) fixed. Then \(U_3^-=1\),
+\(S=29\), \(S'=26\) and \(C_3=-15\) (Figure~\ref{fig:quotient}).
+
+\art{fig:quotient}{\pic{}
+\foreach \x/\u/\uz/\ua/\val/\ad/\total/\bit in
+ {3/13/0/1/8/13/22/0,224/7/1/0/16/15/30/1}{
+ \begin{scope}[xshift=\x pt]
+ \node[tagx]at(102,199){\(U_3^+=\u\)};
+ \draw[ln](0,187)--(204,187);
+ \node[lab]at(8,175){\(i\)};
+ \node[lab]at(66,175){\(z_i-U_i^+-C_i\)};
+ \foreach \p/\j in {123/4,141/3,159/2,177/1,195/0}
+   \node[lab] at(\p,175){\(\j\)};
+ \foreach \v/\w in {157/186,140/168,123/150,106/132}
+   \fill[pale](\w,\v-8.5)rectangle(204,\v+8.5);
+ \draw[graphite,line width=.55pt](0,94)--(204,94);
+ \draw[accent,line width=.8pt](133,71)rectangle(149,89);
+ \foreach \y/\a/\b/\d/\e/\v/\id in
+  {157/0/0/1/1/{3-1+4=6}/1,140/0/1/0/0/{4-3+7=8}/2,123/\uz/\ua/0/0/{8-\u+\ad=\val}/3,106/0/0/0/0/{-24-15+39=0}/4}{
+   \foreach \p/\digit in {123/\a,141/\b,159/\d,177/\e,195/0}
+     \node at(\p,\y){\(\mathbf{\digit}\)};
+   \node at(8,\y){\(\id\)};
+   \node[anchor=east]at(110,\y){\(\v\)};}
+ \node[anchor=east]at(110,80){\(A_5=\total\)};
+ \foreach \p/\digit in {123/1,141/\bit,159/1,177/1,195/0}
+   \node at(\p,80){\(\mathbf{\digit}\)};
+ \end{scope}}
+\draw[ln](3,64)--(428,64);
+\foreach \x/\k/\b/\adj/\a/\y/\p/\v in
+ {3/-2/1/-63/-16/7/63/22,224/-5/0/-65/-40/5/65/30}{
+ \begin{scope}[xshift=\x pt]
+ \node[anchor=west]at(2,47){\(K_y,\ y,\ C_\Sigma\)};
+ \node[anchor=east]at(112,47){\(\k,\)};
+ \node at(122,47){\(\mathbf{1}\)};
+ \node at(132,47){\(\mathbf{\b}\)};
+ \node at(145,47){\(\mathbf{1}_{2}\)};
+ \draw[graphite,line width=.85pt](117,40)--(137,40);
+ \node[anchor=west]at(153,47){\(,\ \adj\)};
+ \node[anchor=west]at(2,18){\(8K_y+y-C_\Sigma\)};
+ \node[anchor=east]at(202,18){\(\a+\y+\p\equiv\v\)};
+ \end{scope}}
+\stoppic}{Each summand in row \(i\) is divisible by \(2^i\), forcing the shaded zeros.
+The box marks the only bit of the sum that changes.
+The last line gives \(A_5\) modulo 32. On the left \(54\equiv22\pmod{32}\).
+At \(D\) only the underlined bits of \(y\) cost extra in \eqref{eq:upperassembly}.}
+In both columns \(A_3=6+8=14\), so \(\omega_3=1\).
+As \(d_3\) falls from \(1\) to \(0\),
+\(\rho_3=(1+2-d_3)\bmod2\) rises from \(0\) to \(1\).
+\end{example}
+\head{The same sites and length for all positions}
+Return to \(m=b^J,\ N=mb^2,\ w=m+2^{138}\).
+Use Proposition~\ref{prop:vertical} once with \(q=2\).
+Since \(R_j\) is largest at the first position \(j=m\), put
+\[
+ T_*=R_m^{3000},\qquad H_*=T_*^2=R_m^{6000},\qquad k_*=(2T_*)^6 .
+\]
+Any larger integer \(k_*\) also works. Each digit table starts
+with a fresh independent copy of the word and permutation on
+these same sites.
+
+\begin{theorem}[Construction of the digit tables]\label{th:digit}
+The integer tables \(T_j\) and vectors \(o_j,z_j\) for
+\(m\le j<N\) can be constructed with the common length
+\begin{equation}\label{eq:vertical-length}
+       d_*=2^{k_*},\qquad n=2^{d_*(d_*+1)/2+d_*}.
+\end{equation}
+The construction precedes the interval choices in
+Section~\ref{sec:opening}. Only the lists \(\mathcal I_i\)
+use them. For every such choice the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Each table \(T_j\) has \(n\) auxiliary integers.
+For each one, \(1+h_i\le b\) and \(1/s_i\le32mb^3\).
+Both \(\#\mathcal I_i\) and the total number of auxiliary
+bits per lane \(\sum_i r_i/n\) are at most \(m^3\).
+We have \(|P_\pm|\le 2m^{10}\) and \(x_i\ge0\).
+Sites and endpoints are rational. In each coordinate,
+\[
+ \log\max(1,q^{-j}|z_j|)\le u_j/4 .
+\]
+\item In \(T_{j*}\) one can record the integer
+\(E_j=z_j-q^jo_j\) at \(D\) at zero cost, also with the
 additional records used in the proof.
 \item The digit price satisfies
 \begin{equation}\label{eq:balance}
- n\tau_j\Delta c+\tau_j L_j\preceq\mathcal R_j(\tau_j F)+4n/R_j.
+ n(c/2-1/R_j)\preceq\Delta_j.
 \end{equation}
 \end{enumerate}
 \end{theorem}
-We prove (i), (iii) and (iv) in Sections~\ref{sec:angles}--\ref{sec:clock},
-and use them in Section~\ref{sec:assembly}. Part (ii) concerns the same
-constructed tables. Its proof is in Section~\ref{sec:k9-input}, after the
-finite rules for multiplicities have been proved. The digit price in (iv) is proved independently of (ii). Two facts about recording residues will let us
-compute the correction in (iii) even when the summands are held at
-different sites.
+Sections~\ref{sec:angles}--\ref{sec:clock} construct the tables,
+bound their entries and recover the correction. We then prove
+(iii) in Section~\ref{sec:increment} for these same tables.
+For (ii) we first need to copy the parts of a sum to one destination.
 
-\subsubsection{Recovering the upper digit by subtraction}\label{sub:topdigit}
-We shall split an integer into summands and then need copies of one summand at additional points. The individual summands and the total are recorded at different points. Even if their values are known modulo \(q^e\), taking the highest digit of the total generally gives the wrong sum of digits.
-
-\begin{example}\label{ex:twodigit}
-Suppose \(18+9=11+16\) is known modulo 25.
-At one point we have 11 and the lower base-five digit of 18,
-which is 3. At another we have 16 and the lower digit of 9,
-which is 4. We want the upper digits of 18 and 9. The two
-points can separately compute the least residues
-\[
-     X=(3-11)\bmod25=17,\qquad Y=(16-4)\bmod25=12 .
-\]
-The order of subtraction is chosen so that
-\[
-      Y-X\equiv (11+16)-(3+4)
-          \equiv (18-3)+(9-4)\pmod{25}.
-\]
-The last two terms are multiples of 5. Thus \(X\) and \(Y\)
-have the same remainder modulo 5. We can now obtain the sum
-of the upper digits from two local calculations.
-Write \(\tau(r)=\floor{r/5}\) for \(0\le r<25\). Then
-\(\tau(Y)-\tau(X)=2-3\equiv4\bmod5\).
-If we also have the upper digit of 9, subtraction gives
-\(4-1=3\), the missing upper digit of 18.
-\end{example}
-
-The subtraction still involves digits held at different points.
-We must determine where their sum can be copied at no additional
-cost. We calculate this cost first for independent data and
-then bound the cost for the actual data by the same number.
-
-\art{fig:topdigit}{\pic{}
-\node[tagx]at(217,140){\(18+9=11+16=27\qquad 18\bmod 5=3,\quad 9\bmod 5=4\)};
-\node[lab,anchor=west]at(0,111){Residue modulo 25};
-\node[lab]at(267,111){Groups of five and remainder};
-\foreach \name/\level/\blocks/\num in {X/90/3/17,Y/56/2/12}{
- \ifnum\blocks=3
-  \node[anchor=west]at(0,\level){\(X=25+3-11=17\)};
- \else
-  \node[anchor=west]at(0,\level){\(Y=16-4=12\)};
- \fi
- \foreach \i in {1,...,\blocks}{
-  \fill[pale]({121+62*(\i-1)+.6},\level-9)rectangle({121+62*\i-.6},\level+9);
-  \draw[second,thin]({121+62*(\i-1)+.6},\level-9)rectangle({121+62*\i-.6},\level+9);
-  \node at({90+62*\i},\level){\(5\)};}
- \fill[accent]({121+62*\blocks},\level-9)rectangle({121+12.4*\num},\level+9);
- \node[text=white]at({108.6+12.4*\num},\level){\(2\)};
- \node[anchor=west]at(351,\level){\(\tau(\name)=\blocks\)};}
-\draw[accent,dotted] (319.4,80)--(319.4,74)--(257.4,74)--(257.4,66);
-\node at(217,25){\(Y-X=5(2-3)+(2-2)\equiv 5\cdot4\pmod{25}\)};
-\node[lab]at(217,6){The two upper digits of \(18\) and \(9\) sum to \(3+1=4\).};
-\stoppic}{At each destination subtract the available values
-in the indicated order. The two remainders 2 cancel, leaving
-\(2-3\equiv4\bmod5\) as the sum of the desired upper digits.
-Taking the upper digit of the total would give 0 since
-\(27\equiv2\bmod25\).}
-
-We make the location requirement precise. Say that \(x\) is \emph{readable on \(K\)} if adjoining copies at the vertices of the polytope \(K\ni O\) has zero increment in \(\JJ\), also after adjoining other records that preserve the specified local data and identities. We also say readable on \(h_K\). This agrees with the one-member list in \propref{prop:read}, whose baseline is zero.
+\subsubsection{Copying the parts of an integer sum}\label{sub:digitcopy}
+Say that \(x\) is \emph{readable on \(K\)} if adjoining copies at the vertices of the polytope \(K\ni O\) has zero increment in \(\JJ\), also after adjoining other records that preserve the specified local data and identities. At a point \(v\) this means that we may adjoin the record at \(v\).
 
 \begin{proposition}[Local operations]\label{prop:knowledge}
 On a single polytope one can apply any function to a tuple of readable finite labels. If a label is readable on \(K\) and on \(L\), it is readable on every polytope contained in \(K\vee L=\conv(K\cup L)\). In particular, a label held at specified points is readable on their convex hull with \(O\).
 \end{proposition}
 \begin{proof}
-Adjoin the specified copies one at a time. At a vertex the basis map \(e_v\mapsto e_v\otimes e_{\phi(v)}\) appends a function of the local tuple \(v\). For the second assertion, adjoin both vertex lists, then copy within their convex hull by \eqref{eq:k8copy}. Forget the intermediate records. Every operation is valid with the extra records present. Monotonicity gives equality since the final copies can also be forgotten.
+Adjoin the specified copies one at a time. At a vertex the basis map \(e_v\mapsto e_v\otimes e_{\phi(v)}\) appends a function of the local tuple \(v\). For the second assertion, adjoin both vertex lists, then copy on segments by Lemma~\ref{lem:motion}. An extra copy costs zero at either endpoint, hence also between them. Repeating this reaches the convex hull. Forget the intermediate records. Every operation is valid with the extra records present. Monotonicity gives equality since the final copies can also be forgotten.
 \end{proof}
 
-\subsubsection{Copying the sum of the upper digits}\label{sub:digitcopy}
-The subtraction in Example~\ref{ex:twodigit} gives a sum of upper
-digits. To recover a particular digit, subtract all the others.
-The terms in this expression can be held at different points.
-We need a condition under which the equation gives a copy of the
-digit at a prescribed vertex.
+To read \(C_j\) we need \(U_j^+\bmod q^j\) at \(D\).
+The ray from \(D\) to \(D_+\) has \(U_j^+\) itself.
+On the opposite ray we have \(E_j\) at \(D\) and \(U_j^-\)
+at \(D_-\). Thus each ray supplies a sum for the same element
+\(U_j^+=E_j-U_j^-\) of \(\Z/q^j\Z\).
 
-Write \(z=\sum_j y_j\) in \(\F_q\) with at least one summand.
-Suppose \(z\) is readable on a polytope with support function \(u\)
-and each \(y_j\) on one with support function \(t_j\).
-Then \(z\) is readable on a polytope with support function \(h\) if
-\[
-              h(P)\le g(P):=\max\{u(P),\min_j t_j(P)\}
-                   \quad\text{for all }P .
-\]
-Indeed, retain all extra records and adjoin the available copies.
-Lemma~\ref{lem:taps}(v) gives power indices at their vertices
-with intercept zero. The expression \(z\) alone gives the profile
-\(u\). The sum gives \(\min_j t_j\), since all summands must be
-available. Taking both expressions gives a read on \(g\).
+\begin{proposition}[Reading equal sums on a line]\label{prop:partition}
+Suppose that a signal \(z\) in a finite abelian group \(G\)
+has two expressions as a finite sum, one on each of two opposite
+closed rays from \(v\). Each summand must be readable at some point
+of its ray, and both identities must hold on every assignment.
+Then \(z\) is readable at \(v\).
 
-Fix a target vertex \(V\). At scale \(1\) append one power index
-for \(z\), with profile \(f(P)=V\cdot P-\delta\), \(\delta>0\).
-This mask has no new rows, so its reference cost is zero. Also
-\(f(0)<g(0)=0\) and \(f\le h\le g\). Both extra terms in
-\eqref{eq:mask} vanish.
-For each \(a\in\F_q\) use the polynomial \(1-(t-a)^{q-1}\).
-At \(t=z\) it equals 1 if \(z=a\). Otherwise
-\((z-a)^{q-1}=1\) by Fermat's theorem, so the value is 0.
-The coefficient rows of these \(q\) polynomials therefore send
-\((1,z,\ldots,z^{q-1})\) to \(e_z\) over \(\F_q\). On \(N\) copies, group terms by total
-degree. There are at most \(N(q-1)+1\) totals and the score loss
-is at most \(N(q-1)\delta\). Lemma~\ref{lem:sector}(ii),(iv)
-therefore bounds the price increase by \((q-1)\delta\) per copy.
-For \(m\ge1\) target vertices use
-\(\delta=\epsilon/(2m(q-1))\) and divide the remaining
-\(\epsilon/2\) among the finite comparisons. Forget the temporary
-records. Forgetting the target copies gives the reverse inequality.
-
-\begin{proposition}[Two groups of summands]\label{prop:partition}
-Suppose \(\sum_i z_i=A+B\) in \(\Z/q^e\Z\), with \(e\ge1\). Let \(A,B,z_i\) be readable on polytopes with support functions \(f,g,w_i\), respectively. Partition the indices into \(S\) and its complement. Put \(h_i=f\) on \(S\) and \(h_i=g\) on its complement. If for every \(i\) and direction \(P\),
-\begin{equation}\label{eq:digitroom}
- h_i(P)\le w_i(P)\quad\text{or}\quad
- h_i(P)\le\min(f(P),g(P))\ \text{and}\ h_i(P)\le w_j(P)\quad(j\ne i),
-\end{equation}
-then \(z_i\) is readable on the polytope of support \(h_i\).
+In particular, suppose \(x,y\) are readable on \(K,L\), respectively,
+and \(x+y\) is readable at \(v\in K\vee L\).
+Then both \(x\) and \(y\) are readable at \(v\).
 \end{proposition}
 \begin{proof}
-Put \(Q=q^{e-1}\) and write \(z_i=u_i+Qv_i\) in least nonnegative representatives, \(0\le u_i<Q\), \(0\le v_i<q\). Reduce the identity modulo \(Q\). By induction the lower parts \(u_i\) are available at their target vertices. For \(e=1\) they are zero. We can therefore compute
+Make the indicated copies. At \(v\) append \(\sum_{w\in G}e_w\)
+by a local map. Keep \(w\) there and start both sums with \(w\).
+On each ray add the terms in order of increasing distance from \(v\). To send the running sum from \(a\) to \(b\), use
+a \(G\)-wire and at \(a\) retain the term whose wire label equals
+the sum. If \(p,r\) are the last sites reached, the wires cost
 \[
- X=\sum_{i\in S}u_i-A\quad\text{on }f,\qquad
- Y=B-\sum_{i\notin S}u_i\quad\text{on }g .
+              (|p-v|+|v-r|)\log|G|=|p-r|\log|G|.
 \]
-The identity \(Y-X=Q\sum_i v_i\bmod q^e\) implies that \(Y\) and \(X\) have the same remainder modulo \(Q\). For the least representative \(r\) put \(\tau(r)=\floor{r/Q}\). Subtracting the two representatives and cancelling their common remainder gives
-\[
-                  \tau(Y)-\tau(X)=\sum_i v_i\quad\text{in }\F_q .
-\]
-Fix \(i\). The sum of the tuple \(\big(\tau(Y),-\tau(X),(-v_j)_{j\ne i}\big)\) is \(v_i\), already available on \(w_i\). The supports for its entries are \(g,f,(w_j)_{j\ne i}\). Condition \eqref{eq:digitroom} is exactly the hypothesis just proved for copying this sum to \(h_i\). There we recover \(u_i+Qv_i\) by a local operation. All digit maps have been applied at vertices holding the entire operand.
+Both endpoints hold \(w+z\). Copy it to \(v\) for free by
+Lemma~\ref{lem:motion}, since at either endpoint a duplicate is free.
+At \(v\), subtract \(w\) to recover \(z\). Erase every auxiliary
+index except the endpoint pair. For each old assignment the map
+\(w\mapsto w+z\) permutes \(G\). Thus the result is the desired
+table times an independent wire from \(p\) to \(r\), of exactly
+the price just paid.
+
+For the last assertion, group the terms of a convex combination
+for \(v\) according to \(K,L\). Thus \(v\) lies on a segment
+from a point of \(K\) to a point of \(L\). Use \(x\) on one ray
+and \((x+y)-y\) on the other, since \(v\) belongs to both rays.
+Then subtract \(x\) at \(v\).
 \end{proof}
 
-\noindent In Example~\ref{ex:twodigit}, \(Q=5\), \(A=11\),
-\(B=16\), and \(S\) consists of the first summand. At the first
-destination the sum to be copied is
-\(\tau(Y)-\tau(X)-v_2=2-3-1=3\) in \(\F_5\).
-At the second it is \(2-3-3=1\) in \(\F_5\). With lower parts
-\(3,4\) these recover \(18,9\). The support condition specifies
-when both copies cost zero even with the operands at different sites.
-
-\noindent In particular take \(f=g=h\), \(A=\sum_i z_i\) and \(B=0\). If at most one \(w_i(P)\) is below \(h(P)\) at each \(P\), all summands can be copied to the polytope of support \(h\). We shall use this case for a split into disjoint angular sectors. At a selected product in \secref{sec:increment} the two terms are held on different segments, and we need the full proposition.
+For additive records, Theorem~\ref{th:free-copy} in
+Appendix~\ref{sec:copy-criterion} decides whether any given function
+can be copied for free. It also gives a version of the last
+assertion for partial sums of any number of terms.

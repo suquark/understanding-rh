@@ -70,10 +70,6 @@ theorem push_of_notMem (f : X → Y) (T : X → K) {y : Y} (h : y ∉ Set.range 
   obtain ⟨x, hx, _⟩ := push_apply_ne_zero hn
   exact h ⟨x, hx⟩
 
-@[simp]
-theorem push_id (T : X → K) : push id T = T :=
-  funext (push_injective id Function.injective_id T)
-
 theorem push_equiv (e : X ≃ Y) (T : X → K) :
     push e T = T ∘ e.symm := by
   funext y
@@ -89,13 +85,6 @@ theorem push_push [Finite X] [Finite Y] (g : Y → Z) (f : X → Y) (T : X → K
   rw [push_apply_filter]
   simp_rw [push_apply]
   rw [Finset.sum_comm]
-  simp
-
-theorem push_fst [Finite X] [Fintype Y] (T : X × Y → K) (x : X) :
-    push Prod.fst T x = ∑ y, T (x, y) := by
-  classical
-  let := Fintype.ofFinite X
-  rw [push_apply, Fintype.sum_prod_type, Finset.sum_comm]
   simp
 
 theorem push_prod_left [Finite X] [Finite Y] (f : X → X') (T : X × Y → K)
@@ -201,10 +190,6 @@ theorem Separates.expand_eq_zero {V : View S X} (h : V.Separates) (T : X → K) 
 theorem expand_of_notMem (V : View S X) (T : X → K) {y : V.Space}
     (h : y ∉ Set.range V.encode) : V.expand T y = 0 :=
   push_of_notMem _ _ h
-
-theorem expand_apply_ne_zero (V : View S X) {T : X → K} {y : V.Space}
-    (h : V.expand T y ≠ 0) : ∃ x, V.encode x = y ∧ T x ≠ 0 :=
-  push_apply_ne_zero h
 
 variable [Finite X]
 

@@ -1,4 +1,5 @@
-import RH.Analysis.Poles.NearestInput
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
+import Mathlib.NumberTheory.LSeries.RiemannZeta
 import RH.Analysis.Windows.RiemannReal
 import Mathlib.NumberTheory.Harmonic.ZetaAsymp
 import Mathlib.Analysis.Analytic.IsolatedZeros

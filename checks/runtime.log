@@ -1,0 +1,17 @@
+Checked 1080 cells and 288 meshes against independent interval products.
+Checked 1080 cells and 288 meshes against independent interval products.
+j=2 G=15 uβ=13 uα=4 f=4 e=9 z=7
+j=6 G=18 uβ=21 uα=1 f=1 e=20 z=24
+signed c2=2 c6=1 E2=-1 E6=-88
+Z=-17 P=72 error=-89 S=1021 S'=1010 k=-129 y=5
+12 roots reach 220 IR declarations
+OnePeriod.block reaches exactly 11 IR declarations
+1 roots reach 81 IR declarations
+1 roots reach 92 IR declarations
+1 roots reach 99 IR declarations
+13 roots reach 101 IR declarations
+1 roots reach 208 IR declarations
+1 roots reach 248 IR declarations
+1 roots reach 249 IR declarations
+122 roots reach 1302 IR declarations
+134 roots reach 1346 distinct IR declarations including 37 listed externals

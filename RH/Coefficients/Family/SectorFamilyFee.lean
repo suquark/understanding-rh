@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Coefficients.Family.SectorFamilyBlock
 import all RH.Coefficients.Sectors.Comparison
 @[expose] public noncomputable section
@@ -44,7 +44,7 @@ theorem pay_block {S : Finset Plane} (hs : S.Nonempty) (x : b.LiveTest)
     (t : Finset (Deg X I)) (ht : t.Nonempty)
     (eq : T.output m x.val.1 x.val.2 = ∑ d ∈ t, T.piece m x.val.1 x.val.2 d)
     {ε : ℝ}
-    (size : Ground.tax Flat.width S t.card ≤ (m*x.val.1:ℕ) * ε) :
+    (size : Ground.tax r.width S t.card ≤ (m*x.val.1:ℕ) * ε) :
     ∃ l : Finset a.LiveTest, ∀ᶠ u in G, ∃ y ∈ l,
       r.grade b x u ≤ r.grade a y u + η + ε := by
   rcases x with ⟨⟨n,e⟩,hn,hb⟩

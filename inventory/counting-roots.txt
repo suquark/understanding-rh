@@ -1,0 +1,8 @@
+TensorBlocks.single_iff_uniform
+TensorBlocks.all_images
+TensorBlocks.short_rat
+TensorBlocks.short_finite
+OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Square.Repeat.obstruction
+OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Square.Repeat.all_lengths
+OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Square.Repeat.all_lengths_signed
+OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Square.Repeat.never_passes

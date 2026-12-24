@@ -25,8 +25,6 @@ structure Window (b k : ℕ) where
   inj : Function.Injective stub
   fixed (s : Fin k) : G.flip (stub s) = stub s
   terminal : V → Option (Fin b)
-  term_fixed (v : V) (h : terminal v ≠ none) : G.flip (v,0) = (v,0)
-  sep (v : V) (h : terminal v ≠ none) : (v,0) ∉ Set.range stub
 
 namespace Window
 open Map
@@ -46,31 +44,14 @@ inductive Subs (old : Window b k) : Window b k → Prop
       (lift : Nonempty (old.G.OpenLift (List.ofFn old.stub)))
       (disk : newW.G.Disk (List.ofFn newW.stub)) : Subs old newW
 
-private structure Admissible (W : Window b k) (x : Fin b → Plane)
-    (u : Dart W.V → Plane) : Prop where
-  sum (v : W.V) : ∑ p, u (v,p) = 0
-  neg (d : Dart W.V) (hd : d ∉ Set.range W.stub)
-      (hn : d.2 = 0 → W.terminal d.1 = none) : u (W.G.flip d) = -u d
-  val (v : W.V) (t : Fin b) (ht : W.terminal v = some t) : u (v,0) = x t
-
-private theorem admissible_iff {W : Window b k} (h : ∀ v, W.terminal v = none)
-    {x : Fin b → Plane} {u : Dart W.V → Plane} :
-    W.Admissible x u ↔ W.G.Flow (List.ofFn W.stub) u := by
-  refine ⟨fun hu => ⟨hu.sum, fun d hd => hu.neg d ?_ (fun _ => h _)⟩, ?_⟩
-  · simpa using hd
-  · intro hu
-    refine ⟨hu.sum, fun d hd _ => hu.neg d ?_, ?_⟩
-    · simpa using hd
-    · simp [h]
-
 private theorem Subs.pull {old newW : Window b k} (h : Subs old newW)
-    {x : Fin b → Plane} {u : Dart newW.V → Plane} (hu : newW.Admissible x u) :
-    ∃ u', old.Admissible x u' ∧
+    {u : Dart newW.V → Plane} (hu : newW.G.Flow (List.ofFn newW.stub) u) :
+    ∃ u', old.G.Flow (List.ofFn old.stub) u' ∧
       (∀ s, u' (old.stub s) = u (newW.stub s)) ∧ totalArea u' = totalArea u := by
   cases h with
   | refl => exact ⟨_, hu, fun _ => rfl, rfl⟩
   | replace _ h₁ h₂ lift disk =>
-    have h := (admissible_iff h₂).mp hu
+    have h := hu
     rw [disk _ h]
     have hs := h.boundary_sum (List.nodup_ofFn.mpr newW.inj) (by simp [newW.fixed])
     classical
@@ -85,7 +66,7 @@ private theorem Subs.pull {old newW : Window b k} (h : Subs old newW)
     rw [← same, list_sum_pair] at hs
     have hx := congrArg Prod.fst hs
     have hy := congrArg Prod.snd hs
-    refine ⟨_, (admissible_iff h₁).mpr ((r.flow X hx).pair (r.flow Y hy)), ?_,
+    refine ⟨_, (r.flow X hx).pair (r.flow Y hy), ?_,
       (r.area_eq X Y hx hy).trans (congrArg area same)⟩
     intro j
     have mem : old.stub j ∈ List.ofFn old.stub := List.mem_ofFn.mpr ⟨j,rfl⟩
@@ -127,69 +108,91 @@ theorem flip_other (i : I) (d : Dart (W i).V) (hd : d ∉ Set.range (W i).stub) 
     (glue W φ hinv).flip (embedDart i d) = embedDart i ((W i).G.flip d) :=
   Map.join_flip_other _ _ _ _ _ _ _ _ hd
 
-theorem flip_term (v : Σ i, (W i).V) (hv : terminals W v ≠ none) :
-    (glue W φ hinv).flip (v,0) = (v,0) := by
-  obtain ⟨i,v⟩ := v
-  exact (flip_other W φ hinv i _ ((W i).sep v hv)).trans (by rw [(W i).term_fixed v hv])
-
 theorem glue_preconn_iff :
     (glue W φ hinv).Preconn ↔ ∀ i j, WiringReach φ i j :=
   Map.join_preconn_iff _ _ _ _ _ _ (fun i => (W i).conn)
 
-private theorem flow_iff (r : Fin b → Σ i, (W i).V)
-    (each : ∀ t, ∃! v, terminals W v = some t) (hr : ∀ t, terminals W (r t) = some t)
-    (u : Dart (Σ i, (W i).V) → Plane) (x : Fin b → Plane) :
-    ((glue W φ hinv).Flow (List.ofFn fun t => (r t, 0)) u ∧
-      (fun t => u (r t,0)) = x) ↔
-    ((∀ i, (W i).Admissible x (u ∘ embedDart (V := fun i => (W i).V) i)) ∧
+private theorem flow_iff (u : Dart (Σ i, (W i).V) → Plane) :
+    (glue W φ hinv).Flow [] u ↔
+    ((∀ i, (W i).G.Flow (List.ofFn (W i).stub)
+      (u ∘ embedDart (V := fun i => (W i).V) i)) ∧
       ∀ s, u (embedStub W (φ s)) = -u (embedStub W s)) := by
-  have not_mem (i : I) (d : Dart (W i).V) :
-      embedDart i d ∉ List.ofFn (fun t => (r t,0)) ↔
-        (d.2 = 0 → (W i).terminal d.1 = none) := by
-    rw [List.mem_ofFn]
-    obtain ⟨v,p⟩ := d
-    constructor
-    · rintro h rfl
-      cases he : (W i).terminal v with
-      | none => rfl
-      | some t =>
-        have : r t = ⟨i,v⟩ := (each t).unique (hr t) he
-        exact (h ⟨t, by rw [this]⟩).elim
-    · rintro h ⟨t,he⟩
-      have hp : p = 0 := congrArg Prod.snd he.symm
-      have hv : r t = ⟨i,v⟩ := congrArg Prod.fst he
-      have := hr t
-      rw [hv, terminals, h hp] at this
-      cases this
   constructor
-
-  · rintro ⟨hu,rfl⟩
-    constructor
-    · intro i
-      refine ⟨fun v => hu.sum ⟨i,v⟩, ?_, ?_⟩
-      · intro d hd hn
-        rw [Function.comp_apply, ← flip_other W φ hinv i d hd]
-        exact hu.neg _ ((not_mem i d).mpr hn)
-      · intro v t ht
-        have : r t = ⟨i,v⟩ := (each t).unique (hr t) ht
-        rw [this]
-        rfl
-    · rintro ⟨i,s⟩
-      rw [← flip_stub W φ hinv]
-      refine hu.neg _ ((not_mem i ((W i).stub s)).mpr fun hp => ?_)
-      by_contra h
-      exact (W i).sep _ h ⟨s, Prod.ext rfl hp⟩
-  · rintro ⟨h,k1⟩
-    refine ⟨⟨fun v => (h v.1).sum v.2, ?_⟩, funext fun t => (h _).val _ t (hr t)⟩
+  · intro hu
+    refine ⟨fun i => ⟨fun v => hu.sum ⟨i,v⟩,?_⟩,fun s => ?_⟩
+    · intro d hd
+      rw [Function.comp_apply, ← flip_other W φ hinv i d (by simpa using hd)]
+      exact hu.neg _ (by simp)
+    · rw [← flip_stub W φ hinv]
+      exact hu.neg _ (by simp)
+  · rintro ⟨h,e⟩
+    refine ⟨fun v => (h v.1).sum _,?_⟩
     refine Map.stub_cases (fun i => (W i).stub) ?_ ?_
     · intro s _
       rw [flip_stub]
-      exact k1 s
-    · intro i d hd hm
+      exact e s
+    · intro i d hd _
       rw [flip_other W φ hinv i d hd]
-      exact (h i).neg _ hd ((not_mem i d).mp hm)
+      exact (h i).neg d (by simpa using hd)
+
+/-- When the original peer was marked, its window stays unchanged. -/
+private def target (i : I) (j : Fin (k i)) : Option (Fin b) × Port :=
+  let s := φ ⟨i,j⟩
+  let d := (W s.1).stub s.2
+  ((W s.1).terminal d.1,d.2)
+
+open scoped Classical in
+private def peer {m : ℕ} (T : Window b m) (x : Fin m → Option (Fin b) × Port)
+    (v : T.V) (p : Port) :=
+  if h : (v,p) ∈ Set.range T.stub then x h.choose else (T.G.env T.terminal v).nbr p
+
+private theorem peer_eq (i : I) (v : (W i).V) (p : Port) :
+    ((glue W φ hinv).env (terminals W) ⟨i,v⟩).nbr p = peer (W i) (target W φ i) v p := by
+  rw [Map.env_nbr,peer]
+  change (terminals W ((glue W φ hinv).flip (embedDart i (v,p))).1,
+    ((glue W φ hinv).flip (embedDart i (v,p))).2) = _
+  split
+  · next h =>
+    conv_lhs => rw [←h.choose_spec]
+    change (terminals W ((glue W φ hinv).flip (embedStub W ⟨i,h.choose⟩)).1,
+      ((glue W φ hinv).flip (embedStub W ⟨i,h.choose⟩)).2) = _
+    rw [flip_stub]
+    rfl
+  · next h => rw [flip_other W φ hinv i _ h]; rfl
+
+private theorem peer_keep {m : ℕ} {A B : Window b m} (h : Subs A B)
+    {x y : Fin m → Option (Fin b) × Port}
+    (link : ∀ j i q, x j = (some i,q) → y j = (some i,q))
+    (v : B.V) (i) (hv : B.terminal v = some i) :
+    ∃ u, A.terminal u = some i ∧
+      ∀ p j q, peer A x u p = (some j,q) → peer B y v p = (some j,q) := by
+  cases h with
+  | refl =>
+    refine ⟨v,hv,fun p j q => ?_⟩
+    unfold peer
+    split
+    · exact link _ _ _
+    · exact id
+  | replace _ _ none => simp [none] at hv
 
 variable {W φ hinv}
+
+private theorem path_keep {W' : ∀ i, Window b (k i)}
+    (h : ∀ i, (W i).Subs (W' i)) (ok : (glue W φ hinv).PathOK (terminals W)) :
+    (glue W' φ hinv).PathOK (terminals W') := by
+  have same {m : ℕ} {A B : Window b m} (z : Subs A B) (j i q)
+      (e : (A.terminal (A.stub j).1,(A.stub j).2) = (some i,q)) :
+      (B.terminal (B.stub j).1,(B.stub j).2) = (some i,q) := by
+    cases z with
+    | refl => exact e
+    | replace _ old => simp [old] at e
+  rintro ⟨a,v⟩ i hi
+  obtain ⟨u,hu,pass⟩ := peer_keep (h a) (x:=target W φ a) (y:=target W' φ a)
+      (fun j k p e => same (h _) _ k p e) v i hi
+  have prev := ok ⟨a,u⟩ i hu
+  simp only [peer_eq] at prev ⊢
+  exact ⟨pass _ _ _ prev.1,fun j e => pass _ _ _ (prev.2.1 j e),
+    fun j e => pass _ _ _ (prev.2.2 j e)⟩
 
 /-- Simultaneously replacing windows preserves the panel condition. -/
 theorem glue_subs [Finite I] {W' : ∀ i, Window b (k i)}
@@ -208,24 +211,17 @@ theorem glue_subs [Finite I] {W' : ∀ i, Window b (k i)}
     exact (h i).unique (fun a b ha hb => by
       simpa using ((hu ⟨i,a⟩ ha).trans (hu ⟨i,b⟩ hb).symm)) y w hy hw
   refine ⟨(glue_preconn_iff ..).mpr ((glue_preconn_iff ..).mp hp.preconn),
-    each, flip_term W' φ hinv, ?_⟩
-  intro r hr u hu
-  let x (t : Fin b) := u (r t,0)
-  obtain ⟨hlocal, hwire⟩ := (flow_iff W' φ hinv r each hr u x).mp ⟨hu,rfl⟩
+    each, path_keep h hp.path, ?_⟩
+  intro u hu
+  obtain ⟨hlocal, hwire⟩ := (flow_iff W' φ hinv u).mp hu
   choose v hadm hstub harea using fun i => (h i).pull (hlocal i)
-
-  let u' (d : Dart (Σ i, (W i).V)) := v d.1.1 (d.1.2,d.2)
-  have same (s : Σ i, Fin (k i)) : u' (embedStub W s) = u (embedStub W' s) := hstub s.1 s.2
-  obtain ⟨hu', hx⟩ := (flow_iff W φ hinv hp.root hp.each hp.terminal_root u' x).mpr
-    ⟨hadm, by simpa only [same] using hwire⟩
-  calc
-    totalArea u = totalArea u' := by
-      let := Fintype.ofFinite I
-      rw [totalArea_sigma, totalArea_sigma]
-      exact Finset.sum_congr rfl (fun i _ => (harea i).symm)
-    _ = _ := by
-      rw [hp.disk u' hu', List.map_ofFn, List.map_ofFn, Function.comp_def, hx]
-      rfl
+  let y (d : Dart (Σ i, (W i).V)) := v d.1.1 (d.1.2,d.2)
+  have same (s : Σ i, Fin (k i)) : y (embedStub W s) = u (embedStub W' s) := hstub s.1 s.2
+  have hy := (flow_iff W φ hinv y).mpr ⟨hadm, by simpa only [same] using hwire⟩
+  apply Eq.trans _ (hp.closed _ hy)
+  let := Fintype.ofFinite I
+  rw [totalArea_sigma, totalArea_sigma]
+  exact Finset.sum_congr rfl (fun i _ => (harea i).symm)
 
 end Window
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal

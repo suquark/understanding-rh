@@ -10,8 +10,9 @@ public import RH.Coefficients.Sectors.Law
 /-!
 # Reordering mask applications
 
-Equalities on pressure including in the presence of a weight,
-using the Yoneda trick and the universal property of mask application.
+`swapRight` exchanges the last two blocks of row or tap indices
+and keeps the original block fixed. The same reindexing is used
+on both sets of degrees when comparing weighted arrays.
 -/
 
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Bose

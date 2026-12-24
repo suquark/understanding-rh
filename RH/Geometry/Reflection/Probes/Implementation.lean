@@ -4,16 +4,12 @@ public import RH.Bounds.PrimePowers.Readout.Defs
 import RH.Coefficients.Masks.Approx
 
 /-!
-# Mask implementations of probe lists
+# A mask for each requested profile
 
-Costs defined using increments in dummy-normalized pressure.
-
-Each upper bound covers all positive scales. Our notion
-of implementation does not have to cover every request (cost is
-controlled by the case where it does). Requests can also be repeated.
-The mask profile must fall uniformly short of its target; the margin
-can be arbitrarily small. This is easy to ensure and useful in
-establishing exact bounds despite the errors in realizing depth.
+Given a common tolerance d > 0, `stage_spec` assigns a mask to
+each occurrence. Its profile is everywhere between f − d and
+f − d/2. The upper margin leaves room to use approximate reads
+in later cost comparisons.
 -/
 
 @[expose] public section

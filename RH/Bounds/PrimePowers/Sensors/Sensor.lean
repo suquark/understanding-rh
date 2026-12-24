@@ -1,5 +1,5 @@
 module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
-public import RH.Prices.Rules.ProductFormula
+public import RH.Tensor.Scalars.Defs
 
 public import RH.Bounds.PrimePowers.Sensors.Defs
 public import RH.Bounds.PrimePowers.Low.Local

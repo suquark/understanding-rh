@@ -1,25 +1,45 @@
-\sect{Splitting an integer according to direction}{sec:angles}
-The product rule in Section~\ref{sec:probes} involves every split of a point \(P\) into two arguments. We need to restrict the splits for which neither factor already has a large holding support. The points where we place labels are fixed. What varies here is the argument \(P=(s,r)\) of a support function. We can use the positions of the labels to rule out unwanted decompositions of this argument.
-
-Suppose \(P_x+P_y=P_w\) and all three horizontal coordinates are positive. Write \(a_i=r_i/s_i\) for their slopes. Then \(a_w\) is a weighted average. If \(a_x<a_w<a_y\), solving the two linear equations gives
+\sect{Splitting words and integers by direction}{sec:angles}
+In the product rule of Section~\ref{sec:probes} we must consider
+every decomposition of a point \(P_w=(s_w,r_w)\) as \(P_x+P_y\).
+We want to control how much of \(s_w\) comes from each factor.
+Suppose all three horizontal coordinates are positive. Write
+\(a_i=r_i/s_i\) for the slopes. Then \(a_w\) is a weighted average.
+If \(a_x<a_w<a_y\), solving the two linear equations gives
 \begin{equation}\label{eq:divslope}
                    \frac{s_x}{s_w}=\frac{a_y-a_w}{a_y-a_x}.
 \end{equation}
-For input slopes \(-1,3\), an output of slope \(3-4/q\) forces the first factor to supply exactly \(1/q\) of the horizontal coordinate. Two inputs on the same ray would leave this fraction undetermined.
+If the two inputs lie on the same ray, the output slope
+does not determine their shares.
 
-We also need this control in the prime calculation of Section~\ref{sec:k9-input}. A large holding polytope can exclude directions from a failure set by \eqref{eq:k9-seeds}, but giving all these copies to one label can destroy its contribution to the value. We first split the integer into a sum. Each summand will have a different holding polytope.
+The sites are fixed as \(P=(s,r)\) varies. Copies at suitable
+sites restrict the directions that require testing, as in
+\eqref{eq:k9-seeds}. Copying the whole signal to all these
+sites could also make the destination too cheap. We therefore
+split it and place the summands separately, preserving their
+sum modulo two for words and over the integers for rows.
 
-\subsubsection{An angular partition with bounded error}
-We shall add fresh finite labels and new copies in stages. A stage has error at most \(\epsilon\) if its actual, unnormalized increment lies in some interval \([b',b'+\epsilon]\) for both \(\HH\) and \(\JJ\), in every previous table containing the specified inputs and their required copies. The same \(b'\) is required in all these cases. The interval condition is understood to any further positive tolerance by the finite convention of Section~\ref{sec:reads}. On any given finite list of contexts we impose the tests together. For \(h\) stages their intervals add and a further total tolerance \(\delta\) requires at most \(\delta/h\) of this allowance at each stage. In particular, if an old label can be revealed either before or after a list of stages, the two increments for adjoining it differ by at most the sum of the errors. Indeed if the two totals for the stages are \(b_1,b_2\), the two copy increments differ by \(b_1-b_2\). Both \(b_i\) belong to the sum of the same intervals. The same observation applies to a read with a fixed baseline.
+\subsubsection{The price of two summands}
+We compare the cost of a split over two fields, before and
+after copying an old word. A stage has \emph{error at most
+\(\epsilon\)} if its unnormalized increment lies in one interval
+\([b',b'+\epsilon]\) for both \(\HH\) and \(\JJ\) in every
+context retaining the specified inputs, their holding sites
+and the ranges of new choices. Only the variation is small.
+
+Intervals add over stages. If we copy an old word before the
+splits, each split still has the same input and free range.
+The totals for the splits in either order therefore lie in one
+interval of length at most the sum of the errors.
+As in Section~\ref{sec:reads}, impose all the finite tests together,
+dividing any further tolerance among them.
 
 Write \(U\vee A=\conv(U\cup A)\) for polytopes containing \(O\).
-We need two copies whose values sum to \(x\), one on \(U\vee A\)
-and the other on \(U\vee B\). The cost is small when the new
-supports have little overlap beyond \(U\).
+We want one summand on \(U\vee A\) and the other on \(U\vee B\).
+The error will depend on the overlap of their supports beyond \(U\).
 
 \begin{lemma}\label{lem:split}
 Let \(x\) be an integer signal held on \(U\), with
-\(T=\max(1,\max_i|x(i)|)\) over all assignments \(i\).
+an integer bound \(T\ge\max(1,\max_i|x(i)|)\) over all assignments \(i\).
 For any positive integer \(N\) put \(M=2TN\). One can form
 \[
  x=x_A+x_B,\qquad x_A\text{ held on }U\vee A,\qquad
@@ -30,21 +50,33 @@ with \(|x_A|,|x_B|\le3TN\) and error at most
  (\log M)\int_{\sph}\big(\min(h_A,h_B)-h_U\big)_+\dd\mu
                          +W(B)/N .
 \end{equation}
+If \(x\) takes values in a finite abelian group \(G\), we can
+instead take all the pairs \(x_A+x_B=x\) in \(G\), at error
+at most
+\begin{equation}\label{eq:bitsplit}
+        (\log|G|)\int_{\sph}\big(\min(h_A,h_B)-h_U\big)_+\dd\mu .
+\end{equation}
 \end{lemma}
 \begin{proof}
-Scan the column of \(x\) once to fix \(T\) for both prices and
-both orders of adjoining records. Extra records pull this column
+Fix the same bound \(T\) for both prices and
+both orders of adjoining records. Unless stated otherwise
+take \(T=\max(1,\max_i|x(i)|)\). Extra records pull this column
 back to the larger set of assignments, preserving the bound.
 At every \(i\) append an independent choice \(0\le u<M\), and
-record \(x_A=u,\ x_B=x(i)-u\). For \(T=3,\ N=2,\ x(i)=3\)
-the second entries run from \(3\) down to \(-8\). In general
-they lie between \(-T-M+1\) and \(T\).
+record \(x_A=u,\ x_B=x(i)-u\). Thus
+\(-T-M+1\le x_B\le T\).
 
-Retain \(i,u\) at the centre. Reducing both copies modulo \(M\)
+Retain \(i,u\) at the centre. Record each summand at the
+generating points of its polytope, including those of \(U\).
+There the second entry can be computed from \(x,u\) by
+subtraction. A generator that ceases to be a vertex can be
+added at zero cost by \eqref{eq:k8copy}. Reducing the indices
+of both summands modulo \(M\) by local maps
 gives every two-share decomposition once, since the first
 residue determines the second. By \eqref{eq:baseline} and the
 nonnegative normalized increment, the resulting read costs at
-least \((\log M)W(U\vee A\vee B)\).
+least \((\log M)W(U\vee A\vee B)\). The original integer
+records cost at least as much, by monotonicity.
 
 For the upper bound the independent first copy costs
 \((\log M)W(U\vee A)\). The second is then available on \(U\),
@@ -60,79 +92,63 @@ Subtract the lower bound, using
  \max(u,a)+\max(u,b)-u-\max(u,a,b)=(\min(a,b)-u)_+
 \]
 on the three supports. This gives \eqref{eq:splitcost}.
+
+For a group first choose \(u\in G\) freely and put \(x_A=u\),
+\(x_B=x-u\).
+The pairs already form the read in \eqref{eq:baseline} over
+either field. Both alphabets have size \(|G|\), so the same
+subtraction without the \(1/N\) term gives \eqref{eq:bitsplit}.
 \end{proof}
 
-\subsubsection{Controlling the overlap of adjacent sectors}
-We call a summand with a designated sector and a holding polytope a packet. The next lemma describes the two geometric requirements on a split. Each child must have large support on the forbidden side. Yet the two support functions should be large together only for a small measure of directions.
+\subsubsection{Holding points for each sector}
+Call a summand with a specified open sector and holding polytope
+a \emph{packet}. For a prescribed strength \(H_0\ge1\) we want
+support at least \(H_0|P|\) outside the sector and a small
+integral of the common overlap. First consider one line
+through \(O\). Choose a normal \(n_0\) with
+\(\|n_0\|_\infty=1\) and set \(t_0=(-n_{0,2},n_{0,1})\).
+Both lengths equal \(d\in[1,\sqrt2]\). Rational rays thus give
+rational vectors without taking square roots.
 
-\begin{lemma}\label{lem:fan}
-Cut the circle into \(l\ge2\) nonempty open arcs and their endpoints, with an antipodal pair among the cuts. Let \(H_0\ge1,\ 0<\epsilon\le1\) and \(Q=(2+h)l H_0/\epsilon\). One can write \(x\) of \lemref{lem:split} with \(\log T\le h\) as an exact sum of \(l\) packets with total error at most \(\epsilon\). Each retains \(U\) and has support at least \(H_0|P|\) outside its open sector, including its boundary. Heights in logarithms are at most
-\(h+O(\log(l+1)\log Q)\).
-Each new polytope is generated by \(U\) and \(O(\log(l+1))\) points of norm \(Q^{O(1)}\). The points can be chosen identically for all signals with the same height bound and partition. If the old positions and the boundary rays are rational, the new generating points may all be taken rational.
-\end{lemma}
-\begin{proof}
-Start with the antipodal cut. In either half divide the ordered arcs into two groups as equal in number as possible. Continue recursively. Each arc remaining to be divided lies in a semicircle, so a line through 0 separates the two new groups in it. There are \(l-1\) splits and depth \(O(\log(l+1))\).
-
-For each dividing line choose a normal \(n_0\) with \(\|n_0\|_\infty=1\), and set \(t_0=(-n_{0,2},n_{0,1})\). Both have Euclidean length in \([1,\sqrt2]\). Thus rational rays give rational vectors without taking square roots. Put \(R=2\ceil{H_0}\). For the cut with this normal give the positive side the two additional holding points \(-Ln_0\pm Rt_0\), and the negative side \(Ln_0\pm Rt_0\), with \(L\ge R\). Include \(O\) in both triangles. At a forbidden point the corresponding support is \(L|n_0\cdot P|+R|t_0\cdot P|\ge H_0|P|\). Outside a final sector at least one inherited inequality fails. Meanwhile the minimum of the two new supports is
+For \(0<R\le L\) use the triangles
+\[
+ A_+=\conv\{O,-Ln_0\pm Rt_0\},\qquad
+ A_-=\conv\{O, Ln_0\pm Rt_0\} .
+\]
+Give \(A_+\) to the side \(n_0\cdot P>0\) and \(A_-\) to the
+opposite side. If the required strict inequality fails, the
+assigned triangle has support
+\(L|n_0\cdot P|+R|t_0\cdot P|\ge R|P|\),
+since the sum of squares of the two projections is \(d^2|P|^2\).
+On the allowed side and its boundary it gives the smaller
+of the two supports,
 \begin{equation}\label{eq:fanoverlap}
           \big(R|t_0\cdot P|-L|n_0\cdot P|\big)_+ .
 \end{equation}
-One half-perimeter calculation will also cover the split at zero
-in Section~\ref{sec:filter}. For \(0<R\le L\) set
-\(A_\pm=\conv\{O,\pm Ln_0+Rt_0,\pm Ln_0-Rt_0\}\).
-Allow \(A\subseteq A_+\), \(B\subseteq A_-\) or the reverse.
-Write \(d=|n_0|=|t_0|\). Each triangle has half-perimeter
-\(d(\sqrt{L^2+R^2}+R)\le4L\), and their hull is a rectangle
-of half-perimeter \(2d(L+R)\). As \(h_U\ge0\), the integral in
-\eqref{eq:splitcost} is at most
+Each triangle has half-perimeter
+\(d(\sqrt{L^2+R^2}+R)\le4L\).
+To integrate \eqref{eq:fanoverlap}, put \(a=-Ln_0,\ b=Rt_0\).
+For \(u=a\cdot P,\ v=b\cdot P\) its value is
 \[
- \int_{\sph}\min(h_{A_+},h_{A_-})\dd\mu
-   = W(A_+)+W(A_-)-W(A_+\vee A_-)
-   = 2d(\sqrt{L^2+R^2}-L)\le dR^2/L .
+  (|v|-|u|)_+=(u+v)_++(u-v)_+-(2u)_+ .
 \]
-Here the maximum of the two supports is the support of the hull.
-For our triangles \(R=2\ceil{H_0}\le4H_0\), so the last bound
-is at most \(24H_0^2/L\).
-
-Choose rational \(Q\le Q_1\le2Q\) and use
-\(L=\ceil{Q_1^{248}},\ N=\ceil{Q_1^{496}}\) throughout.
-In the integer applications \(H_0\) is integral and \(\epsilon\)
-is rational. Take \(T\ge1\) to be the largest absolute input
-over the columns with the same geometry, using 1 if all entries vanish.
-For \(h=\log T\) take
-\(Q_1=(2+\ceil{\log_2 T})lH_0/\epsilon\).
-Find the ceiling by doubling. It lies between \(h\) and \(1+2h\).
-
-Each split raises the log height by at most
-\(\log(3N)\le500\log Q_1\). With fewer than \(l\) splits,
-every \(\log M\) in \eqref{eq:splitcost} is therefore at most
-\(h+500l\log Q_1\le501Q_1^2\), even when \(T\) is recomputed
-at each step. The total error is at most
+Indeed the right side vanishes for \(|u|\ge|v|\). Otherwise
+just one of the first two terms is positive. Each positive
+part is the support of a segment from \(O\), so the integral is
 \[
- l\left(24\cdot501Q_1^2H_0^2/L+4L/N\right)
- \le 25000Q_1^{-243}\le Q^{-1}\le\epsilon .
+ |a+b|+|a-b|-2|a|=2d(\sqrt{L^2+R^2}-L)
+       \le d R^2/L .
 \]
-Indeed \(Q_1\ge4,\ l,H_0\le Q_1,\ L\le2Q_1^{248}\)
-and \(N\ge Q_1^{496}\). Each path has only \(O(\log(l+1))\)
-splits, giving the stated bounds on heights and generators.
-\end{proof}
+This bounds the overlap in \eqref{eq:splitcost} and
+\eqref{eq:bitsplit} even for subsets of the respective triangles,
+in either order, since \(h_U\ge0\).
 
-The same construction permits specified repetitions of a boundary ray.
-Split the ordered list including empty arcs, counting them in \(l\).
-An empty arc inherits opposite closed half-plane constraints on one line,
-so one of its inherited supports is at least \(H_0|P|\) for every \(P\).
-This also holds on the separating line itself by the transverse components
-\(\pm Rt_0\) in the construction.
-
-\begin{example}\label{ex:fan}
-Cut along \(r=s/2\). Take \(n_0=(-1/2,1)\), \(t_0=(-1,-1/2)\), \(L=6\), \(H_0=1\). The positive side receives \((1,-7),(5,-5)\). At \(P=(0,-1)\) their projections are \(7,5\). At \(P=(2,1)\) the projections are \(-5,5\). The opposite side has the same support 5 on this boundary. For a unit direction \(P\) making angle \(\theta\) with
+\begin{example}[Projections of two triangles]\label{ex:fan}
+Cut along \(r=s/2\). Take \(n_0=(-1/2,1)\), \(t_0=(-1,-1/2)\), \(L=6\), \(R=2\), \(H_0=1\). The positive side receives \((1,-7),(5,-5)\). At \(P=(0,-1)\) their projections are \(7,5\). At \(P=(2,1)\) the projections are \(-5,5\). The opposite side has the same support 5 on this boundary. For a unit direction \(P\) making angle \(\theta\) with
 \(t_0\), divide \eqref{eq:fanoverlap} by \(|n_0|=|t_0|\).
 The two perpendicular projections give
 \((2|\cos\theta|-L|\sin\theta|)_+\).
-For instance, if \(\tan\theta=1/6\), the two absolute values are
-\(6/\sqrt{37}\) and \(1/\sqrt{37}\). Thus the smaller support in
-these units is \((12-L)_+/\sqrt{37}\).
-\end{example}
+
 
 \art{fig:angular}{\pic{}
 \node[tagx]at(64,154){Holding points};
@@ -143,6 +159,9 @@ these units is \((12-L)_+/\sqrt{37}\).
  \foreach \x in {-48,48}{
  \filldraw[fill=pale,draw=graphite](0,0)--(\x,16)--(\x,-16)--cycle;
  \foreach \y in {16,-16}{\fill[ink](\x,\y)circle(1.8pt);}}
+ \foreach \x/\val in {-48/6,48/18}{
+  \draw[second,thin](\x,18)--(\x,25);
+  \node[lab] at(\x,32){\(\val/\sqrt{37}\)};}
  \draw[graphite,->](-55,0)--(56,0)node[right]{\(n_0\)};
  \draw[graphite,->](0,-32)--(0,41)node[above]{\(t_0\)};
  \draw[accent,->,thick](0,0)--(80.5377:43);
@@ -180,34 +199,64 @@ these units is \((12-L)_+/\sqrt{37}\).
 \stoppic}{In Example~\ref{ex:fan} the middle arcs are where
 both supports are positive. The height at right is the smaller
 support divided by \(|n_0|\) for a unit direction \(P\).
-The dashed rays and curve use \(L=18\).
-At \(\tan\theta=1/6\) the triangles at left give
-\((12-6)/\sqrt{37}\) and \((12+6)/\sqrt{37}\) in these units.
-The smaller value is \(6/\sqrt{37}\). Increasing \(L\) to 18
-reduces it to 0, while the height at \(\theta=0\) stays 2.}
+At \(\tan\theta=1/6\) the smaller support in these units is
+\((12-L)_+/\sqrt{37}\). Increasing \(L\) from 6 to 18
+(dashed) takes it from \(6/\sqrt{37}\) to 0, while the height
+at \(\theta=0\) stays 2.}
+\end{example}
 
-\subsubsection{Data needed for a late digit}
-The angular partition can be repeated on the same signal with fresh choices. We will replace a recorded vector \(w\) by a product \(xy\)
-only on the sector where its own support is small. In
-Section~\ref{sec:clock} we shall split \(x\) again. A single
-split will serve several choices of \(y\), so we count distinct
-left factors separately. A function polynomially bounded in \(R=R_j\) has size \(O(R^C)\) for a fixed \(C\). A polylogarithmic bound is \(O((1+\log R)^C)\). Implied constants are independent of \(j,n,m\). For late digits \(R\) can grow much more slowly than \(m\).
-
-\begin{definition}\label{def:seed}
-A seed for a late digit consists of \(T_j,o_j\) satisfying \eqref{eq:balance} with \(3n/R\) in place of \(4n/R\) and no auxiliary labels, with the following additional data.
+\begin{lemma}\label{lem:fan}
+For a signal held on \(U\), fix integer strength \(H_0\ge1\) and an integer
+\(Q_1\ge\max(4,H_0)\). On each dividing line take
+\[
+        L=Q_1^{14},\qquad R=2H_0 .
+\]
+Each packet retains \(U\). Outside its open sector,
+including on the boundary, its support is
+at least \(H_0|P|\). Rational lines give rational sites.
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item The vector \(o_j\) is a signed sum of polynomially many vectors \(w\), each possibly permuted by a permutation held on a polytope containing \(\pm1000D\).
-\item To each \(w\) correspond vectors \(x,y\), with products taken componentwise. All three are held on specified polytopes. They and \(o_j\) have polylogarithmic log heights. Their closed slope intervals \(I_x,I_y,I_w\) have positive length and rational endpoints. For any choices \(a_x\in I_x,\ a_y\in I_y,\ a_w\in I_w\),
-\[
- a_x<a_w<a_y,\qquad \frac1{2q}\le\frac{a_y-a_w}{a_y-a_x}\le\frac2q .
-\]
-With \(g=\dist(I_x,I_y)\), all lengths are \(\le g/q^2\). A common integer \(M\ge1000q\), polynomially bounded in \(R\), bounds \(1/g\) and the absolute values of all endpoints.
-\item The holding supports for \(x,y\) are at least \(M^{10}|P|\) outside the respective sectors \(s>0,\ r/s\in I_x,I_y\). In \(1/2\le s\le2\) the support for \(w\) is at least 100 off the interior of its sector. The difference \(xy-w\) is a sum of signals each held with support at least 100 on the part of this strip inside the sector of \(w\).
-\item The \(x\)'s are drawn from one list, and
-\[
-               \sum_x\int_{\{s>0,\ r/s\in I_x\}\cap\sph}s\dd\mu=O(1)
-\]
-counting each list entry once however often used. The radii and numbers of vertices of the polytopes are bounded by \(\exp((\log m)^C)\) for a fixed \(C\).
+\item For \(l\le Q_1\) open arcs cut out by distinct rays
+including an antipodal pair, a signal in a finite abelian
+group \(G\) can be split into one packet per arc. We obtain
+every decomposition in \(G\) once with error at most
+\((\log|G|)/Q_1\).
+\item For integers take \(N_{\rm split}=L^2=Q_1^{28}\) and an integer
+bound \(T\ge1\) with \(\log T\le Q_1^2\). A split on one
+line has error at most \(1/(2Q_1)\).
 \end{enumerate}
-\end{definition}
-Part (iv) bounds the total contribution of repeated auxiliary signals. The first step is to find a vector for which a large increment can be proved even after the angular partition.
+\end{lemma}
+\begin{proof}
+Here \(R\le L\). The overlap integral on one line is at most
+\(2R^2/L\le8Q_1^{-12}\). Take the hull of \(U\) with
+the assigned triangles. Failure of any defining inequality
+gives the stated support.
+
+For (i) first cut at the antipodal pair. In each semicircle
+cut off the first remaining arc until just one remains.
+As in \cite[Corollary~15.2]{dedekind}, the current angle is
+at most \(\pi\), so the two new arcs are its intersections
+with the two open half-planes. At each split use \eqref{eq:bitsplit}.
+Both children inherit the parent sites. Thus a packet has
+the triangles of all the cuts on its path.
+
+The final values
+determine every intermediate value by addition at each
+inherited site. Thus all histories occur once and the
+intermediate labels can be dropped by reversible local maps.
+
+Each cut has error at most \(8Q_1^{-12}\log|G|\) by
+\eqref{eq:bitsplit}, since the inherited support is nonnegative.
+There are \(l-1\) splits, so the total error is at most
+\(8(l-1)Q_1^{-12}\log|G|\le(\log|G|)/Q_1\).
+
+For integers Lemma~\ref{lem:split} uses an alphabet of size
+\(M=2TN_{\rm split}\). Thus
+\[
+ \log M\le 1+Q_1^2+28\log Q_1\le 64Q_1^2 .
+\]
+The new triangle for the dependent piece has width at most
+\(4L\). Thus \eqref{eq:splitcost} gives error at most
+\[
+  64Q_1^2\cdot8Q_1^{-12}+4/L\le516Q_1^{-10}\le 1/(2Q_1).
+\]
+\end{proof}

@@ -1,0 +1,42 @@
+\division{digits}{The cost of recovering binary digits}
+We need an integer table whose reduction modulo 2 has a large
+price. Each successive digit will require a word to be reordered
+by a permutation held elsewhere, even when the preceding digits
+are available.
+
+\section{The cost of recording a permuted word}\label{sec:permute}
+
+\subsection{The word and the permutation}\label{sec:ordered-word}
+At \(O=(0,0)\) we have a word \(Y\) of \(n\) bits and
+a permutation \(\pi\) of its positions. In \(\pi Y\) the bit
+at position \(j\) moves to position \(\pi(j)\).
+We ask how much it costs to record \(\pi Y\) at a site that
+already holds \(Y\) when the permutation is recorded elsewhere.
+
+\begin{example}[The dependence on word length]\label{ex:distance}
+Use natural logarithms and take \(q=2\), \(T=10\) in
+Proposition~\ref{prop:vertical} of Section~\ref{sec:rows-reflection}.
+The word is at \(O\) and \(Q=(0,100)\), so we can copy it to
+\(V=(0,1)\) at no cost. The permutation is at \(O\), \(A=(-300,0)\),
+\(B=(300,0)\) and \((0,-400)\).
+
+For a fixed word \(y\), both \(A\) and \(B\) can compute \(\pi y\).
+Adding \(V\) to \(AB\) increases the half-perimeter by
+\(\sqrt{300^2+1}-300<1/600\). By \eqref{eq:fincopy-price} we
+can therefore copy \(\pi y\) to \(V\) for at most \(n(\log q)/600\).
+
+Now include every pair \((Y,\pi)\) once in a single array.
+The index \(\pi\) alone no longer determines \(\pi Y\).
+The original word on \(OQ\) costs \(100n\log q\).
+Once \(\pi Y\) is at \(V\), we can send it to \(Q\) across the
+remaining distance of 99. For the length in the proposition,
+both words at \(Q\) cost more than \(199.85n\log q\) after
+deducting the price of the permutation. Thus adding \(\pi Y\)
+at \(V\) costs more than
+\[
+            (199.85-99-100)n\log q=0.85n\log q.
+\]
+We could always copy \(\pi\) from \(A,B\) to \(V\) and reorder
+\(Y\) there. This costs at most \(\log(n!)/600\). Since \(n!\le n^n\),
+the lower bound requires \(\log_2 n>600\cdot0.85=510\).
+\end{example}

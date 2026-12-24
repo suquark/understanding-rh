@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Coefficients.Wires.FireMono
 public import RH.Coefficients.Wires.FireProduct
 public import RH.Coefficients.Wires.FireBase
@@ -17,25 +17,23 @@ variable {Ω : Type*} {G : Filter Ω} {K : Type} [Field K] {v₀ : AbsoluteValue
 attribute [local implicit_reducible] addRows addTaps model
 variable (P : PriceDescent.Window.Family G v₀ (id : Plane → Plane)) (j₀ : R →+* K) (hnv : IsNonarchimedean v₀) (hj₀ : ∀ x, v₀ (j₀ x) ≤ 1) (t : ℝ)
 section
-variable [Finite X] [Finite Y] (T : Bose R L X) (r : Y → Pair)
-  (w : BoseWeight K L X)
+variable (T : Bose R L X) (r : Y → Pair)
 
 open scoped Classical in
 private lemma hot_entry_addRows (l : L) (d : Deg X T.I) (n : Y →₀ ℕ) :
-    (T.addRows r).hotEntry j₀ (BoseWeight.rename Sum.inl w) l (splitRows.symm (d, n)) =
-      T.hotEntry j₀ w l d * j₀ (if n = 0 then 1 else 0) := by
-  simp only [hotEntry, splitRows_symm, powers_addRows, plainSeries_rename,
-    BoseWeight.rename_apply, ← map_mul]
-  simpa [MvPowerSeries.coeff_one] using!
-    OAI.NumberTheory.ExtendedRiemannHypothesis.SeriesBlocks.coeff_block_mul d.1 n (w l * plainSeries j₀ l (T.powers d.2)) 1
+    (T.addRows r).plain j₀ l (splitRows.symm (d, n)) =
+      T.plain j₀ l d * j₀ (if n = 0 then 1 else 0) := by
+  simp only [plain, splitRows_symm, powers_addRows, Signal.atLabel_rename,MvPolynomial.lcoeff_apply]
+  simpa [MvPolynomial.coeff,MvPolynomial.coeff_one,eq_comm] using!
+    OAI.NumberTheory.ExtendedRiemannHypothesis.Slices.coeff_block_mul d.1 n (Signal.atLabel j₀ l (T.powers d.2)) 1
 
 include hnv hj₀ in
-lemma fire_addRows [Finite L] (ht : 0 < t) :
-    (T.addRows r).fire P j₀ t (BoseWeight.rename Sum.inl w) = T.fire P j₀ t w := by
+lemma fire_addRows [Finite X] [Finite Y] [Finite L] (ht : 0 < t) :
+    (T.addRows r).fire P j₀ t = T.fire P j₀ t := by
   classical
-  refine le_antisymm ?_ (fire_mono P j₀ hnv hj₀ ht (T.embeds_addRows r) w)
+  refine le_antisymm ?_ (fire_mono P j₀ hnv hj₀ ht (T.embeds_addRows r))
   -- Reverse: discard positive degrees in new rows.
-  refine fire_le_pull P j₀ hnv hj₀ t T (T.addRows r) w _
+  refine fire_le_pull P j₀ hnv hj₀ t T (T.addRows r)
     (fun e => (splitRows e).1) (fun _ e => if (splitRows e).2 = 0 then 1 else 0)
     le_rfl ?_ ?_ ?_ ?_
   · intro s d e h
@@ -60,24 +58,21 @@ lemma fire_addRows [Finite L] (ht : 0 < t) :
 end
 
 include hnv hj₀
-theorem fire_id [Finite L] [Finite X] {t : ℝ} (ht : 0 < t)
-    {T U : Bose R L X} (h : T.Embeds U id) (w : BoseWeight K L X) :
-    T.fire P j₀ t w ≤ U.fire P j₀ t w := by simpa using fire_mono P j₀ hnv hj₀ ht h w
-
-theorem fire_plain_mono [Finite L] [Finite X] [Finite Y] {t : ℝ} (ht : 0 < t)
-    {T : Bose R L X} {U : Bose R L Y} {f : X → Y} (h : T.Embeds U f) :
-    T.fire P j₀ t 1 ≤ U.fire P j₀ t 1 := by simpa using fire_mono P j₀ hnv hj₀ ht h 1
-
 theorem fire_empty {t : ℝ} (ht : 0 < t) :
-    (empty R (⊥ : View Plane Unit)).fire P j₀ t 1 = 0 := by
+    (empty R (⊥ : View Plane Unit)).fire P j₀ t = 0 := by
   refine le_antisymm ?_ (fire_nonneg P j₀ _)
   let p : Pair := ⟨0,-1⟩
   have h : (empty R (⊥ : View Plane Unit)).Embeds
       (model (fun _ : Unit => 0) (fun _ : Unit => p) (fun _ _ => (1 : R))) Empty.elim :=
     ⟨fun x => x.elim,le_rfl,fun x => x.elim,fun i => i.elim⟩
-  have e := fire_plain_mono P j₀ hnv hj₀ ht h
-  rw [fire_model_wire P j₀ hnv ht 0 p (by simp [p])] at e
-  simpa [p] using e
+  have e := fire_mono P j₀ hnv hj₀ ht h
+  rw [fire_model_wire_rows P j₀ hnv _ P.variableWire ht 0 p (by simp [p])] at e
+  refine e.trans ?_
+  change showRows G _ ≤ value G 0
+  rw [value,le_rows]
+  refine Costs.of_le (fun _ => ⟨(),?_⟩)
+  filter_upwards [P.length_self 0] with u hu
+  simp [p, Word.wireValue, hu]
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Bose
 end

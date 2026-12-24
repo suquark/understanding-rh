@@ -1,0 +1,30 @@
+InsertRows.Uniform.Regular.subset_law: 1762 RH declarations, 19 required and 13 excluded
+'OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Intrinsic.binary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Intrinsic.label_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Intrinsic.local_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Intrinsic.row_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InsertRows.Uniform.Regular.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.graded_transform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.convexWithin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.see_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.wire_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InsertRows.Uniform.Regular.subset_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certified.RationalRead.LocalBound.FiniteDemand.TrivialFamily.along' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

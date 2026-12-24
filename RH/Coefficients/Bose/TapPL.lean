@@ -45,16 +45,6 @@ lemma Read.sum {s : Finset ι} {z : ι → Signal R L X}
 
 namespace Tapped
 
-lemma smul (hx : T.Tapped x f) (r : R) : T.Tapped (r • x) f :=
-  ⟨hx.1, fun _ h => (hx.2 _ h).smul r⟩
-
-lemma sum {s : Finset ι} {z : ι → Signal R L X} (hf : f.Cvx)
-    (h : ∀ i ∈ s, T.Tapped (z i) f) : T.Tapped (∑ i ∈ s, z i) f :=
-  ⟨hf, fun _ ha => .sum fun _ hi => (h _ hi).2 _ ha⟩
-
-lemma mono (hx : T.Tapped x f) (hg : g.Cvx) (h : g ≤ f) : T.Tapped x g :=
-  ⟨hg, fun _ ha => hx.2 _ (ha.trans h)⟩
-
 /-- A tapped read implies a read. -/
 lemma read (hx : T.Tapped x f) : T.Read x f := by
   obtain ⟨⟨s, hs, rfl⟩, h⟩ := hx
@@ -79,16 +69,6 @@ lemma Taps.pow {a : Pair} (hx : T.Taps x a) (n : ℕ) :
 lemma Taps.pow_rescale {a : Pair} (hx : T.Taps x a) (n : ℕ) :
     T.Taps (x ^ n) (a.rescale (n : ℝ)⁻¹) := by
   simpa only [Pair.rescale, div_inv_eq_mul, mul_comm] using hx.pow n
-
-lemma Tapped.pow (hx : T.Tapped x f) {n : ℕ} (hn : 0 < n) :
-    T.Tapped (x ^ n) (f.rescale (n : ℝ)⁻¹) := by
-  have h : (0 : ℝ) < n := by exact_mod_cast hn
-  refine ⟨hx.1.rescale (by positivity), fun a ha => ?_⟩
-  have ha' := PL.rescale_mono _ h.le ha
-  simp only [← Pair.pl_rescale _ h.ne', PL.rescale_rescale, inv_mul_cancel₀ h.ne',
-    PL.rescale_one] at ha'
-  simpa only [Pair.rescale_rescale, mul_inv_cancel₀ h.ne', Pair.rescale_one] using
-    (hx.2 _ ha').pow_rescale n
 
 /-- Raise a read to a Frobenius power, rescaling the profile.
 The restriction on powers, not needed for tapped reads, is to ensure

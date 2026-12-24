@@ -1,6 +1,6 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Places.Sampling.JEdge
-public import RH.Prices.Requests.Coupled
+public import RH.Prices.Requests.Quotation
 public import RH.Prices.Joint.Cut
 public import RH.Prices.Rules.Movement
 import Mathlib.Tactic.Linarith
@@ -15,18 +15,60 @@ open scoped Classical
 variable {K I : Type} [Field K] {Ω : Type*} {G : Filter Ω}
   {v : AbsoluteValue K ℝ} {X : I → Plane}
 
+/-- Before the two coordinate directions have been calibrated, length is a
+reading on the current row. Only finitely many identities are used at once. -/
+structure Intrinsic (G : Filter Ω) (F : Ω → Live K Plane → ℝ)
+    (D : Ω → Plane → Plane → ℝ) : Prop where
+  shift (x y : Plane) : ∀ᶠ u in G, D u x y = D u 0 (x-y)
+  self (x : Plane) : ∀ᶠ u in G, D u x x = 0
+  double (x : Plane) : ∀ᶠ u in G, D u 0 (x+x) = 2 * D u 0 x
+  bound (x : Plane) : ∃ B : ℝ, 0 < B ∧ ∀ᶠ u in G, 0 ≤ D u 0 x ∧ D u 0 x ≤ B
+  convex {J Y : Type} [Finite Y] (L : Layout J Y) (T : Y → K) (ne : T ≠ 0)
+      (p q : J → Plane) {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1) {δ : ℝ} (hd : 0 < δ) :
+    ∀ᶠ u in G, F u (Live.of (L.map ((1-t) • p + t • q)) T ne) ≤
+      (1-t) * F u (Live.of (L.map p) T ne) + t * F u (Live.of (L.map q) T ne) + δ
+
 structure Family (G : Filter Ω) (v : AbsoluteValue K ℝ) (X : I → Plane) where
   val : Ω → Live K Plane → ℝ
-  exact : Local G Flat.width v val
-  bounds : Bounds G Flat.width v val
+  width : Finset Plane → ℝ
+  length : Ω → Plane → Plane → ℝ
+  exact : Local G width v val
+  bounds : Bounds G width v val
   channelNear (a b : Plane) (J : Type) [Finite J] [Nonempty J] (δ : ℝ) :
-    0 < δ → ∀ᶠ u in G, |val u (link K a b J) - dist a b * log (Nat.card J)| ≤ δ
+    0 < δ → ∀ᶠ u in G, |val u (link K a b J) - length u a b * log (Nat.card J)| ≤ δ
+  geometry : length = (fun _ => dist) ∨ Intrinsic G val length
 
 namespace Family
 variable (r : Family G v X)
 variable {A Y R : Type} [Finite Y] [Finite R]
 
-theorem laws : Ground G Flat.width v r.val := ⟨r.bounds,r.exact⟩
+def Calibrated : Prop := r.length = fun _ => dist
+
+theorem laws : Ground G r.width v r.val := ⟨r.bounds,r.exact⟩
+
+theorem length_shift (x y : Plane) : ∀ᶠ u in G, r.length u x y = r.length u 0 (x-y) := by
+  rcases r.geometry with e|h
+  · exact Eventually.of_forall fun _ => by simp only [e,dist_zero_left];exact dist_eq_norm _ _
+  · exact h.shift x y
+
+theorem length_self (x : Plane) : ∀ᶠ u in G, r.length u x x = 0 := by
+  rcases r.geometry with e|h
+  · exact Eventually.of_forall fun _ => by simp [e]
+  · exact h.self x
+
+theorem length_double (x : Plane) : ∀ᶠ u in G, r.length u 0 (x+x) = 2 * r.length u 0 x := by
+  rcases r.geometry with e|h
+  · exact Eventually.of_forall fun _ => by
+      simp only [e,dist_zero_left]
+      rw [← two_smul ℝ x,norm_smul,Real.norm_of_nonneg (by norm_num : (0:ℝ) ≤ 2)]
+  · exact h.double x
+
+theorem length_bounds (x : Plane) :
+    ∃ B : ℝ, 0 < B ∧ ∀ᶠ u in G, 0 ≤ r.length u 0 x ∧ r.length u 0 x ≤ B := by
+  rcases r.geometry with e|h
+  · exact ⟨max 1 ‖x‖,lt_of_lt_of_le zero_lt_one (le_max_left ..),Eventually.of_forall fun _ =>
+      by simp only [e,dist_zero_left]; exact ⟨norm_nonneg _,le_max_right ..⟩⟩
+  · exact h.bound x
 
 abbrev money (L : Layout I Y) (T : Y → K) (w : Ω) : ℝ :=
   (read (r.val w) (L.map X) T).unbotD 0
@@ -66,12 +108,12 @@ lemma product (L : Layout I Y) (M : Layout I R) {T : Y → K} {U : R → K}
     ←Live.of_mul _ _ nt nu,h]
 
 lemma wired (a b : I) (J : Type) [Finite J] [Nonempty J] {δ : ℝ} (hd : 0 < δ) :
-    ∀ᶠ w in G, |r.money (Layout.wire a b J) (wire J K) w - fee X a b * log (Nat.card J)| ≤ δ := by
+    ∀ᶠ w in G, |r.money (Layout.wire a b J) (wire J K) w - r.length w (X a) (X b) * log (Nat.card J)| ≤ δ := by
   filter_upwards [r.channelNear (X a) (X b) J δ hd] with w h
   rw [r.amount _ _ (wires_ne K _)]
-  simpa only [fee,Layout.wire,Layout.map_prod,Layout.map_atom] using
+  simpa only [Layout.wire,Layout.map_prod,Layout.map_atom] using
     (show |r.val w (Live.of (Layout.wire (X a) (X b) J) (wire J K) (wires_ne K J))
-      - dist (X a) (X b) * log (Nat.card J)| ≤ δ from h)
+      - r.length w (X a) (X b) * log (Nat.card J)| ≤ δ from h)
 
 lemma power (L : Layout I Y) {T : Y → K} (ht : T ≠ 0) (n : ℕ) :
     ∀ᶠ w in G, r.money (L.pow n) (tpow T n) w = n*r.money L T w := by

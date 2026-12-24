@@ -6,10 +6,11 @@ public import RH.Coefficients.Bose.Basic
 import RH.Coefficients.Sectors.Split
 
 /-!
-# Basic pressure laws and products
+# Products of Bose systems
 
-Here we derive the simpler Bose pressure laws from corresponding results
-of the sector calculus. Also, just adding rows doesn't change pressure.
+Splitting the degrees factors the requested powers and adds the
+scores. These identities enter `Bose.fire_prod`. The separate
+comparison for adjoining rows is `Bose.fire_addRows`.
 -/
 
 public section
@@ -37,15 +38,8 @@ lemma powers_prod (i : T.I →₀ ℕ) (j : U.I →₀ ℕ) :
   simp only [powers, prod, Finsupp.prod_sumElim, map_finsuppProd, map_pow]
   rfl
 
-private lemma score_prod (d : Deg X T.I) (e : Deg Y U.I) :
-    (T.prod U).score t (Graded.split.symm (d, e)) = T.score t d + U.score t e := by
-  have hd : Graded.split.symm (d, e) = (d.1.sumElim e.1, d.2.sumElim e.2) := rfl
-  simp only [hd, score, AddMonoidHom.coe_mk, ZeroHom.coe_mk, prod, Finsupp.sum_sumElim]
-  rw [add_sub_add_comm, add_div]
-  rfl
-
 end
 
-/-! ## Extra rows -/
+
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Bose

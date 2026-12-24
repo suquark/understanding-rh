@@ -1,3 +1,4 @@
+-- Modified for the v2 source cleanup. See NOTICE.
 module
 public import RH.Certificates.Sheet.CertifiedStage
 
@@ -6,7 +7,7 @@ tables, it survives on each fixed real page, with no change to the
 observation. The correction is applied to both sets of inequalities
 simultaneously. This does not require an effective convergence rate. -/
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope Unified Setting FiniteRows
 open Certified Certified.Watch OneTarget Filter Topology Real
 namespace ExactPrice.RationalOnly

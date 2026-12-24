@@ -1,9 +1,7 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Derivation.Control
 
-/-! A numbered trial can be evaluated in any family of finite tables.
-Pulling a table back along a map of sites preserves its tested comparisons.
-Several alternatives can acquire the same image. -/
+/-! Evaluate all comparisons of one numbered trial on the same price row. -/
 @[expose] public noncomputable section
 open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice WireGeometry
 open Filter Topology GridApprox Book Schedule Tensor.Tropical.Units
@@ -19,26 +17,6 @@ private lemma single_eq {x y : Obj K I} {hx : x ≠ 0} {hy : y ≠ 0}
   (Menu.mem_single hy).mp (e ▸ (show x ∈ Menu.single x hx from rfl))
 
 include r
-
-lemma pull (f : J → I) : Local B F (fun w i => v w (Obj.map f i)) where
-  zero := by simpa only [map_zero] using r.zero
-  pos _ := r.pos _
-  mul hx hy := by
-    simp only [map_mul]
-    exact r.mul (by simpa using hx) (by simpa using hy)
-  trade hx t ht h := by
-    have valid (j) (hj : j ∈ t.image (Menu.map f)) : Menu.Atom j := by
-      obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp hj
-      obtain ⟨_,_,rfl⟩ := ht i hi
-      rw [Menu.map_single]
-      exact Menu.atom _
-    have use := B.maps f h
-    rw [Menu.map_single] at use
-    filter_upwards [r.trade _ _ valid use] with w a
-    obtain ⟨_,hj₀,_,hy₀,e⟩ := a
-    obtain ⟨j,hj,rfl⟩ := Finset.mem_image.mp hj₀
-    obtain ⟨y,hy,rfl⟩ := Menu.mem_map.mp hy₀
-    exact ⟨j,hj,y,hy,e⟩
 
 /-- All tests in one trial hold on the same row. Only the edge errors
 remain to be checked, and we may rescale every reading by the same factor. -/
@@ -84,20 +62,6 @@ lemma read {m : ℕ} {t : Trial I m} {x : Fin m → Menu K I} (p : Represents B 
     dsimp only
     rw [single_eq e]
     exact fit i j
-
-lemma lower (a : LowerTest K I) (ok : a.Allows (B.rules I).use) {c : ℝ} (pos : 0 ≤ c) :
-    ∀ᶠ w in F, a.accepts (fun i j => c*v w (Raw.edge K i j (Fin 2)).obj) →
-      (a.value:ℝ) ≤ c*v w a.T := by
-  have rep : Represents B a.trial a.item :=
-    ⟨a.atoms,a.edges,a.products,fun p hp =>
-      ok _ (List.mem_map.mpr ⟨p,Finset.mem_toList.mpr hp,rfl⟩)⟩
-  obtain ⟨_,_,eq,read⟩ := r.read rep pos a.u a.δ
-  filter_upwards [read] with w good
-  intro fit
-  have l := a.trial.lower _ _ a.pos a.result (good fit)
-  have e := a.target
-  rw [eq] at e
-  rwa [single_eq e] at l
 
 end Certified.Kit.Local
 end

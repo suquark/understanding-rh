@@ -1,4 +1,4 @@
-"""Projection, reuse of a residue within one task and failure at a boundary."""
+"""Projection, reuse of a residue across tasks and failure at a boundary."""
 if not __debug__:
     raise SystemExit("Run Python without -O to enable every check.")
 
@@ -59,51 +59,62 @@ for cap,target in product([F(i,24) for i in range(25)],range(25)):
 assert project([[1,-2]]) == [] and project([[-1,-2]]) == []
 assert project([[0,-1],[1,-2]]) == [[-1]]
 
-# Worst-case endpoint, row and comparison errors. The full comparison
-# uses 4 delta, while each separate residue comparison uses 3r.
-for r in [F(1,33),F(1,1024),F(5,16)]:
-    for de,dy in product((-r,0,r),repeat=2):
-        y = F(17,3)
-        yhat = y+dy
-        ehat = y+r/2+de
-        assert ehat <= yhat+5*r/2 < yhat+3*r
-        ahat = y+r+de
-        assert ahat <= yhat+3*r < yhat+4*r
-        high = y-r
-        assert yhat+4*r <= y+5*r == high+6*r
-print("Weak boundary tests and independent 3r and 4 delta rounding margins verified.")
+# A sector is selected only after a solution of the finite tests has been chosen.
+# Two rates x and 1-x on [0,1] cannot both be at most 1/3.
+def fail(rows,level):
+    data=[[-1,0],[1,1]]+[[s,level-t] for s,t in rows]
+    return all(c>=0 for c, in project(data))
+for t in [F(i,24) for i in range(25)]:
+    assert fail([],t)
+    assert fail([(1,0)],t) and fail([(-1,1)],t)
+    assert fail([(1,0),(-1,1)],t)==(2*t>=1)
+assert fail([(1,0),(-1,1)],F(1,2))
+assert not fail([(1,0),(-1,1)],F(1,3))
+print("The common-column test includes the weak failure boundary.")
 
-# Within one task, a repeated reduction means a single variable. Different
-# tasks have different variables, even at the same prime.
+# At a fixed format and placement, local columns remember the task and
+# rational coefficients. Residue columns are shared by all lifts.
 def local_key(task,p,table):
-    return task,p,red(table,p)
-assert local_key(1,3,A)==local_key(1,3,B)
-assert local_key(1,3,A)!=local_key(2,3,B)
-assert local_key(1,2,A)!=local_key(1,2,B)
+    return task,p,table
+def residue_key(p,table):
+    return p,red(table,p)
+assert local_key(1,3,A)!=local_key(1,3,B)
+assert local_key(1,3,A)!=local_key(2,3,A)
+assert residue_key(3,A)==residue_key(3,B)
+assert residue_key(2,A)!=residue_key(2,B)
 
-# Failure of every row means x<=copies*(endpoint-offset-3*r).
-# The variable below is a geometric residue price, hence nonnegative.
-def failure(bounds,rows,r):
-    constraints = [[-1,0]]+[[1,b] for b in bounds]
-    caps = [n*(endpoint-offset-3*r) for n,offset,endpoint in rows]
-    constraints.extend([[1,y] for y in caps])
-    hi = min(bounds+caps)
-    assert (hi>=0) == all(c>=0 for c, in project(constraints))
-    return (F(0),hi) if hi>=0 else None
+# A sum before reduction, and its preferred lift, at sites a unit apart.
+from math import prod
+U,V=(1,0,0,2),(1,0,0,0)
+assert red(U,2)==V
+for p in (2,3,5):
+    for u,v in ((U,V), (A,B), ((1,p,1,-p),(1,0,1,0))):
+        if red(u,p)!=red(v,p):
+            continue
+        for r in range(1,6):
+            power=lambda x: [prod(xs) for xs in product(x,repeat=r)]
+            diff=[x-y for x,y in zip(power(u),power(v))]
+            a,w=2,1
+            rate=r*a*w
+            assert len(diff)<=2**(a*r) and all(x%p==0 for x in diff)
+            assert 2**(a*r*w)<=p**rate
 
-for r in (F(1,10),F(1,2)):
-    assert failure([F(5),F(3)],[],r) == (0,3)
-    assert failure([F(5)],[(1,0,4)],r) == (0,4-3*r)
-    assert failure([F(5)],[(1,0,3*r)],r) == (0,0)
-    assert failure([F(5)],[(1,0,3*r-r/10)],r) is None
-    for n in (1,2,4):
-        for a,b in product(range(9),repeat=2):
-            bounds = [F(a,4),F(b,4)]
-            shift = -F(1,3)
-            target = min(bounds)/n+shift+5*r/2
-            assert target < min(bounds)/n+shift+3*r
-            assert all(target < x/n+shift+3*r for x in bounds)
-            for rows in ([(1,1,1)],[(2,2,2)],[(n,0,9),(2,2,2)]):
-                assert failure(bounds,rows,r) is None
-                assert failure(bounds+[F(0)],rows,r) is None
-print("Shared reductions and the new simultaneous residue failure test agree.")
+# Keep the same price x(T) and include every sector's weak failure in one batch.
+# Prices are in bits. The base is x(T) + a fixed price. Offsets below are
+# the remaining scores and reference costs after division by the number of copies.
+# Model x(U) = a*x(T)+b on the example interval 0 <= x(T) <= 1.
+def failures(data,n):
+    rows=[]
+    for a,b,copies,offset in data:
+        rows.append((F(a,copies)-1,F(b,copies)+offset))
+    return fail(rows,16*n)
+for n in (1,2,4):
+    for copies in (1,2,9):
+        for gap in (F(0),F(1,5),F(1,2),F(4,5),F(3)):
+            left=(2*copies,16*n*copies,copies,-gap)
+            right=(0,16*n*copies,copies,1-gap)
+            assert failures([left],n) and failures([right],n)
+            assert failures([left,right],n)==(gap>=F(1,2))
+            assert failures([right,left,left],n)==(gap>=F(1,2))
+assert failures([],1)
+print("Repeated prices, arbitrary copy numbers and the simultaneous upper tests checked.")

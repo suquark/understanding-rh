@@ -22,20 +22,12 @@ lemma Menu.mem_sup' {J : Type*} {s : Finset J} (hs : s.Nonempty)
 namespace Menu
 
 def Atom (i : Menu K S) := ∃ x : Obj K S, ∃ h, i = single x h
-def Trade (i : Menu K S) (t : Finset (Menu K S)) :=
-  ∃ ht : t.Nonempty, R i (t.sup' ht id)
-
 lemma atom {x : Obj K S} (h : x ≠ 0) : Atom (single x h) := ⟨x,h,rfl⟩
 
 lemma atom_mul {i j : Menu K S} (hi : Atom i) (hj : Atom j) : Atom (i*j) := by
   obtain ⟨x,hx,rfl⟩ := hi
   obtain ⟨y,hy,rfl⟩ := hj
   exact ⟨_,_,(single_mul hx hy).symm⟩
-
-lemma atom_pow {i : Menu K S} (hi : Atom i) (n : ℕ) : Atom (i^n) := by
-  induction n with
-  | zero => rw [pow_zero]; exact ⟨1,one_ne_zero,rfl⟩
-  | succ n ih => rw [pow_succ]; exact atom_mul ih hi
 
 end Menu
 end OAI.NumberTheory.Transcendence.Schanuel.TensorPrice

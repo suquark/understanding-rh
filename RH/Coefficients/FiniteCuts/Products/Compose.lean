@@ -1,5 +1,6 @@
-module
-public import RH.Coefficients.FiniteCuts.Products.Actual
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
+public import RH.Coefficients.FiniteCuts.Products.TransferCore
+public import RH.Bounds.PrimePowers.Gain.Path
 
 /-! A program can start after any previously installed masks.
 This allows different uses of a signal to use different sets of cuts. -/
@@ -9,6 +10,13 @@ namespace OAI.NumberTheory.ExtendedRiemannHypothesis.FiniteCuts
 open OAI.NumberTheory.Transcendence.Tensor (Plane)
 open scoped RealInnerProductSpace Classical
 open Set Bose
+
+theorem On.rename {R L X Y : Type} [CommRing R] {T : Bose R L X} {U : Bose R L Y}
+    {x : Signal R L X} {G : ℝ} {p i : ℕ} {A : Set Plane} {f : X → Y}
+    (h : On T p i G A x) (emb : T.Embeds U f) :
+    On U p i G A (Signal.rename f x) := by
+  obtain ⟨g,hg,above⟩ := h
+  exact ⟨g,emb.tag hg,above⟩
 
 structure Goal (R L X : Type) [CommRing R] where
   holds : ∀ {Y : Type}, Bose R L Y → (X → Y) → Prop
@@ -63,26 +71,6 @@ def checkAt (x : Signal R L X) (p a : ℕ) (G : ℝ) (S : Set Plane) : Goal R L 
     have v := On.rename h e
     rw [Signal.rename_rename] at v
     exact v
-
-theorem On.can (h : On T p a G A x) : Can T (checkAt x p a G A) := by
-  apply Can.base
-  change On T p a G A (Signal.rename id x)
-  rwa [Signal.rename_id]
-
-theorem Can.product (r : Request) {e : ℝ} (he : 0 < e) (hg : 0 < G)
-    (tx : T.Taps x 0) (ty : T.Taps y 0)
-    (ax : Can T (checkAt x p (a+b) G (r.left.area 0)ᶜ))
-    (ay : Can T (checkAt y p (a+b) G (r.right.area 0)ᶜ))
-    (lx : Can T (checkAt x p a G (r.lowLeft.area 0)ᶜ))
-    (ly : Can T (checkAt y p b G (r.lowRight.area 0)ᶜ)) :
-    Can T (checkAt (x*y) p (a+b) G (r.output e)ᶜ) := by
-  apply ((ax.both ay).both (lx.both ly)).bind
-  intro Y U i hi ok ε hp
-  obtain ⟨Z,V,j,path,h⟩ := realize r he hg hp (hi.taps tx) (hi.taps ty)
-    ok.1.1 ok.1.2 ok.2.1 ok.2.2
-  refine ⟨_,_,_,path,?_⟩
-  change On V p (a+b) G (r.output e)ᶜ (Signal.rename (j ∘ i) (x*y))
-  rwa [← Signal.rename_rename,map_mul]
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.FiniteCuts
 end

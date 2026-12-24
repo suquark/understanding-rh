@@ -1,0 +1,19 @@
+def Disk.Binary.checkScale (x_1 : tobj) (x_2 : tobj) : u8 :=
+  let x_3 : tagged := 2;
+  let x_4 : tobj := Nat.mul x_3 x_2;
+  let x_5 : tobj := Disk.Binary.checkShift._closed_0;
+  let x_6 : u8 := Nat.decLt x_4 x_5;
+  dec x_4;
+  case x_6 : u8 of
+  Bool.false →
+    let x_7 : u8 := Disk.Binary.checkLong x_1 x_2;
+    ret x_7
+  Bool.true →
+    dec x_2;
+    dec x_1;
+    ret x_6
+def Disk.Binary.checkShift._closed_0 : tobj :=
+  let x_1 : tobj := 5708990770823839524233143877797980545530986496;
+  ret x_1
+Short branch verified. Its only arithmetic calls are Nat.mul and Nat.decLt.
+Checked the minimum scale, a very large J, the last strict acceptance, and equality.

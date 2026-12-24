@@ -72,12 +72,11 @@ private theorem chord {t : ℝ} (ht : 0 ≤ t) (hu : t ≤ 1/2) :
   exact (bound n ht hu).not_gt ((div_lt_iff₀ (sub_pos.mpr bad)).mp h)
 
 /-- Round once, then apply the chord bound on the central half-turn. -/
-theorem gap (r : ℝ) : ∃ k : ℤ, 16 * (r - k)^2 ≤ 2 - 2 * (phase r).re := by
+theorem gap (r : ℝ) : 16 * (r - round r)^2 ≤ 2 - 2 * (phase r).re := by
   let u := r - (round r : ℝ)
   have periodic : phase u = phase r := by
     unfold u
     rw [phase_sub, phase_intCast, div_one]
-  refine ⟨round r, ?_⟩
   have h := pow_le_pow_left₀ (by positivity) (chord (abs_nonneg u) (abs_sub_round r)) 2
   rw [mul_pow,sq_abs,Real.sin_sq_eq_half_sub,←mul_assoc,
     ←abs_of_pos (by positivity : (0:ℝ) < 2*Real.pi),←abs_mul,Real.cos_abs,←phase_re,

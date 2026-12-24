@@ -8,10 +8,6 @@ public import RH.Coefficients.Bose.Shift
 public import RH.Coefficients.Sectors.Law
 public import RH.Geometry.Integration.Quote
 import RH.Bounds.PrimePowers.Readout.Defs
-import RH.Coefficients.Masks.Defs
-import RH.Coefficients.Bose.Press
-import RH.Coefficients.Bose.Shift
-import RH.Coefficients.Sectors.Law
 import RH.Bounds.PrimePowers.Readout.Read
 import RH.Bounds.PrimePowers.Gain.Path
 import RH.Coefficients.Masks.Reindex
@@ -20,17 +16,13 @@ import RH.Coefficients.Masks.Integrable
 import RH.Coefficients.Bose.TapPL
 
 /-!
-# Cost increment for one probe
+# A read for the probe cost comparison
 
-Consider any implementation `M` after adding a probe. On a world
-realizing the old probes to precision δ/(2(k+1)), replay the given derivation
-with loss coefficient k. This reaches the new signal to precision δ/2.
-Adding `M` there costs at most the finite allowance for the deficit
-between that bound and the probe. The margin of `M` takes care of all
-precision errors.
-
-Hence the rate for `M` is bounded by this allowance plus the rate for
-some implementation of (just) the old probes.
+For a piecewise linear request v, `lower_read` extracts the read
+at v − ε from a proof of reach to precision ε. In `extend_band`,
+the sum K of the error counts for the requested signals determines
+the input precision δ/(2(K+1)). Each error count times this precision
+is less than δ/2, leaving room for the auxiliary splits.
 -/
 
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Probes

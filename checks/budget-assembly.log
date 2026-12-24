@@ -1,0 +1,17 @@
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Ledger.Docket.HeightRows.Plan.paper_wall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WireCharge.Single.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteStock.Flow.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteStock.Flow.Frame.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteStock.Shifts.Chart.refuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteStock.Shifts.Ticket.direct_funded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteStock.Direct.applyOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteStock.Direct.redeem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteStock.Flow.Test.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certified.Kit.LocalSheet.Coupling.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+32901 declarations. 95 required. 81 excluded. Axioms [Quot.sound, Classical.choice, propext].
+Input and side calculators reaches 29 IR declarations and 14 listed externals.

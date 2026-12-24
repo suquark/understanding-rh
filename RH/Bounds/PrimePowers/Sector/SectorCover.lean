@@ -1,7 +1,8 @@
 module
+-- Modified for the binary proof of ordinary RH. See NOTICE and inventory/draft-changes.tsv.
 public import RH.Coefficients.Payments.SectorGroup
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope Unified Setting
 open Certified Certified.Watch OneTarget Filter Topology Real
 open Envelope.Unified.Ceiling
@@ -14,7 +15,7 @@ variable {L : Type} [Fintype L]
 variable (i : ℚ →+* K) {s : Finset Nat.Primes}
 variable (V : View Plane L) (S : Sensors (𝓞 ℚ) L)
 
-open Gain Primes Run Bose.Paper Panel
+open Gain Primes Bose.Paper Panel
 open Thermal.Witness
 
 theorem price_eq (t : ℝ) :

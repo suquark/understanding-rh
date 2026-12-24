@@ -71,8 +71,6 @@ def sideProfile (y : M.Y) : PL := finSup fun j => (M.sideFacet y j).pl
 def clause : Option M.Y → PL :=
   fun i => i.elim M.headProfile M.sideProfile
 
-@[simp] lemma clause_none : M.clause none = M.headProfile := rfl
-
 @[simp] lemma clause_some (y : M.Y) :
     M.clause (some y) = M.sideProfile y := rfl
 

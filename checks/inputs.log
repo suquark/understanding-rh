@@ -1,0 +1,67 @@
+UniformDigits.Whole.checked_at -> RampWindow.Wide.gap_initial
+UniformDigits.Whole.checked_at -> Disk.Binary.Intervals.count_le_cube
+UniformDigits.Whole.checked_at -> UniformDigits.Whole.End.Single.no_initial
+UniformDigits.Whole.checked_at -> RampSingleBand.stepOfGaps
+UniformDigits.Whole.checked_at -> RampWindow.Wide.spacing_spec
+RampWindow.Wide.gap_initial -> Disk.Binary.Intervals.regular
+RampWindow.Wide.gap_initial -> RampWindow.Wide.gap_mass
+RampWindow.Wide.gap_initial -> RampWindow.Wide.gap_record
+RampWindow.Wide.gap_initial -> RampWindow.Wide.gap_length
+RampWindow.Wide.gap_initial -> RampWindow.Wide.gap_card
+RampWindow.Wide.gap_initial -> RampWindow.Wide.gap_print
+RampWindow.Wide.gap_initial -> Disk.Binary.failed_upper
+RampWindow.Wide.gap_initial -> Disk.Binary.Sensor.inside
+RampWindow.Wide.gap_print -> RampWindow.Wide.gapTable
+RampWindow.Wide.gap_print -> OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Restart.liftPair
+RampWindow.Wide.gapTable -> Disk.Binary.failed
+RampWindow.Wide.gap_length -> Disk.Binary.bad_length
+RampWindow.Wide.gap_mass -> Disk.Binary.Intervals.full
+RampWindow.Wide.gap_mass -> Disk.Binary.failed_clear
+RampWindow.Wide.gap_mass -> Disk.Binary.mem_failed
+RampWindow.Wide.gap_mass -> Disk.Binary.pass_iff
+Disk.Binary.failed_upper -> Disk.Binary.failed_nonempty
+Disk.Binary.Sensor.keptBand_old -> RampTicket.readRatio_le
+Disk.Binary.Sensor.keptBand_old -> RampTicket.readRatio_gt
+UniformDigits.Whole.End.Single.at_sensor -> UniformDigits.BinaryAngles.bottom_covers
+UniformDigits.Whole.End.Single.at_sensor -> UniformDigits.Whole.End.Single.nearby
+UniformDigits.BinaryAngles.bottom_covers -> UniformDigits.OneBox.Layout.narrow
+RampSingleBand.stepOfGaps -> Disk.Binary.Sensor.keptBand
+RampSingleBand.stepOfGaps -> RampTicket.Step.mk
+RampWindow.Wide.scan_price -> RampWindow.Wide.scan_loss
+RampWindow.Wide.scan_mass -> RampWindow.Wide.scale_x
+RampWindow.Wide.scan_mass -> RampWindow.Wide.left_eq
+RampWindow.Wide.scan_mass -> RampWindow.Wide.right_eq
+RampWindow.Wide.scale_x -> RampWindow.Wide.between
+RampWindow.Wide.sound -> RampWindow.Wide.test_iff
+RampWindow.Wide.sound -> _private.RH.Primes.Search.WideSound.0.RampWindow.Wide.run
+RampWindow.Wide.sound -> _private.RH.Primes.Search.WideSound.0.RampWindow.Wide.doubling
+_private.RH.Primes.Search.WideSound.0.RampWindow.Wide.doubling -> _private.RH.Primes.Search.WideSound.0.RampWindow.Wide.run
+_private.RH.Primes.Search.WideSound.0.RampWindow.Wide.doubling -> _private.RH.Primes.Search.WideSound.0.RampWindow.Wide.single
+_private.RH.Primes.Search.WideSound.0.RampWindow.Wide.run -> _private.RH.Primes.Search.WideSound.0.RampWindow.Wide.Span.join
+_private.RH.Primes.Search.WideSound.0.RampWindow.Wide.single -> _private.RH.Primes.Search.WideSound.0.RampWindow.Wide.cell_mass
+_private.RH.Primes.Search.WideSound.0.RampWindow.Wide.cell_mass -> RampWindow.Wide.checkCell_iff
+RampWindow.Wide.test -> RampWindow.Wide.scan
+RampWindow.Wide.test -> RampWindow.Wide.M
+RampWindow.Wide.test -> RampWindow.Wide.unit
+RampWindow.Wide.test -> RampWindow.Wide.depth
+RampWindow.Wide.scan -> RampWindow.Wide.row
+RampWindow.Wide.row -> RampWindow.Wide.checkCell
+RampWindow.Wide.checkCell -> RampWindow.Wide.primeProduct
+RampWindow.Wide.primeProduct -> RampWindow.Wide.block
+RampWindow.Wide.stops -> _private.RH.Primes.Search.WideStop.0.RampWindow.Wide.eventually_cell
+_private.RH.Primes.Search.WideStop.0.RampWindow.Wide.eventually_cell -> RampWindow.Wide.checkCell_iff
+RampWindow.Wide.succeeds -> RampWindow.Wide.stops
+RampWindow.Wide.spacing_spec -> RampWindow.Wide.sound
+RampWindow.Wide.spacing_spec -> RampWindow.Wide.succeeds
+Verified 55 direct references in 28 bodies.
+RampSingleBand.stepOfGaps -> RampSingleBand.stepOfGaps._proof_7 -> [Disk.Binary.Sensor.keptBand_old]
+RampSingleBand.stepOfGaps -> RampSingleBand.stepOfGaps._proof_6 -> [Disk.Binary.Sensor.keptBand_length,
+ Disk.Binary.Sensor.keptBand_card,
+ RampWindow.Wide.scan_mass,
+ RampWindow.Wide.scan_price,
+ Disk.Binary.Intervals.count_le]
+_private.RH.Primes.Search.WideSound.0.RampWindow.Wide.single -> _private.RH.Primes.Search.WideSound.0.RampWindow.Wide.single._simp_1_1 -> [RampWindow.Wide.mem_between]
+_private.RH.Primes.Search.WideSound.0.RampWindow.Wide.single -> _private.RH.Primes.Search.WideSound.0.RampWindow.Wide.single._simp_1_2 -> [RampWindow.Wide.mem_block]
+RampWindow.Wide.stops -> RampWindow.Wide.stops._simp_1_1 -> [RampWindow.Wide.test_iff]
+RampWindow.Wide.scale_x -> RampWindow.Wide.scale_x._simp_1_1 -> [RampWindow.Wide.mem_between]
+Verified 6 generated proof paths.

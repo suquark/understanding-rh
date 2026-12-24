@@ -1,6 +1,8 @@
 module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
-public import RH.Prices.Supply.Ticket
-public import RH.Tensor.Edges.Crossing
+public import RH.Prices.Supply.Compile
+public import RH.Prices.Height.Family
+public import RH.Tensor.Edges.Defs
+public import RH.Tensor.Cost.Price
 
 @[expose] public noncomputable section
 open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice WireGeometry

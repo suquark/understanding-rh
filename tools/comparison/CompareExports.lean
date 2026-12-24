@@ -3,7 +3,7 @@ import Lake.Check.Axioms
 
 open Lean Lake.Check
 
-def rootName := `ResidueGrowth.Grid.via_integer_test
+def rootName := `RampSingleBand.from_binary_tables
 
 def legal : Array Name := #[`propext, `Quot.sound, `Classical.choice]
 

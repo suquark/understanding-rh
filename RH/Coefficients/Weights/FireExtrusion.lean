@@ -1,7 +1,8 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Coefficients.Weights.FireRegular
 public import RH.Geometry.Sharing.Lanes.PaperDyadic
 public import RH.Coefficients.Masks.ProofExtrusion
+public import RH.Coefficients.Bose.TapPL
 @[expose] public noncomputable section
 open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope.Setting
@@ -25,22 +26,21 @@ variable [Fintype Y] [Finite I]
 private def E (d : Pair) : Panel G :=
   S.cost r (extrude a d) (Sum.elim A A)
 
-private def H (S : Cook R K G v₀) (Y : Type) [Fintype Y] (d : Pair) : ℝ :=
-  Fintype.card Y * wireQuote S.t d
+variable (rule : S.WireRule)
+
+private def H (Y : Type) [Fintype Y] (d : Pair) : Panel G :=
+  Fintype.card Y • rule.quote d
 
 private lemma H_wires {d : Pair} (hd : d.b < 0) :
-    value G (S.H Y d) =
+    S.H rule Y d =
       S.cost r (fun p : Σ _ : Y, Unit => r p.1 + d) (fun p => coord p.1) := by
   rw [S.diagonal r (fun y (_ : Unit) => r y + d)]
-  simp_rw [S.wire _ _ hd]
-  simp [H, Panel.nsmul_value]
+  simp_rw [rule.wire _ _ hd]
+  simp [H]
 
-private lemma H_double (d : Pair) :
-    S.H Y (d + d) = S.H Y d + S.H Y d := by
-  rw [show d + d = (2:ℝ) • d by rw [two_smul]]
-  unfold H
-  rw [wireQuote_scale _ _ (by norm_num : (0:ℝ) < 2)]
-  ring
+private lemma H_double (d : Pair) (hd : d.b < 0) :
+    S.H rule Y (d + d) = S.H rule Y d + S.H rule Y d := by
+  rw [H,H,rule.double d hd,nsmul_add]
 
 private lemma E_zero : S.E r a A 0 = S.cost r a A := by
   apply le_antisymm
@@ -52,8 +52,8 @@ private lemma E_zero : S.E r a A 0 = S.cost r a A := by
 
 -- Lower bound by keeping the shifted coordinate taps.
 private lemma H_le (h : Full r a A) {d : Pair} (hd : d.b < 0) :
-    value G (S.H Y d) ≤ S.E r a A d := by
-  rw [S.H_wires r hd]
+    S.H rule Y d ≤ S.E r a A d := by
+  rw [S.H_wires r rule hd]
   refine S.cost_mono_reindex fun p => ?_
   obtain ⟨i, hi, hi'⟩ := h p.1
   exact ⟨.inr i, congrArg (· + d) hi, hi'⟩
@@ -78,7 +78,7 @@ private lemma E_midpoint (d : Pair)
       simp only [extrude, Pi.add_apply, Sum.elim_inr]
       rw [add_add_add_comm, h, hd, add_add_add_comm]
   have u := fire_mid S.P S.j S.hnv S.t (model r₁ (extrude a₁ d₁) (Sum.elim A A))
-    1 r₁ r₂ (extrude a₁ d₁) (extrude a₂ d₂)
+    r₁ r₂ (extrude a₁ d₁) (extrude a₂ d₂)
   dsimp only at u
   rw [halved hr,halved he] at u
   exact u
@@ -113,8 +113,8 @@ private lemma E_double (h : Full r a A) (d : Pair) :
 -- Create all translated coordinates at once, then insert one copy of
 -- the base model on each set of coordinates. Translation preserves cost.
 private lemma two_copies {d : Pair} (hd : d.b < 0) :
-    S.E r a A d ≤ value G (S.H Y d) + S.cost r a A + S.cost r a A := by
-  rw [S.H_wires r hd]
+    S.E r a A d ≤ S.H rule Y d + S.cost r a A + S.cost r a A := by
+  rw [S.H_wires r rule hd]
   let c := fun p : Σ _ : Y, Unit => r p.1 + d
   let C := fun p : Σ _ : Y, Unit => coord (R := R) p.1
   let T := model r (Sum.elim c a) (Sum.elim C A)
@@ -137,20 +137,20 @@ private lemma two_copies {d : Pair} (hd : d.b < 0) :
 
 /-- Compare E(d) and M + H(d) before evaluating either model.
 Both double by the same recurrence, and differ by at most the bounded M. -/
-lemma cost_extrude (hreg : Regular r a A) (h : Full r a A)
+lemma cost_extrude_by (hreg : Regular r a A) (h : Full r a A)
     {d : Pair} (hd : d.b < 0) :
     S.cost r (extrude a d) (Sum.elim A A) =
-      S.cost r a A + value G (Fintype.card Y * wireQuote S.t d) := by
+      S.cost r a A + Fintype.card Y • rule.quote d := by
   let D := {x : Pair // x.b < 0}
   let double (x : D) : D := ⟨x.val + x.val, add_neg x.prop x.prop⟩
   let M := S.cost r a A
   let F (x : D) := S.E r a A x.val
-  let B (x : D) := M + value G (S.H Y x.val)
-  have hs : Bounded M := S.cost_finite hreg
+  let B (x : D) := M + S.H rule Y x.val
+  have hs : Bounded M := S.cost_finite_by rule.bound hreg
   have hF (x : D) : F (double x) + M = F x + F x := S.E_double r a A h _
   have hB (x : D) : B (double x) + M = B x + B x := by
-    change M + value G (S.H Y (x.val + x.val)) + M = _
-    rw [H_double,value_add]
+    change M + S.H rule Y (x.val + x.val) + M = _
+    rw [H_double S rule x.val x.prop]
     unfold B
     abel
   refine le_antisymm (dyadic_le F B hs double hF hB ?_ ⟨d,hd⟩)
@@ -158,11 +158,11 @@ lemma cost_extrude (hreg : Regular r a A) (h : Full r a A)
   · intro x
     unfold B
     rw [add_comm M]
-    exact S.two_copies r a A x.prop
+    exact S.two_copies r a A rule x.prop
   intro x
   unfold B
   rw [add_comm _ M]
-  exact add_le_add_right (S.H_le r a A h x.prop) _
+  exact add_le_add_right (S.H_le r a A rule h x.prop) _
 
 end
 
@@ -185,17 +185,28 @@ lemma cost_cover (cover : ∀ i p, ∃ j, B j = A i ∧ a i p ≤ b j p) :
   obtain ⟨k,u,e⟩ := cover i p
   exact e.trans (le_finSup (fun k : D => (b k).pl) ⟨k,u⟩ p)
 
-lemma compare_hinges (ha : Regular r a A) (fa : Full r a A)
+/-- The sum of the readings of a finite list, kept inside the same panel. -/
+def amounts (rule : S.WireRule) (l : List Pair) := (l.map rule.quote).sum
+
+variable (rule : S.WireRule)
+
+lemma amounts_cons (d : Pair) (l : List Pair) :
+    S.amounts rule (d::l) = S.amounts rule l + rule.quote d := by
+  simp [amounts,add_comm]
+
+@[simp] lemma amounts_nil : S.amounts rule [] = 0 := by simp [amounts]
+
+lemma compare_hinges_by (ha : Regular r a A) (fa : Full r a A)
     (hb : Regular r b B) (fb : Full r b B)
     {l m : List Pair} (hl : ∀ d ∈ l, d.b < 0) (hm : ∀ d ∈ m, d.b < 0)
     (H : ∀ i p, ∃ j, B j = A i ∧ a i p + hinges l p ≤ b j p + hinges m p) :
-    S.cost r a A + value G (Fintype.card Y * quoteList S.t l) ≤
-      S.cost r b B + value G (Fintype.card Y * quoteList S.t m) := by
+    S.cost r a A + Fintype.card Y • S.amounts rule l ≤
+      S.cost r b B + Fintype.card Y • S.amounts rule m := by
   induction l generalizing I with
   | cons d l ih =>
     rw [List.forall_mem_cons] at hl
-    rw [quoteList_cons, mul_add, add_comm (_ * _), value_add, ←add_assoc,
-      ←S.cost_extrude r a A ha fa hl.1]
+    rw [amounts_cons, nsmul_add, add_comm (_ • _), ←add_assoc,
+      ←S.cost_extrude_by r a A rule ha fa hl.1]
     apply ih (ha.duplicate hl.1) (fa.duplicate d) hl.2
     rintro (i|i) p <;> obtain ⟨j,u,e⟩ := H i p <;> refine ⟨j,u,le_trans ?_ e⟩ <;>
       rw [hinges_cons, PL.add_apply]
@@ -209,8 +220,8 @@ lemma compare_hinges (ha : Regular r a A) (fa : Full r a A)
       simpa using S.cost_cover (r:=r) (a:=a) (A:=A) (b:=b) (B:=B) (by simpa using H)
     | cons d m ih =>
       rw [List.forall_mem_cons] at hm
-      rw [quoteList_cons, mul_add, add_comm (_ * _), value_add, ←add_assoc,
-        ←S.cost_extrude r b B hb fb hm.1]
+      rw [amounts_cons, nsmul_add, add_comm (_ • _), ←add_assoc,
+        ←S.cost_extrude_by r b B rule hb fb hm.1]
       apply ih (hb.duplicate hm.1) (fb.duplicate d) hm.2
       intro i p
       obtain ⟨j,u,e⟩ := H i p

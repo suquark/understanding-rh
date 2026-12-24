@@ -1,11 +1,12 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Prices.Compatibility.H17Under
 
 /-! Combining integer arrays into one panel target. The mass is the
-sum of squares of the integer entries. It multiplies exactly. -/
+sum of the absolute values of the integer entries. It multiplies exactly. -/
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open Certified Filter
 open Setting Real
 open scoped Classical
@@ -27,15 +28,8 @@ def mass := Charges.mass a.z
 
 lemma live_obj : a.obj ≠ 0 := Raw.obj_ne.mpr a.live
 
-lemma positive : 0 < a.mass := by
-  let := Fintype.ofFinite a.X
-  obtain ⟨i,hi⟩ := Function.ne_iff.mp a.live
-  have nz : a.z i ≠ 0 := by
-    intro h
-    simp [h] at hi
-  rw [mass,Charges.mass,finsum_eq_sum_of_fintype]
-  exact (pow_pos (Int.natAbs_pos.mpr nz) 2).trans_le
-    (Finset.single_le_sum (f:=fun i => (a.z i).natAbs^2) (fun _ _ => Nat.zero_le _) (Finset.mem_univ i))
+lemma positive : 0 < a.mass :=
+  Charges.mass_pos a.z (fun _ => rfl) a.live
 
 def unit : Lot K where
   X := Unit
@@ -59,7 +53,7 @@ lemma pair_mass : (a.pair b).mass = a.mass*b.mass := by
   let := Fintype.ofFinite a.X
   let := Fintype.ofFinite b.X
   simp only [mass,pair,Charges.mass,finsum_eq_sum_of_fintype,Fintype.sum_prod_type,
-    Int.natAbs_mul,mul_pow,Finset.sum_mul,Finset.mul_sum]
+    Int.natAbs_mul,Finset.sum_mul,Finset.mul_sum]
   exact Finset.sum_comm
 
 variable [NumberField K] (d : Desk K) (Z : Kit K)
@@ -75,10 +69,9 @@ lemma pay_pair : Under (d.requests Z) (fun u => (a.pair b).pay u)
     (F:=d.requests Z) (fun v _ hd => (d.product Z v _ _ a.live_obj b.live_obj hd).mono
       fun u h => sub_le_iff_le_add'.mp (abs_le.mp h).2)
   apply bound.amend_after
-  filter_upwards [d.need_fee Z (Watch.paper_mul Z a.live_obj b.live_obj)] with u mul
+  filter_upwards [d.need_fee Z (Watch.paper_mul Z a.live_obj b.live_obj)] with u ⟨p,hp,mul⟩
   have h : u.H (a.obj*b.obj) = u.H a.obj + u.H b.obj := by
-    rw [Desk.PageData.H,mul,add_mul]
-    rfl
+    simp only [Desk.PageData.H,hp,Desk.inUnits,mul,add_div,add_mul]
   simp only [pay,recorded,pair_obj,pair_mass,Nat.cast_mul,
     log_mul (Nat.cast_ne_zero.mpr a.positive.ne') (Nat.cast_ne_zero.mpr b.positive.ne'),
     h,Finset.sum_add_distrib,Finset.sum_sub_distrib,Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
@@ -89,11 +82,11 @@ lemma pay_unit : Under (d.requests Z) (fun u => (unit (K:=K)).pay u) (fun _ => 0
     (fun _ _ => 0) (F:=d.requests Z) (fun v _ hd => (d.normalized Z v hd).mono
       fun u h => by simpa only [zero_add] using (abs_le.mp h).2)
   apply bound.amend_after
-  filter_upwards [d.need_fee Z (Watch.paper_one Z)] with u cost
+  filter_upwards [d.need_fee Z (Watch.paper_one Z)] with u ⟨p,hp,cost⟩
   have one : (unit (K:=K)).obj = 1 := by simp only [unit,obj,Int.cast_one]; rfl
   have m : (unit (K:=K)).mass = 1 := by simp [mass,unit,Charges.mass,finsum_eq_sum_of_fintype]
   have free : u.H 1 = 0 := by
-    rw [Desk.PageData.H,cost,zero_mul]
+    rw [Desk.PageData.H,hp,Desk.inUnits,cost,zero_div,zero_mul]
   simp [pay,recorded,one,m,free]
 
 theorem gather {I : Type} (J : Finset I) (l : I → Lot K) (S : Finset Plane)

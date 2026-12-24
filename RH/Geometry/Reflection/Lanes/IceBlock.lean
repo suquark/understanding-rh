@@ -1,3 +1,4 @@
+-- Modified for the binary proof of ordinary RH. See NOTICE and inventory/draft-changes.tsv.
 import RH.Geometry.Reflection.Lanes.IceTag
 open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope TensorRate Reflection.Mirror
@@ -35,16 +36,6 @@ lemma cost_congr (x : Obj K (Pages S)) (e : N ≃ M) :
   filter_upwards [cost_eq J (full N) hx,cost_eq J (full M) hx] with a x y
   rw [x,y, twist_congr U e, bits_congr e.permCongr]
 
-lemma cost_blocks (x : Obj K (Pages S)) :
-    ∀ᶠ a in G, cost J a (blocks N M) x = cost J a (full N) x + cost J a (full M) x := by
-  obtain ⟨U, rfl⟩ := x.exists_rep
-  by_cases hx : U.obj = 0
-  · simp [hx]
-  filter_upwards [cost_eq J (blocks N M) hx, cost_eq J (full N) hx,cost_eq J (full M) hx,
-    J.score_mul (twist_ne (full N) hx) (twist_ne (full M) hx)] with a h x y p
-  rw [h,x,y,twist_blocks,p,bits_prod]
-  ring
-
 lemma cost_pair (x y : Obj K (Pages S)) :
     ∀ᶠ a in G, cost J a pr (x * y) ≤ cost J a pr x + cost J a (full N) y := by
   obtain rfl | hx := eq_or_ne x 0
@@ -63,34 +54,6 @@ lemma cost_pair (x y : Obj K (Pages S)) :
     cost_eq J pr hn,cost_eq J pr hx,cost_eq J (full N) hy] with a h k xy x y
   rw [←Raw.prod_obj,xy,x,y]
   linarith only [h,k]
-
-lemma cost_list_le (x : Obj K (Pages S)) :
-    ∀ᶠ a in G, cost J a pr x ≤ cost J a (full N) x := by
-  filter_upwards [cost_pair J pr 1 x, cost_one J pr (S:=S)] with u h e
-  simpa only [one_mul,e,zero_add] using h
-
-lemma cost_add (x : Obj K (Pages S)) (m n : ℕ) :
-    ∀ᶠ a in G, cost J a (full (Fin m)) x + cost J a (full (Fin n)) x ≤
-      cost J a (full (Fin (m + n))) x := by
-  filter_upwards [cost_blocks J x (N:=Fin m) (M:=Fin n),cost_congr J x (finSumFinEquiv (m:=m) (n:=n)),
-    cost_list_le J (blocks (Fin m) (Fin n)) x] with u h e b
-  rw [←h,←e]
-  exact b
-
-lemma at_multiple (x : Obj K (Pages S)) {k : ℕ} {L : ℝ}
-    (hl : ∀ᶠ a in G, k * L < cost J a (full (Fin k)) x) (n : ℕ) (hn : 0 < n) (hd : k ∣ n) :
-    ∀ᶠ a in G, L < perLane J a n x := by
-  suffices h : ∀ᶠ a in G, (n:ℝ)*L < cost J a (full (Fin n)) x from
-    h.mono fun _ h => (lt_div_iff₀' (by positivity : 0 < (n:ℝ))).mpr h
-  obtain ⟨j,rfl⟩ := hd
-  have hj : 0 < j := Nat.pos_of_mul_pos_left hn
-  clear hn
-  induction j,hj using Nat.le_induction with
-  | base => rw [Nat.mul_one]; exact hl
-  | succ j _ ih =>
-    filter_upwards [ih,hl,cost_add J x (k*j) k] with u ih hl h
-    rw [Nat.mul_succ, Nat.cast_add, add_mul]
-    exact (add_lt_add ih hl).trans_le h
 
 end LocalMirror.IceLane
 end

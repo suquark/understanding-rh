@@ -4,20 +4,13 @@ public import RH.Coefficients.Sectors.Word
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Field.GeomSum
 
-/-!
-# Word partition sums
-
-Group sectors by copy length plus total degree. A finite binomial expansion
-both bounds every sector and finds a counterexample to any smaller rate.
--/
-
+/-! Group finite prefixes by the number of marks before the final divider. -/
 public section
 
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Graded.Word
-
-open Real Filter
-open scoped Topology
 
 variable {n : ℕ}
 
@@ -37,99 +30,102 @@ theorem card_pos (hn : 0 < n) (d : ℕ) : 0 < Nat.card (Word n d) := by
   rw [card]
   exact Nat.choose_pos (by omega)
 
-/-- Diagonal index M means n + d = M + 1. For d in [0,M] this fixes
-a positive copy count n and sets the word count to M.choose d. -/
-noncomputable def diagonal (q B : ℝ) (M d : ℕ) : ℝ :=
-  Nat.card (Word (M + 1 - d) d) * q ^ d / B ^ (M + 1 - d)
+end OAI.NumberTheory.ExtendedRiemannHypothesis.Graded.Word
+end
 
-theorem diagonal_sum (q B : ℝ) (M : ℕ) :
-    ∑ d ∈ Finset.range (M + 1), diagonal q B M d =
-      B⁻¹ * (q + B⁻¹) ^ M := by
-  rw [add_pow, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun d hd => ?_
-  have := Finset.mem_range.mp hd
-  unfold diagonal
-  rw [card, show M + 1 - d + d - 1 = M by omega,
-      show M + 1 - d = M - d + 1 by omega, div_eq_mul_inv, ← inv_pow, pow_succ]
+@[expose] public noncomputable section
+namespace OAI.NumberTheory.ExtendedRiemannHypothesis.WeightedCount
+open Real Finset OAI.NumberTheory.ExtendedRiemannHypothesis.Graded
+
+/-- Weight of all prefixes with n dividers and k marks, before the next symbol. -/
+def node (z : ℝ) (n k : ℕ) : ℝ := ((n+k).choose k : ℝ) * z^k * (1-z)^n
+
+theorem step (z : ℝ) (n k : ℕ) :
+    node z (n+1) (k+1) = z * node z (n+1) k + (1-z) * node z n (k+1) := by
+  unfold node
+  rw [← add_assoc (n+1) k, ← add_assoc n k, Nat.choose_succ_succ' (n+1+k) k,
+    show n+1+k=n+k+1 by omega, Nat.cast_add, pow_succ, pow_succ]
   ring
 
-theorem card_weight_le (hn : 0 < n) {q : ℝ} (hq₀ : 0 ≤ q) (hq : q < 1) (d : ℕ) :
-    Nat.card (Word n d) * q ^ d ≤ (1 / (1 - q)) ^ n := by
-  have hp : 0 < 1 - q := sub_pos.mpr hq
-  have hb : 0 < 1 / (1 - q) := by positivity
-  let M := n + d - 1
-  let B := 1 / (1 - q)
-  have he : M + 1 - d = n := by unfold M; omega
-  have h : diagonal q B M d ≤ ∑ j ∈ Finset.range (M + 1), diagonal q B M j :=
-    Finset.single_le_sum (f := diagonal q B M)
-      (fun j _ => by unfold diagonal B; positivity) (Finset.mem_range.mpr (by omega))
-  rw [diagonal_sum, diagonal, he, show B⁻¹ = 1 - q by simp [B],
-      show q + (1 - q) = 1 by ring, one_pow, mul_one] at h
-  exact (div_le_one (by positivity : 0 < (1 / (1 - q)) ^ n)).mp (h.trans (sub_le_self _ hq₀))
+/-- The decrease in mass completed by the (n+2)nd divider is the mass
+of prefixes ending instead at the (K+1)st mark with n+1 dividers. -/
+theorem flow (z : ℝ) (n K : ℕ) :
+    (∑ k ∈ range (K+1), (1-z) * node z (n+1) k) + z * node z (n+1) K =
+      ∑ k ∈ range (K+1), (1-z) * node z n k := by
+  induction K with
+  | zero => simp [node,pow_succ]; ring
+  | succ K ih =>
+    rw [sum_range_succ, sum_range_succ (fun k => (1-z) * node z n k)]
+    linarith only [ih,step z n K]
 
-/-- A finite list refutes any proposed B below the true base. -/
-theorem finite_sector {q B : ℝ} (hB : 0 < B) (hx : 1 < q + B⁻¹)
-    {k : ℕ} (hk : 3 * B / (q + B⁻¹ - 1) ^ 2 < k) :
-    ∃ d ∈ Finset.range (2 * k + 1), 1 < diagonal q B (2 * k) d := by
-  let x := q + B⁻¹ - 1
-  have hxp : 0 < x := sub_pos.mpr hx
-  have hk' : 3 * B < (k : ℝ) * x ^ 2 :=
-    (div_lt_iff₀ (by positivity : 0 < x ^ 2)).mp hk
-  have hk₀ : 0 < (k : ℝ) := (by positivity : 0 < 3 * B / x ^ 2).trans hk
-  have hk₁ : 1 ≤ (k : ℝ) := by exact_mod_cast (show 1 ≤ k from by exact_mod_cast hk₀)
-  have hpow : (k : ℝ) * x ≤ (q + B⁻¹) ^ k := by
-    have h := one_add_mul_le_pow (show -2 ≤ x by linarith) k
-    rw [show 1 + x = q + B⁻¹ by unfold x; ring] at h
-    exact le_trans (le_add_of_nonneg_left one_pos.le) h
-  have hlt : (2 * k + 1 : ℕ) < B⁻¹ * (q + B⁻¹) ^ (2 * k) := by
-    rw [inv_mul_eq_div, lt_div_iff₀ hB, Nat.mul_comm 2 k, pow_mul]
-    push_cast
-    refine lt_of_lt_of_le ?_ (pow_le_pow_left₀ (by positivity) hpow 2)
-    nlinarith [mul_lt_mul_of_pos_left hk' hk₀, mul_le_mul_of_nonneg_right hk₁ hB.le]
-  by_contra! bad
-  have h := Finset.sum_le_sum bad
-  simp only [diagonal_sum, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one] at h
-  exact hlt.not_ge h
+/-- For the cutoff in the second bound, the last omitted group is the largest. -/
+theorem stopped {z : ℝ} (hp : 0 < z) (hz : z < 1) (n K : ℕ) :
+    let W := ∑ k ∈ range (K+1), (1-z) * node z n k
+    W ≤ 1 ∧ ((n+1:ℝ)*z ≤ K*(1-z) → 1 ≤ W + (n+1:ℝ)*z*node z n K) := by
+  have hy : 0 < 1 - z := sub_pos.mpr hz
+  dsimp only
+  induction n with
+  | zero =>
+    have a : (∑ k ∈ range (K+1), (1-z)*node z 0 k) = 1-z^(K+1) := by
+      simp [node,← mul_sum]
+      rw [mul_comm,geom_sum_mul_neg]
+    rw [a]
+    refine ⟨sub_le_self _ (by positivity),fun _ => ?_⟩
+    simp [node,pow_succ,mul_comm]
+  | succ n ih =>
+    have pos : 0 ≤ node z n K := by unfold node; positivity
+    have pos' : 0 ≤ node z (n+1) K := by unfold node; positivity
+    have eq := flow z n K
+    refine ⟨by linarith only [eq,ih.1,mul_nonneg hp.le pos'],fun h => ?_⟩
+    push_cast at h ⊢
+    have hold := ih.2 (by linarith only [hp,h])
+    have hratio : ((n:ℝ)+1)*node z (n+1) K =
+        ((n:ℝ)+K+1)*(1-z)*node z n K := by
+      have c := congrArg (fun j : ℕ => (j : ℝ)) (Nat.choose_mul_succ_eq (n+K) K)
+      rw [show n+K+1-K=n+1 by omega] at c
+      push_cast at c
+      unfold node
+      rw [show n+1+K=n+K+1 by omega]
+      linear_combination -(z^K*(1-z)^(n+1))*c
+    have up : node z n K ≤ node z (n+1) K := by
+      apply (mul_le_mul_iff_right₀ (by positivity : (0:ℝ)<n+1)).mp
+      rw [hratio]
+      exact mul_le_mul_of_nonneg_right (by linarith only [h,hp]) pos
+    linarith only [hold,eq,mul_le_mul_of_nonneg_left up
+      (show 0 ≤ ((n:ℝ)+1)*z by positivity)]
 
-theorem diagonal_lower {q B : ℝ} (_hq₀ : 0 < q) (hq : q < 1) (hB : 0 < B)
-    (h : ∀ n, 0 < n → ∀ d : ℕ, Nat.card (Word n d) * q ^ d ≤ B ^ n) :
-    1 / (1 - q) ≤ B := by
-  by_contra! hlt
-  have hx : 1 < q + B⁻¹ := by
-    have hp := (lt_div_iff₀ (sub_pos.mpr hq)).mp hlt
-    rw [← sub_lt_iff_lt_add', ← one_div]
-    exact (lt_div_iff₀' hB).mpr hp
-  obtain ⟨k, hk⟩ := exists_nat_gt (3 * B / (q + B⁻¹ - 1) ^ 2)
-  obtain ⟨d, hd, hbad⟩ := finite_sector hB hx hk
-  rw [Finset.mem_range] at hd
-  exact hbad.not_ge ((div_le_one (by positivity)).mpr (h _ (by omega) d))
+/-- Stop at the Nth divider. Only the degree k of the preceding marks varies. -/
+def mass (z : ℝ) (N k : ℕ) := (Nat.card (Word N k) : ℝ) * z^k * (1-z)^N
 
-/-- The least upper bound of word rates with dimension cost `r ≥ 0` and score per degree
-`b < 0`. -/
-theorem wire_le_iff {r b z : ℝ} (hr : 0 ≤ r) (hb : b < 0) :
-    r * log (1 / (1 - exp (b / r))) ≤ z ↔
-    ∀ n, 0 < n → ∀ d : ℕ, (r * log (Nat.card (Word n d)) + b * d) / n ≤ z := by
-  rcases hr.eq_or_lt with rfl | hr
-  · simp only [zero_mul, zero_add]
-    constructor
-    · exact fun h _ _ _ => le_trans (div_nonpos_of_nonpos_of_nonneg
-        (mul_nonpos_of_nonpos_of_nonneg hb.le (by positivity)) (by positivity)) h
-    · intro h
-      simpa using h 1 Nat.zero_lt_one 0
-  have hq := exp_lt_one_iff.mpr (div_neg_of_neg_of_pos hb hr)
-  have hpos : 0 < 1 / (1 - exp (b / r)) := one_div_pos.mpr (sub_pos.mpr hq)
-  rw [← le_div_iff₀' hr, log_le_iff_le_exp hpos]
-  have key (n) (hn : 0 < n) (d : ℕ) :
-      (r * log (Nat.card (Word n d)) + b * d) / n ≤ z ↔
-      Nat.card (Word n d) * exp (b / r) ^ d ≤ exp (z / r) ^ n := by
-    have := card_pos hn d
-    rw [← exp_nat_mul _ n, ← log_le_iff_le_exp (by positivity),
-      log_mul (by positivity) (by positivity), log_pow, log_exp]
-    field_simp
-  constructor
-  · exact fun h n hn d => (key n hn d).mpr <| le_trans
-      (card_weight_le hn (exp_pos _).le hq d) (pow_le_pow_left₀ hpos.le h n)
-  · exact fun h => diagonal_lower (exp_pos _) hq (exp_pos _)
-      (fun n hn d => (key n hn d).mp (h n hn d))
+theorem mass_eq (z : ℝ) (n k : ℕ) :
+    mass z (n+1) k = (1-z) * node z n k := by
+  rw [mass,Word.card,show n+1+k-1=n+k by omega,pow_succ,node]
+  ring
 
-end OAI.NumberTheory.ExtendedRiemannHypothesis.Graded.Word
+theorem individual {N : ℕ} (hn : 0 < N) (k : ℕ) {z : ℝ} (hp : 0 < z) (hz : z < 1) :
+    mass z N k ≤ 1 := by
+  obtain ⟨n,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn.ne'
+  rw [mass_eq]
+  have hy : 0 < 1-z := sub_pos.mpr hz
+  exact le_trans (single_le_sum (f:=fun j => (1-z)*node z n j)
+    (fun i _ => by unfold node; positivity) (mem_range.mpr (Nat.lt_succ_self k)))
+    (stopped hp hz n k).1
+
+theorem sandwich {N K : ℕ} (hn : 0 < N) {z : ℝ} (hp : 0 < z) (hz : z < 1)
+    (cut : (N:ℝ)*z ≤ K*(1-z)) :
+    ∃ k ∈ range (K+1), 1 ≤ (2*(K:ℝ)+1)*mass z N k := by
+  obtain ⟨n,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn.ne'
+  rw [Nat.cast_succ] at cut
+  have hk := mem_range.mpr (Nat.lt_succ_self K)
+  obtain ⟨k,hk',h⟩ := exists_max_image (range (K+1)) (mass z (n+1)) ⟨_,hk⟩
+  refine ⟨k,hk',?_⟩
+  have main := sum_le_card_nsmul _ _ _ h
+  rw [card_range,nsmul_eq_mul,Nat.cast_succ] at main
+  have tail := mul_le_mul_of_nonneg_left (h _ hk) (Nat.cast_nonneg (α:=ℝ) K)
+  simp_rw [mass_eq] at main tail ⊢
+  have hy : 0 < 1-z := sub_pos.mpr hz
+  have cmp := mul_le_mul_of_nonneg_right cut (show 0 ≤ node z n K by unfold node; positivity)
+  linarith only [main,tail,cmp,(stopped hp hz n K).2 cut]
+
+end OAI.NumberTheory.ExtendedRiemannHypothesis.WeightedCount
+end

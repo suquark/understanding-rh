@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Prices.Profiles.H17Pick
 
@@ -6,7 +7,7 @@ columns. The list can be enlarged and the admissible error reduced.
 All constraints on the cold fee are requested before it is chosen. -/
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open Certified Filter
 open Setting
 open scoped Classical
@@ -14,9 +15,11 @@ open scoped Classical
 namespace Desk
 variable {K : Subfield ℂ} [NumberField K] (d : Desk K) (Z : Kit K)
 
+lemma rate_pos_real : 0 < (d.rate:ℝ) := by exact_mod_cast d.rate_pos
+
 def requests : Filter (d.PageData Z) where
   sets := {U | ∃ ε : ℝ, 0 < ε ∧ ∃ T : Finset (Obj K d.S),
-    ∃ A : Finset (Depth.Instruction Z d.S), ∀ᶠ p in Watch.paper Z,
+    ∃ A : Finset (Depth.Instruction Z d.S), ∀ᶠ p in Filter.map d.inUnits (Watch.paper Z),
     ∀ a : d.PageData Z, a.p = p → a.h ≤ ε → T.erase 0 ⊆ a.F → A ⊆ a.ops → a ∈ U}
   univ_sets := ⟨1,one_pos,∅,∅,Eventually.of_forall fun _ _ _ _ _ _ => trivial⟩
   sets_of_superset := by
@@ -42,12 +45,12 @@ lemma size {δ : ℝ} (hd : 0 < δ) : ∀ᶠ a in d.requests Z, a.h ≤ δ :=
   ⟨δ,hd,∅,∅,Eventually.of_forall fun _ _ _ hn _ _ => hn⟩
 
 lemma need_fee {P : (Obj K Plane → ℝ) → Prop} (ok : ∀ᶠ p in Watch.paper Z, P p) :
-    ∀ᶠ a in d.requests Z, P a.p :=
-  ⟨1,one_pos,∅,∅,ok.mono fun _ h a e _ _ _ => show P a.p from e.symm ▸ h⟩
+    ∀ᶠ a in d.requests Z, ∃ p, a.p = d.inUnits p ∧ P p :=
+  ⟨1,one_pos,∅,∅,eventually_map.mpr (ok.mono fun p h _ e _ _ _ => ⟨p,e,h⟩)⟩
 
 theorem obtain_page (funded : PanelFunded Z)
     {P : d.PageData Z → Prop} (ok : ∀ᶠ a in d.requests Z, P a) :
-    ∀ᶠ p in Watch.paper Z, ∃ a : d.PageData Z, a.p = p ∧ P a := by
+    ∀ᶠ p in Watch.paper Z, ∃ a : d.PageData Z, a.p = d.inUnits p ∧ P a := by
   obtain ⟨ε,hε,T,A,good⟩ := ok
   let F := insert (d.project d.target) (T.erase 0)
   have live : ∀ i ∈ F, i ≠ 0 := by
@@ -58,7 +61,7 @@ theorem obtain_page (funded : PanelFunded Z)
   let Q := ⌈1/ε⌉₊
   have top : 1/ε ≤ (Q:ℝ) := Nat.le_ceil _
   have pos : 0 < (Q:ℝ) := (by positivity : 0 < 1/ε).trans_le top
-  filter_upwards [good,funded d F A live (Finset.mem_insert_self ..) Q (Nat.cast_pos.mp pos)]
+  filter_upwards [eventually_map.mp good,funded d F A live (Finset.mem_insert_self ..) Q (Nat.cast_pos.mp pos)]
     with p h ⟨a,eq,q,mem,steps⟩
   refine ⟨a,eq,h a eq ?_ (mem.symm ▸ Finset.subset_insert ..) steps.ge⟩
   rw [PageData.h,q,div_le_iff₀ pos,mul_comm]

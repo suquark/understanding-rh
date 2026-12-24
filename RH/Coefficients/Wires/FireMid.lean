@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Coefficients.Wires.FireGrid
 import all RH.Coefficients.Sectors.Placement
@@ -17,7 +18,7 @@ theorem hot_site (a : Graded K L X I) (n : ℕ) (d : Deg X I)
     (r₁ r₂ : X → Plane) (q₁ q₂ : I → Plane)
     {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) (hst : s + t = 1) {δ : ℝ} (hd : 0 < δ) :
     let f (r : X → Plane) (q : I → Plane) (u : Ω) :=
-      P.see (({ a with row := r, tap := q }).sectorView n d) (a.sector n d) u 
+      P.see (({ a with row := r, tap := q }).sectorView n d) (a.sector n d) u
     ∀ᶠ u in G, f (s • r₁ + t • r₂) (s • q₁ + t • q₂) u ≤
       s * f r₁ q₁ u + t * f r₂ q₂ u + δ := by
   let V := placed (a.label.center.map (fun z => (z, z))) (fun x => (r₁ x, r₂ x))
@@ -61,12 +62,11 @@ attribute [local implicit_reducible] place addTap addTaps
 variable [Finite L] [Finite X] (P : PriceDescent.Window.Family G v₀ (id : Plane → Plane)) (j₀ : R →+* K) (hnv : IsNonarchimedean v₀) (t : ℝ)
   (T : Bose R L X) (r₁ r₂ : X → Pair) (a₁ a₂ : T.I → Pair)
 
-variable (w : BoseWeight K L X)
 include hnv
 theorem fire_mix {u v : ℝ} (hu : 0 ≤ u) (hv : 0 ≤ v) (hs : u+v = 1) :
-    let A := (T.place r₁ a₁).hotGrid j₀ t w
-    let B := (T.place r₂ a₂).hotGrid j₀ t w
-    let C := (T.place (u • r₁ + v • r₂) (u • a₁ + v • a₂)).hotGrid j₀ t w
+    let A := (T.place r₁ a₁).grid j₀ t
+    let B := (T.place r₂ a₂).grid j₀ t
+    let C := (T.place (u • r₁ + v • r₂) (u • a₁ + v • a₂)).grid j₀ t
     ∀ (r : C.LiveTest) (ε : ℝ), 0 < ε →
       ∃ (a : A.LiveTest) (b : B.LiveTest), ∀ᶠ p in G, P.grade C r p ≤
         u * P.grade A a p + v * P.grade B b p + ε := by
@@ -85,7 +85,7 @@ theorem fire_mix {u v : ℝ} (hu : 0 ≤ u) (hv : 0 ≤ v) (hs : u+v = 1) :
     simp only [Pi.add_apply, Pi.smul_apply, Pair.add_b, Pair.smul_b, smul_eq_mul]
     ring
   have sc : C.score d = u * A.score d + v * B.score d := by
-    simp only [A, B, C, hotGrid, score, AddMonoidHom.coe_mk, ZeroHom.coe_mk, place, comb]
+    simp only [A, B, C, grid, score, AddMonoidHom.coe_mk, ZeroHom.coe_mk, place, comb]
     ring
 
   refine ⟨⟨⟨n,d⟩,hn,live⟩,⟨⟨n,d⟩,hn,live⟩,?_⟩

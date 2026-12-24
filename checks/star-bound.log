@@ -1,0 +1,2 @@
+'InsertRows.Uniform.Regular.explicit_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InsertRows.Uniform.Regular.explicit_shared' depends on axioms: [propext, Classical.choice, Quot.sound]

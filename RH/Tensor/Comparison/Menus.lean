@@ -56,9 +56,6 @@ instance : SemilatticeSup (Menu K S) :=
 lemma le_iff {m n : Menu K S} : m ≤ n ↔ (m : Set (Obj K S)) ⊆ n := Iff.rfl
 
 @[simp]
-lemma coe_sup (m n : Menu K S) : ↑(m ⊔ n) = (m : Set (Obj K S)) ∪ ↑n := rfl
-
-@[simp]
 lemma mem_sup {m n : Menu K S} : x ∈ m ⊔ n ↔ x ∈ m ∨ x ∈ n := Iff.rfl
 
 def single (x : Obj K S) (h : x ≠ 0) : Menu K S :=
@@ -87,7 +84,6 @@ instance : CommMonoid (Menu K S) :=
 instance : Tropical.SupDistrib (Menu K S) :=
   ⟨fun _ _ _ => SetLike.coe_injective Set.union_mul⟩
 
-@[simp] lemma coe_one : (↑(1 : Menu K S) : Set (Obj K S)) = 1 := rfl
 @[simp] lemma mem_one : x ∈ (1 : Menu K S) ↔ x = 1 := Iff.rfl
 @[simp] lemma coe_mul (m n : Menu K S) : ↑(m*n) = (m : Set (Obj K S)) * (n : Set (Obj K S)) := rfl
 @[simp] lemma coe_pow (m : Menu K S) (n : ℕ) :
@@ -125,7 +121,7 @@ def R (m n : Menu K S) := CertifiedOrder (m : Set (Obj K S)) n
 
 lemma compatible : Tropical.Compatible (R (K := K) (S := S)) where
   of_le := CertifiedOrder.of_sub
-  trans h g := CertifiedOrder.trans h g (live _)
+  trans h g := CertifiedOrder.trans h g
   mul_right z h := CertifiedOrder.mul_right h z
   sup_le h g := CertifiedOrder.union h g
   one_le m := by

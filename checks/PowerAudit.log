@@ -1,0 +1,19 @@
+'TensorBlocks.single_iff_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+TensorBlocks.all_images {K S X : Type} [Field K] [Fintype X]
+  {V : Set (OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Obj K S)}
+  {L : OAI.NumberTheory.Transcendence.Tensor.Layout S X} {u : X → K} [Nonempty X] (fin : V.Finite)
+  (live : OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Live V)
+  (h : Once V (OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Raw.of L u).obj) (c e : ℕ) (he : 0 < e) :
+  ∃ N > 0,
+    ∀ n ≥ N,
+      Block V L u c e n ∧
+        OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.DualBound
+          (OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.images V n) (↑(c * n)) (↑n / ↑e)
+          ((OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Raw.of L u).obj ^ n)
+TensorBlocks.short_rat (c : ℕ) (z : ℚ) :
+  OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.ShortEntry (↑c) z ↔ ∃ a, ↑a = z ∧ |a| ≤ 2 ^ c
+TensorBlocks.short_finite {K : Type} [Field K] [Finite K] (c : ℝ) (z : K) :
+  OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.ShortEntry c z
+TensorBlocks.single_iff_uniform: 29483 declarations. 16 required, 3 excluded. Axioms [Quot.sound,
+ Classical.choice,
+ propext]

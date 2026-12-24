@@ -1,12 +1,12 @@
-\subsection{Planar distances from the arithmetic four-point test}\label{sec:three-rays}
-We need a triangle in which to place a finite grid. If its base
-or height could be arbitrarily small, no fixed mesh would work.
-We will obtain a lower bound for each of the three differences
-between a two-edge path and the remaining edge. This will bound
-the base and height from below, even as the prices vary.
+\subsection{A nondegenerate triangle from the four-site inequality}\label{sec:three-rays}
+The gap between pairings bounds the three triangle margins
+from below. Repeated bisection preserves those bounds and
+makes the error in \eqref{eq:two-chords} arbitrarily small.
+Section~\ref{sec:rows} then gives equality by correction.
 
-Write \(d_{ij}=d(i,j)\). Over \(\Q\), take \(D_0=D\) from \eqref{eq:pair-margin}.
-The normalized shared bit there bounds each tensor by the number
+Write \(d_{ij}=d(i,j)\). Take \(D_0=D\) from \eqref{eq:pair-margin},
+the same integer for every finite request over \(\Q\).
+The normalized shared bit bounds each tensor by the number
 of bits needed to number its entries. This gives a bounded family
 on four sites for which, writing \(G_0=1/D_0\),
 \begin{equation}\label{eq:four-site}
@@ -15,81 +15,85 @@ on four sites for which, writing \(G_0=1/D_0\),
  \max(d_{01}+d_{23},d_{03}+d_{21})+G_0 .
 \end{equation}
 
-\head{Balancing the two paths to one site}
+\head{Excess lengths of paths through a common point}
 Put \(L=d_{02}\). We seek a point \(O\) on \(02\) and a site
 \(Z\in\{1,3\}\) such that the paths from both ends to \(Z\)
 through \(O\) exceed the direct distances by at least \(G_0/4\).
 For the square of side \(1/\sqrt2\) take \(O\) at the centre and
 \(Z=1\). Both excesses are \(1-1/\sqrt2\), enough for \(G_0=1/2\).
 
-Try \(Z=1\) first. At fraction \(t\) on \(02\) the two excesses are
+For a division at fraction \(t\) the difference of the two
+excesses to site 1, second minus first, is
 \[
-       tL+d(O,1)-d_{01},\qquad (1-t)L+d(O,1)-d_{21}.
+           A(t)=(1-2t)L+d_{01}-d_{21}.
 \]
-Their difference, second minus first, is \(A_0-2tL\), where
-\(A_0=d_{01}-d_{21}+L\) lies in \([0,2L]\) by the triangle inequality.
-For \(t=k/(4D_0)\), \(k=0,\ldots,4D_0\), this difference starts
-nonnegative, ends nonpositive and decreases by
-\(2L/(4D_0)\le G_0/2\) at each step. On each row take the last
-\(k\) with nonnegative difference. The next value would be negative,
-or we have reached the end and the difference is zero. Thus
-\[
-            0\le A_0-2tL\le G_0/2 .
-\]
-We must fix the fraction before insertion. Since the list is finite,
-one choice of \(k\) is compatible with every further finite request.
-Retain the displayed affine bounds and \eqref{eq:four-site} when
-inserting \(O\) at fraction \(t\). All old and new distances are
-at most one since \(d(O,j)\le(1-t)d_{0j}+td_{2j}\).
-For \(i=0,2\) and \(j=1,3\) put
-\(\delta_{ij}=d(i,O)+d(O,j)-d_{ij}\).
-Since \(d(O,1)+d(O,3)\ge d_{13}\), we obtain
-\[
- \delta_{01}+\delta_{23}\ge G_0,\quad \delta_{03}+\delta_{21}\ge G_0,\quad
- 0\le\delta_{21}-\delta_{01}\le G_0/2 .
-\]
-If \(\delta_{01}\ge G_0/4\), both excesses for site 1 are at least \(G_0/4\).
-Otherwise \(\delta_{21}<3G_0/4\), so both excesses for site 3 exceed \(G_0/4\).
-Fix a compatible choice of \(Z\) and put \(g=G_0/4\). We now
-need only \(0,2,O,Z\). On these four sites correct the family,
-retaining the division, both excess bounds and the upper bound one
-on distances. All these tests are affine.
+The distance from \(O\) to 1 cancels. In steps of \(1/(4D_0)\)
+each drop is \(L/(2D_0)\le G_0/2\).
+Since \(A(0)\ge0\) and \(A(1)\le0\) by the triangle inequality,
+the last grid point with \(A(t)\ge0\) has
+\(0\le A(t)\le G_0/2\).
 
-\head{Using the longer part of the segment}
-Let \(X=0\) if \(t\ge1/2\) and \(X=2\) otherwise. Write \(Y\)
-for the other end. Set
-\[
- a=OX,\quad a'=OY,\quad b=OZ,\quad c=XZ,\quad c'=YZ .
-\]
-Thus \(a\ge a'\), \(XY=a+a'\) and
-\[
- c\le a+b-g,\qquad c'\le a'+b-g .
-\]
-The triangle inequality gives \(g\le a'+b-c'\le2a'\), so
-\(a\ge a'>0\). The first bound supplies one of the three
-differences for \(OXZ\).
-The second supplies the other two. First,
-\(a+a'\le c+c'\le c+a'+b-g\), so \(a+g\le b+c\).
-Next apply \eqref{eq:joint} to the division of \(XY\) at \(O\)
-and the constant segment \(ZZ\). The respective weights of \(X,Y\)
-are \(a'/(a+a'),a/(a+a')\), so
-\[
- (a+a')b\le a'c+ac'\le a'c+a(a'+b-g).
-\]
-Cancelling \(ab\) and using \(a\ge a'>0\) gives
-\(a'(b+g)\le a'b+ag\le a'(c+a)\). In all,
-\[
- c+g\le a+b,\qquad a+g\le b+c,\qquad b+g\le a+c .
-\]
+Put \(g=G_0/4\). Fix the finite price tests we want on the five
+names \(O,X,Z,X',Z'\) of \eqref{eq:two-chords}. We will obtain
+the midpoint conditions and the three margins exactly and
+the half-chord equality to within \(1/m\), for any integer \(m\ge1\).
 
-To mark this triangle we need the midpoint equality for \(XZ\).
-Use the rescaling of Section~\ref{sec:flat}, testing the same
-chord \(XZ\) twice in the sum for \eqref{eq:two-chords}.
-Retain the division of \(XY\) at \(O\), the upper bound one
-and the two original excess bounds. The radii stay fixed under
-rescaling and \(c,c'\) can only decrease, so these tests persist.
-On the resulting corrected family the same \(X\) gives the longer
-part. Reapply the path and joint bounds there to recover the
-two inequalities with \(c\) on the right. All three inequalities
-are now affine tests that we retain when inserting marks on \(OXZ\).
-Only this triangle needs marks.
+At each trial fraction insert \(O\) on \(02\).
+Call the end farther from \(O\) the point \(X\), choosing
+0 in a tie, and the other end \(Y\). This choice depends
+only on the fraction. For every old site \(U\) put \(U_0=U\)
+and bisect \(OU_j\) at \(U_{j+1}\) for \(0\le j<m\).
+Use successive batches of Theorem~\ref{th:insert}. For both
+choices of \(Z\) and every \(j<m\), request the tests at
+\(O,X_j,Z_j,X_{j+1},Z_{j+1}\).
+
+At level \(j\) multiply distances by \(2^j\). Each radius
+from \(O\) keeps its length. Other distances are nonincreasing
+by \eqref{eq:joint}. Initially they are at most one by the
+same inequality applied to the division at \(O\).
+The distance between the two ends stays fixed, since their
+two radii sum to that distance. Thus \(O\) still divides
+the segment in the same ratio.
+
+Read one row satisfying these requests and choose \(O\)
+with \(0\le A(t)\le2g\). For \(i=0,2\) and \(l=1,3\) put
+\(\delta_{il}=d(i,O)+d(O,l)-d_{il}\).
+Then \(\delta_{21}-\delta_{01}=A(t)\). Since
+\(d(O,1)+d(O,3)\ge d_{13}\), \eqref{eq:four-site} gives
+\[
+          \delta_{01}+\delta_{23}\ge4g,\qquad
+          \delta_{21}+\delta_{03}\ge4g .
+\]
+If \(\delta_{01},\delta_{21}\ge g\), take \(Z=1\).
+Otherwise both are below \(3g\), so \(\delta_{03},\delta_{23}>g\)
+and we take \(Z=3\).
+
+\head{Chord lengths at consecutive dyadic scales}
+Put
+\[
+ a=OX,\quad v=OY,\quad b=OZ,\quad c_j=2^j X_jZ_j,\quad e_j=2^j Y_jZ_j .
+\]
+Both excesses stay at least \(g\) as the chords shorten.
+In particular \(v+b-e_j\ge g\), so \(2v\ge g\) by the
+triangle inequality. We have \(a\ge v>0\) and
+\(a+v\le c_j+e_j\). This gives two of the desired margins.
+\[
+              a+b-c_j\ge g,\qquad b+c_j-a\ge b+v-e_j\ge g .
+\]
+For the third use \eqref{eq:joint} on \(X_jY_j\) and the
+constant segment at \(Z_j\). At \(O\) it gives
+\((a+v)b\le v c_j+a e_j\). Hence
+\[
+              v(a+c_j-b)\ge a(v+b-e_j)\ge ag\ge vg .
+\]
+Since \(1\ge c_0\ge\cdots\ge c_m\ge0\), some \(j<m\)
+has \(c_j-c_{j+1}\le1/m\).
+
+On this choice of five sites multiply all prices by \(2^j\).
+This preserves the homogeneous rules. The half-chord error is
+exactly \(c_j-c_{j+1}\). The three sides are at most one.
+Each site has distance at most one from \(O\), so a star bounds
+the shared bit. Return to the five fixed names and apply
+the affine elimination of Section~\ref{sec:rows} on each fixed
+list of tests. Since \(m\) is arbitrary this gives a bounded
+corrected family with \eqref{eq:two-chords} exact.

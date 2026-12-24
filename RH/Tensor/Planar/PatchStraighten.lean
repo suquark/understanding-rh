@@ -6,139 +6,17 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# Straightening
+# Integer tests on the exposed boundary
 
-We use one crossing table throughout the recursion. A branch carries its
-accumulated power of two. If the exponent is too large or too small, the
-exact integer table on that branch already agrees with zero at the required
-precision. Only the other branches need a crossing replacement.
+Cutting a crossing pulls a given boundary form back to the four
+cut ends. At each vertex of the replacement tree we use the same
+boundary form. Only the final list of terminal tables needs a
+division with remainder.
 -/
 
 @[expose] public section
 noncomputable section
 namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal.Patch
-
-/-! ## Precision calculus -/
-
-def Below (k : ℤ) (x : ℝ) := |x| ≤ (2:ℝ)^k
-def Above (k : ℤ) (x : ℝ) := ∃ z : ℤ, x = (2:ℝ)^k * z
-
-section
-variable {k l : ℤ} {x y : ℝ}
-
-theorem Below.mono (h : Below k x) (e : k ≤ l) : Below l x :=
-  le_trans h (zpow_le_zpow_right₀ (by norm_num) e)
-
-theorem Below.zero (k) : Below k 0 := by unfold Below; rw [abs_zero]; exact zpow_nonneg (by norm_num) _
-theorem Below.pow (k) : Below k ((2:ℝ)^k) :=
-  (abs_of_nonneg (zpow_nonneg (by norm_num) _)).le
-
-theorem Below.int {n : ℕ} {z : ℤ} (h : |z| ≤ 2^n) : Below n z := by
-  rw [Below, zpow_natCast]
-  exact_mod_cast h
-
-theorem Below.neg (h : Below k x) : Below k (-x) := by rwa [Below,abs_neg]
-
-theorem Below.add (h : Below k x) (j : Below k y) : Below (k+1) (x+y) := by
-  rw [Below,zpow_add₀ (show (2:ℝ) ≠ 0 by norm_num), zpow_one,mul_two]
-  exact (abs_add_le ..).trans (add_le_add h j)
-
-theorem Below.sub (h : Below k x) (j : Below k y) : Below (k+1) (x-y) := h.add j.neg
-
-theorem Below.mul (h : Below k x) (j : Below l y) : Below (k+l) (x*y) := by
-  rw [Below, abs_mul, zpow_add₀ (show (2:ℝ) ≠ 0 by norm_num)]
-  exact mul_le_mul h j (abs_nonneg _) (zpow_nonneg (by norm_num) _)
-
-theorem Below.sum {I : Type} [Fintype I] {f : I → ℝ}
-    (h : ∀ i, Below k (f i)) {n : ℕ} (hc : Fintype.card I ≤ 2^n) :
-    Below (↑n+k) (∑ i, f i) := by
-  rw [Below, zpow_add₀ (show (2:ℝ) ≠ 0 by norm_num), zpow_natCast]
-  refine (Finset.abs_sum_le_sum_abs ..).trans <|
-    (Finset.sum_le_sum (g := fun _ => (2:ℝ)^k) (fun i _ => h i)).trans ?_
-  rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ]
-  exact mul_le_mul_of_nonneg_right (by exact_mod_cast hc) (zpow_nonneg (by norm_num) _)
-
-theorem Above.zero (k) : Above k 0 := ⟨0, by simp⟩
-theorem Above.pow (k) : Above k ((2:ℝ)^k) := ⟨1, by simp⟩
-theorem Above.int (z : ℤ) : Above 0 z := ⟨z, by simp⟩
-
-theorem Above.mono (h : Above k x) (e : l ≤ k) : Above l x := by
-  obtain ⟨z,rfl⟩ := h
-  let n := (k-l).toNat
-  refine ⟨2^n*z, ?_⟩
-  conv => lhs; rw [show k = l + n by omega]
-  simp [zpow_add₀ (show (2:ℝ) ≠ 0 by norm_num), mul_assoc]
-
-theorem Above.add (h : Above k x) (j : Above k y) : Above k (x+y) := by
-  obtain ⟨a,rfl⟩ := h
-  obtain ⟨b,rfl⟩ := j
-  exact ⟨a+b, by rw [Int.cast_add,mul_add]⟩
-
-theorem Above.sub (h : Above k x) (j : Above k y) : Above k (x-y) := by
-  obtain ⟨a,rfl⟩ := h
-  obtain ⟨b,rfl⟩ := j
-  exact ⟨a-b, by rw [Int.cast_sub,mul_sub]⟩
-
-theorem Above.mul (h : Above k x) (j : Above l y) : Above (k+l) (x*y) := by
-  obtain ⟨a,rfl⟩ := h
-  obtain ⟨b,rfl⟩ := j
-  exact ⟨a*b, by rw [Int.cast_mul, mul_mul_mul_comm,
-    zpow_add₀ (show (2:ℝ) ≠ 0 by norm_num)]⟩
-
-theorem Above.sum {I : Type} [Fintype I] {f : I → ℝ} (h : ∀ i, Above k (f i)) :
-    Above k (∑ i, f i) := by
-  choose z e using h
-  exact ⟨∑ i, z i, by simp [e,Finset.mul_sum]⟩
-
-theorem strip (h : Above k x) {n : ℕ} (b : Below (k+n) x) :
-    ∃ z : ℤ, |z| ≤ 2^n ∧ x = (2:ℝ)^k * z := by
-  obtain ⟨z,rfl⟩ := h
-  refine ⟨z,?_,rfl⟩
-  have p : 0 < (2:ℝ)^k := zpow_pos (by norm_num) _
-  rw [Below, abs_mul, abs_of_pos p, zpow_add₀ (show (2:ℝ) ≠ 0 by norm_num),
-    zpow_natCast] at b
-  exact_mod_cast le_of_mul_le_mul_left b p
-
-end
-
-def Almost (m : ℕ) (x y : ℝ) : Prop :=
-  ∃ z, Above m z ∧ Below (-(m:ℤ)) (x-y-z)
-
-namespace Almost
-variable {m n : ℕ} {x y : ℝ}
-
-theorem refl (m x) : Almost m x x :=
-  ⟨0, Above.zero _, by rw [sub_self, sub_zero]; exact Below.zero _⟩
-
-theorem mono (h : Almost m x y) (e : n ≤ m) : Almost n x y := by
-  obtain ⟨z,a,b⟩ := h
-  exact ⟨z,a.mono (by omega),b.mono (by omega)⟩
-
-theorem trans {z} (h : Almost (m+1) x y) (j : Almost (m+1) y z) :
-    Almost m x z := by
-  obtain ⟨u,a,b⟩ := h
-  obtain ⟨v,c,d⟩ := j
-  refine ⟨u+v,(a.add c).mono (by omega),?_⟩
-  rw [show x-z-(u+v) = (x-y-u)+(y-z-v) by ring]
-  exact (b.add d).mono (by omega)
-
-theorem scale (h : Almost m x y) {z : ℝ} {k : ℕ}
-    (a : Above (-(k:ℤ)) z) (b : Below k z) (e : k+n ≤ m) :
-    Almost n (z*x) (z*y) := by
-  obtain ⟨u,c,d⟩ := h
-  refine ⟨z*u,(a.mul c).mono (by omega),?_⟩
-  rw [← mul_sub, ← mul_sub]
-  exact (b.mul d).mono (by omega)
-
-theorem sum {I : Type} [Fintype I] {f g : I → ℝ} (h : ∀ i, Almost m (f i) (g i))
-    {k : ℕ} (hc : Fintype.card I ≤ 2^k) (e : k+n ≤ m) :
-    Almost n (∑ i, f i) (∑ i, g i) := by
-  choose z a b using h
-  refine ⟨∑ i, z i, (Above.sum a).mono (by omega), ?_⟩
-  rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
-  exact (Below.sum b hc).mono (by omega)
-
-end Almost
 
 theorem div_lower (w D : ℕ) (hD : 0 < D) (hw : D ≤ w) :
     w ≤ (2*D)*(w/D) := by
@@ -162,93 +40,118 @@ theorem exp_bound (a b D : ℕ) (hD : 0 < D) {w : ℕ} (hw : startExp a b D ≤ 
     _ = w/D*(a*(2*D)+b) := by ring
     _ ≤ _ := (Nat.le_succ _).trans bound
 
-/-! ### One requested precision, irrespective of coefficient height -/
 open Crossing
 
-abbrev value {k} (t : Term k) (a b c d : Label k) :=
-  (2:ℝ)^t.e * (t.contract a b c d : ℝ)
+abbrev Four (k : ℕ) := (Label k × Label k) × (Label k × Label k)
+def crossing {k : ℕ} (z : Four k) : ℤ := if z.1.1=z.1.2 ∧ z.2.1=z.2.2 then 1 else 0
+def side {k : ℕ} (t : Term k) (z : Four k) := t.contract z.1.1 z.2.1 z.1.2 z.2.2
 
-/-- One crossing table. The shifts can be any integers. -/
+/-- The list is fixed before the boundary form. The second inequality
+pays for the digits of the final division, once per terminal table. -/
 def Layer (D R k : ℕ) : Prop :=
-  ∃ (r : ℕ) (t : Fin r → Term k),
-    r ≤ 2^(2*(k/D)) ∧ (∀ i, EntryBits (t i) 0) ∧
-    ∀ a b c d, Almost (R*k) (if a=c ∧ b=d then 1 else 0)
-      (∑ i, value (t i) a b c d)
+  ∃ (r : ℕ) (t : Fin r → Term k), r ≤ 2^(k/D) ∧
+    (R+R+15)*k+1 ≤ 2^(k/D) ∧ (∀ i, EntryBits (t i) 0) ∧
+    ∀ g : Four k → ℤ, (∀ i, |g i| ≤ 2^((R+R+8)*k)) →
+      (∀ j, ∑ i, g i * side (t j) i = 0) → ∑ i, g i * crossing i = 0
 
 namespace Polygon
+open Finset
 
-open Crossing
+variable {N w s k C : ℕ} {P : Polygon N w s}
 
-variable {N w s k C : ℕ} {e : ℤ}
-
-def Approx (P : Polygon N w s) (n d : ℕ) (e : ℤ := 0) : Prop :=
+/-- The terminal tables suffice for all bounded integer forms on
+the full exposed boundary. Their powers of two are immaterial. -/
+def Cover (P : Polygon N w s) (a b : ℕ) : Prop :=
   ∃ (I : Type) (_ : Fintype I) (t : I → Piece s),
-    Fintype.card I ≤ 2^d ∧
-    (∀ i, (t i).small w (1000*w)) ∧
-    ∀ x, Almost n ((2:ℝ)^e * (P.eval x : ℝ)) (∑ i, (t i).term x)
+    Fintype.card I ≤ 2^b ∧ (∀ i, (t i).small w (197*w)) ∧
+    ∀ f : Bdy w s → ℤ, (∀ x, |f x| ≤ 2^a) →
+      (∀ i, ∑ x, f x * (t i).eval (encode x) = 0) → ∑ x, f x * P.eval x = 0
 
-variable {P : Polygon N w s}
+lemma cover_leaf {I : Type} [Fintype I] (t : I → Piece s)
+    (eq : ∀ x, (P.eval x:ℝ) = ∑ i, (t i).term x)
+    (f : Bdy w s → ℤ) (kill : ∀ i, ∑ x, f x * (t i).eval (encode x) = 0) :
+    ∑ x, f x * P.eval x = 0 := by
+  suffices ∑ x, (f x:ℝ) * P.eval x = 0 by exact_mod_cast this
+  simp_rw [eq, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_eq_zero
+  intro i _
+  simp only [Piece.term, mul_left_comm _ ((2:ℝ)^(t i).e), ← Finset.mul_sum]
+  have h : ∑ x, (f x:ℝ) * (t i).eval (encode x) = 0 := by exact_mod_cast kill i
+  rw [h,mul_zero]
 
-/-- A shift outside the relevant interval costs no terms. -/
-theorem Approx.zero {n d : ℕ} (h : ∀ x, Almost n ((2:ℝ)^e * (P.eval x : ℝ)) 0) :
-    P.Approx n d e :=
-  ⟨Empty, inferInstance, Empty.elim, by simp, fun i => i.elim,
-    fun x => by simpa using h x⟩
+namespace Spot
+variable (S : P.Spot k)
+def ends (z : P.All.el) : Four k := ((S.a z,S.c z),(S.b z,S.d z))
 
-theorem Approx.combine {n m d₁ d₂ r : ℕ}
-    (a : Fin r → ℤ) (Q : Fin r → Polygon N w s) (ha : ∀ i, (Q i).Approx m d₂ (a i))
-    (hp : ∀ x, Almost (n+1) ((2:ℝ)^e * (P.eval x : ℝ))
-      (∑ i, (2:ℝ)^(a i) * ((Q i).eval x : ℝ)))
-    (hr : r ≤ 2^d₁) (hm : d₁ + (n+1) ≤ m) :
-    P.Approx n (d₁+d₂) e := by
-  choose I fin t hc ht ha using ha
-  refine ⟨Sigma I, inferInstance, fun p => t p.1 p.2, ?_, fun p => ht p.1 p.2, fun x => ?_⟩
+/-- Pull a form on the whole boundary back through the fixed remainder
+of this network to the four ends of the crossing. -/
+def pull (f : Bdy w s → ℤ) (i : Four k) : ℤ :=
+  ∑ x : Bdy w s, ∑ y : P.Ω.el, if S.ends (x,y) = i then f x * S.kernel (x,y) else 0
+
+lemma pull_value (f : Bdy w s → ℤ) (v : Four k → ℤ) :
+    (∑ i, S.pull f i * v i) =
+    ∑ x, f x * ∑ y : P.Ω.el, S.kernel (x,y) * v (S.ends (x,y)) := by
+  simp only [pull,Finset.sum_mul,Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro x _
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro y _
+  simp [ite_mul,mul_assoc]
+
+lemma pull_bound (hp : P.Small C) {a : ℕ} (f : Bdy w s → ℤ) (hf : ∀ x, |f x| ≤ 2^a)
+    (i : Four k) : |S.pull f i| ≤ 2^(2*w*s+C*w+a) := by
+  have localBound (x : Bdy w s) :
+      |∑ y : P.Ω.el, if S.ends (x,y) = i then f x * S.kernel (x,y) else 0| ≤ 2^(C*w+a) := by
+    apply (Finset.abs_sum_le_sum_abs ..).trans
+    refine (Finset.sum_le_sum (g:=fun _ => (2:ℤ)^a) ?_).trans ?_
+    · intro y _
+      split
+      · rw [abs_mul]
+        have k0 : |S.kernel (x,y)| ≤ 1 := by
+          unfold Spot.kernel
+          split
+          · exact hp.weight _
+          · simp
+        exact (mul_le_of_le_one_right (abs_nonneg _) k0).trans (hf x)
+      · simp
+    · rw [sum_const,card_univ,nsmul_eq_mul,pow_add]
+      exact mul_le_mul_of_nonneg_right (by exact_mod_cast hp.card) (by positivity)
+  unfold pull
+  apply (Finset.abs_sum_le_sum_abs ..).trans
+  apply (Finset.sum_le_sum (s:=(univ : Finset (Bdy w s))) (fun x _ => localBound x)).trans
+  rw [sum_const,card_univ,card_bdy,nsmul_eq_mul,Nat.cast_pow,Nat.cast_ofNat,
+    Nat.add_assoc,← pow_add]
+
+include S in
+theorem cover (hp : P.Small C) (hk : 4*k ≤ w) {D R a b : ℕ} (cross : Layer D R k)
+    (room : 2*w*s+C*w+a ≤ (R+R+8)*k)
+    (ih : ∀ Q : Polygon N w s, Q.Small (C+1) → Q.energy+2*k ≤ P.energy →
+      Q.Cover a b) : P.Cover a (k/D+b) := by
+  obtain ⟨r,t,hr,_,ht,van⟩ := cross
+  choose Q hQ he val using fun j => S.child (t j) hk hp (ht j)
+  choose I fi u hc hu kill using fun j => ih (Q j) (hQ j) (he j)
+  refine ⟨Sigma I,inferInstance,fun z => u z.1 z.2,?_,fun z => hu z.1 z.2,?_⟩
   · rw [Fintype.card_sigma]
-    refine (Finset.sum_le_sum (fun i _ => hc i)).trans ?_
-    rw [Finset.sum_const, smul_eq_mul, Finset.card_univ, Fintype.card_fin]
-    refine (Nat.mul_le_mul_right _ hr).trans ?_
-    rw [← pow_add]
-  · apply (hp x).trans
-    rw [Fintype.sum_sigma]
-    exact Almost.sum (fun i => ha i x) (k := d₁) (by simpa) hm
+    apply (sum_le_sum (fun j _ => hc j)).trans
+    rw [sum_const,card_univ,Fintype.card_fin,smul_eq_mul,pow_add]
+    exact Nat.mul_le_mul_right _ hr
+  intro f hf zero
+  have e := van (S.pull f)
+    (fun i => (S.pull_bound hp f hf i).trans (pow_le_pow_right₀ (by decide) room))
+  rw [S.pull_value] at e
+  simp_rw [S.eval_test]
+  apply e
+  intro j
+  rw [S.pull_value]
+  have h := kill j f hf (fun i => zero ⟨j,i⟩)
+  simp_rw [val j] at h
+  exact h
 
-theorem Spot.approx (spot : P.Spot k) (hP : P.Small C) (hk : 4*k ≤ w)
-    {r prec n m d₁ d₂ : ℕ}
-    (t : Fin r → Term k) (ht : ∀ i, EntryBits (t i) 0)
-    (htest : ∀ z, Almost prec (spot.test z)
-      (∑ i, (2:ℝ)^(t i).e * (spot.resolved (t i) z : ℝ)))
-    (ih : ∀ Q : Polygon N w s,
-      Q.Small (C+1) → Q.energy + 2*k ≤ P.energy → ∀ a, Q.Approx m d₂ a)
-    (hr : r ≤ 2^d₁)
-    (hp : C*w + (C*w + n + (n+1)) ≤ prec)
-    (hm : d₁ + (n+1) ≤ m) :
-    P.Approx n (d₁+d₂) e := by
-  by_cases large : (n:ℤ) ≤ e
-  · refine Approx.zero fun x => ⟨(2:ℝ)^e * (P.eval x : ℝ), ?_, by simp [Below.zero]⟩
-    exact ((Above.pow e).mul (Above.int _)).mono (by omega)
-  by_cases small : e ≤ - ((C*w + n : ℕ):ℤ)
-  · refine Approx.zero fun x => ⟨0, Above.zero _, ?_⟩
-    rw [sub_zero, sub_zero]
-    exact ((Below.pow e).mul (Below.int (hP.eval_bound x))).mono (by omega)
-  choose Q hQ he eq using fun i => spot.child (t i) hk hP (ht i)
-  refine Approx.combine (fun i => e+(t i).e) Q
-    (fun i => ih _ (hQ i) (he i) _) ?_ hr hm
-  intro x
-  simp only [zpow_add₀ (by norm_num : (2:ℝ) ≠ 0), mul_assoc, ← Finset.mul_sum]
-  refine Almost.scale (k := C*w + n) ?_ ((Above.pow e).mono (by omega))
-    ((Below.pow e).mono (by omega)) le_rfl
-  rw [spot.eval_test]
-  simp only [eq, Int.cast_sum, Int.cast_mul, Finset.mul_sum]
-  rw [Finset.sum_comm (s := (Finset.univ : Finset (Fin r)))]
-  refine Almost.sum (fun y => ?_) hP.card le_rfl
-  have hb : |spot.kernel (x,y)| ≤ 2^0 := by
-    rw [pow_zero]
-    unfold Spot.kernel
-    split
-    · exact hP.weight _
-    · rw [abs_zero]; positivity
-  simp only [mul_left_comm _ (spot.kernel (x,y) : ℝ), ← Finset.mul_sum]
-  exact (htest _).scale ((Above.int _).mono (by omega)) (Below.int (n:=0) hb) (by simpa using hp)
+end Spot
+
 
 /-- Count the two ends of each strand, including both ends of a loop. -/
 private theorem energy_le (hP : P.Small C) : P.energy ≤ energyFactor N * w := by
@@ -278,12 +181,19 @@ private theorem energy_le (hP : P.Small C) : P.energy ≤ energyFactor N * w := 
     _ ≤ N * (32*w) * (N*N) := Nat.mul_le_mul_right _ load
     _ = _ := by unfold energyFactor; ring
 
-/-- A single precision independent of the coefficient tables. -/
+/-- Budget for the original form and a pullback at any depth. -/
 def request (N C A depth : ℕ) :=
-  (2*C + 2*A + 1 + 4*depth) * (2*(N*N+2))
+  (2*A + 2*N + C + depth + 1) * (2*(N*N+2))
 
-/-- The cost of a leaf is w/D bits. Each level adds at most 2*(k/D).
-    Energy is used only to bound the number of levels. -/
+theorem room {A L depth : ℕ} (plen : request N C A depth ≤ L)
+    (span : w ≤ 2*(N*N+2)*k) (hs : s ≤ N) :
+    2*w*s+C*w+2*A*w ≤ L*k := by
+  rw [mul_right_comm 2 w s,← add_mul,← add_mul]
+  have ht : 2*s + C + 2*A ≤ 2*A+2*N+C+depth+1 := by omega
+  exact (Nat.mul_le_mul ht span).trans (by
+    rw [← mul_assoc]
+    exact Nat.mul_le_mul_right k plen)
+
 private theorem potential (N D k depth : ℕ) :
     ∀ (C A L w : ℕ), Layer D L k → request N C A depth ≤ L →
       0 < w → (N*N+2)*k ≤ w → w ≤ 2*(N*N+2)*k →
@@ -291,25 +201,24 @@ private theorem potential (N D k depth : ℕ) :
       ∀ s : ℕ, 0 < s → s ≤ N →
       ∀ P : Polygon N w s, P.Small C →
         P.energy < depth * (2*k) →
-        ∀ e, P.Approx (A*w) (2*(k/D)*depth + w/D) e := by
+        P.Cover (2*A*w) ((k/D)*depth+w/D) := by
   induction depth with
   | zero => simp
   | succ depth ih =>
     intro C A L w cross plen hwpos size span grow
-    let F := N*N+2
-    have child := ih (C+1) (A+1) L w cross (by
-      rw [request, show 2*(C+1)+2*(A+1)+1+4*depth = 2*C+2*A+1+4*(depth+1) by omega]
+    have child := ih (C+1) A L w cross (by
+      rw [request,show 2*A+2*N+(C+1)+depth+1=2*A+2*N+C+(depth+1)+1 by omega]
       exact plen) hwpos size span (by
         rw [show C+1+depth = C+(depth+1) by omega]
         exact grow)
-    intro s hs hsN P hP hen e
+    intro s hs hsN P hP hen
     by_cases plan : Noncrossing (P.web.Fat k)
     · have hkN : (N*N)*k ≤ w :=
         (Nat.mul_le_mul_right k (Nat.le_add_right ..)).trans size
       obtain ⟨I,iI,T,hc,hT,eq⟩ :=
-        DirectTree.terminal_exact hP hkN hs hsN plan e
-      refine ⟨I,iI,T,hc.trans ?_,fun i => (hT i).mono (by omega),
-        fun x => by rw [← eq]; exact Almost.refl ..⟩
+        DirectTree.terminal_exact hP hkN hs hsN plan 0
+      simp only [zpow_zero,one_mul] at eq
+      refine ⟨I,iI,T,hc.trans ?_,hT,fun f _ => cover_leaf T eq f⟩
       refine le_trans ?_ (grow.trans
         (Nat.pow_le_pow_right (by decide) (Nat.le_add_left ..)))
       have c : w*C+1 ≤ w*(C+(depth+1))+1 :=
@@ -321,27 +230,12 @@ private theorem potential (N D k depth : ℕ) :
       have := S.q.ab; have := S.q.bc; have := S.q.cd; have := S.q.bound; omega
     have hk : 4*k ≤ w := (Nat.mul_le_mul_right k
       (four.trans ((Nat.le_mul_of_pos_left _ (by omega : 0 < N)).trans (Nat.le_add_right _ 2)))).trans size
-    obtain ⟨r,t,hr,ht,test⟩ := cross
-    have kd : k/D ≤ k := Nat.div_le_self ..
-    rw [Nat.mul_succ,add_comm (2*(k/D)*depth),add_assoc]
-    refine S.approx hP hk (prec := L*k) (m := (A+1)*w)
-      (d₂ := 2*(k/D)*depth+w/D) t ht ?_ ?_ hr ?_ ?_
-    · intro z
-      rw [Spot.test]
-      push_cast
-      exact test (S.a z) (S.b z) (S.c z) (S.d z)
-    · intro Q hQ drop
+    rw [Nat.mul_succ,add_comm (k/D*depth),add_assoc]
+    apply S.cover hP hk cross
+    · exact (room plen span hsN).trans (Nat.mul_le_mul_right _ (by omega))
+    · intro Q hQ he
+      apply child s hs hsN Q hQ
       rw [Nat.succ_mul] at hen
-      exact child s hs hsN Q hQ (Nat.add_lt_add_iff_right.mp (drop.trans_lt hen))
-    · calc
-        _ ≤ (2*C+2*A+1)*w := by
-          simp only [add_mul, mul_assoc, one_mul]
-          omega
-        _ ≤ (2*C+2*A+1)*(2*F*k) := Nat.mul_le_mul_left _ span
-        _ ≤ L*k := by
-          rw [← mul_assoc]
-          exact Nat.mul_le_mul_right _ ((Nat.mul_le_mul_right _ (Nat.le_add_right ..)).trans plen)
-    · rw [add_mul A, one_mul]
       omega
 
 def depthBound (N : ℕ) := energyFactor N*(N*N+2)+1
@@ -357,7 +251,8 @@ theorem straighten (N C A w step : ℕ) (hp : 0 < step)
     (hw : (N*N+2)*(branchDenom N*step) ≤ w)
     (grow : (w*(C+depthBound N)+1)^(2*N) ≤ 2^(w/branchDenom N)) :
       ∀ s : ℕ, 0 < s → s ≤ N →
-      ∀ P : Polygon N w s, P.Small C → P.Approx (A*w) w := by
+      ∀ P : Polygon N w s, P.Small C →
+        ∃ d : ℕ, P.Cover (2*A*w) d ∧ 2^d * (2*A*w+1) ≤ 2^w := by
   let D := branchDenom N
   let period := D*step
   have hp' : 0 < period := Nat.mul_pos (Nat.succ_pos _) hp
@@ -381,9 +276,21 @@ theorem straighten (N C A w step : ℕ) (hp : 0 < step)
     _ ≤ cap*w := init
     _ ≤ cap*(N*N+2)*(2*k) := by rw [mul_assoc cap]; exact Nat.mul_le_mul_left _ span
     _ < _ := Nat.mul_lt_mul_of_pos_right (Nat.lt_succ_self _) (by omega)
-  obtain ⟨I,fi,t,cnt,good,eq⟩ := h s hs hsN P hP he 0
-  refine ⟨I,fi,t,cnt.trans (Nat.pow_le_pow_right (by decide) ?_),good,eq⟩
-  -- At most depthBound crossings, each with at most 2^(2*(k/D)) children.
+  refine ⟨_,h s hs hsN P hP he,?_⟩
+  have span' : w ≤ 2*(N*N+2)*k := by rw [mul_assoc,mul_left_comm]; exact span
+  have digits : 2*A*w+1 ≤ 2^(k/D) := by
+    obtain ⟨_,_,_,enough,_⟩ := cross
+    apply Nat.le_trans _ enough
+    have z := room (C:=C) (A:=A) (depth:=depthBound N) le_rfl span' hsN
+    exact Nat.add_le_add_right ((Nat.le_add_left _ _).trans (z.trans (Nat.mul_le_mul_right k (by omega)))) _
+  refine (Nat.mul_le_mul_left _ digits).trans ?_
+  rw [← pow_add]
+  apply Nat.pow_le_pow_right (by decide)
+  have rate : k/D*depthBound N+w/D+k/D ≤ 2*(k/D)*depthBound N+w/D := by
+    have hh := Nat.le_mul_of_pos_right (k/D) (show 0 < depthBound N from Nat.succ_pos _)
+    rw [mul_assoc]
+    omega
+  apply rate.trans
   apply Nat.le_of_mul_le_mul_right _ (show 0 < D from Nat.succ_pos _)
   have hk2 := (Nat.mul_le_mul_right k (show 2 ≤ N*N+2 by omega)).trans size
   change (2*(k/D)*(cap*(N*N+2)+1) + w/D)*D ≤ w*(2*cap+2)

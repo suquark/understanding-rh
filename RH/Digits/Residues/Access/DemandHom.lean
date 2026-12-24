@@ -1,5 +1,6 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
-public import RH.Prices.Places.Family.JFamilyScale
+public import RH.Prices.Places.Family.JHeat
 public import RH.Prices.Places.Correction.WApply
 import Mathlib.Tactic.Module
 @[expose] public noncomputable section
@@ -7,7 +8,7 @@ namespace OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window
 open Filter Real
 open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice Envelope
 open scoped Classical
-variable {k S : Type} [Field k] {v : AbsoluteValue k ℝ} 
+variable {k S : Type} [Field k] {v : AbsoluteValue k ℝ}
     {W : Finset S → ℝ} {Ω : Type*} {G : Filter Ω}
     {F : Ω → Live k S → ℝ}
 

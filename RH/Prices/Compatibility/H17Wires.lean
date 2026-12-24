@@ -1,11 +1,12 @@
 module
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Compatibility.H17Choose
 
 /-! The translated panel is fixed before the fee is read. The same
 successful word serves the target, every wire and all prime requests. -/
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Words
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open Certified Filter
 open Setting Real
 open scoped Classical
@@ -28,13 +29,15 @@ lemma rational (n : ℕ) (rat : RationalSites B)
   change (w j).val • ((l j).2 i - (l j).1 i) = _
   rw [ha,hb,nsmul_eq_mul,Rat.cast_mul,Rat.cast_natCast,Rat.cast_sub]
 
-def weight (u mass : ℕ) := u*(Nat.log 2 mass + 1) + 1
-def length (u mass edges : ℕ) := 4*u*weight u mass*edges + 1
+/-- The number of copies of each long bit. Its square is the length
+of each coordinate of the translation box. -/
+def weight (u mass edges : ℕ) := u*(Nat.log 2 mass + 1 + 8*edges) + 1
+def length (u mass edges : ℕ) := weight u mass edges ^ 2
 
 lemma setup {δ : ℝ} {m u : ℕ} (hm : 0 < m) (e : ℕ) (hd : 0 < δ) (cap : 1 ≤ (u:ℝ)*δ) :
-    0 < length u m e ∧ log m/2 + δ ≤ weight u m*δ ∧
-      weight u m*(e:ℝ) ≤ length u m e*(δ/4) := by
-  refine ⟨Nat.succ_pos _,?_,?_⟩
+    0 < length u m e ∧ log m + δ ≤ weight u m e *δ ∧
+      weight u m e *(e:ℝ) ≤ length u m e*(δ/8) := by
+  refine ⟨by unfold length weight; positivity,?_,?_⟩
   · have hb : (m:ℝ) < (2:ℝ)^(Nat.log 2 m+1) :=
       by exact_mod_cast Nat.lt_pow_succ_log_self (by norm_num : 1 < 2) m
     have t := Real.log_lt_log (Nat.cast_pos.mpr hm) hb
@@ -43,12 +46,18 @@ lemma setup {δ : ℝ} {m u : ℕ} (hm : 0 < m) (e : ℕ) (hd : 0 < δ) (cap : 1
       linarith only [log_le_sub_one_of_pos (by norm_num : (0:ℝ)<2)]
     have b := mul_le_of_le_one_right (Nat.cast_nonneg (α:=ℝ) (Nat.log 2 m+1)) hl
     have a := mul_le_mul_of_nonneg_right cap (Nat.cast_nonneg (α:=ℝ) (Nat.log 2 m+1))
-    rw [weight,Nat.cast_add,Nat.cast_mul,Nat.cast_one]
-    linarith only [t,b,a,Nat.cast_nonneg (α:=ℝ) (Nat.log 2 m+1)]
+    unfold weight
+    push_cast at t b a ⊢
+    linarith only [t,b,a,
+      mul_nonneg (show 0 ≤ (u:ℝ)*e by positivity) hd.le]
+  have h : 8*(e:ℝ) ≤ weight u m e * δ := by
+    unfold weight
+    push_cast
+    linarith only [hd,mul_le_mul_of_nonneg_right cap (Nat.cast_nonneg (α:=ℝ) e),
+      mul_nonneg (show 0 ≤ (u:ℝ)*((Nat.log 2 m:ℝ)+1) by positivity) hd.le]
   unfold length
-  push_cast
-  linarith only [hd,mul_le_mul_of_nonneg_right cap
-    (show 0 ≤ (weight u m:ℝ)*e by positivity)]
+  rw [Nat.cast_pow]
+  linarith only [mul_le_mul_of_nonneg_left h (Nat.cast_nonneg (α:=ℝ) (weight u m e))]
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Words
 end

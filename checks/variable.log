@@ -1,0 +1,49 @@
+(8, 9)
+{(1, 0), (1, 1)}
+'OAI.NumberTheory.ExtendedRiemannHypothesis.WeightedCount.first_passing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.WeightedCount.rational_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HeatAudit.rational_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Graded.Word.wireValue_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Graded.Word.wireValue_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Graded.Word.wireValue_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.WeightedCount.wire_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Graded.Word.wire_menu' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Graded.Word.wire_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Graded.heat_value_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Graded.heat_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.fire_model_wire_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.fire_model_wire' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.fire_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.wire_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HeatAudit.dynamic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified the required and excluded dependencies of HeatAudit.dynamic.
+Verified the required and excluded dependencies of OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.fire_empty.
+Verified the required and excluded dependencies of OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.wire_bounded.
+Verified the required and excluded dependencies of OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.fire_model_wire.
+Verified the required and excluded dependencies of HeatAudit.rational_menu.

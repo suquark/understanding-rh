@@ -1,6 +1,5 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Interpolate.FreeRows
-public import RH.Prices.Fit.ReceiptRows
 
 @[expose] public section
 /-! Give every projected letter a rational upper bound. Multiplication

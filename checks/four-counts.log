@@ -1,0 +1,49 @@
+OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Square.Repeat.obstruction :
+  ∃ d b, 0 < d ∧ 0 < b ∧ ∀ L > 0, Collision d b L
+'OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Square.Repeat.obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TensorBlocks.Side.multiple {D R n k : ℕ} (hd : 0 < D) (hn : 0 < n)
+  (p : TensorBlocks.Side.Passes (4 * D) (32 * D * (R + 9) + 6) n) (hk : 0 < k) : TensorBlocks.Side.Passes D R (k * n)
+OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Square.Repeat.all_lengths (L : ℕ) (hl : 0 < L) :
+  Collision (4 * baseD) (TensorBlocks.Side.rate baseD baseR + TensorBlocks.Side.rate baseD baseR + 8) L
+OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Square.Repeat.all_lengths_signed {m : ℕ} (L : ℕ) (hl : 0 < L)
+  (t : Fin m → Term L) (card : m ^ (4 * baseD) ≤ 2 ^ L) (bits : ∀ (i : Fin m), Patch.EntryBits (t i) 0) :
+  ∃ f,
+    (∀ (x : I L), |f x| ≤ 2 ^ ((TensorBlocks.Side.rate baseD baseR + TensorBlocks.Side.rate baseD baseR + 8) * L)) ∧
+      (∀ (i : Fin m), f ⬝ᵥ row (t i) = 0) ∧ f ⬝ᵥ Y ≠ 0
+OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Square.Repeat.never_passes (L : ℕ) (hl : 0 < L) :
+  passes (4 * baseD) (TensorBlocks.Side.rate baseD baseR) L = false
+'TensorBlocks.Side.multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Square.Repeat.all_lengths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Square.Repeat.all_lengths_signed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Square.Repeat.never_passes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+reached OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Square.Repeat.all_lengths
+reached OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Square.no_length_iff_collision
+reached OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Square.determines_iff
+reached OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Square.Counts.multisets_iff
+reached OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.inputNoLength
+reached OAI.NumberTheory.Transcendence.Tensor.Diagonal.Grammar.Mark.failures
+reached TensorBlocks.Side.multiple
+reached TensorBlocks.Side.join
+reached TensorBlocks.Side.from_failures
+reached TensorBlocks.repeat_products
+reached TensorBlocks.sparse
+reached TensorBlocks.parts
+reached OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Square.failure_on
+reached OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Square.layer_of_test
+reached OAI.NumberTheory.Transcendence.Tensor.Diagonal.Patch.Polygon.Spot.cover
+reached OAI.NumberTheory.Transcendence.Tensor.Diagonal.Patch.Polygon.straighten
+reached OAI.NumberTheory.Transcendence.Tensor.Diagonal.Patch.boundary_division
+reached OAI.NumberTheory.Transcendence.Tensor.Diagonal.Patch.narrow_terms
+reached OAI.NumberTheory.Transcendence.Tensor.Dual.finite_division
+reached TensorBlocks.finite_lift
+reached MeshFourier.endpoints
+reached MeshFourier.nonnegative_total
+Checked 5889 reachable project declarations.

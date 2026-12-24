@@ -1,0 +1,23 @@
+'ExactPrice.CertificateL1.paper_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certified.RationalRead.project_job' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certified.RationalRead.job_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrice.budget_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.Unified.Algebraic.local_ok' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.Unified.local_supply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrice.Issue.tag_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrice.Issue.charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrice.Issue.Panel.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrice.RationalOnly.equal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrice.RationalOnly.scanned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrice.RationalOnly.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrice.RationalOnly.Certificate.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrice.RationalOnly.Certificate.confirmed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrice.RationalOnly.Certificate.printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrice.Payments.paid_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrice.Payments.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrice.Payments.solved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrice.Payments.total' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -57,26 +57,21 @@ variable {X Y : Type} [Fintype X] [Fintype Y]
 variable {L : Layout S X} {M : Layout S Y} {v : X → K}
 set_option maxHeartbeats 150000
 
-variable [Fintype S]
-
-/-- At each place keep its own nonzero outputs. The same signs are used
-at every place, but multiplication never combines two different places. -/
+/-- At each place keep every nonzero image of a row by a local count mask.
+The set of masks is independent of the place and of the input rows. -/
 def inventory (F : (r : ℕ) → Columns K (Fin r → X)) (n r : ℕ)
     (L : Layout S X) (M : Layout S Y) (t : LocalIndex K) : Set (GradedTensor K S) :=
-  {z | ∃ (_ : Nonempty X) (i : (F r).I) (p : SignIndex L M r),
-    let d := selectedSign L M r (F r).stack p
-    let y := (Raw.of (M.pow r) (act (kernel L M r d) ((F r).row t i))).obj
+  {z | ∃ (i : (F r).I) (b : Counts (L.prod M) r),
+    let y := (Raw.of (M.pow r) (act (kernel L M r b) ((F r).row t i))).obj
     y ≠ 0 ∧ z = issue (r*n) y ((F r).grade t i)}
 
+omit [NumberField K] in
 theorem inventory.finite (F : (r : ℕ) → Columns K (Fin r → X)) (n r : ℕ)
     (L : Layout S X) (M : Layout S Y) (t : LocalIndex K) : (inventory F n r L M t).Finite := by
-  by_cases hx : Nonempty X
-  · let d := selectedSign L M r (F r).stack
-    let out (p : (F r).I × SignIndex L M r) :=
-      issue (r*n) (Raw.of (M.pow r) (act (kernel L M r (d p.2)) ((F r).row t p.1))).obj
-        ((F r).grade t p.1)
-    exact (Set.finite_range out).subset fun _ ⟨_,i,j,_,e⟩ => ⟨(i,j),e.symm⟩
-  exact Set.finite_empty.subset fun _ ⟨n,_⟩ => (hx n).elim
+  let out (p : (F r).I × Counts (L.prod M) r) :=
+    issue (r*n) (Raw.of (M.pow r) (act (kernel L M r p.2) ((F r).row t p.1))).obj
+      ((F r).grade t p.1)
+  exact (Set.finite_range out).subset fun _ ⟨i,j,_,e⟩ => ⟨(i,j),e.symm⟩
 
 variable {P : Submonoid (GradedTensor K S)} {x : Obj K S} {b : ℝ}
 
@@ -91,17 +86,16 @@ theorem inventory.legal (u : Spool.Program x b) {n : ℕ} (pos : 0 < n)
     (pay : u.accepted n P) {r : ℕ} (hr : 0 < r) {t z}
     (hz : z ∈ inventory u.tree.rows n r u.L M t) :
     0 < toAdd z.1.1 ∧ z ∈ P := by
-  obtain ⟨hx,i,j,nz,rfl⟩ := hz
-  let d := selectedSign u.L M r (u.tree.rows r).stack j
+  obtain ⟨i,d,nz,rfl⟩ := hz
   have rel : ((u.tree.rows r).obj (u.L.pow r) t i).Res
       (Raw.of (M.pow r) (act (kernel u.L M r d) ((u.tree.rows r).row t i))).obj :=
     Obj.res_obj.mpr ((Layout.res_iff _ _ _ _).mpr
       ⟨_,(kernel_pure r d).hom (Int.castRingHom K),fun _ => rfl⟩)
   exact ⟨Nat.mul_pos hr pos, pay r hr t i _ nz rel⟩
 
-/-- Every place uses the signs calculated from the archimedean stack.
+/-- Every place uses the same count masks.
 The target coefficients enter only in forming the linear combination. -/
-theorem cash_at [Nonempty X] {n m d c : ℕ} {D : LocalIndex K → Finset (GradedTensor K S)}
+theorem cash_at {n m d c : ℕ} {D : LocalIndex K → Finset (GradedTensor K S)}
     {F : (r : ℕ) → Columns K (Fin r → X)} (z : Y → K)
     (hit : PowerBound.covers L v M z m)
     (g : (F m).Valid (tpow v m) (m*(n*a)) (charge d m))
@@ -110,13 +104,14 @@ theorem cash_at [Nonempty X] {n m d c : ℕ} {D : LocalIndex K → Finset (Grade
     (included : ∀ t, inventory F n m L M t ⊆ (D t : Set _)) :
     Cashable a δ ((ofAdd n, (Raw.of M z).obj)^m) D c := by
   have ans := PowerBound.explicit_restriction (V := issues D (m*n)) (F m) hit
-    (fun t i d nz => Submonoid.subset_closure (included t ⟨inferInstance,i,d,nz,rfl⟩)) g pass
+    (fun t i d nz => Submonoid.subset_closure (included t ⟨i,d,nz,rfl⟩)) g pass
   simp only [←mul_assoc (m:ℝ), ←Nat.cast_mul] at ans
   have e : (ofAdd n, (Raw.of M z).obj)^m =
       (ofAdd (m*n), (Raw.of (M.pow m) (tpow z m)).obj) :=
     Prod.ext (ofAdd_nsmul m n).symm ((Raw.of M z).power_obj m).symm
   rw [e]
-  exact SpanBound.liquid ans
+  exact (SpanBound.liquid ans).mono
+    (le_add_of_nonneg_right ((charge_nonneg _ _).trans pass)) le_rfl (fun _ _ _ h => h)
 
 /-- Generating data for a packet. Stating the two required powers separately
 keeps all other local expansions out of the execution of this step. -/
@@ -133,7 +128,7 @@ theorem longer.spec (d : ℕ) {n k : ℕ} (hn : 0 < n) (hk : 0 < k) :
   simpa only [mul_one] using
     ((firstPower_le (D:=1) (t:=d*k) (n:=longer d hn hk) hn).mp le_rfl)
 
-omit [Fintype S] [NumberField K] [Rows K] in
+omit [NumberField K] [Rows K] in
 /-- In degree one every coordinate vector is a restriction of a
 nonzero source. Their linear combinations give all targets. -/
 theorem PowerBound.covers_one (nz : (Raw.of L v).obj ≠ 0) (M : Layout S Y)
@@ -160,7 +155,6 @@ def Spool.Program.fits (u : Spool.Program x b) (M : Layout S Y) (z : Y → K) (m
   (Raw.of M z).obj ≠ 0 → (Raw.of u.L u.v).obj ≠ 0 ∧
     PowerBound.covers u.L u.v M z m
 
-omit [Fintype S] in
 theorem Spool.Program.fits_of_res (u : Spool.Program x b) (M : Layout S Y)
     (z : Y → K) (m : ℕ) (rel : x.Res (Raw.of M z).obj) : u.fits M z m := by
   intro nz
@@ -208,7 +202,6 @@ theorem cash_layout {n k m : ℕ} {D : LocalIndex K → Finset (GradedTensor K S
     rw [h0]
     exact HasSpanBound.zero
   obtain ⟨nz,full⟩ := hit hx
-  let ne : Nonempty u.X := ⟨(Raw.exists_ne nz).choose⟩
   have one := PowerBound.covers_one nz M z
   have rows (t) : pair u.tree.rows u.L M n m t ⊆ (D t : Set _) := by
     simpa only [Spool.Program.stock,ite_eq_right hx] using included t

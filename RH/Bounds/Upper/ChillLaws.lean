@@ -1,8 +1,9 @@
+-- Modified for the v2 source cleanup. See NOTICE.
 module
 public import RH.Bounds.Upper.ChillRead
 import Mathlib.Tactic.Linarith
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope Unified Setting FiniteRows PriceDescent
 open Certified Certified.Watch OneTarget Filter Topology Real NumberField
 open Envelope.Unified.Ceiling
@@ -65,7 +66,6 @@ lemma within {P : (Live (ZMod p) Plane → ℝ) → Prop}
     (h : ∀ᶠ n : ℕ in atTop, ∀ᶠ u in Probe.series b.Z, P (b.price n u)) :
     ∀ᶠ z in b.source, P (b.measured z) := by
   simpa only [source,eventually_bind,eventually_map,measured] using h
-
 
 end Sheet
 end Certified.RationalRead.LocalBound.FiniteDemand.Visit

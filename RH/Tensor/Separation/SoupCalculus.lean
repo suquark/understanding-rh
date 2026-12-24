@@ -4,16 +4,11 @@ public import RH.Tensor.Separation.SoupFast
 public import RH.Tensor.Grammar.DSLArithmetic
 
 /-!
-# More emission calculus
+# Reindexing local charge lists
 
-Derived costs for:
-* case splits,
-* addressing,
-* testing a whole sparse image is zero.
-
-See `SoupFast`. As in `DSL`, correctness is required only for signals
-on the state type. These lemmas are especially for use in the
-second cut in the tensor diagonal; near-linear costs are not needed.
+Pulling an indexed list through a change of state preserves its charge
+sum. The same calculation covers conditional fields and disjoint tags
+in the public table.
 -/
 
 @[expose] public section
@@ -112,43 +107,6 @@ theorem neg (h : c.Emits w S k q) :
       ext a; by_cases e : a = r.dst i s <;> simp [postAt_apply, e]
   }⟩⟩
 
-theorem bound_two (h : c.Emits w S k q) (s : σ) (a : C) :
-    (q s a).natAbs ≤ 2^(k+k) := by
-  rw [pow_add]
-  exact (h.bound s a).trans (Nat.mul_le_mul_right _ (Nat.lt_two_pow_self.le))
-
-def evalCost (n k l : ℕ) := k * ((k+k+2) * (n*(l+k+2) + k + 3))
-
-/-- Checking a single destination (addressable in the state). -/
-theorem eval (h : c.Emits w S k q) {d : σ → C} (hd : c.Easy w S l d) :
-    Digits w S (evalCost c.len k l) (fun s => q s (d s)) := by
-  have hb := h.bound_two
-  obtain ⟨I,_,hI,⟨r⟩⟩ := h
-  simp_rw [r.apply]
-  refine (Digits.sum _ (fun i _ =>
-    Digits.ite (hd.eq (r.dst_easy i)) (r.amount_easy i) (Digits.const (k:=0) 0))
-    (k+k) ?_).mono ?_
-  · intro s; exact (r.apply s (d s)) ▸ hb s (d s)
-  · exact Nat.mul_le_mul_right _ (by simpa)
-
-def zeroCost (n k : ℕ) := k * ((k+k+2) * (evalCost n k k + 2) + 1)
-
-/-- Testing all destinations; no dependence on coordinate alphabet size
-except code length. -/
-theorem test_zero (h : c.Emits w S k q) :
-    Test w S (zeroCost c.len k) (fun s => q s = 0) := by
-  obtain ⟨I,_,hI,⟨r⟩⟩ := h
-  have h := r.emits hI
-  refine ((Test.all fun i => (h.eval (r.dst_easy i)).eq
-    (.const (k:=0) 0) (k+k) (fun _ => h.bound_two ..) (fun _ => Nat.zero_le _)).mono
-    (Nat.mul_le_mul_right _ (by simpa))).congr ?_
-  simp [funext_iff]
-  intro s
-  refine ⟨fun g c => ?_, fun g _ => g _⟩
-  by_contra hn
-  obtain ⟨i,rfl⟩ := r.hit hn
-  exact hn (g i)
-
 end Codec.Emits
 
 /-! ### Case splits on tagged codecs -/
@@ -185,18 +143,6 @@ theorem Codec.Emits.optionElim {f : α → C → ℤ} (h : c.Emits w a.src k f) 
     · rfl
   · refine zero.congr ?_
     rintro ⟨(_|x),h⟩ _
-    · rfl
-    · exact (h rfl).elim
-
-theorem Codec.Easy.optionMap {f : α → β} (h : b.Easy w a.src k f) :
-    b.option.Easy w a.option.src (k+1) (Option.map f) := by
-  refine (by_cases (l:=k) (m:=0) (isSome_test a) ?_ ?_).mono (by simp)
-  · refine ((h.some.comp get_present).mono (by simp)).congr ?_
-    rintro ⟨(_|x),h⟩
-    · cases h
-    · rfl
-  · refine (const none).congr ?_
-    rintro ⟨(_|x),h⟩
     · rfl
     · exact (h rfl).elim
 

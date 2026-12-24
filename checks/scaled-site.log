@@ -1,0 +1,45 @@
+FiniteStock.Shifts.Second.Supply reached 4613 type/body declarations, required 7, axioms [Quot.sound,
+ Classical.choice,
+ propext]
+FiniteStock.Shifts.Second.Cable.packs reached 8200 type/body declarations, required 4, axioms [Quot.sound,
+ Classical.choice,
+ propext]
+FiniteStock.Shifts.realize_diameter reached 18922 type/body declarations, required 6, axioms [Quot.sound,
+ Classical.choice,
+ propext]
+FiniteStock.Shifts.Second.power_table reached 9645 type/body declarations, required 5, axioms [Quot.sound,
+ Classical.choice,
+ propext]
+FiniteStock.Shifts.Second.Cable.read reached 18794 type/body declarations, required 3, axioms [Quot.sound,
+ Classical.choice,
+ propext]
+FiniteStock.Shifts.Second.Cable.cost reached 28186 type/body declarations, required 8, axioms [Quot.sound,
+ Classical.choice,
+ propext]
+FiniteStock.Shifts.Chart.one_shift reached 19053 type/body declarations, required 9, axioms [Quot.sound,
+ Classical.choice,
+ propext]
+FiniteStock.Shifts.common reached 8254 type/body declarations, required 3, axioms [Quot.sound,
+ Classical.choice,
+ propext]
+FiniteStock.Shifts.Chart.refuse reached 21751 type/body declarations, required 14, axioms [Quot.sound,
+ Classical.choice,
+ propext]
+FiniteStock.Shifts.Ticket.direct_funded reached 30135 type/body declarations, required 8, axioms [Quot.sound,
+ Classical.choice,
+ propext]
+FiniteStock.Shifts.Second.Cable.stitch_map reached 19693 type/body declarations, required 12, axioms [Quot.sound,
+ Classical.choice,
+ propext]
+FiniteStock.Direct.applyOrder reached 28720 type/body declarations, required 10, axioms [Quot.sound,
+ Classical.choice,
+ propext]
+FiniteStock.Shifts.Second.excludes reached 22350 type/body declarations, required 5, axioms [Quot.sound,
+ Classical.choice,
+ propext]
+'FiniteStock.Shifts.Second.Cable.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteStock.Shifts.Chart.one_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteStock.Shifts.Chart.refuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteStock.Shifts.Second.Cable.stitch_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteStock.Shifts.Second.Cable.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteStock.Direct.applyOrder' depends on axioms: [propext, Classical.choice, Quot.sound]

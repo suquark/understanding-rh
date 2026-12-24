@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Prices.Places.Family.JGround
 public import RH.Tensor.Cost.Sum
@@ -57,19 +58,19 @@ lemma small_word (n m : ℕ) (le : n*log (Nat.card X) ≤ m*log (Nat.card Y)) :
   rwa [← l,← r,link_pow,link_pow]
 
 lemma near_link {d : ℝ} (hd : 0 ≤ d)
-    (e : ∀ η : ℝ, 0 < η → ∀ᶠ u in G, |A u (link B a b (Fin 3)) - d * log 3| ≤ η) (δ : ℝ) (pos : 0 < δ) :
+    (e : ∀ η : ℝ, 0 < η → ∀ᶠ u in G, |A u (link B a b (Fin 2)) - d * log 2| ≤ η) (δ : ℝ) (pos : 0 < δ) :
     ∀ᶠ u in G, |A u (link B a b X) - d * log (Nat.card X)| ≤ δ := by
-  obtain ⟨n,hn⟩ := exists_nat_gt (d*log 3/(δ/2))
-  have l : 0 < log 3 := log_pos (by norm_num)
+  obtain ⟨n,hn⟩ := exists_nat_gt (d*log 2/(δ/2))
+  have l : 0 < log 2 := log_pos (by norm_num)
   have x : 0 ≤ log (Nat.card X) := log_nonneg (by exact_mod_cast (show 1 ≤ Nat.card X from Nat.card_pos))
-  let m := ⌊(n:ℝ) * log (Nat.card X) / log 3⌋₊
-  have lo : m * log 3 ≤ n*log (Nat.card X) :=
+  let m := ⌊(n:ℝ) * log (Nat.card X) / log 2⌋₊
+  have lo : m * log 2 ≤ n*log (Nat.card X) :=
     (le_div_iff₀ l).mp (Nat.floor_le (div_nonneg (mul_nonneg (Nat.cast_nonneg _) x) l.le))
-  have hi : n*log (Nat.card X) ≤ (↑(m+1:ℕ):ℝ)*log 3 := by
+  have hi : n*log (Nat.card X) ≤ (↑(m+1:ℕ):ℝ)*log 2 := by
     rw [Nat.cast_succ]
     exact ((div_lt_iff₀ l).mp (Nat.lt_floor_add_one _)).le
-  have high := small_word h a b (X:=X) (Y:=Fin 3) n (m+1) (by simpa using hi)
-  have low := small_word h a b (X:=Fin 3) (Y:=X) m n (by simpa using lo)
+  have high := small_word h a b (X:=X) (Y:=Fin 2) n (m+1) (by simpa using hi)
+  have low := small_word h a b (X:=Fin 2) (Y:=X) m n (by simpa using lo)
   have np : (0:ℝ) < n := (div_nonneg (mul_nonneg hd l.le) (half_pos pos).le).trans_lt hn
   let η := n * (δ/2) / (m+1:ℝ)
   have hp : 0 < η := by unfold η; positivity

@@ -1,8 +1,9 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Prices.Program.H17Debit
 
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis NumberField
 open Filter Real Certified Certified.Watch
 open scoped Classical Pointwise
@@ -50,15 +51,18 @@ lemma settle (done : ∀ᶠ _ in unpaid G v x r, False) : Credit G v x r := by
   obtain ⟨C,u⟩ := done _ L T e
   exact ⟨C,u.mono fun _ h => h.resolve_left id⟩
 
-lemma under (r : Cost K) (paid : Credit G v x s) :
-    ∀ᶠ p in unpaid G v x r, r p < s p := by
+/-- A finite family valid under an additional condition rules out that
+condition among the prices still unpaid. Intersecting these exclusions
+takes a finite union of the witnessing families. -/
+lemma absent {P : Money K → Prop}
+    (paid : Credit (G ⊓ Filter.principal {p | P p}) v x r) :
+    ∀ᶠ p in unpaid G v x r, ¬ P p := by
   intro I _ L T e
-  obtain ⟨C,u⟩ := paid _ L T e
-  refine ⟨C,u.mono ?_⟩
-  intro p ok
-  refine Or.imp_right (fun h => ?_) (lt_or_ge (r p) (s p))
-  obtain ⟨U,m,w,b⟩ := ok
-  exact ⟨U,m,w,b.mono h⟩
+  obtain ⟨C,h⟩ := paid _ L T e
+  refine ⟨C,(eventually_inf_principal.mp h).mono fun p yes => ?_⟩
+  by_cases hp : P p
+  · exact Or.inr (yes hp)
+  · exact Or.inl hp
 
 /-- The unknown part of a local price is a nonnegative integer
 in units of 2h. The local order is fixed before any choices. -/

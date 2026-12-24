@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Bounds.PrimePowers.Balance.SectorAppend
 public import RH.Bounds.Assembly.DemandPressure
@@ -34,7 +35,7 @@ fixed dummy subtraction undone. -/
 theorem whole_balance :
     showRows (plus Z) (point i V S t) + value (plus Z) (S.dummy t) =
       ((S.map v.toWhole).bose V).reader t Z (i.comp v.whole.subtype) := by
-  have conv := congrArg (fun U => Graded.reader Z (Bose.graded U t 1))
+  have conv := congrArg (fun U => Graded.reader Z (Bose.graded U t))
     (whole_array i V S v)
   refine Eq.trans ?_ conv.symm
   rw [add_value]

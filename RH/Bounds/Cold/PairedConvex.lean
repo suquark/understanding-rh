@@ -1,7 +1,9 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
-public import RH.Bounds.Cold.PairedRead
+public import RH.Bounds.Cold.IceMany
 public import RH.Coefficients.Grading.SectorFamilyPower
-public import RH.Digits.Labels.MaskConvexity
+public import RH.Digits.Labels.CenteredPrice
+public import RH.Digits.Labels.Holds
 @[expose] public noncomputable section
 open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope.Setting

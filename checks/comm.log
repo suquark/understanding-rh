@@ -1,0 +1,3 @@
+'UniformDigits.OnePeriod.block_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+verified 68 links, 98 exclusions
+32 fixed-table proof steps

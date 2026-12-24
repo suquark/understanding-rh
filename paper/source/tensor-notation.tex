@@ -1,0 +1,85 @@
+% The back references at the right point to the section or formula in use.
+\clearpage
+\thispagestyle{plain}
+\pdfbookmark[0]{Notation}{notation}
+\phantomsection\label{notation:first}
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.11}
+\newcommand{\notegroup}[2]{%
+  \par\addvspace{.9\baselineskip}\noindent
+  \begin{tabularx}{\linewidth}{@{}p{.227\linewidth}Yr@{}}
+  \multicolumn{2}{@{}l}{\normalsize\bfseries #1}&\footnotesize Reference\\
+  \midrule
+  #2
+  \end{tabularx}\par}
+\noindent{\Large\bfseries Notation}\par
+\smallskip\noindent
+For powers, digits, divisibility and zeros see page~\pageref{notation:second}.
+\par\small
+\notegroup{Prime sums and dilations}{
+ \(p,\ d_p,\ w_p\)&
+ \(p\) is prime. Its weight is \(w_p=d_p\log p\), where
+ \(d_p=(p-1)/p^2\). Logarithms are natural unless stated otherwise.&\S\ref{sec:opening}\\[1.8pt]
+ \(P,\ \mathcal G(P)\)&
+ A finite prime set and its mass \(\sum_{p\in P}w_p\).&\S\ref{toc:outline}\\[1.8pt]
+ \(D_P,\ U_P\)&
+ The period \(\prod_{p\in P}p^2\) and the integer product over
+ that period. Thus \(\mathcal G(P)=(\log U_P)/D_P\).&\S\ref{sec:opening}\\[1.8pt]
+ \(q,\ c,\ J,\ t\)&
+ In the prime estimate \(q=2\), \(c=\log 2\).
+ The integers \(J,t\) determine the scales below.&\eqref{eq:start-binary}\\[1.8pt]
+ \(b,\ m,\ X,\ C\)&
+ \(b=2^t,\ m=b^J,\ X=m^2 b^{100}\). Divide
+ \((1,2]\) into \(C=Xb^4\) cells.&\S\ref{sec:opening}\\[1.8pt]
+ \(e=(e_i),\ I_e^+\)&
+ The cells scaled by \(2^{e_i}\) have union \(I_e^+\).&\S\ref{sec:opening}\\[1.8pt]
+ \(s,\ P_e(s),\ G_e(s)\)&
+ At dilation \(s\), \(P_e(s)\) consists of the primes with
+ \(sp/X\in I_e^+\), and \(G_e(s)=\mathcal G(P_e(s))\).&\S\ref{sec:opening}\\[1.8pt]
+ \(\mathcal E_e,\ F_e\)&
+ Failed dilations and the product of upper over lower
+ endpoints. Thus \(\log F_e=\int_{\mathcal E_e}ds/s\).&\eqref{eq:block-check}\\}
+\notegroup{Tensors and local linear maps}{
+ \(e_i,\ e_i^x,\ I_r\)&
+ Basis vector \(i\), its copy at site \(x\), and the identity
+ matrix sharing one \(r\)-valued index.&\S\ref{sec:matrices}\\[1.8pt]
+ \(AB,\ A^N\)&
+ Tensor products. Multiply entries and pair indices at each
+ site. In \(A^N\) each local index is an \(N\)-tuple.&\S\ref{sec:more-sites}\\[1.8pt]
+ \(\{A,B\}\)&
+ A list of alternatives. Each factor uses one of them.&\S\ref{sec:more-sites}\\[1.8pt]
+ \(U\le_* V\)&
+ Obtain \(U\) from \(V\) by one linear map at each site.
+ For matrices \(U=LVR^{\mathsf T}\).&\S\ref{sec:more-sites}\\[1.8pt]
+ \(x\sqsubseteq V\)&
+ At each precision some power of the supply list \(V\) passes
+ the linear tests for the same power of \(x\).&\S\ref{sec:power}\\[1.8pt]
+ \(p(A),\ p(V)\)&
+ Prices add on nonzero products. A list takes the
+ maximum over its nonzero members.&\S\ref{sec:fees}\\[1.8pt]
+ \(\Delta,\ E_{ij}\)&
+ A bit shared by all specified sites, or just by \(i,j\).&
+ \S\ref{sec:fees}\\[1.8pt]
+ \(X_n,\ Q,\ C_Q(H)\)&
+ \(X_n\) tests opposite corners for equality. The count
+ for a side table \(Q\) is \(\sum_t H(t)Q(t)\) with multiplicities \(H(t)\).&\S\ref{sec:four-certificate}\\}
+\notegroup{Geometry and prices at primes}{
+ \(L(v),\ W(S)\)&
+ Length of a displacement \(v\), and half the perimeter of
+ the convex hull of the sites in \(S\).&\S\ref{sec:wire-sums}, \S\ref{sec:width-increase}\\[1.8pt]
+ \(D_S(q)\)&
+ One \(q\)-valued index shared by \(S\). The geometric price
+ is \(W(S)\log q\) to the prescribed accuracy.&\eqref{eq:finlabels}\\[1.8pt]
+ \(\mathcal P,\ \lambda\)&
+ The primes in a height comparison and the multiplier
+ of \(\log\|T\|_1\) for the integer tensor \(T\).&\S\ref{sec:height}\\[1.8pt]
+ \(\mathcal H(A),\ \HH(A)\)&
+ Two notations for the common geometric price of a
+ rational array.&\eqref{eq:target-product}\\[1.8pt]
+ \(P_v(A),\ \PP_v(A)\)&
+ Local price at a prime \(v\). Maps must be integral at \(v\).
+ The largest entry norm is \(F_v(A)=\max_i |A_i|_v\).&\S\ref{sec:heights}\\[1.8pt]
+ \(J_q(\bar A),\ \JJ(\bar A)\)&
+ Price over \(\F_q\) after reducing the entries at \(q\).
+ Index sets stay fixed. The prime \(q\) can differ from \(v\).&\S\ref{sec:reads}\\}

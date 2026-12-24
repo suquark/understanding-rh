@@ -22,9 +22,8 @@ taken in *port order*, form a closed polygon. For a map in an oriented disk,
 the sum of their signed areas equals that of the polygon traced out by the
 exposed vectors in boundary order. We take that as the disk condition.
 
-The disk condition on a connected map can be certified locally via the
-usual face count; and we can preserve it when replacing a patch by another
-disk (in some appropriate boundary order). When we instead glue disks along
+The closed identity on a connected map is certified by counting faces.
+A path of protected ports determines the order of the exposed indices. When we instead glue disks along
 many cables, each cable contributes one degree of freedom potentially
 violating the disk condition; we can still deduce a sparsity bound on minors.
 These results are proved separately.
@@ -92,17 +91,51 @@ def Limited (G : Map V) (k : ℕ) : Prop :=
   ∃ test : (Dart V → ℚ) →ₗ[ℚ] (Fin k → ℚ), ∀ u : Dart V → Plane,
     G.Flow [] u → test (fun d => (u d).1) = 0 → totalArea u = 0
 
-/-- A connected disk with numbered terminals, using port zero at each. -/
+/-- Marked port zero, successor at one, predecessor at three.
+The unmarked neighbours beyond either end are unrestricted. -/
+def PathTest {b : ℕ} (e : Env (Option (Fin b))) : Prop :=
+  ∀ i, e.self = some i →
+    e.nbr 0 = (some i,0) ∧
+    (∀ j : Fin b, i.val+1 = j.val → e.nbr 1 = (some j,3)) ∧
+    (∀ j : Fin b, j.val+1 = i.val → e.nbr 3 = (some j,1))
+
+def PathOK {b : ℕ} (G : Map V) (t : V → Option (Fin b)) := ∀ v, PathTest (G.env t v)
+
+/-- The unique start and the two reciprocal checks give each index once. -/
+theorem PathOK.each {b : ℕ}
+    {G : Map V} {t : V → Option (Fin b)} (ok : G.PathOK t)
+    [NeZero b] (one : ∃! v, t v = some 0) (i : Fin b) :
+    ∃! v, t v = some i := by
+  obtain _|n := b
+  · exact Fin.elim0 i
+  induction i using Fin.induction with
+  | zero => exact one
+  | succ i ih =>
+    obtain ⟨v,hv,huniq⟩ := ih
+    have e := (ok v i.castSucc hv).2.1 i.succ rfl
+    refine ⟨(G.flip (v,1)).1,congrArg Prod.fst e,?_⟩
+    intro w hw
+    have f := (ok w i.succ hw).2.2 i.castSucc rfl
+    have edge : G.flip (w,3) = (v,1) :=
+      Prod.ext (huniq _ (congrArg Prod.fst f)) (by have := congrArg Prod.snd f; exact this)
+    rw [← edge,G.flip_flip]
+
+/-- The terminal row is protected, with the circuit on the inside. -/
 structure Panel (G : Map V) {b : ℕ} (terminal : V → Option (Fin b)) : Prop where
   preconn : G.Preconn
   each (i : Fin b) : ∃! v, terminal v = some i
-  stub (v : V) : terminal v ≠ none → G.flip (v,0) = (v,0)
-  disk_of (r : Fin b → V) (hr : ∀ i, terminal (r i) = some i) :
-    G.Disk (List.ofFn fun i => (r i,0))
+  path : G.PathOK terminal
+  closed : G.Disk []
 
 namespace Panel
 
 variable {G : Map V} {b : ℕ} {terminal : V → Option (Fin b)} (h : G.Panel terminal)
+
+include h in
+theorem stub (v : V) (hv : terminal v ≠ none) : G.flip (v,0) = (v,0) := by
+  obtain ⟨i,hi⟩ := Option.ne_none_iff_exists'.mp hv
+  have e := (h.path v i hi).1
+  exact Prod.ext ((h.each i).unique (congrArg Prod.fst e) hi) (by have := congrArg Prod.snd e; exact this)
 
 def root (i : Fin b) : V := (h.each i).exists.choose
 
@@ -117,9 +150,6 @@ theorem root_injective : Function.Injective h.root :=
 
 @[simp] theorem flip_root (i : Fin b) : G.flip (h.root i,0) = (h.root i,0) :=
   h.stub _ (by simp [h.terminal_root])
-
-theorem disk : G.Disk (List.ofFn fun i => (h.root i,0)) :=
-  h.disk_of _ h.terminal_root
 
 end Panel
 

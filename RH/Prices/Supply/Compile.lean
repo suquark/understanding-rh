@@ -1,6 +1,5 @@
 module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Derivation.Core
-public import RH.Prices.Supply.Trigger
 
 @[expose] public noncomputable section
 open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice TensorPrice.Menu

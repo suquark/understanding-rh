@@ -112,9 +112,6 @@ def restrict (f : β → α) (hf : Function.Injective f) : Codec β where
 def equiv (e : β ≃ α) : Codec β :=
   c.restrict _ e.injective
 
-def subtype (p : α → Prop) : Codec {a // p a} :=
-  c.restrict _ Subtype.val_injective
-
 def prod (d : Codec β) : Codec (α × β) where
   idx := c.idx ⊕ d.idx
   val p := Sum.elim (c.val p.1) (d.val p.2)
@@ -206,8 +203,6 @@ def Codec.signed (n : ℕ) : Codec (Signed n) where
 theorem Codec.finite_dom (c : Codec α) : Finite α :=
   Finite.of_injective c.val c.inj
 
-instance (n : ℕ) : Finite (Signed n) := (Codec.signed n).finite_dom
-
 /-! ### Monotonicity and composition -/
 
 variable {S D E : Signals σ} {w k : ℕ}
@@ -277,9 +272,9 @@ end Makes
 
 /-! ### Monotonicity for per-bit forms
 
-For each of `Bit`, `Test`, `Digits`, `Codec.Easy`, the same names:
-`mono` in cost, `widen` in gate arity, `more` inputs, `const`, `congr`, `after`
-(postcompose a derivation). -/
+The predicates `Bit`, `Test`, `Digits` and `Codec.Easy` all support
+`mono` in cost, `widen` in gate arity, `const`, `congr` and `after`
+for composition. Use `Bit.more` or `Codec.Easy.more` to add inputs. -/
 
 namespace Bit
 variable {b : σ → Bool}

@@ -99,7 +99,7 @@ lemma word_row (w : I n → K)
   obtain ⟨f,p,b,v⟩ := g.reindex u hs.symm
   obtain ⟨m,loc,bd,eq⟩ := corners (LocalBits.of_pure p b)
   let T (s : S) : Table n k l := fun x i a => m s (diag i i a a, same x)
-  refine ⟨⟨k,l,e.le,T 0,T 1,T 2,T 3,0⟩, ?_, ?_⟩
+  refine ⟨⟨k,l,e.le,T 0,T 1,T 2,T 3⟩, ?_, ?_⟩
   · simp only [Patch.EntryBits,pow_zero]
     exact ⟨fun _ _ _ => bd 0 _,fun _ _ _ => bd 1 _,fun _ _ _ => bd 2 _,fun _ _ _ => bd 3 _⟩
   · intro x
@@ -138,25 +138,5 @@ lemma row_bound {t : Term n} (h : Patch.EntryBits t 0) (x : I n) :
         (h.2.2.1 ..)) (abs_nonneg _) (h.2.2.2 ..))
   rw [mul_one,← pow_add,← pow_add,← pow_add] at z
   exact z.trans (pow_le_pow_right₀ (by norm_num) (by have := t.width; omega))
-
-/-- Put the integer multiplier at a single corner. The other tables are unchanged. -/
-def scale (t : Term n) (c : ℤ) (p : ℕ) : Term n :=
-  {t with t₁ := fun x i j => c * t.t₁ x i j, e := -(p:ℤ)}
-
-lemma scale_bits {t : Term n} (h : Patch.EntryBits t 0) {c : ℤ} {p b : ℕ}
-    (hc : |c| ≤ 2^b) : Patch.EntryBits (scale t c p) b := by
-  have e : (2:ℤ)^0 ≤ 2^b := pow_le_pow_right₀ (by norm_num) (Nat.zero_le _)
-  refine ⟨?_,fun _ _ _ => (h.2.1 ..).trans e,fun _ _ _ => (h.2.2.1 ..).trans e,
-    fun _ _ _ => (h.2.2.2 ..).trans e⟩
-  intro x i j
-  change |c * t.t₁ x i j| ≤ _
-  rw [abs_mul]
-  simpa only [pow_zero,mul_one] using mul_le_mul hc (h.1 x i j) (abs_nonneg _) (by positivity)
-
-lemma scale_value (t : Term n) (c : ℤ) (p : ℕ) (x : I n) :
-    Patch.value (scale t c p) x.1.1 x.2.1 x.1.2 x.2.2 = ((c * row t x : ℤ):ℝ) / (2:ℝ)^p := by
-  simp only [Patch.value,scale,row,Term.contract,mul_assoc,← Finset.mul_sum,
-    zpow_neg,zpow_natCast,div_eq_inv_mul]
-  rfl
 
 end OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Square

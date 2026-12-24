@@ -1,0 +1,57 @@
+OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.graded {R L X : Type} [CommRing R] (T : Bose R L X) (t : ℝ) :
+  Graded R L X T.I
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.readout.{u_1} {K : Type} [Field K] {Ω : Type u_1}
+  {G : Filter Ω} {v : AbsoluteValue K ℝ} (r : PriceDescent.Window.Family G v id) {R L : Type} [CommRing R] [Finite L]
+  (j : R →+* K) (t : ℝ) (hv : IsNonarchimedean ⇑v) : Bose.Paper.Readout G R L
+OAI.NumberTheory.ExtendedRiemannHypothesis.Score.Pays {K X : Type} [Field K] (v : AbsoluteValue K ℝ) (ρ : X → ℝ) (a : ℝ)
+  (f : MvPolynomial X K) : Prop
+OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.shift_table {R L X Y : Type} [CommRing R] {F : Type} [Field F]
+  (j : R →+* F) (z : Y → Signal R L X) (l : L) (p : Signal R L (X ⊕ Y)) :
+  Bose.ShiftTable (fun y => (Signal.atLabel j l) (z y)) ((Signal.atLabel j l) p)
+    ((Signal.atLabel j l) ((Signal.shift z) p))
+OAI.NumberTheory.ExtendedRiemannHypothesis.Score.Box.grid_paid {R K L X Y : Type} [CommRing R] [Field K] [CharZero K]
+  [Fintype Y] {p : ℕ} [hp : Fact (Nat.Prime p)] {D : LocalData R K p} {t : ℝ} {P H : AbsoluteValue K ℝ}
+  (hs : D.Scalar t P H) (T : Bose R L X) (ρ : X → ℝ) (γ : T.I → ℝ)
+  (valid : ∀ (i : T.I), Score.payable D P t ρ (γ i) (T.tap i)) (a r : Y → Pair) (x : Y → L → R) (U : Y → X)
+  (d₀ d₁ : Y → Signal R L X) (hd₀ : ∀ (i : Y), Score.payable D P t ρ 0 (d₀ i))
+  (splits : ∀ (i : Y), d₀ i + d₁ i = Signal.C (x i)) (hρ : ∀ (i : Y), ρ (U i) = D.beta)
+  (hx : ∀ (i : Y) (l : L), ↑p ∣ x i l ^ p - x i l) (l : L) (d : Graded.Deg (X ⊕ Y) (T.I ⊕ Y)) :
+  P ((Score.Box.grid D.φ t T a r (fun i => Signal.C (x i) - Signal.var (U i)) p fun i => (d₀ i, d₁ i)).coeff l d) ≤
+    Real.exp
+      ((Score.debit (Sum.elim ρ fun x => D.beta) (Sum.elim γ fun x => D.beta) t) d +
+        ↑(Nat.card Y) * (↑p - 1) * D.beta / t)
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.graded_map_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.fire_increment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Score.Box.system_price' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RampTags.direct_background' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampTerminal.relay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampGeo.Split.original_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.BinaryRead.Available.both_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.BinaryRead.Available.by_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.BinomialRead.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.BinomialRead.Rows.read_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.BinomialRead.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Probes.Rows.completion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Probes.Rows.mix_views' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniformDigits.BinomialRead.measured_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.BinomialRead.high_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.BinomialRead.low_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 8 retired source modules are absent.
+External modules with PowerSeries in their names: 0.
+RampTags.direct_background reaches 3831 RH declarations and all 28 requested links
+UniformDigits.BinomialRead.Rows.read_price reaches 2203 RH declarations and all 5 requested links
+OAI.NumberTheory.ExtendedRiemannHypothesis.Probes.Rows.completion reaches 2342 RH declarations and all 4 requested links
+UniformDigits.BinaryRead.Available.both_sides reaches 799 RH declarations and all 3 requested links
+UniformDigits.BinaryRead.Available.by_order reaches 761 RH declarations and all 3 requested links
+RampTerminal.relay reaches 1782 RH declarations and all 1 requested links
+UniformDigits.BinomialRead.incompatible reaches 532 RH declarations and all 1 requested links

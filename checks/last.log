@@ -1,0 +1,18 @@
+'UniformDigits.Whole.RawDepth.tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Whole.read_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Whole.Tag.lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Weight.Table.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Weight.Table.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Whole.End.listing_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Whole.E_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+UniformDigits.Weight.Budget.terminal_bound verified 7 required dependencies
+UniformDigits.Weight.Budget.program_legal verified 4 required dependencies
+UniformDigits.Weight.Budget.second_cap verified 4 required dependencies
+UniformDigits.Weight.Budget.T_le verified 4 required dependencies
+UniformDigits.Whole.RawDepth.tables verified 8 required dependencies
+UniformDigits.Whole.read_raw verified 7 required dependencies
+UniformDigits.Whole.Tag.lines verified 8 required dependencies
+UniformDigits.Weight.Table.corrected verified 6 required dependencies
+UniformDigits.Weight.Table.raw verified 13 required dependencies
+UniformDigits.Whole.End.listing_ok verified 4 required dependencies
+UniformDigits.Whole.E_eq verified 6 required dependencies

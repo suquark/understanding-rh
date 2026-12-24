@@ -6,8 +6,7 @@ from fractions import Fraction as F
 from math import prod
 from itertools import product
 
-q = 1000003
-assert (1000**2 < q < 1001**2 and all(q%d for d in range(2,1001)))
+q = 2
 
 def cost(ps):
     D=prod(p*p for p in ps)
@@ -27,20 +26,10 @@ for subset in product((0,1),repeat=4):
     for p in S:assert (p-1)*(D//(p*p))*(B//D)==(p-1)*(B//(p*p))
 print("The same prime count at the individual and common periods verified.")
 
-for b in range(2,31):
-    for m in range(b+1,100):
-        assert F(b,m)<F(2*b+1,2*m+1)<F(2*b+1,2*m)<F(2*b,m)-F(1,2*m)
 for S, z in [((2,3),3359232),((2,),512)]:
     assert z==prod(p for j in range(1,37) for p in S if j%p==0 and j%(p*p))
     assert z==prod(p**((p-1)*(36//(p*p))) for p in S)
 
-# The endpoint b=m is permitted by the integer comparison.
-for b in range(1,15):
-    for m in range(b,20):
-        lower = F(2*b+1,2*m+1)
-        upper = F(2*b+1,2*m)
-        assert F(b,m) <= lower < upper == F(b,m)+F(1,2*m)
-        assert (lower == F(b,m)) == (b == m)
 # At a common period, equality and the first minimizing index are preserved.
 samples = [(2,3),(2,),(3,),(2,),()]
 for length in range(1,len(samples)+1):
@@ -52,32 +41,88 @@ for length in range(1,len(samples)+1):
                for i,(u,d) in enumerate(scores) for j,(v,e) in enumerate(scores))
     k = min(range(length),key=integers.__getitem__)
     assert all(integers[j] > integers[k] for j in range(k))
-    for b,m,q0 in [(1,1,2),(1,4,2),(2,7,3)]:
-        passes = [u*(2*m)**((2*b+1)*d) <= q0**d*(2*m+1)**((2*b+1)*d) for u,d in scores]
-        assert passes[k] == any(passes)
+    # At this common period raising both sides to period/D preserves ties.
+    for m,base in [(1,1),(1,2),(2,2),(7,3)]:
+        bound=base**m*m**32
+        passes=[u**m<=bound**d for u,d in scores]
+        assert passes==[z**m<=bound**period for z in integers]
+        assert passes[k]==any(passes)
 
-# A missing fraction of a cell is assigned to the zero choice.
-# Average over all choices, then compare with the product of the affine factors.
-assert max(map(min,[(2,0),(0,2)])) == 0
-assert tuple((a+b)//2 for a,b in zip((2,0),(0,2))) == (1,1)
-for cells in range(1,5):
-    for theta in (F(1,9),F(2),F(17,5)):
-        M = 2
-        P = lambda x: 1+(theta*M)**2-theta*x
-        weights = [(F(i+1,i+3), F(1,i+3), F(1,i+3)) for i in range(cells)]
-        for s in range(5):
-            data = [((s+i)%3,(2*s+i+1)%3,0) for i in range(cells)]
-            mixed = [sum(w*g for w,g in zip(row,v)) for row,v in zip(weights,data)]
-            avg = sum(prod(weights[i][j]*P(data[i][j]) for i,j in enumerate(js))
-                      for js in product(range(3),repeat=cells))
-            assert avg == prod(map(P,mixed)) > 0
+# Opening example. The second of two cells moves by one negative period.
+z=[F(1),F(3,2),F(2)]
+cells=[(z[i]*F(q)**e,z[i+1]*F(q)**e) for i,e in enumerate((0,-1))]
+assert cells==[(1,F(3,2)),(F(3,4),1)] and prod(r/l for l,r in cells)==2
+assert [sum(l<x<=r for l,r in cells) for x in (F(3,4),1,F(4,3),F(3,2))]==[0,1,1,1]
+# Choose A with one extra place because the final interval can be incomplete.
+for epsilon in (F(1,7), F(5,23), F(1,3), F(48,101)):
+    for cap in (1,33,1000):
+        A=1+(-(-cap//epsilon))
+        assert (A-1)*epsilon>=cap and 1+epsilon<q
+
+# Rational enclosures for checking the rounding and horizontal tick positions.
+def reduced_log(x):
+    z=(x-1)/(x+1)
+    assert F(0)<=z<=F(1,3)
+    lo=2*sum(z**(2*i+1)/(2*i+1) for i in range(20))
+    return lo,lo+2*z**41/(41*(1-z*z))
+
+def log_interval(x):
+    x=F(x)
+    k=0
+    while x>2:
+        x/=2
+        k+=1
+    return tuple(a+k*b for a,b in zip(reduced_log(x),reduced_log(F(2))))
+
+from pathlib import Path
+import re
+text=(Path(__file__).resolve().parent/'opening.tex').read_text(encoding='utf-8')
+fig=text.split(r'\art{fig:prime-slide}',1)[1].split(r'\stoppic',1)[0]
+raw=re.search(r'\\foreach\s+\\l/\\r/\\y/\\p/\\g\s+in\s*\{(.*?)\}\s*\{',fig,re.S).group(1)
+rows=re.findall(r'([\d.]+)/([\d.]+)/([\d.]+)/\{([\d,]+)\}/([\d.]+)',raw)
+assert len(rows)==4
+primes=[p for p in range(2,19) if all(p%j for j in range(2,p))]
+def prime_set(s):
+    return tuple(p for p in primes if 9<s*p<=18)
+
+cuts=sorted({F(1),F(3,2)}|{F(a,p) for p in primes for a in (9,18) if 1<F(a,p)<F(3,2)})
+assert cuts==[1,F(18,17),F(9,7),F(18,13),F(3,2)]
+span=log_interval(F(3,2))
+failed=[]
+for i,(l,r,y,ps,g) in enumerate(rows):
+    first,last=cuts[i:i+2]
+    selected=prime_set((first+last)/2)
+    assert selected==tuple(map(int,ps.split(',')))==prime_set(last)
+    assert (prime_set(first)==selected)==(i==0)
+    for point,pos in ((first,F(l)),(last,F(r))):
+        lo,hi=log_interval(point)
+        assert pos-F(1,200)<370*lo/span[1]<=370*hi/span[0]<pos+F(1,200)
+    low,high=[sum(F(p-1,p*p)*log_interval(p)[side] for p in selected) for side in (0,1)]
+    assert F(g)-F(1,2000)<low<=high<F(g)+F(1,2000)
+    # Actual integer comparison in the example, including the largest D=5,909,761.
+    U,D=cost(selected)
+    passes=5**D*U <= 8**D
+    assert passes==(high<log_interval(F(8,5))[0])==(F(y)<F('25.3'))
+    if not passes:
+        assert low>log_interval(F(8,5))[1]
+        failed.append((first,last))
+assert failed==[(1,F(18,17)),(F(9,7),F(18,13))]
+assert prod(r/l for l,r in failed)==F(252,221)
+print('Half-open intervals, scores, plotted prime sets and failed length log(252/221) verified.')
+
 for J in (100000,120000):
-    # Keep the exponents of b symbolic. The scales themselves are enormous.
-    X = 2*J+100
-    C = X+4
-    M = 3-X
-    theta_over_two = 1+J
-    assert C+2*(theta_over_two+M) == -88
-    assert F(1,2)-F(51,2*J+100) == F(J-1,X)
-    assert C-4*J == 104-2*J < 0
-print("Integer ties and the affine mixture identity verified.")
+    # Exponents of b in the actual scale, with q<=b.
+    X=2*J+100
+    C,U,M=X+4,X+2,3-X
+    assert 2*(J+1)+C+2*M==-88
+    assert U+M+1-C==2-X and 2-X+1<=-J
+    assert C-32*J+1<=-3*J and C+U-32*J<0
+    assert F(1,2)-F(51,2*J+100)==F(J-1,X)
+print('Integer threshold, ties and simultaneous rounding error exponents verified.')
+
+# Check the same shifts at every representative of the dilation interval.
+from check_choice import sample, two_mark_example
+two_mark_example()
+sample(1,5,32,F(1))
+sample(1,12,64,F(1,4))
+sample(2,2,48,F(1,2))

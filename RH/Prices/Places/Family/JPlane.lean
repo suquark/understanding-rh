@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Places.Family.JPose
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
@@ -24,7 +24,7 @@ lemma on_id (L : Layout Plane Y) (T : Y → K) (u : Ω) :
 lemma on_live (L : Layout Plane Y) (T : Y → K) (ne : T ≠ 0) (u : Ω) :
     r.real L T u = r.val u (Live.of L T ne) := by simp [real,read_of L ne]
 
-lemma between (L : Layout J Y) (T : Y → K) (ne : T ≠ 0) (p q z : J → Plane)
+lemma between (cal : r.Calibrated) (L : Layout J Y) (T : Y → K) (ne : T ≠ 0) (p q z : J → Plane)
     {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1) (hz : ∀ i, Pose.Between dist (p i) (q i) (z i) t)
     {ε : ℝ} (pos : 0 < ε) :
     ∀ᶠ w in G, r.real (L.map z) T w ≤
@@ -45,7 +45,7 @@ lemma between (L : Layout J Y) (T : Y → K) (ne : T ≠ 0) (p q z : J → Plane
     have c : z i ∈ E := Finset.mem_insert_of_mem (Finset.mem_union_right _
       (Finset.mem_image_of_mem z hi))
     simp [ι,cut,hi,a,b,c]
-  let t' : Family G v ι := ⟨r.val,r.exact,r.bounds,r.channelNear⟩
+  let t' : Family G v ι := ⟨r.val,r.width,r.length,r.exact,r.bounds,r.channelNear,r.geometry⟩
   have bet (i : J) : Pose.Between (fee ι) (cut p i) (cut q i) (cut z i) t := by
     by_cases hi : i ∈ s
     · obtain ⟨a,b,c⟩ := ok i hi
@@ -56,7 +56,7 @@ lemma between (L : Layout J Y) (T : Y → K) (ne : T ≠ 0) (p q z : J → Plane
       t'.money (L.map (cut f)) T w = r.real (L.map f) T w := by
     unfold money
     rw [← Layout.map_comp, L.map_congr (f:=ι ∘ cut f) (g:=f) (fun i hi => e i (L.finite_supp.mem_toFinset.mpr hi))]
-  filter_upwards [t'.upper ht (cut p) (cut q) (cut z) bet s stat L T ne pos] with w g
+  filter_upwards [t'.upper cal ht (cut p) (cut q) (cut z) bet s stat L T ne pos] with w g
   rwa [render p (fun i hi => (ok i hi).1),render q (fun i hi => (ok i hi).2.1),
     render z (fun i hi => (ok i hi).2.2)] at g
 
@@ -64,7 +64,11 @@ lemma convexWithin (L : Layout J Y) (T : Y → K) (ne : T ≠ 0) (p q : J → Pl
     {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1) {δ : ℝ} (hd : 0 < δ) :
     ∀ᶠ w in G, r.real (L.map ((1-t) • p + t • q)) T w ≤
       (1-t)*r.real (L.map p) T w + t*r.real (L.map q) T w + δ := by
-  refine r.between L T ne p q _ ht ?_ hd
+  rcases r.geometry with cal|motion
+  case inr =>
+    filter_upwards [motion.convex L T ne p q ht hd] with u h
+    simpa only [r.on_live _ _ ne] using h
+  refine r.between cal L T ne p q _ ht ?_ hd
   intro i
   simp only [Pose.Between,dist_eq_norm,Pi.add_apply,Pi.smul_apply]
   rw [show p i - ((1-t) • p i + t • q i) = t • (p i - q i) by module,

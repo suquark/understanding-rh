@@ -1,160 +1,270 @@
-\clearpage
-\section{Finite comparisons of tensor powers}\label{sec:comparisons}
-Two sites sharing a bit can form a matrix of rank two with a
-\(1\) at each of the two equal pairs and zero elsewhere. They cannot form
-a matrix of rank four by separate linear maps. The logarithm of
-the rank therefore gives an additive measure of cost for two
-sites. With several sites we must also distinguish which sites
-share each bit.
+\division{geometry}{Geometry and arithmetic of tensor comparisons}
+The cost of sharing a bit between two sites is initially
+unknown. Counting powers constrains its square. Once we can prescribe Euclidean distances, we can
+compare the same calculation at several primes.
 
-We assign a real number \(p(T)\) to each of finitely many
-nonzero tensors. Independent products should add prices, and
-local linear maps should never increase them. We will need
-lower bounds subject to both rules. Lemma~\ref{lem:fees}
-reduces such a bound for \(p(X)\) to a question about taking
-many copies of \(X\). If the price inequalities fail, one
-can supply those copies from cheaper products.
-Section~\ref{sec:four-certificate} makes this reduction for four
-sites. Sections~\ref{sec:patch}--\ref{sec:diagonal} rule out the
-resulting construction.
+\section{Finite comparisons and prices}\label{sec:comparisons}
 
-\subsection{Local maps and tests on tensor powers}\label{sec:power}
+On \(N\) copies a local map can use all \(N\) indices at its site
+jointly. We test what such maps can produce and use failed
+tests to separate prices.
 
-For two sites a shared index with \(r\) values supplies a
-matrix \(U\) exactly when \(\rank U\le r\). Indeed the two local
-maps give a factorization with inner dimension \(r\), and every
-such factorization gives the maps. We now specify the analogous
-operations for more than two sites.
+\subsection{Tests on tensor powers}\label{sec:power}
+For nonzero matrices \(x,y\), if \(x^N\) is a linear combination
+of \(m\) restrictions of \(y^N\), then
+\(\rank(x)^N\le m\rank(y)^N\) by multiplicativity on products
+and subadditivity on sums. Thus the extra cost in log rank per
+copy is at most \((\lgz m)/N\). We allow \(1/e\) bit per copy.
+To limit the integers needed to detect failure, we use linear forms.
 
-Fix a nonempty finite set of sites and a field.
-A tensor is an array over this field with one
-finite nonempty index set at each site. These index sets constitute
-its \emph{format}.
-Use a singleton index when
-the site has no information. At a site with two indices one can use the
-ordered pair as a single index. A local map is a linear map on the
-coordinate vector space at one site. Applying one such map at each
-site of \(V\) gives a \emph{restriction} \(U\), written \(U\le_* V\).
-The output is on the left. For example, summing an index applies
-the row of all ones there. Selecting one value applies a coordinate
-functional. A local map can also copy a basis index by sending
-\(e_i\) to \(e_i\otimes e_i\).
-
-The product \(AB\) of two tensors multiplies their entries and groups
-the two indices at each site. Reordering indices is free. The scalar
-\(1\) is a unit. Any nonzero factor can be discarded by selecting one
-nonzero entry and dividing by its value at one site. A supply list is a finite list of
-alternatives containing at least one nonzero member. Products of lists take all
-pairwise products. Thus \(\{A,B\}^2\) offers \(A^2,AB,B^2\).
-A list of alternatives supplies any one member on request. It does
-not by itself supply their sum. We omit braces for singletons.
-
-\head{A common bit}
-At a nonempty set of sites the tensor
-\(\Delta=\sum_{b=0}^1\bigotimes_x e_b^{(x)}\)
-makes the same bit available at each of these sites. Its \(h\)-th
-power supplies a shared index with \(2^h\) choices. If the sites
-include all the indices of \(A\), a large enough \(h\) gives
-\(A\le_*\Delta^h\). Number the entries of \(A\). Map each
-shared number to its local basis vector at each site, multiplying
-by the entry at one site. Kill all excess numbers. This uses
-one number per entry and requires no rank calculation.
-
-\head{Tensor powers over the rationals and over finite fields}
-Suppose a matrix \(U^{\otimes N}\) lies in the span of \(h\)
-matrices, each obtained by local maps from \(V^{\otimes N}\).
-Rank is multiplicative on tensor products and subadditive on sums,
-so for nonzero \(U,V\)
-\[
- \rank(U)^N\le h\,\rank(V)^N,\qquad
- \log\rank U\le\log\rank V+\frac{\log h}{N}.
-\]
-Thus a loss of at most one bit per \(e\) copies allows as many
-as \(2^{N/e}\) terms. We use this same allowance with many sites.
-
-Over a finite field the test will still be membership in a span.
-Equivalently, every linear form vanishing on the supplied products
-must vanish on the target. Indeed, if the target lay outside the span,
-we could extend a basis by the target and read its new coordinate.
-The point of using linear forms is that we can limit their
-coefficient size in the arithmetic test over \(\Q\).
-For example, if \(N\ge1\) is an integer, over \(\Q\)
-the column \((1,N)\) spans no multiple
-of \((0,1)\) other than zero. Yet every integer linear form
-\(ax+by\) with \(|a|,|b|<N\) that vanishes at \((1,N)\) vanishes
-at \((0,1)\). Indeed \(a=-Nb\) forces \(a=b=0\).
-This difference is essential when bounding integer coefficients.
-
-For a list \(V\), a packet of length \(l>0\) is a local restriction of
-a product of \(l\) members. The test compares the tensor \(z\) with products from \(V\).
-We allow several products, but the logarithm of their number divided
-by their length must be arbitrarily small. More precisely,
-\(z\trianglelefteq V\) means
-that for all integers \(c,e\ge1\) there is a certificate of the
-following form. Choose a finite list of packets, a block length
-\(J>0\) and a starting number \(n_0\ge1\) of blocks. These choices
-may depend on \(c,e\). Use the same list, \(J\) and \(n_0\) for all
-the following tests. For \(n\ge n_0\) at total
-length \(N=Jn\), choose at most \(2^{N/e}\) products of packets of
-total length \(N\), all in the format of \(z^N\).
-Every allowed linear form that vanishes on these products must
-vanish on \(z^N\). Over \(\Q\) its coefficients are integers of
-absolute value at most \(2^{cN}\). Over a finite field every linear form is allowed.
-If all \(h\ge1\) terms of a linear expansion are restrictions
-of one tensor \(B\), then \(B\) together with an index of size
-\(h\) shared by all sites supplies the sum. Use that index to select the maps and put
-the scalar coefficient into one of them. A list of different
-alternatives need not supply such a common \(B\).
-
-We want the comparison to survive three operations. Several sites
-may be identified, we may take powers, and we may apply local maps
-in the presence of other factors. For a map \(f\) of sites to any
-nonempty finite set, form \(f(x)\) by grouping all indices with
-the same image, and let \(f(V)\) be the list of tensors obtained
-from the members of \(V\). Write \(U\sqsubseteq V\) if the following test holds
-for every \(f\). Take any \(x\in U\), integer \(m\ge0\) and auxiliary
-tensor \(s\) on the new sites. For every \(z\le_*s f(x)^m\) require
+For positive integers \(N,c,e\), take a list \(Y_1,\ldots,Y_m\)
+in the format of \(x^N\). Each \(Y_i\) is a binary image of a
+product of \(N\) members of \(V\). The word and the maps may vary
+with \(i\).
+Over \(\Q\), a form of height at most \(b\) has integer coefficients
+of absolute value at most \(2^b\). Over a finite field allow all
+linear forms at every height. The list passes if
 \begin{equation}\label{eq:comp-rule}
-                   z\trianglelefteq \{s\} f(V)^m .
+ m^e\le2^N,\qquad
+ \left.\begin{array}{l}
+   f\text{ of height at most }cN,\\
+   f(Y_i)=0\quad(1\le i\le m)
+ \end{array}\right\}
+ \ \Longrightarrow\ f(x^N)=0 .
 \end{equation}
-For instance, if \(m=2\) and \(V=\{A,B\}\), the right side offers
-\[
-             s f(A)^2,\qquad s f(A)f(B),\qquad s f(B)^2 .
-\]
-The same auxiliary factor occurs in every alternative.
-A zero target uses an empty list of products. This convention
-also settles \(s=0\), when all the supplies in this test vanish.
-In the proofs below
-we give the comparisons by finite rules and check
-\eqref{eq:comp-rule} for these rules.\footnote{In the Lean
-development a derivation records the rule used. Its correctness
-theorem gives the power tests. See \code{Tests} and
-\code{CertifiedOrder} in \code{RH/Tensor/Comparison}.}
+Write \(x\sqsubseteq V\) if for every \(c,e\ge1\) some length
+\(N\ge1\) admits a list passing this test for all allowed forms.
+For \(U\sqsubseteq V\) require this for every \(x\in U\).
+Zero uses the empty list. At fixed \(c,e\) try \(N=1,2,\ldots\),
+enumerating the finitely many eligible lists and forms at each
+length. If \(x\sqsubseteq V\), this search terminates.
 
-\head{The sum of two tensors}
-Consider tensors \(A,B\) in the same format with \(A+B\ne0\).
-A shared bit on all
-their sites suffices for the comparison
-\[
-                 A+B\ \sqsubseteq\ \{A\Delta,B\Delta\}.
-\]
-To see why, first take two copies. The middle terms
-\(A\otimes B+B\otimes A\) come from \(AB\Delta^2\). Each site
-reads the same two bits. On \(10\) it keeps the order, on \(01\)
-it exchanges the two factors, and it kills the other two labels.
+Over a finite field the implication means membership in the span.
+Indeed, a vector outside it extends a basis of the span, and a
+linear form can read the new coordinate. Over \(\Q\), bounded
+forms can miss a vector outside the span.
 
-In \(n\) copies group words by the number \(r\) of occurrences of
-\(A\). From \(A^r B^{n-r}\Delta^n\) use the \(n\) bits to select
-the \(r\) positions of \(A\) in increasing order, then the complement
-for \(B\). Kill the strings of other weights. This gives the entire
-sum for that \(r\) by one restriction. There are \(n+1\) groups.
-After grouping sites, repeated copies of the same bit can be
-reduced to one by sending \(e_b\otimes e_b\) to \(e_b\) and
-unequal pairs to zero. At sites outside the image there is no ordering to choose.
-For the \(m\) copies in \eqref{eq:comp-rule} at block length \(J\)
-the number becomes \(mJ+1\). Keep the auxiliary factors throughout
-and apply the requested maps after each expansion. Choose \(J\) by
-doubling until \((mJ+1)^e\le2^J\). For \(J=2^a\) it suffices that
-\(e(a+\log_2(m+1))\le2^a\). Repetition of the resulting expansion
-meets every coefficient bound. This argument is used again when
-we compare the cost and the size of one coefficient of a power.
+To compose comparisons we need a common length. Repeating a
+short test need not suffice, since a form on a long word can
+concentrate its entire coefficient bound on one block.
+Lemma~\ref{lem:all-lengths} uses the following division to obtain
+tests at every sufficiently large length.
+
+\head{Integer division in several coordinates}
+What the bounded test gives us is a single choice of coefficients
+that works in every coordinate, up to a multiple of a fixed
+integer and a small remainder.
+Write \(\|v\|_1=\sum_j|v_j|\) and \(\|v\|_\infty=\max_j|v_j|\).
+
+\begin{lemma}\label{lem:finite-lift}
+Let \(d\ge1,\ h\ge2,\ S\ge1\) be integers and put \(P=hS\).
+Let \(X,Y_1,\ldots,Y_m\in\Z^d\), with \(\|Y_i\|_1\le S\).
+Suppose every integer form \(f\) with \(\|f\|_\infty<h\)
+vanishing on all \(Y_i\) vanishes on \(X\).
+For each integer \(a\) we can find integers \(0\le b_i<P\)
+and \(Z,R\in\Z^d\) with
+\[
+ aX=\sum_i b_iY_i+PZ+R,\qquad
+ \|R\|_1\le dS,\quad \|R\|_\infty\le P/2 .
+\]
+\end{lemma}
+\begin{proof}
+Put \(v_b=(aX-\sum_i b_iY_i)/P\) and
+\(\mathrm e(u)=\cos(2\pi u)+i\sin(2\pi u)\).
+For \(f\in\Z^d\) with \(\|f\|_\infty<h\), summing
+\(\mathrm e(f\cdot v_b)\) over \(b\) gives zero unless
+\(P\mid f(Y_i)\) for every \(i\), by the geometric sums.
+Then \(|f(Y_i)|\le(h-1)S<P\) forces exact vanishing.
+Thus \(f(X)=0\) and the sum is \(P^m\).
+
+We want all coordinates near integers. To make their cosines
+large on average, take the weights
+\[
+ F(u)=\sum_{r=1}^{h-1}\sin(\pi r/h)\,\mathrm e(ru),
+       \qquad G(v)=\prod_j |F(v_j)|^2.
+\]
+Multiplication by a cosine shifts each frequency one step
+each way. The two neighbouring sines add to
+\(2\cos(\pi/h)\sin(\pi r/h)\), leaving just the end terms in
+\[
+ (\cos(2\pi u)-\cos(\pi/h))F(u)
+   =\tfrac12\sin(\pi/h)(1+\mathrm e(hu)).
+\]
+Multiply by \(\overline{F(u)}\) and the other factors of \(G\).
+Thus \((\cos(2\pi v_j)-\cos(\pi/h))G(v)\) has nonnegative
+coefficients with frequencies of size at most \(h-1\), since
+the new frequencies at \(j\) are \(-r,h-r\).
+Its sum over \(b\) is nonnegative. The sum of \(G(v_b)\)
+is positive by the same argument and its positive constant term.
+Adding over \(j\) and taking the weighted average gives some \(b\) with
+\[
+  \sum_j(1-\cos(2\pi(v_b)_j))\le d(1-\cos(\pi/h))<8d/h^2 .
+\]
+Each summand is at least \(8\dist((v_b)_j,\Z)^2\) by
+\(\sin(\pi x)\ge2x\) on \([0,1/2]\).
+Rounding to \(Z\) gives \(\|v_b-Z\|_1\le d/h\) by
+Cauchy--Schwarz. Multiply by \(P\) to get the stated bounds.
+Enumerate \(b\) in lexicographic order, subtract nearest
+multiples of \(P\) and stop when the absolute remainders
+sum to at most \(dS\). Break rounding ties towards the smaller integer.
+\end{proof}
+
+\begin{example}[A test on one copy and on two copies]\label{ex:test-height}
+Take \(X=(1,0)\) and \(Y=(1,4)\). The height-one test passes
+since \(a+4b=0\) with \(|a|,|b|\le2\) forces \(a=b=0\).
+Yet \(X\) lies outside the span of \(Y\).
+For Lemma~\ref{lem:finite-lift} take \(h=3,\ S=5,\ P=15\).
+One allowed division is
+\[
+             4X=4Y+15(0,-1)+(0,-1).
+\]
+On two copies the form \((4,-1)\otimes(1,0)\) is allowed
+at height two. It vanishes on \(Y^2\) and takes value four
+on \(X^2\). Thus passing at one length need not imply passing
+at twice that length with the same height per copy.
+\end{example}
+
+A form on a product can use its full height on a short factor.
+To test several blocks together we count the total length
+of those expanded in coordinates.
+
+\begin{lemma}\label{lem:repeat}
+For integers \(A,c,e\ge1\) put
+\[
+        r=8Ae,\qquad c'=r(c+2A+1)+A+2 .
+\]
+In each block of positive integer length \(L\) take
+\(X,Y_1,\ldots,Y_m\in\Z^d\) with \(d,\|Y_i\|_\infty\le2^{AL}\).
+Assume the vanishing implication for \(X\) from these columns
+at height \(c'L\). Put \(N=\sum L,\ M=\prod m\) over the blocks.
+
+For \(T\ge N\) the product of targets satisfies the vanishing
+implication at height \(cT\) from at most \(M^2 2^{T/(8e)}\)
+products of columns. In each product, coordinate vectors may
+replace columns in blocks of total length at most \(T/r\).
+For \(k\) identical blocks with \(T=kL,\ m\le2^{L/(4e)}\) this
+gives at most \(2^{kL/e}\) products with at most \(\floor{k/r}\)
+replacements each.
+\end{lemma}
+\begin{proof}
+If a target is zero, the empty list suffices. Otherwise
+discard the zero columns. Each block retains at least one column,
+since a coordinate form detects a nonzero target.
+A sole column \(Y\) spans \(X\). Indeed for \(Y(j)\ne0\)
+the forms \(Y(j)e_i^*-Y(i)e_j^*\) are allowed and vanish on
+\(Y\). Use this column unchanged.
+Otherwise choose a column or mark a replacement, giving
+\(m+1\le m^2\) choices.
+For each allowed set of marks fill in their coordinates in at most \(2^{AT/r}=2^{T/(8e)}\) ways.
+
+In each block with several columns put \(h=2^{c'L}\). Take an
+integer \(S\ge1\) bounding all \(1\)-norms, including that of \(X\).
+Apply Lemma~\ref{lem:finite-lift} for \(0\le a\le P=hS\), with
+\(Z_0=R_0=R_P=0,\ Z_P=X\). Subtract consecutive divisions.
+The integer vectors \(U_a=Z_a-Z_{a-1}\) sum to \(X\). Modulo the
+span of the columns they equal
+\[
+ V_a=(X+R_{a-1}-R_a)/P,\qquad
+ \|V_a\|_1\le(1+2d)/h\le2^{-r(c+2A+1)L}.
+\]
+Suppose a form of height \(cT\) vanishes on the list but not
+on the product of targets. Expanding gives a nonzero evaluation.
+Among all products of columns and \(U_a\)'s with nonzero value
+minimize the total length \(J\) of blocks using \(U_a\)'s.
+Then \(rJ>T\), since otherwise expansion in coordinates gives zero.
+Write \(b_{a,i}\) for the coefficients of the division at \(a\).
+Subtracting the two divisions gives
+\(V_a-U_a=P^{-1}\sum_i(b_{a,i}-b_{a-1,i})Y_i\).
+In expanding the product with \(V_a=U_a+(V_a-U_a)\),
+every term using a difference is a linear combination of
+products with smaller \(J\), so the form kills it. The evaluation
+therefore remains the same nonzero integer. Yet the \(1\)-norm multiplies and
+\(\|Y_i\|_1\le2^{2AL}\), so the absolute value is at most
+\[
+           2^{cT+2A(N-J)-r(c+2A+1)J}<1 .
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:all-lengths}
+Fix a finite list of nonzero tensors \(y\) with positive integer
+lengths \(l_y\) and \(y\sqsubseteq V_y^{l_y}\). Regard different
+lengths or supplies as different letters. For each \(c,e\ge1\),
+every word of sufficiently large total length \(N\) passes at height
+\(cN\) using at most \(2^{N/e}\) binary images of the product
+of its supplies, \(V_y^{l_y}\) per occurrence.
+
+For \(x\sqsubseteq V\) we can take an arbitrarily large \(L\)
+and fix a finite list of binary images from \(V^L\). For each
+\(k\ge1\), at most \(2^{kL/e}\) products of \(k\) list members
+suffice at height \(ckL\) for \(x^{kL}\).
+\end{lemma}
+\begin{proof}
+First take a single letter \(x\) of length one. Choose
+\(A\ge1\) so that \(2^A\) bounds its number of entries and,
+over \(\Q\), the \(1\)-norm of each supply after clearing
+denominators. Clear those of \(x\) as well. Rescaling a target
+or a column by a nonzero scalar preserves the test.
+For \(x\ne0\) find a passing length \(L\) at \(c',4e\) by
+the search in Section~\ref{sec:power}, with \(c'\) from
+Lemma~\ref{lem:repeat}. Each binary image has at most
+\(2^{AL}\) entries of absolute value at most \(2^{AL}\),
+since each entry sums a subset of the source entries.
+Include all coordinate vectors in the list, up to nonzero
+scalars. These are binary images obtained by selecting
+one nonzero entry of the supply. Lemma~\ref{lem:repeat}
+gives the assertion for every multiple of \(L\). Over a finite
+field the passing list already spans the target, so its products
+suffice. For a larger base length group consecutive blocks.
+Zero uses the empty list.
+
+\emph{Lengths and test heights.}
+A word of arbitrary length may have a final block shorter than
+\(L\). Even this block can receive the entire height of a test
+on the word. We therefore allow an arbitrary
+height \(H\ge0\). For each \(\eta>0\) we claim a bound of
+\[
+                   \eta(H+n)+C
+\]
+bits for testing \(x^n\), using products of a fixed finite
+list of binary images of positive lengths adding to \(n\).
+Both the list and \(C\) are fixed before \(n,H\).
+
+Choose \(1/e\le\eta,\ c\ge A/\eta\) and the corresponding
+\(L\) above. Write \(n=kL+j,\ 0\le j<L\).
+If \(H\le ckL\), use the block test on \(kL\) factors and all
+coordinates on the last \(j\). Fixing a coordinate simply
+restricts the original form, so there is no increase in height.
+The cost is at most \(kL/e+Aj\) bits. If \(H>ckL\), use all
+coordinates throughout. This costs at most \(An\le\eta H+AL\).
+Include the length-one coordinate vectors in the fixed list.
+Thus \(C=AL\) works. Conversely the displayed bound at
+\(H=cn\), with \(\eta=1/(2e(c+1))\) and \(n\ge 2eC\),
+gives \eqref{eq:comp-rule} for every such positive \(n\).
+
+\emph{Combining letters.}
+Test a word of length \(N\) by grouping equal letters.
+Take all occurrences of one letter \(y\) as one factor \(U\)
+and write \(V'\) for the remaining word. The preceding argument
+for \(y\) with supply \(V_y^{l_y}\) charges each copy at most
+its length \(l_y\). We explain why the same bound with \(n=N\)
+holds by induction on the number of letters.
+
+Over \(\Q\) choose \(d\ge0\) so that \(2^{dN}\) bounds the
+\(1\)-norm of \(V'\) after clearing denominators, using the
+largest norm of its letters. Apply the bound for \(U\) at
+height \(H+dN\) and rate \(\eta/(2(1+d))\). Its cost is at
+most \(\eta(H+N)/2+C_1\). Its fixed list now supplies a bound
+\(2^{d'N}\) for the cleared norms of all products used in
+that test. Test \(V'\) at height \(H+d'N\) and rate
+\(\eta/(2(1+d'))\), costing at most \(\eta(H+N)/2+C_2\).
+
+Take all pairs of the two lists of products. If a form \(f\)
+of height \(H\) vanishes on the pairs, fix a cleared product
+\(U_i\) from the first list. The coefficients of \(f(U_i,\cdot)\)
+are bounded by \(2^H\|U_i\|_1\). Thus the second test gives
+\(f(U_i,V')=0\). Clearing \(V'\) and using the first test
+gives \(f(U,V')=0\). Over a finite field use \(d=d'=0\)
+and the same two tests. The empty word costs zero bits.
+This proves the uniform bound with \(C=C_1+C_2\), and taking
+\(H=cN\) gives the first assertion.
+\end{proof}

@@ -1,0 +1,186 @@
+\subsection{The local price of an integer matrix}\label{sec:matrix-price}
+
+Integer row and column operations reduce a matrix to
+diagonal form. In its tensor powers, grouping products of the
+diagonal entries by valuation leaves one shared index and
+one scalar per group.
+
+Fix a task of Theorem~\ref{th:rough} and write \(p\) for one of
+its primes. Write \(P_{p,\lambda}\) for its \(P_v\) at \(v=p\),
+showing the positive rational scale \(\lambda\).
+Place the row and column indices of a nonsingular \(n\)-by-\(n\)
+integer matrix \(A\), \(n\ge1\), at rational sites \(a,b\),
+respectively. Put \(d=|a-b|\). The matrix may be an auxiliary
+array of the task.
+
+\begin{proposition}
+Let \label{prop:matrix-price}\(s_1,\ldots,s_n>0\) be the entries of a diagonal form of
+\(A\) obtained by row and column operations reversible over \(\Z\).
+Put \(e_i=v_p(s_i)\), the exponent of \(p\) in \(s_i\).
+For \(d>0\) and any \(\epsilon>0\) we can require
+\begin{equation}\label{eq:matrix-price}
+ \big|P_{p,\lambda}(A)-\Phi_{p,A}(\lambda)\big|<\epsilon,
+ \qquad
+ \Phi_{p,A}(\lambda)=d\log\!\left(\sum_{i=1}^n p^{-\lambda e_i/d}\right).
+\end{equation}
+For \(d=0\) we can require \(P_{p,\lambda}(A)=-\lambda(\min_i e_i)\log p\).
+For any finite list of these requests, finitely many tests of
+Theorem~\ref{th:rough} force them all on every row satisfying the
+tests. They may be added to the other tests on the same tasks.
+\end{proposition}
+
+\begin{proof}
+Start in the first row and column. With nonzero pivot \(q\)
+subtract multiples of the pivot row to leave remainders in
+\([0,|q|)\) down its column. Then do the same along its row by
+column operations. These leave the pivot column unchanged.
+If \(q=0\), skip both divisions. If an off-diagonal entry of
+the current row or column is still nonzero, exchange it into
+the pivot position and repeat. Use the least available index,
+preferring the column in a tie. After at most one exchange
+from zero, each exchange strictly decreases the absolute pivot.
+
+Once the row and column are clear, all operations in the
+remaining block preserve them. Continue in index order and
+change signs of rows at the end to make the diagonal nonnegative.
+Since the operations are reversible and \(\det A\ne0\), every
+diagonal entry is positive.
+
+Write \(P=P_{p,\lambda}\). Every operation just used is a local
+restriction integral at \(p\) in both directions.
+To remove the factor \(s_i/p^{e_i}\) from row \(i\) we divide
+by an integer prime to \(p\), again reversible at \(p\).
+Thus \eqref{eq:rsum} with one term gives
+\(P(A)=P(D)\) for \(D=\diag(p^{e_1},\ldots,p^{e_n})\).
+When \(a=b\) the two indices form one local index. Over \(\Q\)
+a nonzero vector at one site is equivalent to the unit, so the
+geometric price is zero. Both bounds in \eqref{eq:rough}
+then give \(P(D)=\lambda\log F_p(D)=-\lambda(\min_i e_i)\log p\).
+
+Suppose \(d>0\). For \(N\ge1\), the word \((i_1,\ldots,i_N)\)
+on the diagonal of \(D^N\) has entry \(p^t\) with
+\(t=e_{i_1}+\cdots+e_{i_N}\). Let \(M_t\) count the words with
+this total. Keep just the \(G\) nonempty groups, so
+\(G\le 1+N\max_i e_i\). Let \(B_t\) agree with \(D^N\)
+on group \(t\) and vanish elsewhere. Each \(B_t\) is a projection
+of \(D^N\), and the \(B_t\) sum to \(D^N\).
+
+Choose \(k\) with \(2^k\le M_t<2^{k+1}\).
+From \(B_t\) keep \(2^k\) matching positions at the two sites.
+Conversely, from \(k+1\) common bits times the scalar \(p^t\),
+keep \(M_t\) letters and put them in the indicated positions,
+padding with zeros. These maps use only zeros and ones.
+The scalar has price \(-\lambda t\log p\) by \eqref{eq:rough}.
+By products and \eqref{eq:binary-calibration},
+\[
+ k d\log 2-\lambda t\log p
+ \le P(B_t)\le (k+1)d\log 2-\lambda t\log p .
+\]
+Zero bits mean the unit. Thus \(P(B_t)\) differs from
+\(d\log M_t-\lambda t\log p\) by at most \(d\log 2\).
+
+Put \(L_N=\max_t(d\log M_t-\lambda t\log p)\).
+Projecting onto a maximizing group gives the lower bound.
+For the upper bound add the groups in \(\ceil{\lgz G}\)
+binary rounds, using
+\eqref{eq:rsum} on \(\{a,b\}\) at cost \(d\log 2\) per round.
+Hence
+\[
+ L_N-d\log 2\le N P(A)\le L_N+(1+\ceil{\lgz G})d\log 2 .
+\]
+With charge \(\lambda e_i\log p\) on letter \(i\), the sum in
+Lemma~\ref{lem:weighted-count} is
+\[
+ Z=\sum_t M_t p^{-\lambda t/d}
+  =\left(\sum_i p^{-\lambda e_i/d}\right)^N .
+\]
+The lemma gives \(L_N\le d\log Z=N\Phi_{p,A}(\lambda)\le L_N+d\log G\).
+Thus the error per copy is at most
+\((1+\ceil{\lgz G})d(\log 2)/N\).
+Before requesting a price row it therefore suffices to take
+\(N\) with
+\[
+ \big(1+\ceil{\lgz(1+N\max_i e_i)}\big)\|a-b\|_1<N\epsilon ,
+\]
+since \(d\le\|a-b\|_1\) and \(\log 2<1\).
+Doubling from \(N=1\) terminates because the left side grows at
+most logarithmically.\footnote{For a direct choice as in Lean,
+reduce \(\epsilon\) to a positive rational if necessary.
+Take \(U=1+\floor{d}\), \(t=\ceil{8(2U+1)/\epsilon}\) and
+\(D=\max_i e_i\). Let \(L\) be the binary length of \(tD\)
+with length one for zero. Put \(a_0=2L+1,\ N=a_0 t\).
+Then \(1+ND\le(a_0+1)2^L\le2^{a_0}\), using \(L+1\le2^L\).
+Thus the left side is at most \((1+a_0)2U<N\epsilon\).}
+Take the union of the tests for all the indicated products,
+maps and sums for every requested matrix.
+\end{proof}
+
+\head{Rank and determinant}
+For \(d>0\), the formula for \(\Phi_{p,A}\) extends to real
+\(\lambda\ge0\). At zero it gives \(d\log n\), the geometric
+price of \(A\), since over \(\Q\) the matrix is equivalent to an
+\(n\)-letter wire. The sum inside the logarithm equals \(n\)
+there and has derivative \(-(\log p)\sum_i e_i/d\). Thus
+\[
+ \Phi_{p,A}'(0+)=-\frac{\log p}{n}\sum_i e_i
+                =-\frac{\log p}{n}\,v_p(\det A),
+\]
+since \(|\det A|=\prod_i s_i\).
+This differentiates the explicit function. The tests at distinct
+positive rational scales concern distinct tasks and give no
+derivative of a price row. At coincident sites the linear
+formula has slope \(-(\min_i e_i)\log p\).
+
+For \(d>0\), each term with \(e_i>0\) vanishes in the limit
+as \(\lambda\to\infty\). Thus \(\exp(\Phi_{p,A}(\lambda)/d)\)
+tends to the number of \(e_i=0\). This is
+\(\rank_{\F_p}(A\bmod p)\), since the integer operations remain
+invertible modulo \(p\).
+
+\begin{example}[Two matrices with the same determinant and ranks]\label{ex:matrix-valuations}
+The power matrix \(V\) for \(5,7,11\) became
+\(T=\diag(1,2,24)\) in \eqref{eq:v-diagonal}.
+Its exponent lists at \(2\) and \(3\) are
+\((0,1,3)\) and \((0,0,1)\). Hence
+\[
+ \Phi_{2,V}(\lambda)=d\log(1+2^{-\lambda/d}+2^{-3\lambda/d}),
+ \qquad
+ \Phi_{3,V}(\lambda)=d\log(2+3^{-\lambda/d}).
+\]
+The matrix \(U=\diag(1,4,12)\) has the same determinant \(48\)
+and the same rank modulo every prime. But its exponents
+at \(2\) are \((0,2,2)\). For \(d=\lambda=1\) we obtain
+\[
+ \Phi_{2,V}(1)=\log(13/8),\qquad \Phi_{2,U}(1)=\log(3/2).
+\]
+
+A shared index with \(r\) values replaces \(T^{\otimes n}\)
+by \(I_r\otimes T^{\otimes n}\), giving \(r\) copies of
+each diagonal entry. We can obtain \(U^{\otimes n}\) by
+integer row and column maps with \(r=2\) for every \(n\ge1\).
+
+Index the diagonal by words of length \(n\) on \(1,2,3\).
+Pair a word with the word obtained by exchanging \(2\) and \(3\)
+in every position. Choose the member with \(a\) occurrences of
+\(2\) and \(b\) of \(3\), where \(a\ge b\). Its entry
+\(2^a24^b\) divides both target entries,
+\(4^a12^b\) and \(4^b12^a\), with quotients \(2^{a-b}\) and
+\(6^{a-b}\). Use the two copies of this entry supplied by
+the bit, scaling at one end. The constant word of ones needs only one copy.
+
+With \(r=1\), \(U^{\otimes n}=P T^{\otimes n} Q\)
+would imply that \(12^n(T^{\otimes n})^{-1}=
+Q[12^n(U^{\otimes n})^{-1}]P\) is integral, whereas its
+last entry is \(2^{-n}\). In the reverse direction, to obtain
+\(T^{\otimes n}\) from \(U^{\otimes n}\) and an \(r\)-valued
+common index, monotonicity at \(2\) forces
+\[
+ n\log(13/8)\le n\log(3/2)+\log r,\qquad r\ge (13/12)^n .
+\]
+Indeed the sum in \eqref{eq:matrix-price} multiplies under
+tensor products and the same finite tests can enforce both prices to arbitrary accuracy.
+\end{example}
+
+The proof for matrices uses independent row and column operations.
+For general tensors we need the height inequality \eqref{eq:rheight}
+of Theorem~\ref{th:rough}.

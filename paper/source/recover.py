@@ -8,7 +8,7 @@ from sys import flags
 if flags.optimize:
     raise SystemExit("Run Python without -O. The checks use assertions.")
 
-BITS = 2304
+BITS = 1024
 Q = 1 << BITS
 ZERO = (0, 0)
 ONE = (Q, Q)
@@ -125,16 +125,20 @@ def logarithmic_derivative(a):
     return b
 
 
-def counts(n, k, logs, trivial=10):
+def eta_series(n, degree, logs):
+    """Enclose the coefficients of eta(2-z) on the unit disk."""
+    assert 1 <= n <= BITS
+    return [widen(x, 1 << (BITS+1-n)) for x in euler_polynomial(n, degree, logs)]
+
+
+def counts(eta, log2, trivial=10):
     """Taylor coefficients of -zeta'/zeta(2-z), after explicit pole removal."""
-    assert k+1 < n <= BITS
-    partial = euler_polynomial(n, k+1, logs)
-    eta = [widen(x, 1 << (BITS + j+1 - n)) for j, x in enumerate(partial)]
+    k = len(eta)-2
     # h(z) = 1 - 2^(z-1)
     h = [rat(1, 2)]
     v = h[0]
     for j in range(1, k+2):
-        v = over(mul(v, logs[2]), j)
+        v = over(mul(v, log2), j)
         h.append(neg(v))
     f = logarithmic_derivative(eta)
     g = logarithmic_derivative(h)
@@ -180,38 +184,36 @@ def cadd(a, b):
     return add(a[0], b[0]), add(a[1], b[1])
 
 
-def verify_disk(re, im, den, logs):
-    """Check eta and eta' at the proposed centre and a Rouche inequality."""
-    n, k = 256, 460
-    assert den > 0 and 3*den <= 8*re <= 5*den and 0 < im <= 14*den+den//2
-    # |s-centre|<=1/8 implies Re(s)>=1/4 and |Im(s)|<=15.
-    assert (2*den-re)**2 + im**2 <= (16*den)**2
-    assert logs[n][1] < 6*Q
+def verify_disk(re, im, den, eta):
+    """Reuse the coefficients from the series division to certify one zero."""
+    assert len(eta) == 205 and den > 0 and 2*re == den and im > 0
+    # If |s-s0| <= 1/8, then |2-s| <= 571/40 + 1/8 = 48 * 3/10.
+    assert 40**2*((2*den-re)**2 + im**2) <= (571*den)**2
+    # Bound G on |z| <= 48, then the omitted terms from degree 205 on.
+    assert factorial(97) < (2**262 - 24*48**46)*2**47*factorial(49)
+    assert 2**(262+93) * 3**205 < 7 * 10**204
+    assert sum(mag(x)*15**j for j,x in enumerate(eta)) < (Q << 20)
     z = (rat(2*den-re, den), rat(-im, den))
-    polynomial = euler_polynomial(n, k, logs)
     a = b = (ZERO, ZERO)
-    for value in reversed(polynomial):
+    for value in reversed(eta):
         b = cadd(cmul(b, z), a)
         a = cadd(cmul(a, z), (value, ZERO))
-    # Uniform Euler error 2^(50-n). The derivative costs a factor of 8.
-    # For the finite sum's Taylor tails, |z log j|<=96, sum j^-2 <= 2.
-    assert (k+1) >= 2*96
-    value_error = (1 << (BITS+50-n)) + rat(4*96**(k+1), factorial(k+1))[1]
-    slope_error = (1 << (BITS+53-n)) + rat(24*96**k, factorial(k))[1]
-    value = mag(a[0]) + mag(a[1]) + value_error
-    slope = max(max(x[0], -x[1], 0) for x in b) - slope_error
+    # The tail on the disk costs at most 2^-93. Its derivative costs 8 times this.
+    value = mag(a[0]) + mag(a[1]) + (Q >> 93)
+    slope = max(max(x[0], -x[1], 0) for x in b) - (Q >> 90)
     assert value < Q >> 85
     assert slope > Q >> 1
     radius = 1 << 80
-    # Uniform |eta|<=2^50 on the larger disk.
-    assert (1 << 50)*64*Q < (slope-value*radius)*(radius-8)
+    # Polynomial and tail together give |eta| < 2^21 on the larger disk.
+    assert (1 << 21)*64*Q < (slope-value*radius)*(radius-8)
     return 'certified: |eta| < 2^-85, |eta prime| > 1/2, one zero in radius 2^-80'
 
 
 def main():
-    n, k = 1400, 200
+    n, k = 900, 200
     logs = logarithms(n)
-    coeff = list(counts(n, k+3, logs))
+    eta = eta_series(n, k+4, logs)
+    coeff = list(counts(eta, logs[2]))
     print('order  real part                    positive imaginary part')
     for j in [12, 24, 48, 96, 144, 200]:
         x, y = estimate(coeff, j)
@@ -219,7 +221,7 @@ def main():
     digits = 28
     re, im = [rounded(v, digits) for v in (x, y)]
     print('centre', decimal(re, digits), '+', decimal(im, digits), 'i')
-    print(verify_disk(re, im, 10**digits, logs))
+    print(verify_disk(re, im, 10**digits, eta))
 
 
 if __name__ == '__main__':

@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 import RH.Analysis.Poles.PrimeZetaPoles
 import Mathlib.Analysis.Complex.RemovableSingularity
 
@@ -64,38 +65,56 @@ lemma weight_ne {α c : ℝ} {z : ℂ} (h : 0 < α) (hc : 0 < c)
   exact mul_ne_zero (Complex.exp_ne_zero _) (div_ne_zero (div_ne_zero
     (sub_ne_zero.mpr hh.symm) (sub_ne_zero.mpr hn.symm)) (Complex.ofReal_ne_zero.mpr h.ne'))
 
-def rest (D : PrimeExtension) (α c u : ℝ) (a z : ℂ) :=
-   (weight α c u z * (α:ℂ)) * analyticPart D α a z +
-     order α a * dslope (weight α c u) a z +
-     order α (conj a) * dslope (weight α c u) (conj a) z -
+def rest (D : PrimeExtension) (α c u : ℝ) (S : Finset ℂ) (z : ℂ) :=
+   (weight α c u z * (α:ℂ)) * analyticPart D α S z +
+     (∑ b ∈ S, order α b * dslope (weight α c u) b z) -
      dslope (weight α c u) 1 z
 
-variable {α c u R : ℝ} {a : ℂ}
+variable {α c u R : ℝ} {a : ℂ} {S : Finset ℂ}
 
-lemma Pair.analytic_rest (h : Pair α a R) (D : PrimeExtension) (c u : ℝ) (z : ℂ) (hz : ‖z‖ ≤ R) :
-    AnalyticAt ℂ (rest D α c u a) z := by
+lemma Pair.analytic_rest (h : Pair α a R) (H : FirstCircle α a R S)
+    (D : PrimeExtension) (c u : ℝ) (z : ℂ) (hz : ‖z‖ ≤ R) :
+    AnalyticAt ℂ (rest D α c u S) z := by
   have hd p := (entire_slope (weight_diff α c u) p).analyticAt z
-  exact (((((weight_diff α c u).analyticAt z).mul analyticAt_const).mul
-    (h.analytic D hz)).add (analyticAt_const.mul (hd a)) |>.add
-    (analyticAt_const.mul (hd (conj a)))).sub (hd 1)
+  apply AnalyticAt.sub _ (hd 1)
+  apply AnalyticAt.add ((((weight_diff α c u).analyticAt z).mul analyticAt_const).mul
+    (h.analytic H D hz))
+  exact Finset.analyticAt_fun_sum S
+    (f:=fun b w => order α b * dslope (weight α c u) b w)
+    (fun b _ => analyticAt_const.mul (hd b))
 
 def residue (α c u : ℝ) (a : ℂ) := order α a * weight α c u a
 
-lemma Pair.identity (h : Pair α a R) (D : PrimeExtension) (c u : ℝ) {z : ℂ} (hz : ‖z‖ < 1) :
+lemma Pair.identity (h : Pair α a R) (H : FirstCircle α a R S)
+    (D : PrimeExtension) (c u : ℝ) {z : ℂ} (hz : ‖z‖ < 1) :
     expo α u z * ((1-expo α c z)/(1-z)) *
-       D.value (arg α z) -
-       (c:ℂ)/(1-z) - residue α c u a / (z-a) -
-        residue α c u (conj a) / (z-conj a) = rest D α c u a z := by
+       D.value (arg α z) - (c:ℂ)/(1-z) -
+       ∑ b ∈ S, residue α c u b / (z-b) = rest D α c u S z := by
   have h1 : z ≠ 1 := by rintro rfl; simp at hz
-  have ha : z ≠ a := by intro e; have := hz.trans h.outer; simp [e] at this
-  have hb : z ≠ conj a := by intro e; have := hz.trans h.outer; simp [e] at this
   have hα := Complex.ofReal_ne_zero.mpr h.positive.ne'
   have hm : expo α u z * ((1-expo α c z)/(1-z)) = weight α c u z * (α:ℂ) := by
     rw [weight_eq _ _ _ h1, mul_assoc,div_mul_cancel₀ _ hα]
-  rw [rest,dslope_of_ne _ ha,dslope_of_ne _ hb,dslope_of_ne _ h1,
-    slope_def_field,slope_def_field,slope_def_field,weight_one h.positive,hm]
-  simp only [analyticPart,adjusted,residue,
-    show arg α z - 1 = -((α:ℂ)*(z-1)) by unfold arg;ring,div_eq_mul_inv]
-  field_simp
+  have single (b : ℂ) (hb : b ∈ S) :
+      weight α c u z * (α:ℂ) * (order α b / (α:ℂ) / (z-b)) -
+           order α b * dslope (weight α c u) b z = residue α c u b / (z-b) := by
+    have he : z ≠ b := by
+      intro e
+      have := (hz.trans h.outer).ne
+      exact this ((congrArg norm e).trans (H.norm b hb))
+    rw [residue,dslope_of_ne _ he,slope_def_field]
+    field_simp
+    ring
+  have total := Finset.sum_congr rfl single
+  rw [Finset.sum_sub_distrib,←Finset.mul_sum] at total
+  rw [←total, rest, analyticPart, hm]
+  have center : weight α c u z * (α:ℂ) * adjusted D (arg α z) -
+      dslope (weight α c u) 1 z =
+      weight α c u z * (α:ℂ) * D.value (arg α z) - (c:ℂ)/(1-z) := by
+    rw [dslope_of_ne _ h1,slope_def_field,weight_one h.positive,adjusted,
+      show arg α z - 1 = -((α:ℂ)*(z-1)) by unfold arg;ring]
+    field_simp
+    ring
+  rw [← center]
   ring
+
 end Disk.PrimePoles

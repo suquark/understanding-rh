@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Coefficients.Wires.FireMix
 public import RH.Coefficients.Wires.FireBranch
@@ -40,13 +41,13 @@ private lemma read_score_translation (s : Pair) (l : Unit) (d : Deg Y I)
 
 include hnv hj₀
 lemma fire_model_translate (s : Pair) :
-    (model (fun y => r y + s) (fun i => a i + s) A).fire P j₀ t 1 =
-      (model r a A).fire P j₀ t 1 := by
+    (model (fun y => r y + s) (fun i => a i + s) A).fire P j₀ t =
+      (model r a A).fire P j₀ t := by
   -- First translate in space alone.
   let f (p : Pair) : Pair := ⟨p.site + s.site, p.b⟩
   let U := model (f ∘ r) (f ∘ a) A
-  have hu : U.fire P j₀ t 1 = (model r a A).fire P j₀ t 1 := by
-    rw [← oldGrid_fire, ← oldGrid_fire, PriceDescent.Window.Family.graded, PriceDescent.Window.Family.graded, Panel.matchRows]
+  have hu : U.fire P j₀ t = (model r a A).fire P j₀ t := by
+    rw [← grid_fire, ← grid_fire, PriceDescent.Window.Family.graded, PriceDescent.Window.Family.graded, Panel.matchRows]
     let W := (model r a A).grid j₀ t
     constructor <;> rintro ⟨⟨n,d⟩,hn,hd⟩ ε he <;>
       have hp : 0 < (n:ℝ) := Nat.cast_pos.mpr hn
@@ -67,10 +68,10 @@ lemma fire_model_translate (s : Pair) :
   rw [← hu]
   -- Now translate intercepts; costs agree since scores agree on support.
   apply le_antisymm
-  · refine fire_le_copy P j₀ hnv hj₀ t _ _ 1 1 id le_rfl (fun _ _ _ => id) (fun _ _ => rfl) ?_
-    exact fun l d hd => (read_score_translation j₀ t r a A s l d (by simpa [hotEntry,plain] using! hd)).le
-  · refine fire_le_copy P j₀ hnv hj₀ t _ _ 1 1 id le_rfl (fun _ _ _ => id) (fun _ _ => rfl) ?_
-    exact fun l d hd => (read_score_translation j₀ t r a A s l d (by simpa [hotEntry,plain] using! hd)).ge
+  · refine fire_le_copy P j₀ hnv hj₀ t _ _ id le_rfl (fun _ _ _ => id) (fun _ _ => rfl) ?_
+    exact fun l d hd => (read_score_translation j₀ t r a A s l d (by simpa [plain,plain] using! hd)).le
+  · refine fire_le_copy P j₀ hnv hj₀ t _ _ id le_rfl (fun _ _ _ => id) (fun _ _ => rfl) ?_
+    exact fun l d hd => (read_score_translation j₀ t r a A s l d (by simpa [plain,plain] using! hd)).ge
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Bose
 

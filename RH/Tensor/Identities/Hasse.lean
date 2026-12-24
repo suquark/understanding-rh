@@ -15,13 +15,11 @@ General-purpose API for Taylor expansion in several variables over an
 arbitrary commutative semiring. Includes the multi-index binomial coefficients
 `Finsupp.choose`.
 
-* `MvPolynomial.hasseSeries`: universal expansion `p ↦ p(X + Y)`.
-* `MvPolynomial.hasse k`: the `Y^k` coefficient, as a linear map. Explicit
-  formulas `hasse_monomial`, `coeff_hasse`, `hasse_mul`, `hasse_hasse`.
-* `MvPolynomial.eval₂Hom_add_vars`: Taylor expansion at arbitrary values in
-  a commutative semiring.
-* `MvPolynomial.translate`: translation of variables by a constant vector;
-  coefficients via Hasse derivatives.
+* `MvPolynomial.hasseSeries` expands `p(X + Y)`.
+* `MvPolynomial.hasse k` extracts the coefficient of `Y^k` as a linear map.
+  See `coeff_hasseSeries`, `hasse_mul_X` and `hasse_monomial`.
+* `MvPolynomial.translate` translates the variables by a constant vector.
+  The lemma `coeff_translate` evaluates a Hasse derivative at that vector.
 -/
 
 @[expose] public section

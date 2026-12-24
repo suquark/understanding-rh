@@ -138,7 +138,7 @@ lemma shuffle_res {t : X → K} {u : Y → K} [Finite X] [Finite Y]
   rw [Layout.res_iff] at h
   obtain ⟨f, hf, e⟩ := h
   let d (z : (N → X) × (N → Y)) := ∏ n, f (z.1 n, z.2 n)
-  -- Power the restriction kernel (as for Layout.res_tpi).
+  -- Take the product of the same local restriction kernel over all lanes.
   have hd : ((repeated L N).prod (repeated M N)).Pure d := by
     let v n (z : (N → X) × (N → Y)) := (z.1 n, z.2 n)
     have hv (n) : ((repeated L N).prod (repeated M N)).Local (L.prod M) (v n) :=

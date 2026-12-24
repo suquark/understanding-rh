@@ -1,20 +1,11 @@
 \subsection{A finite system of prices}\label{sec:fees}
 
-For four sites \(0,1,2,3\), put the first two indices of a
-tensor on the rows of a matrix and the last two on its columns.
-Write \(E_{ij}\) for a bit shared by sites \(i,j\). The matrix of
-\(E_{01}E_{23}\) has rank one, since the two bits vary
-independently on the two sides. The matrix of \(E_{02}E_{13}\)
-is the identity of size four. Putting indices \(0,2\) on the rows
-and \(1,3\) on the columns reverses the two ranks.
-
-We seek prices that respect all the available tensor operations
-and distinguish a specified obstruction. Suppose powers of the
-list \(Y\) can supply every tensor, but \(k\) copies of \(Y\) cannot
-supply \(k+1\) copies of \(X\) for any \(k\ge0\) in the sense of
-\(\sqsubseteq\). We shall show that on each finite list of tests
-one can price \(X\) at least as high as every member of \(Y\),
-with \(p(X)\ge1\) and \(p(Y)\le1\).
+Changing the partition of the sites can reverse a rank comparison.
+For a bit \(E_{ij}\) shared by \(i,j\), the ranks of
+\(E_{01}E_{23}\) across \(01|23\) and \(02|13\) are 1 and 4.
+For \(E_{02}E_{13}\) they are reversed. We obtain simultaneous
+constraints on the prices by counting factors in successive
+replacements.
 
 A price \(p(T)\) is nonnegative for each nonzero tensor \(T\).
 We require \(p(AB)=p(A)+p(B)\) for nonzero products. For a list
@@ -24,55 +15,39 @@ We require \(p(AB)=p(A)+p(B)\) for nonzero products. For a list
              X\sqsubseteq\{AB,C\}
    \quad\Longrightarrow\quad p(X)\le\max\{p(A)+p(B),p(C)\}.
 \]
-Both the product rule and the comparison have to be requested here.
-We ignore zero tensors when taking a maximum. When we need a numerical
-entry for zero, we set it to zero and never apply the product rule
-to a zero factor.
-
-\head{Closure rules for the comparisons}
-We may work with every comparison satisfying \eqref{eq:comp-rule}.
-The argument also works with a smaller collection of certified
-comparisons. Include restrictions and the binary sum rule, and
-close under grouping sites, composition, multiplying by another
-list, and taking unions on the left with a common right side.
-For insertion we also use the two projections of
-Section~\ref{sec:insertion}, whose validity follows directly from
-the packet test. When deriving a new comparison by inequalities
-between prices, use these operations on previously justified
-comparisons. A failure in that argument means that the specified
-comparison is unavailable in this collection. Only after checking
-its power tests may we add a new rule.
+We use \(p(0)=0\) only as a convention.
+Every comparison used here must pass \eqref{eq:comp-rule}
+at every precision. The rules are restrictions, sums with a
+shared bit, the operations of Section~\ref{sec:substitution}
+and the projections of Section~\ref{sec:insertion}.
 
 \subsubsection{Choosing prices by replacing factors}
 
-Suppose \(T_1=X,T_2,\ldots,T_r\) occur in our tests. If
-\(T_i\sqsubseteq\{T_j,T_k\}\), we can replace a demand for \(T_i\)
-by two alternatives. We must bound the cost of \emph{both} resulting
-products. The multiplicities suggest which comparison to use.
-If they include five copies of \(T_i\), two of \(T_j\) and three
-of \(T_k\), the sum of the three squares falls from \(38\) to
-\(34\) or \(36\). In each case we have transferred one copy
-from a larger count to a smaller one.
+The comparison \(T_i\sqsubseteq\{T_j,T_k\}\) uses the whole supply
+list. In the calculation below we replace one \(T_i\) by \(T_j\)
+on one branch and by \(T_k\) on the other. With multiplicities \((5,2,3)\), either replacement
+lowers the sum of squares, from \(38\) to \(34\) or \(36\).
 
-We give the calculation also for a comparison with a fixed extra
-cost \(c_j\) on branch \(j\). Here every \(c_j=0\).
-Section~\ref{sec:depth} will use the same calculation with costs
-given by prime divisibility. A rule has the form
+Allow a fixed cost \(c_j\) on branch \(j\). It is zero here
+and will measure divisibility in Section~\ref{sec:depth}.
+The rule and its price constraint are
 \[
        i\longrightarrow j\quad(j\in D),\qquad
        p_i\le\max_{j\in D}(p_j+c_j).
 \]
 The finite list \(D\) is nonempty. Repeated indices may have
-different costs. Assume \(\max_{j\in D}c_j\ge0\) in each rule.
+different costs. For equal destinations it suffices to keep
+the largest cost. Assume \(\max_{j\in D}c_j\ge0\) in each rule.
 
 \begin{lemma}\label{lem:replacement}
-Give each letter an upper bound \(0\le u_i\le L_i\). Fix \(h>0\)
+Give each letter a cost \(0\le u_i\le L_i\). Fix \(h>0\)
 and integers \(N,m\ge1\) with \(mh\ge L_1\).
-Starting from \(N\) copies of \(T_1\), allow the following operations.
-One may insert a letter for free, remove one at cost \(u_i\),
+Start with \(N\) separate copies of \(T_1\).
+One may remove a letter at cost \(u_i\),
 replace either side of \(T_i=T_jT_k\) by the other for free,
 or take all branches of a rule at their stated costs.
-At the end pay \(u_i\) for each remaining letter.
+Within a move one may insert any missing factor for free
+just before using it. At the end pay \(u_i\) for each remaining letter.
 
 There is a tree of these operations and a row of numbers \(p_i\)
 such that
@@ -84,59 +59,61 @@ such that
 \end{align*}
 Each branch, including its final payment, costs at most
 \begin{equation}\label{eq:energy}
-       N(p_1+h)+C_h,\qquad C_h=\sum_i\frac{(L_i+4h)^2}{4h}.
+       N(p_1+h)+C_h,\qquad C_h=\sum_i\frac{L_i^2}{4h}.
 \end{equation}
-All the trees needed and all candidate rows can be listed
-before \(u_i,c_j\) are given, using just the rules, \(h,N,m\).
+The possible trees have depth at most \(N(m+1)\) and can be
+listed before \(u\) is given by enumerating legal moves.
 \end{lemma}
 
 \begin{proof}
-Keep the \(N\) copies separate at first. Let \(a_i\) count the
-factors already in the product on which the operations act.
-Use the change in a quadratic function to estimate each cost.
-Put
+Keep the \(N\) copies separate at first. Let \(a_i\) count
+the copies of \(T_i\) in the product now being changed. Put
 \[
- \Phi(a)=h\sum_i a_i(a_i-4),\qquad p_i=2h(a_i-2).
+       \Phi(a)=h\sum_i a_i^2,\qquad p_i=2ha_i .
 \]
-The shift by two leaves enough copies for a square \(T_i^2\).
-For a change \(v\) of the counts, the cost plus the change in
-\(\Phi\) equals
-\[
-                 \text{cost}+p\cdot v+h\|v\|^2.
-\]
-If \(a_i<2\), insert \(T_i\). This expression is \(p_i+h\le-h\).
-If all \(a_i\ge2\), every move is available and the prices are nonnegative. Test the inequalities
-in the statement, taking the first failure in the given order.
+Increasing \(a_i\) by one raises \(\Phi\) by \(p_i+h\).
+Decreasing it by one changes \(\Phi\) by \(-p_i+h\).
+If a move calls for an absent factor, insert it and use it in
+that move. The count stays at zero and the same upper bound
+\(0\le -p_i+h\) holds. This convention applies to each occurrence
+separately, even when a product is a square.
+
+Test the three upper bounds of the lemma with strict inequalities.
+Whenever one fails, make the corresponding move. On each branch
+the cost plus the change in \(\Phi\) is at most \(-h\).
 \begin{itemize}[nosep]
-\item If \(p_i>u_i+2h\), remove \(T_i\). The expression is
-\(u_i-p_i+h<-h\).
-\item For a failed product test use the sign of
-\(v=\pm(e_j+e_k-e_i)\) with \(p\cdot v<-6h\).
-Here \(e_j\) is the \(j\)-th unit vector. Even for \(j=k\)
-we have \(\|v\|^2\le5\), giving less than \(-h\).
-\item For a failed rule take every \(v=e_j-e_i\).
-On each branch \(c_j+p_j-p_i<-3h\) and \(\|v\|^2\le2\).
+\item Removing \(T_i\) gives \(u_i-p_i+h\le-h\).
+\item If \(p_i\ge p_j+p_k+6h\), replace \(T_i\) by \(T_jT_k\).
+The change is at most \(-p_i+p_j+p_k+5h\).
+Indeed remove first, then add twice. The first addition may
+raise the price for the second by \(2h\) if \(j=k\).
+For the reverse inequality remove both factors before adding
+\(T_i\). The second removal can cost at most \(2h\) extra,
+giving the bound \(p_i-p_j-p_k+5h\).
+\item For a failed rule remove \(T_i\) and take all alternatives.
+Each gives at most \(c_j-p_i+p_j+2h\le-h\).
 \end{itemize}
 
-If all tests pass, record the row and transfer one separate
-\(T_1\) into the product. This costs nothing and increases
-\(\Phi\) by \(p_1+h\). End a branch when no separate copy remains
-or it has used \(Nm\) operations other than transfers.
-There are at most \(N(m+1)\) steps. Listing all permitted choices
-up to this depth therefore suffices, including the rows obtained
-from their counts. Take a recorded row with largest \(p_1\),
-including the zero row, which passes all tests by hypothesis.
+If the row passes, transfer one separate copy of \(T_1\)
+into the product. End a branch when no separate copy remains
+or when it has used \(Nm\) moves other than transfers.
+There are at most \(N\) transfers. Only the choice of moves
+depends on the costs, so the trees can be listed in advance.
 
-Suppose a branch ends with \(k\) separate copies and has used
-\(j\) operations other than transfers. Since \(\Phi(0)=0\),
-summing the changes bounds its cost so far by
-\((N-k)(p_1+h)-jh-\Phi(a)\). For the final payment,
+Let \(p\) be a passing row with largest first price on the
+grid \(2h\NN\). There are finitely many candidates by the caps,
+and the zero row passes since each rule has
+\(\max_{j\in D}c_j\ge0\). Each transfer has therefore
+increased \(\Phi\) by at most \(p_1+h\).
+If \(k\) separate copies remain and \(j\) moves other than
+transfers have been made, the cost so far is at most
+\((N-k)(p_1+h)-jh-\Phi(a)\). At the end \(ku_1\le jh\)
+since either \(k=0\) or \(j=Nm\). Finally
 \[
-      \sum_i a_i u_i-\Phi(a)
-       \le\sum_i\big((L_i+4h)a_i-ha_i^2\big)\le C_h
+ \sum_i a_i u_i-\Phi(a)
+ \le\sum_i (a_i L_i-ha_i^2)\le C_h
 \]
-by completing the square. Also \(ku_1\le jh\), since either
-\(k=0\) or \(j=Nm\). Adding proves \eqref{eq:energy}.
+by completing the square. Adding proves \eqref{eq:energy}.
 \end{proof}
 
 \begin{lemma}\label{lem:fees}
@@ -150,12 +127,12 @@ integer \(\ell\ge0\) and nonempty finite list of words
        \quad\Longrightarrow\quad
  \ell L\le\max_{b\in B} u\cdot b+C .
 \end{equation}
-Then any finite list of price tests on this alphabet can be satisfied together with
+Then any finite list of price tests whose tensors and products
+are letters of the alphabet can be satisfied together with
 \(p(X)\ge L\) and \(0\le p(T_i)\le u_i\).
 \end{lemma}
 
 \begin{proof}
-Here each product appearing in a test is itself a letter.
 A comparison gives one rule per nonzero member on the left.
 Zero entries on the right can be supplied by mapping any
 nonzero member to zero, so we may delete them.
@@ -164,9 +141,9 @@ branch costs. Each branch gives a word consisting of the letters
 paid for on removal and at the end. These words together supply
 \(X^N\). Indeed, work back up the tree. A paid factor is available
 when needed, an inserted factor may be discarded, and a comparison
-uses the union of the lists for its alternatives. Indeed each list
-is supplied by this union, so the comparison applies after
-multiplication by the unchanged factors. The cost on each
+uses the union of the lists for its alternatives. The union supplies
+every required alternative, with the unchanged factors in
+each product. The cost on each
 branch is exactly \(u\cdot b\) for its word. Thus
 \[
             NL\le N(p_1+h)+C_h+C .
@@ -184,20 +161,3 @@ works for arbitrarily small positive \(e\). All its remaining
 inequalities are weak affine inequalities in \(e\), so they hold at zero.
 Substitution gives the required prices.
 \end{proof}
-
-\head{A gap of one unit}
-For a fixed list of tests include the designated tensor and every
-product occurring in a test in the alphabet. Suppose a list
-\(Y\) supplies every tensor after taking a sufficient
-power, and
-\begin{equation}\label{eq:no-one-extra}
-             X^{k+1}\sqsubseteq Y^k
-      \quad\text{fails for every integer }k\ge0.
-\end{equation}
-Take \(L=1\) and integers \(u_i\) such that
-\(T_i\sqsubseteq Y^{u_i}\), with \(u_i=1\) for members of \(Y\).
-A list of words of maximum cost \(b\) is supplied by \(Y^b\).
-If \(b<\ell\), we could discard copies of \(X\) to contradict
-\eqref{eq:no-one-extra} with \(k=b\).
-Thus \(C=0\) works in \eqref{eq:reserve}. We obtain
-\(p(X)\ge1\) and \(p(Y)\le1\) in every finite test.

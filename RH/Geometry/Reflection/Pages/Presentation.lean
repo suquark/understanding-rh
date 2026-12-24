@@ -11,9 +11,10 @@ import RH.Prices.Rules.Soft
 /-!
 # Pricing the revealed tensor as the twist
 
-Connect the presentations of the tensor in Theorem `t:mirrorbound`: prices via the
-views of the central labels, and the explicit raw tensor given by twisting. We work
-in nats here.
+For the tensor in Theorem `t:mirrorbound`, `place_view` identifies
+the observations of the central labels and `push_place` recovers
+the coefficients of the explicit twisted tensor.
+These identities precede the choice of price units.
 -/
 
 noncomputable section

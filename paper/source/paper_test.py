@@ -29,8 +29,8 @@ body, after = body.split(r"\end{document}")
 assert not after.strip(), "Inactive content after the end of the document"
 figures = re.findall(r"\\(?:art|label)\{(fig:[^}]+)\}", body)
 core_figures = """prime-slide chords crossing binaryband gap-chords exponentrange merge
-clip packets countcheck aperture topdigit angular fork tilts windows fastpath orders clock
-profile carrygrid facet finite-test""".split()
+clip packets quotient angular fork windows digit-grid support-read
+facet short-interval output-layers joined-ports""".split()
 
 def labelled_pages():
     aux = auxpath.read_text(encoding="utf8")

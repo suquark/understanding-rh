@@ -1,0 +1,6 @@
+1 roots, 185 project declarations, no forbidden dependencies
+7 roots, 193 project declarations, no forbidden dependencies
+No Derives, Cert, Paid or semantic bridge in frontend imports.
+'WireTicket.Sale.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WireTicket.Sale.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WireTicket.Sale.mono' depends on axioms: [propext, Classical.choice, Quot.sound]

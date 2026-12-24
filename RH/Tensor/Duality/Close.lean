@@ -1,83 +1,95 @@
 module
 -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
-public import RH.Tensor.Duality.Kernel
+public import RH.Tensor.Duality.Sine
 public import Mathlib.Data.ZMod.Basic
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Tactic.Linarith
 
-/-! If every point misses at least one coordinate, the sum on the translate
-is smaller than just the term at zero on the original group. -/
-
+/-! Total distance to the nearest integer vector from one weighted average.
+There is no repetition of the kernel and no bound on the size of the group. -/
 @[expose] public noncomputable section
 open MeshCircle Finset
+open scoped Classical
 namespace MeshFourier
 
-private lemma phase_norm (r : ℝ) : ‖phase r‖ = 1 := Complex.norm_exp_ofReal_mul_I _
+variable {I H : Type} [Fintype I] [Fintype H] [AddGroup H] {h : ℕ}
 
-private lemma band_bound (m : ℕ) (r : ℝ) : ‖band m r‖ ≤ m := by
-  exact (norm_sum_le _ _).trans (by simp [phase_norm])
-
-private lemma small_band (m : ℕ) (hm : 0 < m) (r : ℝ)
-    (miss : ∀ a : ℤ, 1/(m:ℝ) < |r-a|) : 2 * ‖band m r‖ < m := by
-  have h (i : ℕ) : phase (i*r) = phase r ^ i := by
-    induction i with
-    | zero => simp
-    | succ i ih => rw [Nat.cast_succ,add_mul,one_mul,phase_add,ih,pow_succ]
-  have limit : ‖band m r‖ * ‖phase r - 1‖ ≤ 2 := by
-    rw [← norm_mul, band]
-    simp only [h]
-    rw [Fin.sum_univ_eq_sum_range (fun i => phase r ^ i),geom_sum_mul]
-    exact (norm_sub_le _ _).trans (by norm_num [norm_pow,phase_norm])
-  obtain ⟨a,ha⟩ := gap r
-  have chord : 4*|r-a| ≤ ‖phase r - 1‖ := by
-    apply le_of_sq_le_sq _ (norm_nonneg _)
-    rw [mul_pow,sq_abs,Complex.sq_norm,Complex.normSq_sub,Complex.normSq_one,
-        Complex.normSq_eq_norm_sq,phase_norm,map_one,mul_one]
-    linarith only [ha]
-  have far := (div_lt_iff₀ (by positivity : (0:ℝ)<m)).mp (miss a)
-  by_contra! bad
-  nlinarith only [far,limit,mul_le_mul chord bad (by positivity) (by positivity)]
-
-private lemma power_nonneg {I : Type} [Fintype I] (v : I → ℝ) (m k : ℕ) :
-    0 ≤ power m k v := pow_nonneg (prod_nonneg fun _ _ => sq_nonneg _) _
-
-private lemma power_drop {I : Type} [Fintype I] (v : I → ℝ) (m k : ℕ)
-    (hm : 0 < m) (hk : 0 < k) (i : I)
-    (miss : ∀ a : ℤ, 1/(m:ℝ) < |v i-a|) :
-    2^k * power m k v < power m k (0 : I → ℝ) := by
-  classical
-  unfold power
-  rw [← mul_pow]
-  refine pow_lt_pow_left₀ ?_ (mul_nonneg (by norm_num) (prod_nonneg fun _ _ => sq_nonneg _)) hk.ne'
-  have zero : ‖band m 0‖ = m := by simp [band]
-  simp only [Pi.zero_apply, zero]
-  rw [← mul_prod_erase _ _ (mem_univ i),← mul_prod_erase _ (fun _ => (m:ℝ)^2) (mem_univ i),
-    ← mul_assoc]
-  have a : 2 * ‖band m (v i)‖^2 < (m:ℝ)^2 := by
-    have p := pow_lt_pow_left₀ (small_band m hm (v i) miss) (by positivity) (by decide : 2 ≠ (0:ℕ))
-    nlinarith only [p,sq_nonneg ‖band m (v i)‖]
-  refine lt_of_le_of_lt (mul_le_mul_of_nonneg_left (prod_le_prod₀ (fun _ _ => sq_nonneg _)
-    (fun j _ => pow_le_pow_left₀ (norm_nonneg _) (band_bound m (v j)) _)) (by positivity)) ?_
-  exact mul_lt_mul_of_pos_right a (prod_pos fun _ _ => by positivity)
-
-/-- The test width is m*k, where 2^k covers the size of the group.
-Every coordinate then comes within 1/m of an integer at one common point. -/
-theorem close {I G : Type} [Fintype I] [Fintype G] [AddGroup G]
-    (u : G → I → ℝ) (t : I → ℝ) (m k : ℕ)
-    (hm : 0 < m) (hk : 0 < k) (card : Fintype.card G ≤ 2^k) (zero : u 0 = 0)
-    (hu : ∀ (z : I → ℤ) (g h : G), phase (angle z (u (g+h))) =
-      phase (angle z (u g)) * phase (angle z (u h)))
-    (ht : ∀ z : I → ℤ, (∀ i, |(z i : ℝ)| ≤ (m:ℝ)*k) →
+theorem nonnegative_total (u : H → I → ℝ) (t : I → ℝ) (hh : 2 ≤ h)
+    (zero : u 0 = 0)
+    (hu : ∀ (z : I → ℤ) (g b : H), phase (angle z (u (g+b))) =
+      phase (angle z (u g)) * phase (angle z (u b)))
+    (ht : ∀ z : I → ℤ, (∀ i, |(z i : ℝ)| < h) →
       (∀ g, phase (angle z (u g)) = 1) → phase (angle z t) = 1) :
-    ∃ g : G, ∀ i, ∃ a : ℤ, |(t i + u g i) - a| ≤ 1/(m:ℝ) := by
-  by_contra! miss
-  have less : ∑ g, 2^k * power m k (t+u g) < ∑ _ : G, power m k (0 : I → ℝ) := by
-    refine sum_lt_sum_of_nonempty univ_nonempty fun g _ => ?_
-    obtain ⟨i,hi⟩ := miss g
-    exact power_drop _ m k hm hk i hi
-  rw [← mul_sum, translate u t m k hu ht,sum_const,card_univ,nsmul_eq_mul] at less
-  have lo := single_le_sum (f := fun g => power m k (u g))
-    (fun _ _ => power_nonneg _ _ _) (mem_univ 0)
-  rw [zero] at lo
-  exact less.not_ge (mul_le_mul (by exact_mod_cast card) lo (power_nonneg _ _ _) (by positivity))
+    ∃ g, 0 ≤ ∑ i, defect h ((t + u g) i) := by
+  let w (g : H) := ∏ i, G h ((t+u g) i)
+  have nn (g) : 0 ≤ w g := prod_nonneg fun _ _ => sq_nonneg _
+  have pos : 0 < ∑ g, w g := by
+    unfold w
+    rw [(translate u t hu ht (fun _ => G h) (fun _ => sine_band hh)).1]
+    refine sum_pos' (fun _ _ => prod_nonneg fun _ _ => sq_nonneg _) ⟨0,mem_univ _,?_⟩
+    simp only [zero,Pi.zero_apply]
+    exact prod_pos fun _ _ => at_zero hh
+  have single (i : I) : 0 ≤ ∑ g, defect h ((t + u g) i) * w g := by
+    let f (j : I) (x : ℝ) := (if j=i then defect h x else 1) * G h x
+    have s (j) : PositiveBand h (f j) := by
+      by_cases e : j = i
+      · simpa only [f,e,ite_true] using end_band hh
+      · simpa [f,e] using sine_band hh
+    have a := (translate u t hu ht f s).2
+    simp only [f,prod_mul_distrib] at a
+    simpa [w] using a
+  have both : 0 ≤ ∑ g, (∑ i, defect h ((t + u g) i)) * w g := by
+    simp_rw [sum_mul]
+    rw [sum_comm]
+    exact sum_nonneg fun i _ => single i
+  by_contra! fail
+  obtain ⟨b,hb⟩ : ∃ b, 0 < w b := by
+    by_contra! low
+    exact pos.not_ge (sum_nonpos fun g _ => low g)
+  have bad : (∑ g, (∑ i, defect h ((t + u g) i)) * w g) < ∑ _g : H, (0:ℝ) :=
+    sum_lt_sum (fun g _ => mul_nonpos_of_nonpos_of_nonneg (fail g).le (nn g))
+      ⟨b, mem_univ _, mul_neg_of_neg_of_pos (fail b) hb⟩
+  exact both.not_gt (by simpa using bad)
+
+private lemma edge_bound (h : ℕ) :
+    2 - 2 * Real.cos (theta h) ≤ 16 / (h:ℝ)^2 := by
+  have e := Real.sin_sq_eq_half_sub (theta h / 2)
+  rw [mul_div_cancel₀ _ (by norm_num : (2:ℝ) ≠ 0)] at e
+  have p := Real.sin_sq_le_sq (x:=theta h / 2)
+  calc
+    _ ≤ (theta h)^2 := by nlinarith only [p,e]
+    _ = Real.pi ^ 2 / (h:ℝ)^2 := div_pow _ _ _
+    _ ≤ _ := div_le_div_of_nonneg_right
+      (by nlinarith only [Real.pi_lt_four, Real.pi_pos]) (sq_nonneg _)
+
+lemma near (v : I → ℝ) (ok : 0 ≤ ∑ i, defect h (v i)) :
+    ∑ i, |v i - round (v i)| ≤ (Fintype.card I:ℝ) / h := by
+  have term (i : I) : 16 * (v i - round (v i))^2 + defect h (v i) ≤ 16 / (h:ℝ)^2 := by
+    unfold defect
+    linarith only [gap (v i),edge_bound h]
+  have sq := sum_le_sum (s:=univ) (fun i _ => term i)
+  rw [sum_add_distrib,←mul_sum,sum_const,card_univ,nsmul_eq_mul] at sq
+  have s2 : (∑ i, (v i - round (v i))^2) ≤ Fintype.card I / (h:ℝ)^2 := by
+    rw [show (Fintype.card I:ℝ) * (16 / (h:ℝ)^2) = 16 * (Fintype.card I / (h:ℝ)^2) by ring] at sq
+    linarith only [sq,ok]
+  have cs := sum_mul_sq_le_sq_mul_sq univ (fun _ : I => (1:ℝ)) (fun i => |v i - round (v i)|)
+  simp only [one_mul,one_pow,sq_abs,sum_const,card_univ,nsmul_eq_mul,mul_one] at cs
+  apply le_of_sq_le_sq _ (by positivity)
+  exact cs.trans ((mul_le_mul_of_nonneg_left s2 (by positivity)).trans_eq
+    (by ring))
+
+/-- The translate meets the ℓ¹ ball of radius d/h about the integer lattice. -/
+theorem close (u : H → I → ℝ) (t : I → ℝ) (hh : 2 ≤ h)
+    (zero : u 0 = 0)
+    (hu : ∀ (z : I → ℤ) (g b : H), phase (angle z (u (g+b))) =
+      phase (angle z (u g)) * phase (angle z (u b)))
+    (ht : ∀ z : I → ℤ, (∀ i, |(z i : ℝ)| < h) →
+      (∀ g, phase (angle z (u g)) = 1) → phase (angle z t) = 1) :
+    ∃ (g : H) (d : I → ℤ),
+      (∑ i, |(t + u g) i - d i|) ≤ (Fintype.card I:ℝ) / h ∧
+      ∀ i, |(t + u g) i - d i| ≤ 1/2 := by
+  obtain ⟨g,ok⟩ := nonnegative_total u t hh zero hu ht
+  exact ⟨g,fun i => round ((t + u g) i),near _ ok,fun i => abs_sub_round _⟩
 
 end MeshFourier

@@ -1,7 +1,8 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Coefficients.Grading.FromGlobal
 public import RH.Coefficients.Grading.SectorFamilyProduct
 public import RH.Coefficients.Grading.SectorFamilyReindex
+public import RH.Geometry.Sharing.Lanes.PaperVisible
 @[expose] public noncomputable section
 open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope.Setting
@@ -22,10 +23,6 @@ def reader := showRows (plus Z) a.reading
 theorem reader_eq : a.reader Z = (TrivialFamily.column Z).graded a := by
   unfold reader PriceDescent.Window.Family.graded
   rw [TrivialFamily.grade]
-
-theorem reader_prod : (a.prod b).reader Z = a.reader Z + b.reader Z := by
-  rw [reader_eq,reader_eq,reader_eq]
-  exact (TrivialFamily.column Z).graded_prod (trivAV_ultra K) a b
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Graded
 end

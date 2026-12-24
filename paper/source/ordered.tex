@@ -1,305 +1,217 @@
-\sect{Selecting terms by mean displacement}{sec:factorization}
-For the late digits the construction of \secref{sec:filter} gives
-a product of degree \(q\). The test at a prime \(p>m\) still
-requires \(m\) contributions. Replacing a bit \(d\in\{0,1\}\)
-by \(d^K\) gives arbitrarily many factors. We need to know
-which of them contribute. For example, on a path through
-times \(0,0,8\) two steps have mean displacement 4, but the
-first step contributes nothing.
+\sect{The two integers for a selected pair}{sec:factorization}
+The two cuts of \(xy\) give \(f=b_\alpha-b_\beta\).
+For \(z_{\rm pair}\) in \eqref{eq:full-poly}--\eqref{eq:correction}
+we still need \(e\) and \(\Lambda=\Lambda_j\).
+We cut \(G-\Lambda xy\) on the same two lines. At \(D\) we
+can read the first piece of each cut modulo \(2\Lambda\)
+up to a common additive term. Their difference gives
+\(e\bmod 2\Lambda\).
 
-We will express multiplication by \(d\) as a sum of products
-of matrices between specified times. At sufficiently large total
-displacement every surviving product will contain a coefficient
-with many occurrences of the bit. For any one of them we can
-impose a lower or upper displacement bound. This has two uses.
-In \secref{sec:clock} a lower bound at a specified occurrence
-will give the residue read of \thref{th:digit}(iii).
-In \secref{sec:k9-input} we can choose a different occurrence
-in each term to exclude unwanted contributions at \(p\).
+\subsubsection{The rows and the auxiliary integer}
+The prime test in Section~\ref{sec:k9-input} needs \(m\) factors
+from \(G\). Row \(i\) supplies at least \(\min(i,m)\) in the
+required region, so we retain rows \(m\) and higher.
+The inputs to the final cuts must also be small relative to
+\(\Lambda\), especially near the last digit. We impose both
+conditions on a polynomial of degree \(r\) starting at \(T^K\).
+Keep \(B=R_j\) and \(Q_{\rm row}=m^{2\cdot10^6}\).
+Lemma~\ref{lem:fan}(ii) uses \(N_*=Q_{\rm row}^{28}\) for a cut.
+Allow a factor \(Q_{\rm row}\) for its first piece and another
+for the next sum. The row multiplier is then
+\(D_*=Q_{\rm row}^{30}\). The final cuts require \(C_*\ge9D_*\).
+Take \(C_*=Q_{\rm row}^{32}\).
 
-\subsubsection{Separating the two ranges in one iteration}
-Attach a time \(t(C)\) to each summand of a finite direct sum
-of abelian groups. A matrix is an endomorphism of this direct
-sum. Its block from \(C\) to \(D'\) has displacement
-\(\Delta t=t(D')-t(C)\). Displacements add along paths.
-In this subsection \(n\) counts factors in a coefficient. Give each
-occurrence of a matrix \(T_i\) its own variable \(x_i\), commuting
-with all variables and matrices and satisfying \(x_i^2=0\).
-In the ordered product
+To see why the degree changes halfway through the construction,
+divide the input bound \(T_R\) for the last cuts by the scale
+\(\Lambda\). The ratio will be
 \[
-                       E=\prod_i(1+x_iT_i)
+                   T_R/\Lambda=C_*^r/\Gamma^{K-m}.
 \]
-a subset of occurrences specifies a coefficient, of degree the
-size of the subset. For example, when the first two occurrences
-are included and all others omitted, the coefficient of \(x_1x_2\)
-is \(T_1T_2\), acting on a column first by \(T_2\).
-Multiplication of series sums over disjoint allocations of a
-subset to the factors. Repeated use of the same variable vanishes.
-In positive degree \(n\), let \(\Pi_u\) keep precisely the
-blocks of displacement \(\ge nu\). Call them fast at \(u\)
-and the rest slow.
-
-For example take two times \(0,2\), put \(H=E_{21}\) and
-\(D'=E_{22}\) in the matrix unit notation, and take \(T=H+D'\).
-The term \(D'H=H\) in \(T^2\) takes a step of displacement 2
-followed by one of displacement 0. Its mean belongs to \([1,2)\).
-Testing each step against this interval would discard both steps.
-
-Instead, fix a single threshold. Products of fast terms stay fast,
-and products of slow terms stay slow. Suppose we could write
-\(E=F_uS_u=F_vS_v\), with the fast part on the left at each
-threshold. The quotient \(F_u^{-1}F_v=S_uS_v^{-1}\) would
-satisfy both bounds. This explains the order of multiplication
-in the next lemma.
-
-\begin{lemma}\label{lem:ordered}
-There is exactly one factorization \(E=F_u S_u\) with unit constant terms, \(F_u\) fast and \(S_u\) slow in positive degrees. For \(u<v\) put
-\[
-                  W=F_u^{-1}F_v,\qquad U_u=F_u^{-1}.
-\]
-In degree \(n>0\) the blocks of \(W\) have displacement in \([nu,nv)\). For commuting \(T_i\), fix one occurrence in a coefficient of \(W\). To compute that coefficient we may put the occurrence last in \(E\) and keep just its blocks of displacement \(\ge u\). Alternatively put it first and keep just those of displacement \(<v\).
-\end{lemma}
-\begin{proof}
-Each side of a threshold is closed under multiplication, by
-addition of the displacements and the degrees. For \(r\)
-variables and zero constant term in \(B\), inversion uses
-\((1+B)^{-1}=\sum_{i=0}^r(-B)^i\), since \(B^{r+1}=0\).
-This preserves the same displacement bound in positive degree.
-We construct the two inverse factors together. Start with \(X=Y=1\).
-If \(R=XEY-1\), write \(A=\Pi_u R\) and \(C=R-A\). Make the simultaneous correction
-\begin{equation}\label{eq:double}
- X'=(1-A)X,\qquad Y'=Y(1-C).
+Early on, \(u_j=N-j+P_0+1>N/2\) allows \(K=m\).
+Later we take \(K=2m-1\) to gain the divisor \(\Gamma^{m-1}\).
+Here \(r_i\) is the number of auxiliary digits at position \(j\).
+The choices are
+\begin{equation}\label{eq:allocation}
+ \begin{array}{c|rrrr}
+ & K&r&\Gamma&r_i\\ \hline
+ 2j<N&m&m&2&1\\
+ 2j\ge N&2m-1&4m-3&C_*^8&2Jt
+ \end{array}
+ \qquad
+ \begin{gathered}
+ \Lambda=\Gamma^r,\\
+ T_R=C_*^r\Gamma^{r-K+m}.
+ \end{gathered}
 \end{equation}
-Then \(X'\) stays fast and \(Y'\) stays slow in positive degree. Since \((1-A)(1+R)=1+C-AR\),
+They give
 \[
- X'EY'-1=-C^2-AR(1-C).
+ \Lambda\mid2^j,\qquad \log_2\Lambda<N/2,\qquad
+ C_*^{r+2}\le\Gamma^{K-m}2^{u_j/16}.
 \]
-If \(R\) has no terms below degree \(d\), each term on the right has degree at least \(2d\). Moreover the correction leaves both factors unchanged below \(d\). With \(r\) occurrences, \(\lceil\log_2(r+1)\rceil\) rounds suffice, since every monomial of degree \(>r\) vanishes. Set \(F_u=X^{-1}\), \(S_u=Y^{-1}\). Any other factorization gives \(F_u^{-1}\widetilde F_u=S_u\widetilde S_u^{-1}\), simultaneously fast and slow, hence equal to 1. The product \(F_u^{-1}F_v\) is fast at \(u\), and the equal product \(S_uS_v^{-1}\) is slow at \(v\).
+Indeed \(\log_2(C_*^8)=512\cdot10^6Jt<2^{29}Jt<b/64\) by
+\eqref{eq:binary-room}. For \(2j<N\), \(\Lambda=2^m\)
+with \(m\le j\), and
+\[
+ (m+2)\log_2 C_*\le m\log_2(C_*^8)<mb/64<u_j/16
+\]
+since \(u_j>N/2\). For \(2j\ge N\) use
+\(\log_2\Lambda<4mb/64<N/2\le j\) and \(8(K-m)\ge r+2\).
 
-Move the chosen \(1+xT\) to the right by commutativity. With \(T_+=\Pi_u T\) in degree one, write
-\[
-         1+xT=(1+xT_+)(1+x(T-T_+)).
-\]
-The rightmost factor is slow at both thresholds. It changes neither fast factor. For the other choice put the blocks of displacement \(\ge v\) on the far left. They supply the same left factor to \(F_u,F_v\) and cancel in \(W\). This uses no commutation after a projection.
-\end{proof}
+Put \(M=B^{210}\) and \(Z=(mM)^{60}\).
+Both input packets have holding support at least \(Z|P'|\)
+outside their respective open sectors. The row cuts can use this
+strength since \(Z\le Q_{\rm row}\).
 
-\begin{example}\label{ex:window}
-Return to times \(0,2\) and \(T=H+D'\), with
-\(H=E_{21},\,D'=E_{22}\). Use the thresholds \(1,2\). Since \(H^2=HD'=0\) and \(T^2=T\),
-\[
- (1+xT)(1+yT)=(1+(x+y)H)(1+xyH)(1+(x+y+xy)D').
-\]
-The first factor is fast at both thresholds. The middle one
-is fast only at \(1\), since the displacement \(2\) now takes
-two steps. Thus \(W=(1+xyH)^{-1}=1-xyH\). Replacing the
-right \(T\) by \(H\) preserves \([xy]W=-H\). Replacing both
-gives \(E=1+(x+y)H\), fast at both thresholds, so
-\([xy]W=0\). There is an even more direct failure if
-we try to impose both bounds at a single occurrence.
-The only displacements in \(T\) are 0 and 2. Requiring
-\(1\le\Delta t<2\) would set this occurrence to zero, losing
-the coefficient \(-H\).
-\end{example}
+For \(P'=(s,r')\) use the nearest endpoints of the two cells as in
+\eqref{eq:retain}. Thus \(\ell(P')=(r'-c_xs)/(c_y-c_x)\).
+By \eqref{eq:angularratios}, \(\|\ell\|\le B^{330}\le2M^2\) and
+\(|\ell/s-1/2|\le2\chi\) on the selected interval.
+Keep \(\delta=B^{-50}\) and \(\chi=B^{-12}\).
 
-\art{fig:fastpath}{\pic{}
-\node[tagx,anchor=west]at(0,148){Time along the two paths};
-\node[tagx,anchor=west]at(259,148){Accepted range \(n\le\Delta t<2n\)};
-\foreach \h/\n/\s in {85/1/{\(H\)},8/2/{\(D'H=H\)}}{
- \begin{scope}[shift={(22,\h)}]
- \draw[ln](0,0) -- (143,0) (0,40)--(143,40);
- \foreach \y/\v in {0/0,40/2}{\node[lab]at(-12,\y){\v};}
- \fill[ink](0,0)circle(2.2);
- \ifnum\n=1
- \draw[->,outside,line width=1.3pt](0,0)--(138,40);
- \node[fill=white,text=outside]at(68,20){\(yH\)};
- \else
- \draw[->,accent,line width=1.3pt](0,0)--(68,40);
- \fill[kept](68,40)circle(2.3);
- \draw[->,accent,line width=1.3pt](70,40)--(138,40);
- \node[fill=white,text=kept]at(33,20){\(yH\)};
- \node[fill=white,text=kept]at(105,40){\(xD'\)};
- \fi
- \node at(180,20){\(2/\n=\ifnum\n=1 2\else 1\fi\)};
- \node[lab]at(180,5){\ifnum\n=1 excluded\else retained\fi};
- \end{scope}}
-\draw[ln](244,0)--(244,140);
-\begin{scope}[shift={(279,19)}]
-\fill[keptfill](0,0)--(116,58)--(116,116)--cycle;
-\draw[graytext,->](0,0)--(138,0)node[right]{\(n\)};
-\draw[graytext,->](0,0)--(0,114);
-\node[lab,anchor=west] at(4,105){Displacement};
-\draw[outside,thick,dashed](0,0)--(116,116);
-\draw[accent,thick](0,0)--(125,62.5);
-\draw[hair,densely dotted](0,58)--(116,58)--(116,0) (58,58)--(58,0);
-\foreach \x/\v in {58/1,116/2}{\node[lab]at(\x,-10){\v};}
-\node at(-10,58){\(2\)};
-\draw[outside,fill=white,thick](58,58)circle(3);
-\fill[accent](116,58)circle(3);
-\node[text=outside,anchor=east]at(55,69){\(2n\)};
-\node[text=kept]at(125,45){\(n\)};
-\end{scope}
-\stoppic}{The horizontal direction on the left runs from
-input to output, so the right factor acts first.
-The term \(yH\) has displacement 2 in degree 1. The product
-\((xD')(yH)=xyH\) has the same displacement in degree 2.
-Only the product has mean in \([1,2)\). Inverting \(1+xyH\)
-gives the minus sign in \([xy]W\).}
-\head{The quadratic residual after the first correction}
-For the two occurrences in the example put \(s=x+y\), so \(s^2=2xy\) and \(E=1+sT+xyT\). At either threshold the first correction uses the linear terms \(sH,sD'\). Since the quadratic part of \(R\) is removed in the same round, the residual of degree two depends only on the linear split. Formula \eqref{eq:double} gives
-\[
- -s^2\big((D')^2+HT\big)=-2xyD'.
-\]
-Thus the two residuals agree after the first step. The factors
-already computed differ. At thresholds 1 and 2 the fast parts
-of the initial residual were \(sH+xyH\) and \(sH\), respectively.
-Since the next correction is entirely slow, the final left
-factors in \eqref{eq:double} are
-\[
-    X_1=1-sH-xyH,\qquad X_2=1-sH .
-\]
-As \(H^2=0\), this gives \(X_1X_2^{-1}=1-xyH\), in agreement
-with the direct factorization.
-
-\art{fig:orders}{\pic{}
-\node[tagx,anchor=west]at(0,149){Correction for the two steps};
-\node[lab,anchor=west]at(0,127){\(s=x+y,\quad s^2=2xy,\quad x^2=y^2=0\)};
-\node[lab]at(14,104){Round};
-\node[lab]at(119,104){Residual \(XEY-1\)};
-\draw[ln](0,96)--(203,96);
-\foreach \j/\y/\val in {0/81/{sT+xyT},1/51/{-s^2((D')^2+HT)=-2xyD'},2/21/{0}}{
- \node[lab]at(14,\y){\j};
- \node at(119,\y){\(\val\)};}
-\node[lab,anchor=west]at(0,-2){\(X_1-X_2=-xyH\) after rounds 1 and 2};
-\draw[ln](219,-4)--(219,157);
-\begin{scope}[shift={(236,0)}]
-\node[tagx,anchor=west]at(0,149){Zero coefficients of \(XEY-1\)};
-\foreach \i in {0,...,7}{\node[lab]at({63+17*\i},127){\i};}
-\foreach \j/\n/\y in {0/1/107,1/2/85,2/4/63,3/8/41}{
- \node[lab,anchor=west] at(0,\y){round \j};
- \foreach \i in {0,...,7}{
- \ifnum\i<\n \ifnum\numexpr2*\i\relax<\n\fill[second]({56+17*\i},\y-7)rectangle ++(14,14);
- \else\fill[accent]({56+17*\i},\y-7)rectangle ++(14,14);\fi
- \else \draw[hair]({56+17*\i},\y-7)rectangle ++(14,14);\fi}}
-\node[lab]at(104,14){total degrees \(0,\ldots,2^l-1\) at round \(l\)};
-\end{scope}
-\stoppic}{On the left the degree-two residual vanishes at
-the next correction since only \(x,y\) occur.
-On the right each filled square marks a degree guaranteed
-to vanish for arbitrary input. Products of two errors of degree at
-least \(d\) have degree at least \(2d\). Empty squares make no
-assertion.}
-
-\subsubsection{A lower bound on the number of factors in the window}
-We call \(W\) the window for the interval \([u,v)\) of mean
-displacements. We want a formula for one idempotent matrix
-\(T\) using high degrees of \(W\) and terms with small total
-displacement. First choose \(k\ge2\) and use \(2k-1\) identical
-multipliers \(T\), with \(T^2=T\). Write a subscript \(n\)
-for the coefficient on any specified \(n\) occurrences.
-Permuting the variables preserves \(E\) and therefore both
-factors by uniqueness. As \(S_u=U_u E\),
-\[
-             (S_u)_n=\sum_{i=0}^n\binom ni(U_u)_i T^{n-i}.
-\]
-A linear combination with coefficients \(a_n\) multiplies
-\((U_u)_i\) on the right by \([Y^i]P(T+Y)\) for
-\(P(X)=\sum_n a_nX^n\). To leave \(T\) at \(i=0\) and remove
-\(0<i<k\), we want \(P(T+Y)\equiv T\bmod Y^k\).
-For \(T=0,1\) this asks that \(X^k\mid P(X)\) and
-\((1-X)^k\mid 1-P(X)\). In the expansion of
-\(1=(X+(1-X))^{2k-1}\) each term contains one of these two
-factors. Take
-\[
- P_k(X)=\sum_{j=k}^{2k-1}\binom{2k-1}j X^j(1-X)^{2k-1-j}=\sum_n a_n X^n,\qquad P=P_k .
-\]
-Then \(X^k\mid P\) and \(P(1-X)=1-P(X)\) by the binomial theorem. For a central indeterminate \(Y\),
-\(P(T+Y)=(1-T)P(Y)+TP(1+Y)\).
-This follows by writing \((T+Y)^n=(1-T)Y^n+T(1+Y)^n\).
-The constant coefficient is \(T\). As \(P(1+Y)=1-P(-Y)\),
-the coefficient in degree \(i>0\) is
-\(a_i(1-T)-(-1)^ia_iT\). In particular this vanishes for
-\(0<i<k\). Grouping by \(i\) in the previous convolution gives
-\[
- \sum_n a_n(S_u)_n
-   =\sum_i(U_u)_i\sum_{n\ge i}a_n\binom ni T^{n-i}
-   =\sum_i(U_u)_i[Y^i]P(T+Y).
-\]
-Keep the coefficient on the right of \((U_u)_i\) throughout.
-Isolating the term \(i=0\) gives
-\begin{equation}\label{eq:bit}
- T=\sum_n a_n(S_u)_n+
-   \sum_{i=k}^{2k-1}a_i(U_u)_i\big((1+(-1)^i)T-1\big).
+For a selected first bit \(x=X_{i,k}\) use its label
+representative \(A\) on \(U_k\), so that
+\begin{equation}\label{eq:pad}
+    L_x=L_{i,k}=\Gamma x+A,\qquad 0\le A<Q=Q_i .
 \end{equation}
-For \(k=2\) the right side is \(3(S_u)_2-2(S_u)_3+(U_u)_2(6T-3)+2(U_u)_3\). The last index \(2k-1\) is odd, so no term uses more than \(2k-1\) multipliers.
-
-Now fix \(d_*\ge2\). Suppose \(0<u<v\) and all times span
-less than \(d_*v\). In \(U_u=WU_v\), a term of degree
-\(j'\ge d_*\) in \(U_v\) would need displacement at least
-\(d_*v\). Thus at most \(d_*-1\) occurrences can come from
-\(U_v\). To leave at least \(d_*\) in \(W\) it suffices to take
-\(k=2d_*-1\). Put \(K=2d_*\). A term in the slow sum has degree \(n\le 2K-3\), so its displacement is strictly less than \(nu\le 2Ku\). The slow sum therefore vanishes on blocks of displacement at least \(2Ku\). In the other sum use
-\begin{equation}\label{eq:fast}
-             (U_u)_i=\sum_{j'=0}^{i-d_*}\binom i{j'}W_{i-j'}(U_v)_{j'},
- \qquad 2d_*-1=k\le i\le2k-1 .
+Indeed \(Q=\Gamma=2\) for \(2j<N\) and
+\(Q=m^2\mid C_*^8\) otherwise.
+For equal contributions we need the scales \(L/(qm)\).
+The longer list of rows will allow unequal contributions.
+Put \(s_*=1/(32mb^3)\) and take
+\begin{equation}\label{eq:initial-bands}
+ \mathcal I_i=\begin{cases}
+ \text{the list of closed cells in \eqref{eq:bands}, each divided by }qm &2j<N,\\
+ \text{one interval }[s_*,Q_i s_*] &2j\ge N .
+ \end{cases}
 \end{equation}
-Here \(i-d_*\ge d_*-1\), so this range contains all the
-potentially nonzero terms. Keep all \(0\le j'\le i-d_*\), even
-when some further blocks vanish as linear operators. The integer
-splits in \secref{sec:clock} need not vanish on zero input.
-Each term kept has at least \(d_*\) occurrences in the same \(W\).
-Writing \(r=2k-1\), the binomial expansion gives
-\(\sum_n |a_n|\le\sum_{j=0}^r\binom rj 2^{r-j}=3^r\).
-The right factor in \eqref{eq:bit} contributes a sum of absolute
-coefficients at most 3 and \eqref{eq:fast} at most \(2^r\).
-Thus the total absolute coefficient sum is at most
-\((1+3\cdot 2^r)3^r=\exp(O(K))\).
+Thus \(S_i=L/(qm)\) in the first case. By \eqref{eq:bands}
+both choices give log length \(\log Q_i\) and dilates
+by \(q^\Z\) covering the positive axis.
 
-\subsubsection{Imposing a displacement bound at a specified occurrence}
-The correction in Section~\ref{sec:clock} needs one specified
-occurrence in every contributing product. Omit it temporarily
-and use \eqref{eq:double} to compute \(X_z=F_z^{-1}\),
-\(Y_z=S_z^{-1}\) at \(z=u,v\) for the remaining product \(E\).
-Restore the occurrence at the right as \(1+\xi L\), where
-\(\xi^2=0\) and \(L\) keeps only blocks of displacement at
-least \(u\), as allowed by Lemma~\ref{lem:ordered}. Then
-\[
- E(1+\xi L)=F_z(1+\xi S_z L Y_z)S_z .
-\]
-Apply the usual fast projection to the middle term, counting
-\(\xi\) as one of the variables. Write
-\(\xi A_z=\Pi_z(\xi S_z L Y_z)\), so in degree \(s\) of the
-other variables this keeps displacements at least \((s+1)z\).
-The remaining part is slow. Their product vanishes because
-both contain \(\xi\). Thus the new fast factor is
-\(F_z(1+\xi A_z)\). With \(W=F_u^{-1}F_v\), the new window is
-\((1-\xi A_u)W(1+\xi A_v)\). Its coefficient of \(\xi\) is
-\begin{equation}\label{eq:markslot}
-                W A_v-A_u W,\qquad W=X_u E Y_v,\quad S_z=X_z E .
+\head{The lines of division}
+For all pairs at this position put the last line at
+\(\ell=\beta s\) as in \eqref{eq:retain}. Use
+\begin{equation}\label{eq:lines}
+ \begin{gathered}
+ \rho=B^{-10},\qquad \theta_0=1+\rho,\qquad
+ \theta_r=1/\beta,\\
+ \Delta=\frac{\theta_r-\theta_0}{r},\qquad
+ \theta_i=\theta_0+i\Delta\quad(0\le i\le r).
+ \end{gathered}
 \end{equation}
-Each term uses \(L\) exactly once. The other occurrences of
-the same multiplier keep their original blocks.
+Since \(2-\theta_r=8\chi/(1+4\chi)\le\rho\), we have
+\(r\Delta\ge1-2\rho\).
 
-\subsubsection{Evaluating the coefficients by doubling}
-Each term contributing to a coefficient uses each specified occurrence once, since multiplication partitions its set of occurrences. This proves multilinearity. Before marking one occurrence we may therefore substitute different commuting multipliers in the different slots. After setting the marked one aside, group the others by type, one type per letter. In \(E\) order the letters by type. For a count vector \(\eta\), the coefficient on any one subset of those counts is the ordered product of its letters. For two series \(G,H'\) the multiplication rule is
+\subsubsection{A table defined by translation}
+The first list starts with \(s_0=y\) and ends with \(s_r=0\).
+Call the other entries \(s_1,\ldots,s_{r-1}\).
+The translated list has entries
+\begin{equation}\label{eq:digit-convolution}
+ d_n=\sum_{a=0}^n\binom na(-L_x)^{n-a}s_a,\qquad 0\le n\le r.
+\end{equation}
+The term with \(a=n\) is \(s_n\). Thus \(s_n-d_n\) depends
+only on earlier choices, starting with \(s_1-d_1=L_xy\).
+
+Put \(g_0=3/\Delta,\ W=-2g_0D\).
+Since \(g_0\le3r/(1-2\rho)\le16m\), we can copy \(x,y,A\)
+to \(W\) at zero cost. For \(s<0\) they have support
+at least \(Z|P'|\), and for \(s\ge0\) we have \(W\cdot P'\le0\).
+For \(1\le n<r\), in increasing order, split \(s_n-d_n\)
+from \(W\) on \(s=\theta_n\ell\) by Lemma~\ref{lem:fan}(ii)
+with \(Q_1=Q_{\rm row}\), \(N_{\rm split}=N_*\) and
 \[
- (GH')_\eta=\sum_{\rho\le\eta}
-     \left(\prod_\alpha\binom{\eta_\alpha}{\rho_\alpha}\right)
-          G_\rho H'_{\eta-\rho}.
+ T_n=\Gamma Q_{\rm row}(\Gamma D_*)^{n-1},\qquad
+ 0\le s_n<2T_n N_* .
 \]
-Here \(\alpha\) ranges over the types and \(\rho_\alpha\) counts the occurrences assigned to \(G\). The integer in parentheses counts their possible choices. This rule and block projections preserve dependence on counts alone. They also keep the left and right factors in order after any projection.
+Choose \(s_n\) independently. Give \(s_n\) strength \(Z\) on
+\(s\ge\theta_n\ell\) and \(-d_n\) the same strength on
+\(s\le\theta_n\ell\). Both pieces retain \([O,W]\).
+No separate cut is made for \(d_r\). On the last line we will
+split \(G-\Lambda xy\).
 
-\begin{lemma}\label{lem:windowcircuit}
-Use \(J_0\) cells, at most \(h\) types and at most \(2K\) letters, counting a marked one if present. Put
+\head{The polynomial identity for a variable translation}
+Write \(\mathcal S(T^n)=s_n,\ \mathcal D(T^n)=d_n\) and
+extend linearly in \(T\) up to degree \(r\), keeping any
+extra variables as coefficients. By \eqref{eq:digit-convolution},
+\begin{equation}\label{eq:row-table}
+ \mathcal D(\varphi(T))=\mathcal S(\varphi(T-L_x)).
+\end{equation}
+Use \eqref{eq:row-table} on \(\varphi(T+U+\Gamma x)\), with
+\(U\) indeterminate. Since \(L_x=\Gamma x+A\),
+\begin{equation}\label{eq:row-translations}
+ \mathcal S(\varphi(T+U-A))=\mathcal D(\varphi(T+U+\Gamma x)).
+\end{equation}
+At \(U=0\), the displacement on the right is \(\Gamma x\),
+while the left needs only \(A\) and the first pieces \(s_n\).
+This will give the correction in Section~\ref{sec:clock}.
+At \(U=A\), the displacement on the right is \(L_x\) and the
+left is \(\mathcal S(\varphi(T))\). We next determine which terms
+at \(U=A\) still use at least \(m\) factors.
+
+\subsubsection{Truncation by the number of factors in a row}
+The term with
+\(U^k\) in \((T+U)^n\) uses row \(n-k\). For \(n\ge K\), keeping
+\(k\le K-m\) ensures \(n-k\ge m\).
+Put \(h=K-m+1\), equal to \(1\) or \(m\).
+We want degrees at least \(K\) even after translating by the bit,
+apart from the low terms needed for recovery. Take
+\begin{equation}\label{eq:flat-bit}
+ F(T)=\sum_{a=K}^r\binom ra T^a(\Gamma-T)^{r-a}.
+\end{equation}
+Apply \eqref{eq:row-translations} to \(F\). Write
+\(w_n=[T^n]F(T+\Gamma x)\). Then
 \[
- D_0=\max\{100,J_0^2,(2K+1)^{h+2}\},\qquad
- l\ge\ceil{\log_2(2K+1)} .
+ \mathcal R(U)=\mathcal S(F(T+U-A))
+ =\mathcal D(F(T+U+\Gamma x))
+ =\sum_{n=0}^r w_n\sum_{k=0}^n\binom nk U^k d_{n-k}.
 \]
-A coefficient of \(W\), \(U_v\) or \eqref{eq:markslot} can be evaluated by integer linear combinations within cells and individual letter blocks from one cell to another. On each contributing path the letter counts are exactly those specified. Even with a fresh expression for every use of a factor, a positive degree \(s\) needs at most \(sD_0^{7l+11}\) letter blocks. Its mass, defined below to bound the growth in size, is at most \(D_0^{(7l+11)s}\).
-\end{lemma}
-\begin{proof}
-Use \eqref{eq:double} for \(l\) rounds at each threshold. For a block projection sum over the retained pairs of cells, first selecting the source coordinate, applying the expression, then selecting the destination coordinate. This introduces at most \(J_0^2\) copies. Give a coordinate projection and an individual letter block mass 1. Add the masses at sums, multiply at products and multiply by \(\max(1,|z|)\) at scaling by \(z\). Use the identity directly for unit constant terms and omit structurally absent terms.
+Keep \(k<h\) and set aside the terms with \(k\ge h\) for the
+correction. Put \(U=A\). For \(0\le i\le r\) let \(c_i\) be the
+multiplier of \(d_i\) in the retained sum, so \(i=n-k\). Define
+\begin{equation}\label{eq:row-G}
+ c_i=\sum_{k=0}^{h-1}\binom{i+k}k w_{i+k}A^k,\qquad
+ G=\mathcal S(F)-\sum_{i=m}^r c_i d_i.
+\end{equation}
+Here \(w_n=0\) for \(n>r\), so \(c_r=[T^r]F\) is fixed.
+This matters because \(d_r\) has no cut.
 
-Maintain the bounds \(sD_0^a\) on the number of letter blocks and \(D_0^{as}\) on mass. The coefficients of \(E\) start with \(a=1\), since each letter is a sum of at most \(J_0^2\) blocks. This also applies to \(L\), counted as one letter. In a product the two degrees in each split add to \(s\). There are at most \(D_0\) choices of \(\rho\), and the binomial weight is at most \(2^s\). Since \(D_0\,2^s\le D_0^{2s}\), a product increases \(a\) by at most 2. A block projection or a sum of two expressions increases it by at most 1.
+The low rows are needed for recovery. We claim
+\begin{equation}\label{eq:row-bit}
+ c_0=\Lambda x,\qquad c_i=2x\Gamma^{r-i}b_i\quad(1\le i<m),\qquad
+ b_i=\begin{cases}\binom mi/2&K=m,\\0&K=2m-1.\end{cases}
+\end{equation}
+For \(K=m\), \(h=1\) and \(F(T)=T^m\), so \(c_i=w_i\).
+Expand \((T+\Gamma x)^m\). The interior binomial coefficients
+are even since \(m\) is a power of two and
+\((1+T)^m=1+T^m\) over \(\F_2\).
+For \(K=2m-1\), \(r=2K-1\). The two halves of the binomial
+expansion give \(F(T)+F(\Gamma-T)=\Gamma^r\), hence
+\(F(T+\Gamma)=\Gamma^r-F(-T)\). For either bit,
+\(w_0=\Lambda x\) and \(w_n=0\) for \(0<n<K\).
+The other retained terms have \(n-k\ge K-(m-1)=m\).
 
-In \eqref{eq:double} form \(XEY\) by two products. On its positive degrees select the fast blocks or their complement, negate, and supply constant term 1. Multiply each correction by the appropriate old factor. Thus one round increases \(a\) by at most \(2+2+1+2=7\). From \(a=1+7l\), allow 4 more for \(W\) and 7 for \(A_z\) in \eqref{eq:markslot} by using \(S_z=X_zE\). The last two products are parallel and the subtraction adds one more, giving \(1+7l+7+2+1=7l+11\).
-\end{proof}
+\head{Two decompositions of the same integer}
+At \(O\) the inputs \(x,y,A\) and all the first pieces are
+available, so \eqref{eq:digit-convolution} determines \(G\).
+For \(a=\beta,\alpha\) apply Lemma~\ref{lem:fan}(ii) from \(O\)
+with bound \(T_R\) from \eqref{eq:allocation}, strength \(Z\),
+\(Q_1=Q_{\rm row}\) and \(N_{\rm split}=N_*\). Write
+\[
+   G-\Lambda xy=u_a-v_a,\qquad 0\le u_a<2T_RN_* .
+\]
+Here \(u_a\) has strength \(Z\) for \(\ell\le as\),
+and \(-v_a\) for \(\ell\ge as\). Keep row \(r\) of \(\mathcal S\)
+zero. Put
+\[
+ e=u_\beta-u_\alpha=v_\beta-v_\alpha,\qquad
+ G-\Lambda xy+e=u_\beta-v_\alpha .
+\]
+The two differences represent \(e\) on the two outside regions
+when \(s>0\). The last identity will be used between the rays.
+
+Including the two cuts of \(xy\), enumerate the four independent
+choices \(u_\beta,b_\beta,b_\alpha,u_\alpha\), in this order,
+with \(0\le b_a<2N_F\). Retain all four at \(O\).
+This determines \(f,e\) and \(z_{\rm pair}\) in
+\eqref{eq:full-poly} and \eqref{eq:correction}.
+\par

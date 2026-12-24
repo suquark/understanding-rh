@@ -28,36 +28,6 @@ private lemma cost_drop {t a z x : ℝ} (ht : 0 < t) (ha : 0 < a) (hz : 0 < 1-z)
     div_mul_cancel₀ _ h₂.ne',fac]
   linarith only [hx]
 
-/-- Four coordinate hinges pay for a linear tail. The estimate holds at
-every positive temperature, with no constraint on the number of pieces. -/
-lemma Paid.radial {t R D : ℝ} {f : PL} (ht : 0 < t) (hR : 0 < R) (hD : 0 ≤ D)
-    (ball : ∀ X, ‖X‖ ≤ R → f X ≤ 0) (line : ∀ X, f X ≤ D * ‖X‖) :
-    Paid t f (32 * t * D / R) := by
-  let a := R / 4
-  have ha : 0 < a := by unfold a; positivity
-  have hd : 0 ≤ 2 * D := by positivity
-  refine Paid.diff .zero ((pays_buffer t ha).smul hd) ?_ ?_
-  · rw [add_zero]
-    intro X
-    rcases le_or_gt ‖X‖ R with h | h
-    · exact (ball X h).trans (((buffer_sum ha).smul hd).nonneg X)
-    rw [PL.smul_apply,mul_comm (2:ℝ),mul_assoc]
-    exact (line X).trans (mul_le_mul_of_nonneg_left
-      (buffer_bound (by unfold a; linarith)) hD)
-
-  have cost : potential t a ≤ t/a := by
-    have h := cost_drop (x:=1) (z:=0) ht ha (by norm_num) (by simp)
-    simp only [sub_zero,log_one,add_zero] at h
-    have := div_pos ha ht
-    refine h.trans ((one_div_le_one_div_of_le this
-      (by linarith only [add_one_le_exp (a/t)] : a/t ≤ exp (a/t)-1)).trans_eq ?_)
-    field_simp
-  rw [sub_zero]
-  refine (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left cost
-    (by norm_num : 0 ≤ (4:ℝ))) hd).trans_eq ?_
-  unfold a
-  ring
-
 
 namespace BoseInsertion.Setup
 

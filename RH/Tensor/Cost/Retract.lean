@@ -5,10 +5,12 @@ public import RH.Tensor.Layout.CountableOrder
 public import RH.Tensor.Comparison.Menus
 
 /-!
-# TensorPrice: stretching sites, price extension.
+# Pulling a comparison back along retractions
 
-We can insert sites and bound the extended price by the
-average cost for two ways of moving the sites back.
+A receipt assigns a rational weight to each retraction and bounds
+the weighted cost of supplying a letter. For each nonzero supply word,
+choose a retraction costing at most its length times the per-letter
+bound and balance the letters into blocks. The insertion argument uses this with two retractions.
 -/
 
 @[expose] public section
@@ -24,16 +26,22 @@ open scoped Pointwise
 
 variable {K S S' I X : Type} [Field K]
 
-lemma CertifiedSpan.unmap [Finite S'] {x : Obj K S} {i : S → S'} {f : S' → S}
-    {Y : Set (Obj K S')} {Z : Set (Obj K S)}
-    (h : CertifiedSpan (Obj.map i x) Y) (hi : Function.LeftInverse f i)
-    (g : (Packets Y).pre i ⊆ Packets Z) :
-    CertifiedSpan x Z := by
-  intro c e hc he
-  obtain ⟨A,ha,J,hJ,τ,t⟩ := h c e hc he
-  refine ⟨A.pre i, fun p hp => g (ha hp), ?_⟩
-  rw [← map_pow] at t
-  exact ⟨J,hJ,τ,Runs.pull hi t⟩
+lemma CertifiedSpan.unmap [Finite S] {x : Obj K S} {V : Set (Obj K S)} {T : Type} [Finite T] {i : S → T} {f : T → S}
+    {U : Set (Obj K T)}
+    (a : CertifiedSpan (Obj.map i x) U) (hf : Function.LeftInverse f i)
+    (g : (Packets U).pre i ⊆ Packets V) : CertifiedSpan x V := by
+  intro η hη
+  have hp : 0 < η/2 := by positivity
+  obtain ⟨A,fa,sub,c,hc,left⟩ := a _ hp
+  have bought (l y) (m : (l,y) ∈ A.pre i) : CertifiedSpan y (V^l) :=
+    CertifiedSpan.res (g (show (l,y) ∈ (Packets U).pre i from Ready.packets (sub m)))
+  obtain ⟨D,fd,valid,d,hd,right⟩ :=
+    aggregate (B:=A.pre i) (Alpha.finite_pre fa hf) (fun _ m => (sub m).1) bought _ hp
+  refine ⟨D,fd,valid,c+d,add_nonneg hc hd,?_⟩
+  intro n H hH
+  have p := left n H hH
+  rw [←map_pow] at p
+  exact ((p.word_unmap hf).trans (right n H hH)).mono Set.Subset.rfl le_rfl (le_of_eq (by ring))
 
 /-- Pull a transaction back to the original sites.
 The retraction on the supply may depend on the supply word. -/
@@ -97,7 +105,7 @@ lemma first_prod {J : Type} (s : Finset J) (a : J → Ticket K S) :
   map_prod (MonoidHom.fst (Obj K S) (Multiplicative ℚ)) a s
 
 /-- Each row receives exactly k letters. Place cheaper new letters in
-more expensive rows. This is the finite sort in Price.even_blocks. -/
+more expensive rows. The row costs then differ by at most D. -/
 lemma pack {V : Set (Ticket K S)} {D : ℚ} (hd : 0 ≤ D)
     (cap : ∀ a ∈ V, 0 ≤ cost a ∧ cost a ≤ D)
     {m k : ℕ} {v : Ticket K S} (hv : v ∈ (V ^ m) ^ k) :

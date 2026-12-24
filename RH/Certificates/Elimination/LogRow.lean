@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Certificates.Logarithms.AlgebraicLog
 public import Mathlib.Data.List.FinRange
@@ -17,7 +18,6 @@ namespace Lin
 variable {X : Type*}
 
 def minus (f g : Lin X) : Lin X := f.plus (g.mul (-1))
-def neg (f : Lin X) : Lin X := f.mul (-1)
 def log (n : ℕ) : Lin X := .const (.ofNat n)
 def zero : Lin X := .const .zero
 
@@ -42,9 +42,6 @@ noncomputable def eval (x : X → ℝ) : Lin X → ℝ
 @[simp] theorem eval_minus (x : X → ℝ) (f g : Lin X) :
     (f.minus g).eval x = f.eval x - g.eval x := by
   simp [minus,eval,sub_eq_add_neg]
-
-@[simp] theorem eval_neg (x : X → ℝ) (f : Lin X) :
-    f.neg.eval x = -f.eval x := by simp [neg,eval]
 
 @[simp] theorem eval_log (x : X → ℝ) (n : ℕ) :
     (log n).eval x = Real.log n := by simp [log,eval]

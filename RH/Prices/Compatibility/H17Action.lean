@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Prices.Compatibility.H17Offers
 
@@ -5,7 +6,7 @@ public import RH.Prices.Compatibility.H17Offers
 corrections directly from its input column to its output column. -/
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Desk
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open Certified Filter
 open Setting Real
 open scoped Classical
@@ -16,8 +17,10 @@ variable {K : Subfield ℂ} [NumberField K] (d : Desk K) (Z : Kit K)
 lemma cold_zero [Finite X] (L : Layout Plane X) {T : X → K} (h : L.Pure T)
     : ∀ᶠ a in d.requests Z, a.H (d.back (ticket L T)) = 0 := by
   filter_upwards [d.need_fee Z (Watch.paper_pure Z
-    (Raw.of ((L.map (returnTo d.y)).map Subtype.val) T) ((h.map _).map _))] with a cost
-  exact mul_eq_zero_of_left cost _
+    (Raw.of ((L.map (returnTo d.y)).map Subtype.val) T) ((h.map _).map _))] with a ⟨p,eq,cost⟩
+  rw [PageData.H,eq,inUnits]
+  change p (Raw.of ((L.map (returnTo d.y)).map Subtype.val) T).obj / (d.rate:ℝ) * log 2 = 0
+  rw [cost,zero_div,zero_mul]
 
 lemma top_order [Fintype X] (L : Layout Plane X) (T : X → K) :
     d.ord v (ticket L T) =

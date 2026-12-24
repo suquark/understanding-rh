@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Geometry.Integration.Selectors
 public import RH.Geometry.Width.Axis
 
@@ -20,24 +20,6 @@ lemma Pieces.cut_le {f g : Plane → ℝ} (p : Plane) (a : Pieces f) (b : Pieces
 lemma Pieces.cut_lt {f g : Plane → ℝ} (p : Plane) (a : Pieces f) (b : Pieces g) :
     Pieces (fun P => if ⟪p,P⟫ < 0 then f P else g P) := by
   simpa only [Pair.mk_apply, add_zero,ite_true] using select ⟨p,0⟩ a b true
-
-lemma aperture_angles :
-    Pieces ({P : Plane | 0 < P 0 ∧ 2*P 0 ≤ P 1 ∧ P 1 ≤ 3*P 0}.indicator (fun P => P 0)) := by
-  have h := Pieces.cut_lt (-axis) (Pieces.cut_le !₂[2,-1] (Pieces.cut_le !₂[-3,1]
-    (Pieces.line axis) (Pieces.const 0)) (Pieces.const 0)) (Pieces.const 0)
-  convert h using 1
-  funext P
-  simp [Set.indicator, plane_inner,axis]
-  split_ifs <;> grind
-
-lemma cone_angles :
-    Pieces ({P : Plane | 0 < P 0 ∧ P 0 < P 1}.indicator (fun P => P 1-P 0)) := by
-  have h := Pieces.cut_lt (-axis) (Pieces.cut_lt !₂[1,-1] (Pieces.line !₂[-1,1])
-    (Pieces.const 0)) (Pieces.const 0)
-  convert h using 1
-  funext P
-  simp [Set.indicator,plane_inner,axis]
-  split_ifs <;> grind
 
 theorem unit_projection (v : Plane) : Has (fun P => max ⟪v,P⟫ 0) ‖v‖ := by
   have i := charge_total (r:=1) one_pos (p:=⟨v,0⟩) le_rfl

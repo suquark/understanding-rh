@@ -138,10 +138,6 @@ theorem rel_copies (s : Finset S) (f : X → A) (t : S) (x y : X) :
 /-- A single site gets the whole label. -/
 def atom (s : S) (X : Type) : View S X := copy s id
 
-@[simp]
-theorem rel_atom (s t : S) (x y : X) :
-    (atom s X).rel t x y ↔ (t = s → x = y) := Iff.rfl
-
 /-- Also give the whole label at zero. -/
 def center [Zero S] (V : View S X) : View S X := V ⊔ atom 0 X
 

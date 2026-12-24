@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Places.Family.JFamily
 import Mathlib.Tactic.Linarith
 @[expose] public noncomputable section
@@ -39,20 +39,6 @@ lemma via_table [Fintype A] {L : Layout I Y} {M : Layout I R} (N : Layout I A)
     rw [funext e]
     exact b.trans a
   rwa [r.cost _ _ hu,r.cost _ _ ht,WithBot.coe_le_coe] at fin
-
-lemma via [Fintype A] [Nonempty A] (L : Layout I Y) (T : A × Y → K) (hn : T ≠ 0) (x z : I)
-    {δ : ℝ} (hd : 0 < δ) :
-    ∀ᶠ w in G, r.money ((atom z A).prod L) T w ≤
-      r.money ((atom x A).prod L) T w + fee X x z * log (Nat.card A) + δ := by
-  let M := (atom x A).prod L
-  have u := r.via_table (L:=M.prod (Layout.wire x z A)) (M:=(atom z A).prod L)
-    (atom x A) (Live.prod_ne hn (wires_ne K A)) hn
-    (fun q => ((q.2,q.1.2),(q.2,q.1.1))) (fun _ => 1)
-    (fun _ _ _ h => ⟨⟨h.2,h.1.2⟩,h.2,h.1.1⟩) (Layout.pure_const ..)
-    (by simp) (fun _ => by simp [wire])
-  filter_upwards [u,r.product M (Layout.wire x z A) hn (wires_ne K A),r.wired x z A hd] with w a b c
-  rw [b] at a
-  linarith only [a,(abs_le.mp c).2]
 
 end Family
 end OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window

@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 
 public import Mathlib.Analysis.Analytic.Basic
@@ -14,9 +15,9 @@ Convention: `w p` **includes** all weights, in particular
 
 `D(z) = ∑ p, w p * p ^ (1-z)`.
 
-It is enough to continue this to the open half-plane `1/2 < re z`.
-We need no growth estimates at infinity; we will shift only across
-bounded rectangles.
+We use a meromorphic continuation on `1/2 < re z` with at most
+simple poles. The window estimate uses the boundary residues on
+`re z = 1` without growth estimates at infinity.
 -/
 
 @[expose] public noncomputable section

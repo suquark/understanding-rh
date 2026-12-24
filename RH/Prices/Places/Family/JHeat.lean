@@ -1,7 +1,7 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
-public import RH.Prices.Places.Family.JMove
+public import RH.Prices.Places.Family.JPlane
 public import RH.Prices.Rules.Scale
-import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window
@@ -41,49 +41,6 @@ lemma log_av (x : K) : Real.log (av uv ha x) = a * Real.log (v x) := by
   by_cases h : x = 0
   · simp [h,Real.zero_rpow ha.ne']
   exact Real.log_rpow (v.pos h) a
-
-def send (f : Plane → Plane) (x : Live K Plane) : Live K Plane :=
-  ⟨Obj.map f x.val,mem_nonZeroDivisors_iff_ne_zero.mpr fun e =>
-    nonZeroDivisors.ne_zero x.property ((Obj.map_eq_zero ..).mp e)⟩
-
-lemma mapped {Y : Type} [Finite Y] (f : Plane → Plane)
-    (L : Layout Plane Y) {T : Y → K} (ne : T ≠ 0) :
-    send f (Live.of L T ne) = Live.of (L.map f) T ne := rfl
-
-include ha in
-lemma width (s : Finset Plane) :
-    Flat.width s = a * Flat.width (s.image (a⁻¹ • ·)) := by
-  rw [Flat.width_image_smul s (inv_pos.mpr ha).le,mul_inv_cancel_left₀ ha.ne']
-
-variable (r : Family G v (id : Plane → Plane))
-def rate (a : ℝ) (u : Ω) (x : Live K Plane) := a * r.val u (send (a⁻¹ • ·) x)
-
-lemma exact : Local G Flat.width (av uv ha) (rate r a) where
-  mul x y := by
-    have m : send (a⁻¹ • ·) (x*y) = send (a⁻¹ • ·) x * send (a⁻¹ • ·) y := by
-      apply Subtype.ext
-      exact map_mul (Obj.map _) _ _
-    filter_upwards [r.exact.mul (send (a⁻¹ • ·) x) (send (a⁻¹ • ·) y)] with u e
-    unfold rate
-    rw [m,e,mul_add]
-  kernel := by
-    intro x y k
-    obtain ⟨L,M,T,U,ht,hu,f,p,h,eq⟩ := k
-    have g := p.map (a⁻¹ • ·)
-    rw [Layout.map_prod] at g
-    filter_upwards [r.exact.kernel (.intro _ _ _ _ ht hu f g
-      (fun i => unheat ha (h i)) eq)] with w k
-    exact mul_le_mul_of_nonneg_left k ha.le
-  sum := by
-    intro x y z c e δ hd
-    obtain ⟨s,hs,L,sup,T,U,ht,hu,nz⟩ := e
-    have sub : (L.map (a⁻¹ • ·)).supp ⊆ (s.image (a⁻¹ • ·) : Finset Plane) := by
-      simpa using Set.image_mono (f := (a⁻¹ • ·)) sup
-    filter_upwards [r.exact.sum (.intro _ (hs.image _) _ sub T U ht hu nz) (div_pos hd ha)] with u h
-    have k := mul_le_mul_of_nonneg_left h ha.le
-    rw [mul_add,mul_div_cancel₀ _ ha.ne',mul_add,mul_max_of_nonneg _ _ ha.le,
-      ←mul_assoc,←width ha s] at k
-    exact k
 
 end Heat
 end OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window

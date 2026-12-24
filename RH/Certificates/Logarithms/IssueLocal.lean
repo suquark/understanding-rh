@@ -1,8 +1,8 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Certificates.Tables.ReadCore
 public import RH.Certificates.Tables.PageWire
 public import RH.Certificates.Enumeration.SplitChannel
-import Mathlib.Tactic.Linarith
 
 /-! A local request carries its target and the checked rules and wires,
 in the order in which they were supplied. The prices are variables. -/
@@ -25,7 +25,7 @@ def raw : Reading → RawCode
 
 def tag : Reading → Names.Channel
   | .inl _ => none
-  | .inr ⟨j,p,_⟩ => some (j.primes,j.cell,squareMass j.cell,p.val)
+  | .inr ⟨j,p,_⟩ => some (j.primes,j.cell,l1Mass j.cell,j.rate,p.val)
 
 structure Panel where
   target : RationalRead.Job
@@ -34,10 +34,10 @@ structure Panel where
 
 def Panel.test (b : Panel) : ExactPrice.Test Reading :=
   let j := b.target
-  .both (budget global (atPrime j) j.order j.cell (squareMass j.cell))
+  .both (budget j.rate global (atPrime j) j.order j.cell (l1Mass j.cell))
     (.both (.all (fun e : Grid × Grid =>
-       budget global (atPrime j) j.order (gridWire e.1 e.2) 1) b.wires)
-      (.all (fun q => ExactPrice.prime global (atPrime j q.v) q.v.val.val q.test) b.localRules))
+       budget j.rate global (atPrime j) j.order (gridWire e.1 e.2) 1) b.wires)
+      (.all (fun q => ExactPrice.prime j.rate global (atPrime j q.v) q.v.val.val q.test) b.localRules))
 
 noncomputable section
 open scoped Classical
@@ -48,8 +48,8 @@ def decode : Reading → Algebraic.Key K
 theorem tag_ok (x : Reading) : Names.address w (tag x) = Names.addr (decode w x) := by
   rcases x with c|⟨j,p,c⟩
   · rfl
-  change some (j.primes,j.cell.obj w,squareMass j.cell,p.val) =
-    some ((j.primes.image (placeOf w)).image FinPlace.resPrime,j.cell.obj w,squareMass j.cell,p.val)
+  change some (j.primes,j.cell.obj w,l1Mass j.cell,j.rate,p.val) =
+    some ((j.primes.image (placeOf w)).image FinPlace.resPrime,j.cell.obj w,l1Mass j.cell,j.rate,p.val)
   rw [Finset.image_image,show FinPlace.resPrime ∘ placeOf w = id from rfl,Finset.image_id]
 
 theorem data_ok (x : Reading) : RationalRead.seen w (raw x) = Names.objOf (decode w x) := by
@@ -61,26 +61,27 @@ def Panel.bundle (b : Panel) : Unified.Bundle K :=
 
 theorem charges (j : RationalRead.Job) (c : RawCode) (m : ℕ)
     (x : Algebraic.Key K → ℝ) (δ : ℝ) :
-    (budget global (atPrime j) j.order c m).holds δ (x ∘ decode w) ↔
-    -δ ≤ recorded (x ∘ Algebraic.H) (fun v => x ∘ Algebraic.P (j.task w) v)
+    (budget j.rate global (atPrime j) j.order c m).holds δ (x ∘ decode w) ↔
+    -δ ≤ recorded ((j.task w).hat (x ∘ Algebraic.H)) (fun v => x ∘ Algebraic.P (j.task w) v)
       (RationalRead.seen w c) m := by
   let f (v : ↥(j.task w).primes) :=
-    x (Algebraic.P (j.task w) v (RationalRead.seen w c)) - x (Algebraic.H (RationalRead.seen w c))
-  simp only [budget,ExactPrice.Test.le_ok,Lin.eval_zero,Lin.eval,total_ok,Lin.eval_minus,
-    Lin.eval_log,recorded,Function.comp_apply,zero_sub,one_div]
+    x (Algebraic.P (j.task w) v (RationalRead.seen w c)) -
+      x (Algebraic.H (RationalRead.seen w c)) / (j.rate:ℝ)
+  simp only [budget,ExactPrice.Test.le_ok,Lin.eval_zero,globalAt_eval,Lin.eval,total_ok,Lin.eval_minus,
+    Lin.eval_log,recorded,Task.hat,Function.comp_apply,zero_sub]
   have h := order_sum w j f
   unfold f at h
-  simp only [atPrime,global,decode]
+  simp only [atPrime,global,decode,show (j.task w).rate = j.rate from rfl]
   rw [h]
-  constructor <;> intro h <;> linarith only [h]
+  exact neg_le
 
 theorem local_ok (j : RationalRead.Job) (q : RationalRead.Query j)
     (x : Algebraic.Key K → ℝ) (δ : ℝ) :
-    (ExactPrice.prime global (atPrime j q.v) q.v.val.val q.test).holds δ (x ∘ decode w) ↔
-      (q.item w).t.loss (q.item w).v.val.resPrime.val (x ∘ Algebraic.H)
+    (ExactPrice.prime j.rate global (atPrime j q.v) q.v.val.val q.test).holds δ (x ∘ decode w) ↔
+      (q.item w).t.loss (q.item w).v.val.resPrime.val ((j.task w).hat (x ∘ Algebraic.H))
         (x ∘ Algebraic.P (j.task w) (q.item w).v) ≤ δ := by
   rw [prime_ok]
-  change _ ↔ (q.test.map (RationalRead.seen w)).loss q.v.val.val (x ∘ Algebraic.H)
+  change _ ↔ (q.test.map (RationalRead.seen w)).loss q.v.val.val ((j.task w).hat (x ∘ Algebraic.H))
       (x ∘ Algebraic.P (j.task w) (j.lift w q.v)) ≤ δ
   cases q.test <;> rfl
 
@@ -101,7 +102,8 @@ theorem Panel.sound (b : Panel) (x : Algebraic.Key K → ℝ) (δ : ℝ) :
   simp only [RationalRead.seen,gridWire_eq,RationalRead.edge]
   exact and_congr Iff.rfl (and_congr Iff.rfl
     (mapped b.localRules (RationalRead.Query.item w) (fun i =>
-      i.t.loss i.v.val.resPrime.val (x ∘ Algebraic.H) (x ∘ Algebraic.P (b.target.task w) i.v) ≤ δ)).symm)
+      i.t.loss i.v.val.resPrime.val ((b.target.task w).hat (x ∘ Algebraic.H))
+        (x ∘ Algebraic.P (b.target.task w) i.v) ≤ δ)).symm)
 
 end
 end ExactPrice.Issue

@@ -1,0 +1,36 @@
+'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Grammar.Mark.Switch.PublicRows.complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Grammar.Mark.Switch.PublicRows.once' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Grammar.Mark.Switch.PublicRows.keys' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Grammar.Mark.Switch.PublicRows.shift_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Grammar.Mark.Switch.PublicRows.display_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Grammar.Mark.Switch.PublicRows.one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Grammar.Mark.Switch.PublicRows.short' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Grammar.Mark.Switch.RegisterCheck.same_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Grammar.Mark.Switch.RegisterCheck.no_empty_display' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Grammar.Mark.Switch.RegisterCheck.no_new_key' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Grammar.Mark.Switch.RegisterCheck.exact_size' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Grammar.Mark.Switch.RegisterCheck.before_dedup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

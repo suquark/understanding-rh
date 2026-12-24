@@ -1,12 +1,13 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Prices.Compatibility.H17Lot
 
-/-! A wire uses the 3 by 3 identity matrix. A pair of consecutive wires
+/-! A wire uses the 2 by 2 identity matrix. A pair of consecutive wires
 contracts to one wire. Collinearity makes the corresponding cold costs
 add exactly, once their three distances are requested. -/
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open Certified Filter
 open Setting Real
 open scoped Classical
@@ -37,15 +38,18 @@ lemma hot_edge (x y z : Plane) :
   refine Under.trans (g:=fun u => u.P v (segment K (x,y) * segment K (y,z))) ?_
     (fun _ hd => (d.product Z v _ _ (ne x y) (ne y z) hd).mono
       fun _ h => sub_le_iff_le_add'.mp (abs_le.mp h).2)
-  exact d.pull Z v (Layout.atom y (Fin 3)) (L:=(Layout.wire x y (Fin 3)).prod
-    (Layout.wire y z (Fin 3))) (M:=Layout.wire x z (Fin 3))
+  exact d.pull Z v (Layout.atom y (Fin 2)) (L:=(Layout.wire x y (Fin 2)).prod
+    (Layout.wire y z (Fin 2))) (M:=Layout.wire x z (Fin 2))
     (tmul_ne_zero (wire_ne_zero _) (wire_ne_zero _))
     (wire_ne_zero _) (fun ((i,k),j) => ((i,j),(j,k)))
     (fun _ _ _ h => ⟨⟨h.1.1,h.2⟩,h.2,h.1.2⟩) (by simp [Tensor.wire])
 
 lemma edge_fee (x y : Plane) {ε : ℝ} (he : 0 < ε) :
-    ∀ᶠ u in d.requests Z, |u.H (segment K (x,y)) - dist x y * log (Nat.card (Fin 3))| ≤ ε := by
-  filter_upwards [d.need_fee Z (Watch.paper_edge Z x y (Fin 3) he)] with u m
+    ∀ᶠ u in d.requests Z, |u.H (segment K (x,y)) - dist x y / (d.rate:ℝ) * log (Nat.card (Fin 2))| ≤ ε := by
+  filter_upwards [d.need_fee Z (Watch.paper_edge Z x y (Fin 2) (mul_pos he d.rate_pos_real))]
+    with u ⟨p,hp,m⟩
+  rw [PageData.H,hp,inUnits,div_mul_eq_mul_div,div_mul_eq_mul_div,←sub_div,
+    abs_div,abs_of_pos d.rate_pos_real,div_le_iff₀ d.rate_pos_real]
   exact m
 
 def PageData.gap {d : Desk K} {Z : Kit K} (u : d.PageData Z) (x y : Plane) :=
@@ -61,7 +65,7 @@ lemma triangle (x y z : Plane) (eq : dist x z = dist x y + dist y z) :
     have h : 0 < δ/4 := by positivity
     filter_upwards [d.hot_edge Z v x y z _ h,d.edge_fee Z x z h,d.edge_fee Z x y h,
       d.edge_fee Z y z h] with u w a b c
-    rw [eq] at a
+    rw [eq,add_div,add_mul] at a
     linarith only [w,(abs_le.mp a).1,(abs_le.mp b).2,(abs_le.mp c).2]
   have h := Under.total _ _ local'
   simpa only [PageData.gap,recorded,Finset.sum_add_distrib,Nat.cast_one,log_one,zero_div,add_zero] using h

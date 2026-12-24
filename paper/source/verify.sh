@@ -16,6 +16,6 @@ for f in check_*.py; do
     "$py" -B "$f"
     count=$((count + 1))
 done
-test "$count" = 20
+test "$count" = 49
 "$py" -B measure.py >build/SECTIONS.md
 echo "Completed $count scripts and checked the page allocation."

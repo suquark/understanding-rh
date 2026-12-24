@@ -41,9 +41,6 @@ theorem apply (l : Line) (x : ℝ) : l x = l.a * x + l.b := rfl
 @[simp] theorem mk_apply (a b x : ℝ) : (Line.mk a b) x = a * x + b := rfl
 @[simp] theorem apply_zero (l : Line) : l 0 = l.b := by simp [apply]
 
-@[fun_prop] theorem continuous (l : Line) : Continuous l := by
-  exact (continuous_const.mul continuous_id).add continuous_const
-
 theorem mono {l : Line} (h : 0 ≤ l.a) : Monotone l :=
   fun _ _ h' ↦ add_le_add_left (mul_le_mul_of_nonneg_left h' h) _
 
@@ -111,14 +108,6 @@ theorem f_lt : t.f x < y ↔ ∀ i, t.head i x < y := by simp [f]
 
 theorem g_le : t.g x ≤ y ↔ t.row x ≤ y ∧ ∀ j, t.side j x ≤ y := by simp [g, branch, Option.forall]
 
-@[fun_prop] theorem continuous_f : Continuous t.f :=
-  Continuous.finset_sup'_apply _ (fun _ _ ↦ Line.continuous _)
-
-@[fun_prop] theorem continuous_g : Continuous t.g :=
-  Continuous.finset_sup'_apply _ (fun _ _ ↦ Line.continuous _)
-
-@[fun_prop] theorem continuous_W : Continuous t.W := t.continuous_f.min t.continuous_g
-
 theorem f_mono : Monotone t.f := fun _ _ h ↦
   Finset.sup'_mono_fun (fun i _ ↦ Line.mono (t.head_pos i).le h)
 
@@ -129,20 +118,9 @@ theorem g_anti : Antitone t.g := fun _ _ h ↦
     | some j => exact (t.side_neg j).le) h)
 
 theorem f_neg : t.f 0 < 0 := t.f_lt.mpr fun i ↦ by simpa using t.head_neg i
-theorem f_lt_row : t.f 0 < t.row.b := t.f_lt.mpr fun i ↦ by simpa using t.head_lt i
-
-@[simp] theorem g_zero : t.g 0 = t.row.b := by
-  refine le_antisymm (t.g_le.mpr ⟨by simp, fun j ↦ ?_⟩) (by simpa using t.row_le 0)
-  simpa using (t.side_lt j).le
 
 /-- A horizontal cutoff used in the archimedean penalty estimate. -/
 def ValidCut (d : ℝ) : Prop := 0 < d ∧ t.f d ≤ 0 ∧ t.f d ≤ t.g d
-
-/-- Global upper bound for the tent. -/
-theorem W_le (x : ℝ) : t.W x ≤ t.row.b := by
-  rcases le_total x 0 with h | h
-  · exact (min_le_left _ _).trans ((t.f_mono h).trans t.f_lt_row.le)
-  · exact (min_le_right _ _).trans ((t.g_anti h).trans (le_of_eq t.g_zero))
 
 theorem ValidCut.nonpos {t : Tent} {d : ℝ} (h : t.ValidCut d) (hx : x ≤ d) :
     t.W x ≤ 0 :=

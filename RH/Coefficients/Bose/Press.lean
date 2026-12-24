@@ -4,11 +4,12 @@ public import RH.Coefficients.Bose.Defs
 public import RH.Coefficients.Sectors.Defs
 
 /-!
-# Pressure of a Bose system
+# Coefficients and scores of a Bose system
 
-Coefficients, scores, and pressure (definitions). The user-facing `press` evaluates
-a Bose system under a pricing, using a specified scale and optionally a formal-series
-weight.
+At scale `t`, `graded` combines the score with the coefficients
+of the product of the requested tap powers.
+`Family.bose` uses this graded array after mapping the coefficients
+to the priced field.
 -/
 
 @[expose] public section
@@ -39,11 +40,11 @@ def powers (d : T.I →₀ ℕ) : Signal R L X :=
   d.prod fun i n => T.tap i ^ n
 
 /-- The underlying graded array, over the system's coefficient ring. -/
-def graded (t : ℝ) (w : BoseWeight R L X) : Graded R L X T.I where
+def graded (t : ℝ) : Graded R L X T.I where
   label := T.label
   row x := (T.row x).site
   tap i := (T.loc i).site
   score := T.score t
-  coeff l d := MvPowerSeries.coeff d.1 (w l * ↑(T.powers d.2 l))
+  coeff l d := (T.powers d.2 l).coeff d.1
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Bose

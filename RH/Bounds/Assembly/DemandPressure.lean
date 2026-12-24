@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Geometry.Sharing.Bounds.PaperRateRow
 public import RH.Prices.Compatibility.HScale
@@ -18,7 +19,7 @@ variable {K : Subfield ℂ} {L α : Type} [Fintype α]
 
 abbrev ints (i : ℚ →+* K) := i.comp (algebraMap (𝓞 ℚ) ℚ)
 
-abbrev data := ((V.maskBose M x).map j).graded t 1
+abbrev data := ((V.maskBose M x).map j).graded t
 
 def rate [NumberField K] [Finite L] (a : (data j V M x t).LiveTest) (u : Unified.Row K) :=
   (data j V M x t).evaluation a u.H - ∑ i, (M i).dummy t

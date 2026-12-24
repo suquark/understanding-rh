@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Fractions.RealFractions
 
 @[expose] public section
@@ -10,10 +10,6 @@ namespace InsertRows
 variable {K I J : Type} [Field K] {F : Filter (Obj K I → ℝ)} {G : Filter (Obj K J → ℝ)}
 
 variable {A : Rows K I}
-lemma Rows.down (A : Rows K I) {B : Rows K I} (sub : B.rows ≤ A.rows)
-    {P : Distance I → Prop} (v : A.sees P) : B.sees P :=
-  v.filter_mono sub
-
 /-- If the desired inequality failed with a fixed margin, we could
 request its reverse with that margin before inserting new positions. -/
 theorem Rows.force (A : Rows K I) (i : I → J) (a b : Distance I → ℝ)
@@ -44,7 +40,7 @@ lemma Sharp.le (s : Sharp A) (a b : Distance I → ℝ)
     (ha : LinearTest a := by wire_linear) (hb : LinearTest b := by wire_linear) :
     A.sees (fun d => a d ≤ b d) := s a b ha hb approach
 
-variable [Fintype I] [Fintype J] [Nonempty I]
+variable [Fintype I] [Fintype J]
 /-- The two endpoints and the proportion can be specified separately
 for every member of the finite list. -/
 theorem Rows.insertList (A : Rows K I) (a b : J → I) (t : J → ℝ)

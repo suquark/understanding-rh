@@ -1,4 +1,5 @@
 module
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Compatibility.H17Cost
 
 /-! A single target over all translates. Each translated integer array
@@ -6,7 +7,7 @@ is used n times, each long wire k times. An exchange of digits will turn
 the sum of long deficits into n copies of the sum of short deficits. -/
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Words
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open Certified Filter
 open Setting Real
 open scoped Classical
@@ -24,7 +25,7 @@ lemma forward (d : Desk K) (Z : Kit K) :
   intro u
   rw [Lot.gap_view]
   simp only [Lot.view,Lot.edge_mass,Lot.edge_obj,Prod.mk.eta,localGap,recorded,
-    Nat.cast_one,Nat.cast_ofNat,log_one,zero_div,add_zero,short]
+    Nat.cast_one,Nat.cast_ofNat,log_one,add_zero,short]
   exact le_of_eq (by ring)
 
 lemma backwards (d : Desk K) (Z : Kit K) :
@@ -33,7 +34,7 @@ lemma backwards (d : Desk K) (Z : Kit K) :
   intro u
   rw [Lot.gap_view]
   simp only [Lot.view,Lot.edge_mass,Lot.edge_obj,Prod.mk.eta,localGap,recorded,
-    Nat.cast_one,Nat.cast_ofNat,log_one,zero_div,add_zero,short]
+    Nat.cast_one,Nat.cast_ofNat,log_one,add_zero,short]
   exact le_of_eq (by ring)
 
 def combined (k : ℕ) (u : d.PageData Z) :=
@@ -48,7 +49,7 @@ def batch (l : E → Plane × Plane) (a : Lot K) (n k : ℕ)
 lemma total (d : Desk K) (Z : Kit K) (n k : ℕ) (hn : 0 < n) :
     Under (d.requests Z) (fun u => ∑ i, (batch l a n k i).pay u)
       (fun u => n * (∑ w : E → Fin n, combined l a w k u) +
-        k * (Fintype.card E:ℝ) * (Fintype.card (E → Fin n):ℝ) * (log 3/2)) := by
+        k * (Fintype.card E:ℝ) * (Fintype.card (E → Fin n):ℝ) * (log 2)) := by
   have left := (Under.total _ _ (fun w : E → Fin n => a.to_view (shift l w) d Z)).mul
     (Nat.cast_nonneg n)
   have edges (j : E) := (many l j d Z n hn).trans
@@ -67,7 +68,7 @@ lemma collect (n k : ℕ) (hn : 0 < n) {B S : Finset Plane}
     ∃ t : Lot K, t.L.supp ⊆ S ∧ ∀ (d : Desk K) (Z : Kit K),
     Under (d.requests Z) (fun u => t.pay u)
       (fun u => n * (∑ w : E → Fin n, combined l a w k u) +
-        k * (Fintype.card E:ℝ) * (Fintype.card (E → Fin n):ℝ) * (log 3/2)) := by
+        k * (Fintype.card E:ℝ) * (Fintype.card (E → Fin n):ℝ) * (log 2)) := by
   have cover (i) (_ : i ∈ Finset.univ) : (batch l a n k i).L.supp ⊆ S := by
     rcases i with ⟨_,v⟩ | ⟨_,j,v⟩
     · exact a.moved_cover _ (fun i hi => inc v i (sites hi))

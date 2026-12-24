@@ -4,10 +4,10 @@ public import RH.Prices.Rules.Defs
 public import RH.Tensor.Layout.Restrictions
 
 /-!
-# Elementary price operations
+# Trivial absolute value and nonzero tensor products
 
-Basic reasoning with prices that does not need the direct sum law.
-In particular, variable reindexing and n-ary tensor products.
+The product lemmas preserve nonvanishing for two factors,
+a finite family of factors and tensor powers.
 -/
 
 @[expose] public section

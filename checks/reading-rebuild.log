@@ -1,0 +1,8 @@
+Isolated pdfLaTeX build from the 80 TeX files, with shell escape disabled.
+Zip source files 80 bytes 288897 uncompressed 658912
+Pass 1 Output written on paper.pdf (179 pages, 1670293 bytes). Transcript written on paper.log
+Pass 2 Output written on paper.pdf (179 pages, 1729753 bytes). Transcript written on paper.log
+Pass 3 Output written on paper.pdf (179 pages, 1729780 bytes). Transcript written on paper.log
+PDF SHA256 ff92e37f4b61345293882b73d32dde23e68285c7425efa76a2d4463fbb3324d0
+Archive SHA256 62b4edbe8273b6c58964494f6818518acb982c2e99ae0b115bc42d79a1afec50
+Both PDFs and the PDF compiled from this source archive agree byte for byte.

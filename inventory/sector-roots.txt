@@ -1,0 +1,9 @@
+TicketInput.Program.search_ok
+TicketInput.Program.all_solutions
+TicketInput.Program.selected_ok
+TicketInput.Program.every_rate
+TicketInput.Program.selected_rate
+TicketAmounts.A_zero
+TicketAmounts.A_exact
+TicketAmounts.above
+TicketInput.Program.original_ok

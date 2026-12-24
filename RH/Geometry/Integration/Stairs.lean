@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Geometry.Integration.Abel
 @[expose] public noncomputable section
@@ -67,7 +68,7 @@ theorem step_total {a : ℝ} (ha : 0 < a) :
   · have ra : Tendsto (fun s : ℝ => a/s) atTop (𝓝 0) :=
       tendsto_const_nhds.div_atTop tendsto_id
     have rz : Tendsto (fun s => root s a / s^2) atTop (𝓝 0) := by
-      apply tendsto_of_tendsto_of_tendsto_of_le_of_le' 
+      apply tendsto_of_tendsto_of_tendsto_of_le_of_le'
         tendsto_const_nhds (tendsto_const_nhds.div_atTop (a:=1) tendsto_id)
       · exact Eventually.of_forall fun s => by unfold root; positivity
       filter_upwards [eventually_gt_atTop a] with s hs

@@ -1,0 +1,42 @@
+'OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Blocks.decompose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Blocks.library_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.selected.valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.withdraw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.finiteBill.redeem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.CertifiedSpan.of_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.CertifiedSpan.cheap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.BlockTests.combine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.aggregate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.CertifiedSpan.payment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiniteStock.Direct.root_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.common_bits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Book.Schedule.forbidden' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ShortFit.Direct.first_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortFit.Direct.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteStock.Direct.funded_print' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteStock.Direct.applyOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fixed alphabets, direct packing, issue redemption and the remaining use of CertifiedSpan.payment checked.

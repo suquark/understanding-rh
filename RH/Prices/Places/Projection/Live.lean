@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Analysis.Subadditive
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -67,11 +67,6 @@ theorem lower_of (L : Layout S X) (T : X → K) (ht : T ≠ 0) :
   · rfl
 
 end Live
-
-omit [Finite X] in
-theorem map_ne (i : k →+* K) {T : X → k} (ht : T ≠ 0) : i ∘ T ≠ 0 := by
-  obtain ⟨x,hx⟩ := Function.ne_iff.mp ht
-  exact Function.ne_iff.mpr ⟨x,(map_ne_zero i).mpr hx⟩
 
 inductive Kernel (S : Type) (w : AbsoluteValue K ℝ) : Live K S → Live K S → Prop
   | intro {X Y : Type} [Fintype X] [Finite Y] (L : Layout S X) (M : Layout S Y)

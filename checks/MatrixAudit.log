@@ -1,0 +1,55 @@
+48 proof roots use only permitted axioms
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.MatrixWords.Reduction.from_entries reaches 8 required declarations
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.MatrixWords.batch reaches 16 required declarations
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.MatrixWords.Schedule.price_of_length reaches 7 required declarations
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.MatrixWords.Example.separated reaches 4 required declarations
+10 numerical roots, 312 IR declarations, 31 approved externals
+'OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.MatrixWords.batch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.MatrixWords.Schedule.price_of_length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.MatrixWords.slope_det' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.MatrixWords.rank_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.MatrixWords.Example.separated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.MatrixWords.batch.{u_1} {K : Subfield ℂ} [NumberField ↥K]
+  [Arith.PrimeBase ↥K] {J : Type u_1} [Finite J]
+  (base : Certified.RationalRead.LocalBound.FiniteDemand.Batch (ShortFit.allowedKit ↥K))
+  (d : J → OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.Unified.Task K) (p : (j : J) → ↥(d j).primes)
+  (x y : J → Certified.Watch.Grid) (I : J → Type) [(j : J) → Fintype (I j)] [∀ (j : J), Nonempty (I j)]
+  [(j : J) → DecidableEq (I j)] (A U V U' V' : (j : J) → Matrix (I j) (I j) ℤ) (s : (j : J) → I j → ℕ)
+  (hs : ∀ (j : J) (i : I j), s j i ≠ 0) (f : ∀ (j : J), U j * A j * V j = form (s j))
+  (g : ∀ (j : J), U' j * form (s j) * V' j = A j) (ε : J → ℝ) (he : ∀ (j : J), 0 < ε j) :
+  ∃ r,
+    base ≤ r ∧
+      ∀ (q : Certified.RationalRead.LocalBound.FiniteDemand.Batch (ShortFit.allowedKit ↥K)),
+        r ≤ q →
+          (∃ u, OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.Unified.Algebraic.Exact q u) ∧
+            ∀ (u : OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.Unified.Row K),
+              OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.Unified.Algebraic.Exact q u →
+                ∀ (j : J),
+                  have prime := ↑(↑(p j)).resPrime;
+                  have D := dist (OneTarget.Survey.site (x j)) (OneTarget.Survey.site (y j));
+                  have t := ↑(d j).rate;
+                  have P := price (d j) (p j) (x j) (y j) (A j) u;
+                  if D = 0 then P = -(t * Real.log ↑prime * ↑(Finset.univ.inf' ⋯ fun i => padicValNat prime (s j i)))
+                  else |P - D * Real.log (∑ i, ↑prime ^ (-(t * ↑(padicValNat prime (s j i))) / D))| < ε j
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.MatrixWords.Schedule.price_of_length {n : ℕ}
+  {K : Subfield ℂ} [NumberField ↥K] [Arith.PrimeBase ↥K] (Z : Certified.Kit ↥K)
+  (d : OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.Unified.Task K) (p : ↥d.primes) [NeZero n]
+  (x y : Certified.Watch.Grid) (s : Fin n → ℕ) (h : ∀ (i : Fin n), s i ≠ 0)
+  (hd : 0 < dist (OneTarget.Survey.site x) (OneTarget.Survey.site y)) {ε : ℚ} (he : 0 < ε) {N : ℕ}
+  (hn : Schedule.length x y ε (↑(↑p).resPrime) s ≤ N) :
+  ∀ᶠ (u : OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.Unified.Row K) in
+    Certified.RationalRead.LocalBound.FiniteDemand.demand Z,
+    |localPrice d p x y (fun i => ↑(s i)) u -
+          phi (↑(↑p).resPrime) s (↑d.rate) (dist (OneTarget.Survey.site x) (OneTarget.Survey.site y))| <
+      ↑ε
+628 integer matrices checked in both directions

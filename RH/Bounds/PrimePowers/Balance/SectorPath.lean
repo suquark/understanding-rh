@@ -1,5 +1,7 @@
 module
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Bounds.PrimePowers.Balance.SectorPull
+public import RH.Coefficients.Grading.SectorFamilyReadout
 
 @[expose] public noncomputable section
 open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice
@@ -17,11 +19,8 @@ def coldReadout (t : ℝ) : Readout (plus Z) R L where
   run T := T.reader t Z j
   equiv := by
     intro _ _ _ _ T U e g hl hr ht hk
-    refine Bose.reader_equiv T U t Z j (.refl _) e g ?_ hr ht ?_
-    · rw [hl]
-      ext
-      rfl
-    exact hk
+    rw [reader,reader,Graded.reader_eq,Graded.reader_eq]
+    exact ((TrivialFamily.column Z).readout j t (trivAV_ultra K)).equiv T U e g hl hr ht hk
 
 variable (F : Readout G R L)
 variable {X Y : Type} [hx : Finite X] [hy : Finite Y]
@@ -30,6 +29,7 @@ variable (row : Ω → Row K) (proj : Filter.map row G = plus Z)
 variable {α β : Type} [Finite α] [Finite β]
 variable (M : α → Mask) (N : β → Mask) (x : α → Signal R L X) (y : β → Signal R L X)
 
+omit [Finite L] in
 /-- A single mask adds its dummy charge on both sides.
 Cancel it at that step. Only the excess accumulates along the path. -/
 theorem path_return (H : Readout G R L) (path : T.Path U e ε) (ht : 0 < t)

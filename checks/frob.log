@@ -1,0 +1,40 @@
+reachable RampSingleBand.checked
+reachable UniformDigits.Whole.checked_at
+reachable UniformDigits.Whole.from_bits
+reachable UniformDigits.Whole.Endpoint.compare_scaled
+reachable UniformDigits.Whole.End.Single.recovery
+reachable UniformDigits.BinomialRead.Rows.read_price
+reachable UniformDigits.BinomialRead.Rows.total_diff
+reachable UniformDigits.BinomialRead.Rows.sweep
+reachable UniformDigits.BinomialRead.Rows.fit
+reachable UniformDigits.BinomialRead.Columns.truncated
+reachable UniformDigits.BinomialRead.Columns.compare
+reachable UniformDigits.BinomialRead.digit_mod
+reachable UniformDigits.BinomialRead.split_taps
+reachable UniformDigits.BinomialRead.Intervals.neighbor
+reachable UniformDigits.BinomialRead.Wire.auxiliary
+reachable UniformDigits.BinomialRead.Columns.Fits.copy
+reachable UniformDigits.BinomialRead.Columns.Fits.powers
+reachable UniformDigits.BinomialRead.Columns.omit_rows
+reachable ArcCost.concrete
+reachable ArcCost.onLine
+reachable ArcCost.Axis.place
+reachable ArcCost.Axis.lift_read
+reachable ArcCost.Axis.halve
+reachable OAI.NumberTheory.ExtendedRiemannHypothesis.Probes.Rows.completion
+reachable OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Read.frob
+reachable OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.fire_tap
+reachable ArcCost.cover_band
+reachable OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.spread_cost_insertion
+reachable OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.taps
+reachable OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.fire_increment
+reachable OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.fire_face
+reachable OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.fire_shift
+reachable OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.local_copy
+'RampSingleBand.from_binary_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampSingleBand.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.cover_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.BinomialRead.Columns.Fits.copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Probes.Rows.completion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,3 +1,4 @@
+-- Modified for the v2 source cleanup. See NOTICE.
 module
 public import RH.Certificates.Detection.RationalReturn
 
@@ -5,7 +6,7 @@ public import RH.Certificates.Detection.RationalReturn
 system before solving. Rejection is a numerical check, independent
 of real sites and of the interpretation of the coefficient field. -/
 @[expose] public section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope Unified Setting FiniteRows
 open Certified Certified.Watch OneTarget Filter Topology Real
 namespace ExactPrice.RationalOnly

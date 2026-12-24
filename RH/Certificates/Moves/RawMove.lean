@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Certificates.Moves.RawRestrict
 public import RH.Certificates.Tables.CodeGeometry
 
@@ -11,8 +11,6 @@ open Certified Certified.Watch OneTarget
 namespace Certified.RationalRead.RawMove
 
 def relocate (c : RawCode) (f : Fin c.m → Grid) : RawCode := { c with site := f }
-def dilate (c : RawCode) (q : ℚ) := relocate c (fun i => q • c.site i)
-
 theorem site_add (x y : Grid) :
     Survey.site (x+y) = Survey.site x + Survey.site y := by
   ext i

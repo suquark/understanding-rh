@@ -1,9 +1,10 @@
+-- Modified for the v2 source cleanup. See NOTICE.
 module
 public import RH.Prices.Station.Trial
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope.Setting
 open Certified Certified.Watch OneTarget Filter Topology Real
 open scoped Classical

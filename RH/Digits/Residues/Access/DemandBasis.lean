@@ -60,7 +60,8 @@ lemma local_extract {k : Type} [Field k] [Finite k]
       fun _ _ h => congrArg₂ w (h.2.2.2 rfl) ((hd h.2.1).2 rfl)
     refine (hp.mul hh.pure).congr fun x => ?_
     simp only [U, ite_mul, one_mul, zero_mul]
-  · intro l e j
+  · refine ⟨0, fun l e j => ⟨fun _ => le_rfl,?_⟩⟩
+    rw [AddMonoidHom.zero_apply,ite_eq_left (show (0:ℝ)=0 from rfl)]
     symm
     rw [finsum_eq_single _ (⟨l, rfl⟩ : {l' // id l' = l})
       (fun x hx => (hx (Subtype.ext x.property)).elim)]

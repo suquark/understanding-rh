@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Certificates.Logarithms.IssueLocal
 
@@ -21,7 +22,7 @@ theorem all_local (bs : List Panel) (x : Algebraic.Key K → ℝ) (δ : ℝ) :
     (series bs).holds δ (x ∘ decode w) ↔ ∀ b ∈ bundleSet w bs,
       Asked b.1 b.2.1 b.2.2 δ (x ∘ Algebraic.H) (fun v => x ∘ Algebraic.P b.1 v) := by
   rw [series,ExactPrice.Test.all_ok,bundleSet,mapped]
-  exact forall_congr' fun _ => forall_congr' fun _ => Panel.sound .. 
+  exact forall_congr' fun _ => forall_congr' fun _ => Panel.sound ..
 
 end
 end ExactPrice.Issue

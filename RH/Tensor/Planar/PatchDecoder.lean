@@ -267,7 +267,7 @@ theorem finish (h : Decoder (List.ofFn id) L) (g : Label d → ℤ)
     rw [he, Network.eval]
     apply finsum_eq_zero_of_forall_eq_zero
     intro a
-    apply if_neg
+    apply ite_eq_right
     intro ok
     apply bad
     intro i

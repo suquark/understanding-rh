@@ -8,8 +8,9 @@ import Mathlib.Algebra.CharP.Algebra
 # Depth calculus for radial probes
 
 Interface to the depth rules of ERH, ch. 14 (radial probes),
-Definition `t:probe-def`. We expose an *algebra model* rather than a
-derivation language:
+Definition `t:probe-def`. The structure `Depth` gives the algebra
+and its rules. The model `paperDepth` realizes these rules using
+finite derivations in a polynomial algebra.
 
 * Splitting is internal to this algebra; no need to keep track of
   successive algebra extensions.
@@ -100,10 +101,6 @@ theorem pow (v : d.Has x f) (j : ℕ) :
     d.Has (x ^ (q ^ j)) (fun P ↦ (q : ℝ) ^ j * f (((q : ℝ) ^ j)⁻¹ • P)) := d.pow v j
 
 end Has
-
-theorem sum {i : Type*} {s : Finset i} {x : i → d.A}
-    (h : ∀ a ∈ s, d.Has (x a) f) : d.Has (∑ a ∈ s, x a) f :=
-  Finset.sum_induction x (d.Has · f) (fun _ _ ↦ Has.add_same) (d.zero f) h
 
 /-- Combine finitely many lower bounds on one signal. -/
 theorem cover_finset {i : Type*} {s : Finset i} {g : i → Plane → ℝ}

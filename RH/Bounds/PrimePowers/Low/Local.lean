@@ -29,11 +29,4 @@ lemma abv_whole_le_one (x : v.whole) : v.abv (x : K) ≤ 1 :=
 def toWhole : 𝓞 K →+* v.whole :=
   (algebraMap (𝓞 K) K).codRestrict _ fun x => v.reading_le_one x
 
-@[simp] lemma coe_toWhole (x : 𝓞 K) : (v.toWhole x : K) = x := rfl
-
-lemma residue_nat_zero (n : ℕ) :
-    residue v.whole (n:v.whole) = 0 ↔ v.resPrime.val ∣ n := by
-  rw [residue_eq_zero_iff,Valuation.mem_maximalIdeal_iff]
-  simpa using v.nat_lt_one n
-
 end OAI.NumberTheory.Transcendence.Arith.FinPlace

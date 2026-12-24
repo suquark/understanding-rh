@@ -1,3 +1,4 @@
+-- Modified for the v2 source cleanup. See NOTICE.
 module
 public import RH.Certificates.Detection.RationalBase
 import Mathlib.Tactic.Linarith
@@ -6,7 +7,7 @@ import Mathlib.Tactic.Positivity
 /-! A row fixes each marked edge to within its rational mesh error.
 For arbitrary endpoints, distance is continuous in both coordinates. -/
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope Unified Setting FiniteRows
 open Certified Certified.Watch OneTarget Filter Topology Real
 open scoped Classical

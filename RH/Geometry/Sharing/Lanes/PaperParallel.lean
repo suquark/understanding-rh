@@ -1,5 +1,6 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
-public import RH.Geometry.Sharing.Bounds.PaperBoseEquiv
+public import RH.Geometry.Sharing.Bounds.PaperBose
 public import RH.Coefficients.Masks.Embedding
 public import RH.Coefficients.Masks.Reindex
 @[expose] public noncomputable section

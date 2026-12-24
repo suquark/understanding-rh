@@ -1,0 +1,2 @@
+'extra_comparison' depends on axioms: [propext]
+'cap_comparison' depends on axioms: [propext]

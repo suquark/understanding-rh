@@ -35,7 +35,7 @@ abbrev Label (w : ℕ) := Fin (2 ^ w)
 /-- A local array at one terminal, meeting internal wires of widths `u` and `v`. -/
 abbrev Table (w u v : ℕ) := Label w → Label u → Label v → ℤ
 
-/-- One summand of a wire replacement. -/
+/-- One side table of the four-terminal test. -/
 structure Term (w : ℕ) where
   u : ℕ
   v : ℕ
@@ -44,7 +44,6 @@ structure Term (w : ℕ) where
   t₂ : Table w u v
   t₃ : Table w u v
   t₄ : Table w u v
-  e : ℤ
 
 /-- Contract around the square 1-2-3-4. -/
 def Term.contract {w} (t : Term w) (x₁ x₂ x₃ x₄ : Label w) : ℤ :=

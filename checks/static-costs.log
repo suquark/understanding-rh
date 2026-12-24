@@ -1,0 +1,141 @@
+RampGeo.Split.local_pair reaches RampTags.direct_onTask
+RampGeo.Split.local_pair reaches RampTags.direct_with_base
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.subset_law reaches OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.convexWithin
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.subset_law reaches OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.compare_subsets
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.subset_law reaches OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.intrinsic
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.subset_law reaches OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.compare_selections
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.subset_law reaches OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.wire_rows
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.subset_law reaches OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.fire_model_wire_rows
+trace to definition [OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.subset_law,
+ OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.compare_subsets,
+ OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.compare_selections,
+ OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.selection_cost,
+ OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.scalar_extrude,
+ OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.cost_extrude_by,
+ _private.RH.Coefficients.Weights.FireExtrusion.0.OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.E_double,
+ _private.RH.Coefficients.Weights.FireExtrusion.0.OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.E_midpoint,
+ OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.fire_mid,
+ OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.fire_mix,
+ OAI.NumberTheory.ExtendedRiemannHypothesis.Graded.hot_site,
+ OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.see_mix,
+ OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.convexWithin,
+ OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.between,
+ OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.Calibrated]
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.subset_law avoids OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.intrinsic_fixed
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.subset_law avoids OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.fire_model_wire
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.subset_law avoids OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.fixedWire
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.subset_law avoids OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.copy_row
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.subset_law avoids OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.scalar_gap
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.subset_law avoids PlanarPrice.pair
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.subset_law avoids PlanarPrice.gain
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.subset_law avoids Certified.Watch.trial_label
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.subset_law avoids OAI.NumberTheory.Transcendence.Tensor.Flat.width
+RampTags.direct_with_base reaches RampTags.direct_background
+RampTags.direct_with_base reaches OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Net.middle
+RampTags.direct_with_base reaches OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Net.prepare
+RampTags.direct_with_base reaches OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Net.Book.read
+RampTags.direct_with_base reaches OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Net.Board.works
+RampTags.direct_with_base reaches OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Net.Board.combine_bound
+RampTags.direct_with_base reaches OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Net.Board.Bound.joint
+RampTags.direct_with_base reaches OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Net.Board.terminal
+RampTags.direct_with_base reaches OAI.NumberTheory.ExtendedRiemannHypothesis.Score.Box.system_price
+RampTags.direct_with_base reaches PowerProjection.read_dvd
+RampTags.direct_with_base reaches PowerProjection.read_shift
+RampTags.direct_with_base reaches PowerProjection.read_payable
+RampTags.direct_with_base reaches PowerProjection.shifted_payable
+RampTags.direct_with_base reaches PowerProjection.power_eq
+RampTags.direct_with_base reaches PowerProjection.row_eq
+RampTags.direct_with_base reaches PowerProjection.power_both
+RampTags.direct_with_base reaches PowerProjection.row_both
+RampTags.direct_with_base reaches PowerProjection.undo
+RampTags.direct_with_base reaches PowerProjection.J_zero
+RampTags.direct_with_base reaches OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Paper.finite_lower
+RampTags.direct_with_base reaches OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Paper.finite_free
+RampTags.direct_with_base reaches OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.intrinsic
+RampTags.direct_with_base reaches OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.compare_hinges
+RampTags.direct_with_base reaches OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.compare_hinges_by
+RampTags.direct_with_base reaches OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.intrinsic_fixed
+RampTags.direct_with_base reaches Certified.RationalRead.LocalBound.FiniteDemand.Probe.varying
+RampTags.direct_with_base reaches Certified.RationalRead.LocalBound.FiniteDemand.TrivialFamily.along
+RampTags.direct_with_base reaches Certified.RationalRead.LocalBound.FiniteDemand.TrivialFamily.column
+Certified.RationalRead.LocalBound.FiniteDemand.Visit.Sheet.residue reaches Certified.RationalRead.LocalBound.FiniteDemand.Visit.Sheet.family
+Certified.RationalRead.LocalBound.FiniteDemand.Visit.Sheet.residue reaches Certified.RationalRead.LocalBound.FiniteDemand.Probe.varying
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.width_reading reaches OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.channel
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.width_reading reaches OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.calibrated
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.width_reading reaches OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.flat_local
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.width_reading reaches OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.width_eq
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.copying reaches Certified.Watch.Width.exposure_of_copy
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.copying reaches OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.calibrated
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.exact_header reaches OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.copying
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.exact_header reaches OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.width_reading
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.exact_header reaches Certified.Watch.Width.gain_of_exposure
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.exact_header reaches Certified.Watch.Width.upper
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.exact_header reaches Certified.Watch.Width.lower
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.under_masks reaches OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Paper.finite_lower
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.under_masks reaches OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.calibrated
+UniformDigits.Straight.segment_sum reaches UniformDigits.Line.meet
+UniformDigits.Straight.segment_sum reaches UniformDigits.Line.deduct
+UniformDigits.Straight.segment_sum reaches UniformDigits.Line.send
+UniformDigits.Straight.segment_sum reaches UniformDigits.Straight.at_left
+UniformDigits.Straight.segment_sum reaches UniformDigits.Straight.at_middle
+UniformDigits.Straight.segment_sum reaches UniformDigits.Line.onLine
+UniformDigits.Straight.segment_sum reaches UniformDigits.Line.wire
+UniformDigits.Straight.segment_sum reaches UniformDigits.Line.transmit
+UniformDigits.Straight.segment_sum reaches UniformDigits.Line.telescope
+UniformDigits.Straight.segment_sum reaches UniformDigits.Straight.edgePoint
+UniformDigits.Straight.segment_sum reaches OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.width_reading
+OAI.NumberTheory.ExtendedRiemannHypothesis.Probes.Rows.upper reaches OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Paper.finite_upper
+OAI.NumberTheory.ExtendedRiemannHypothesis.Probes.Rows.upper reaches OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.calibrated
+OAI.NumberTheory.ExtendedRiemannHypothesis.Probes.Rows.completion reaches ArcCost.cover_band
+OAI.NumberTheory.ExtendedRiemannHypothesis.Probes.Rows.completion reaches ArcCost.concrete
+OAI.NumberTheory.ExtendedRiemannHypothesis.Probes.Rows.completion reaches UniformDigits.BinomialRead.Columns.Fits.copy
+OAI.NumberTheory.ExtendedRiemannHypothesis.Probes.Rows.completion reaches UniformDigits.BinomialRead.Columns.Fits.powers
+OAI.NumberTheory.ExtendedRiemannHypothesis.Probes.Rows.completion reaches UniformDigits.BinomialRead.Columns.omit_rows
+OAI.NumberTheory.ExtendedRiemannHypothesis.Probes.Rows.completion reaches OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.fire_tap
+OAI.NumberTheory.ExtendedRiemannHypothesis.Probes.Rows.completion reaches OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion.Cook.taps
+OAI.NumberTheory.ExtendedRiemannHypothesis.Probes.Rows.completion reaches OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.calibrated
+UniformDigits.BinomialRead.Columns.compare reaches UniformDigits.BinomialRead.Columns.Compatible.single
+UniformDigits.BinomialRead.Columns.compare reaches UniformDigits.BinomialRead.Columns.price
+UniformDigits.BinomialRead.Columns.compare reaches UniformDigits.BinomialRead.Columns.convolution
+UniformDigits.BinomialRead.Columns.compare reaches OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.graded_transform
+UniformDigits.BinomialRead.Columns.output_copy reaches UniformDigits.BinomialRead.Columns.truncated
+UniformDigits.BinomialRead.Columns.output_copy reaches OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.local_copy
+UniformDigits.BinomialRead.Columns.output_copy reaches UniformDigits.BinomialRead.Columns.Fits.copy
+UniformDigits.BinomialRead.Columns.output_copy reaches OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.fire_tap
+UniformDigits.BinomialRead.Rows.read_price reaches UniformDigits.BinomialRead.Rows.sweep
+UniformDigits.BinomialRead.Rows.read_price reaches UniformDigits.BinomialRead.Rows.total_diff
+UniformDigits.BinomialRead.Rows.read_price reaches UniformDigits.BinomialRead.Columns.compare
+UniformDigits.BinomialRead.Rows.read_price reaches UniformDigits.BinomialRead.Columns.output_copy
+UniformDigits.BinomialRead.Rows.read_price reaches OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Paper.finite_lower
+UniformDigits.BinomialRead.Rows.read_price reaches OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.calibrated
+'OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family.subset_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RampTags.direct_with_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampTags.direct_onTask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampGeo.Split.local_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certified.RationalRead.LocalBound.FiniteDemand.Visit.Sheet.residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.width_reading' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.copying' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.exact_header' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.under_masks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniformDigits.Line.onLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Straight.along_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Line.meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Straight.segment_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Probes.Rows.completion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniformDigits.BinomialRead.Columns.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.BinomialRead.Columns.output_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.BinomialRead.Rows.read_price' depends on axioms: [propext, Classical.choice, Quot.sound]

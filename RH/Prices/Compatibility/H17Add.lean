@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Prices.Compatibility.H17Action
 public import RH.Prices.Rules.IResAPI
@@ -5,7 +6,7 @@ public import RH.Prices.Rules.IResAPI
 /-! First allow the cost of sharing a bit on the whole page. -/
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Desk
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open Certified Filter
 open Setting Real
 open scoped Classical
@@ -30,20 +31,22 @@ theorem add (L : Layout Plane X) {T U : X → K} (ht : T ≠ 0) (hu : U ≠ 0)
     (live : T+U ≠ 0) (hd : 0 < δ) :
     ∀ᶠ a in d.requests Z, a.P v (ticket L (T+U)) ≤
       max (a.P v (ticket L T)) (a.P v (ticket L U)) + (d.M:ℝ) + δ := by
-  have le : ∀ᶠ p in Watch.paper Z, Depth.price d.S p ≤ (d.M:ℝ) := by
+  have le : ∀ᶠ p in Watch.paper Z, Depth.price d.S (d.inUnits p) ≤ (d.M:ℝ) := by
     let g := (Subtype.val : d.S → Plane)
     filter_upwards [Watch.paper_star Z g 0] with p hi
     rw [Raw.binary_label] at hi
-    have cap : p (Watch.Width.tag K d.S Bool) ≤ (d.M:ℝ) := by
+    have cap : d.inUnits p (Watch.Width.tag K d.S Bool) ≤ (d.M:ℝ) := by
+      apply (div_le_iff₀' d.rate_pos_real).mpr
       refine hi.trans ?_
       simp only [g,dist_zero_right]
-      exact d.box
+      exact d.scaled_box
     exact (mul_le_mul_of_nonneg_right cap HeightCount.log_pos.le).trans
       (mul_le_of_le_one_right (by positivity) HeightCount.log_upper)
   filter_upwards [d.need_fee Z le, d.act Z v (i := ticket L (T+U)) (j := ticket L T) (k := ticket L U)
     (Raw.obj_ne.mpr live) (Raw.obj_ne.mpr ht)
     (Raw.obj_ne.mpr hu) true
-    (fun {_} e => Depth.binary Z v.val (L.map (returnTo d.y)) T U e) hd] with a cost inc
+    (fun {_} e => Depth.binary Z v.val (L.map (returnTo d.y)) T U e) hd] with a ⟨p,eq,cost⟩ inc
+  rw [←eq] at cost
   simp only [ite_true] at inc
   exact inc.trans (by gcongr)
 

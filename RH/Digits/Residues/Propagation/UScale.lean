@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Digits.Residues.Propagation.UMix
 import RH.Coefficients.Masks.Integrable
@@ -17,7 +18,7 @@ variable {q : ℕ} [Fact q.Prime] {E : Type} [Finite E] {Ω : Type*} {G : Filter
 open Bose BoseInsertion
 variable {J}
 
-theorem scale {α : Type} [Finite α] (ht : 0 < t)
+theorem scale_views {α : Type} [Finite α] (ht : 0 < t)
     (V : View Plane E) (m : α → Mask) (x : α → E → ZMod q)
     {u v : ℝ} (hu : 0 ≤ u) (hv : 0 ≤ v) (hs : u + v = 1)
     {b c : α → ℝ} (hb : ∀ i, 0 < b i) (hc : ∀ i, 0 < c i)
@@ -42,7 +43,7 @@ theorem scale {α : Type} [Finite α] (ht : 0 < t)
     simp only [m₁, m₂, Mask.dummy, Mask.scale_dummyProfile]
     rw [(m i).flat_dummyProfile.quote_smul ht (hb i),
       (m i).flat_dummyProfile.quote_smul ht (hc i),← mul_assoc,← mul_assoc v,← add_mul,avg,one_mul]
-  refine mix (J:=J) (T:=V.maskBose m x) hu hv hs W₁.row W₂.row W₁.loc W₂.loc
+  refine mix_views (J:=J) (T:=V.maskBose m x) hu hv hs W₁.row W₂.row W₁.loc W₂.loc
     side ?_ ?_ hB hC
   · rintro (_ | ⟨i,y⟩)
     · contradiction

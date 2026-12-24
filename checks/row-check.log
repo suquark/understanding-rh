@@ -1,0 +1,23 @@
+69 common and 22 single-entry signatures verified
+39 old names absent
+UniformDigits.Weight.Runtime.split_from_history, 5 required calls reached
+UniformDigits.Weight.Program.gain_delta, 7 required calls reached
+UniformDigits.Weight.Budget.program_legal, 5 required calls reached
+UniformDigits.Weight.Program.program_read, 5 required calls reached
+UniformDigits.Weight.Table.Terms.parity, 6 required calls reached
+UniformDigits.Weight.Holds.read_residue, 7 required calls reached
+UniformDigits.Weight.Holds.end_sum, 2 required calls reached
+UniformDigits.Weight.Holds.residues, 2 required calls reached
+UniformDigits.Weight.Program.run, 117 compiled declarations, 23 listed externals
+UniformDigits.Weight.Program.input, 110 compiled declarations, 23 listed externals
+UniformDigits.Weight.Program.prior, 85 compiled declarations, 22 listed externals
+'UniformDigits.Weight.Runtime.history_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Weight.Runtime.unique_history' depends on axioms: [propext, Quot.sound]
+'UniformDigits.Weight.Runtime.split_from_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Weight.Runtime.signal_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Weight.Runtime.same_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Weight.Runtime.shared_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Weight.Program.gain_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Weight.Budget.program_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Weight.Program.program_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Weight.Holds.read_residue' depends on axioms: [propext, Classical.choice, Quot.sound]

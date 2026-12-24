@@ -1,3 +1,4 @@
+-- Modified for the v2 source cleanup. See NOTICE.
 module
 public import RH.Certificates.Unified.UnifiedBase
 public import RH.Prices.Program.FusionLocal
@@ -10,7 +11,7 @@ public import RH.Prices.Rules.Basic
 /-! Approximate each coordinate independently. A table with N entries
 loses at most log N times the largest displacement of any site. -/
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open Certified.Watch OneTarget Filter Topology Real
 open scoped Classical
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.Unified

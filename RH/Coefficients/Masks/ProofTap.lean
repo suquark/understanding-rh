@@ -5,12 +5,11 @@ import RH.Geometry.Approximation.Perturb
 import RH.Geometry.Approximation.Cut
 
 /-!
-# Cost of adding taps
+# Paths for a read
 
-Upper increment bound starting with an arbitrary read. By
-flattening out the read derivation we can pass to a pool of
-summands. We perturb their placement intercepts and use the
-path bound, then pass to the limit.
+`paths` flattens a read into a finite pool of summands and
+alternative sums. The bound in `Cook.taps_kept` perturbs the
+intercepts by amounts chosen for the requested tolerance.
 -/
 
 open OAI.NumberTheory.ExtendedRiemannHypothesis.Bose Filter

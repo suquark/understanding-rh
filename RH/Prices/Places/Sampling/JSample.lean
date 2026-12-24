@@ -1,10 +1,8 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Prices.Places.Sampling.JLink
-public import RH.Prices.Places.Family.JFamilyScale
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope Unified Setting FiniteRows PriceDescent
 open Certified Certified.Watch OneTarget Filter Topology Real NumberField
 open Envelope.Unified.Ceiling
@@ -14,11 +12,11 @@ variable {K : Subfield ℂ} [NumberField K] (Z : Kit K)
 
 open Window
 
-def varying (w : ℚ ≃+* K) (v : Track K) :
-    Family (series Z) v.val.abv (id : Plane → Plane) := by
-  have h := given Z v
-  exact ⟨rate v,h.toLocal,h.toBounds,fun x y U _ _ δ hd =>
-    near_link h.toProductKernel (X:=U) x y dist_nonneg (fun _ e => channel3 Z v w x y e) δ hd⟩
+def varying (w : ℚ ≃+* K) (v : Track K) {a : ℝ} (ha : 0 < a) (hv : v.At a) :
+    Family (series Z) (Heat.av v.val.isNonarchimedean ha) (id : Plane → Plane) := by
+  have h := given Z v ha hv
+  exact ⟨reading v a,Flat.width,fun _ => dist,h.toLocal,h.toBounds,fun x y U _ _ δ hd =>
+    near_link h.toProductKernel (X:=U) x y dist_nonneg (fun _ e => binary_channel Z v w ha hv x y e) δ hd,.inl rfl⟩
 
 end Certified.RationalRead.LocalBound.FiniteDemand.Probe
 end

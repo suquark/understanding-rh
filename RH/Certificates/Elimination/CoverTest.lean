@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Certificates.Logarithms.LogMenu
 public import Mathlib.Topology.Algebra.Ring.Real
@@ -17,10 +18,6 @@ def all (f : I → Test X) : List I → Test X
   | [] => .yes
   | i::l => (f i).both (all f l)
 
-def any (f : I → Test X) : List I → Test X
-  | [] => .no
-  | i::l => (f i).either (any f l)
-
 variable (x : X → ℝ) (δ : ℝ)
 
 @[simp] theorem le_ok (a b : Lin X) :
@@ -36,10 +33,6 @@ variable (x : X → ℝ) (δ : ℝ)
 @[simp] theorem all_ok (f : I → Test X) (l : List I) :
     (all f l).holds δ x ↔ ∀ i ∈ l, (f i).holds δ x := by
   induction l <;> simp_all [all,holds]
-
-@[simp] theorem any_ok (f : I → Test X) (l : List I) :
-    (any f l).holds δ x ↔ ∃ i ∈ l, (f i).holds δ x := by
-  induction l <;> simp_all [any,holds]
 
 theorem mono {t : Test X} {ε : ℝ} (h : t.holds δ x) (bound : δ ≤ ε) : t.holds ε x := by
   induction t with

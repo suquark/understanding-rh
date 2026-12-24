@@ -1,8 +1,9 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Requests.CommonStep
+public import RH.Prices.Requests.WireMoney
 
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice WireGeometry Cube
+open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice WireGeometry
 open Filter Topology GridApprox Book Schedule Tensor.Tropical.Units
 open OneTarget FinitePrice
 open Certified.Watch

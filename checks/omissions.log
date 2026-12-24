@@ -1,0 +1,7 @@
+'UniformDigits.BinaryChoice.Omitted.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.BinaryChoice.omitted_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.BinaryFanPaid.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Whole.Paid.raw_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+UniformDigits.BinaryFanPaid.two reached 8 required steps, excluded 6 steps, axioms [propext,
+ Classical.choice,
+ Quot.sound].

@@ -1,0 +1,6 @@
+'LongInput.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongInput.printedRadius_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongInput.tableRadius_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongInput.tableRadius_pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+LongInput.printedRadius reaches 98 IR declarations and 24 listed externals.
+LongInput.tableRadius reaches 99 IR declarations and 24 listed externals.

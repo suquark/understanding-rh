@@ -1,0 +1,15 @@
+'Certified.Kit.LocalSheet.Coupling.minimum_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certified.Kit.LocalSheet.Coupling.Minimum.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certified.Kit.LocalSheet.Coupling.paper_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certified.Kit.LocalSheet.Coupling.paper_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certified.Watch.paper_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Ledger.Docket.HeightRows.Plan.paper_wall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.same' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows.Depth.payment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+audited 32866 declarations including libraries, axioms [Quot.sound, Classical.choice, propext]

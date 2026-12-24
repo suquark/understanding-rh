@@ -1,0 +1,396 @@
+\subsection{Wire prices from powers of linear forms}\label{sec:wire-sums}
+
+To test a length \(\ell\), we will count ways to split a total degree
+among copies. A charge of \(a>0\) per degree keeps large totals
+from dominating. Varying \(a\) will give a sum proportional to
+\(\ell^2\) to any prescribed accuracy.
+
+\head{Finite placements}
+Use the triangle of Section~\ref{sec:three-rays}, so
+\(2X'Z'=XZ\) by \eqref{eq:two-chords} and \(OX,OZ\le1\).
+Write \(L(v)\) for the length of a rational displacement \(v\), measured on
+a small parallel segment and multiplied back by the scale factor.
+Section~\ref{sec:flat} permits the same choice on every prescribed
+finite list. We have
+\[
+ L(tv)=|t|L(v)\quad(t\in\Q),\qquad
+ 0\le L(v)\le |v_1|+|v_2|
+\]
+by subdivision and a path parallel to the axes. Likewise the
+triangle inequality gives \(L(u+v)\le L(u)+L(v)\). Zero length is allowed.
+
+To make a calculation at finitely many rational positions \(x\),
+place them at \((1/4,1/4)+x/M\) with an integer
+\(M>4\max_x(|x_1|+|x_2|)\).
+Use \(Q=M(\log 2)p\) for the price of an array at these marks.
+All placements use the same scale. The parallel-segment
+comparison relates the rescaled lengths to the original ones.
+For displacement \(v\) a wire of size \(d\) then costs
+\(M(\log 2)L(v/M)\lgz d=L(v)\log d\).
+To add two arrays on a fixed nonempty support \(S\), send a bit
+from \(x_0\in S\) to every other point. This costs at most
+\(C_S=(\log 2)\sum_{x\in S}\|x-x_0\|_1\), independently of \(M\).
+We can thus choose how many copies to use before fixing \(M\).
+
+By Lemma~\ref{lem:motion} prices are jointly convex in the positions.
+A common translation preserves them to any prescribed accuracy.
+Indeed, moving indices of sizes \(r_i\) from one point \(x_1\)
+to \(x_i\) gives the uniform upper bound
+\(B=\sum_i\|x_i-x_1\|_1\log r_i\).
+By nonnegativity and interpolation at \(1/m\) between
+translations \(0,mz\), the increase at \(z\) is at most \(B/m\).
+For the reverse, interpolate between \(z,(1-m)z\).
+
+\subsubsection{Grouping by total degree}
+Besides ordinary finite indices allow indices ranging over
+nonnegative integers. Give each such index \(j\) a score \(b_j\)
+per unit. In \(N\) copies fix the sum \(D_j\) of its \(N\) entries,
+retaining the list of these entries as a basis index. The resulting
+finite array is the \emph{sector} \(U_{N,\mathbf D}\).
+The score is constant on a sector.
+For each nonzero sector take the rate
+\begin{equation}\label{eq:pressure}
+ r_Q(U;N,\mathbf D)=
+ \frac{Q(U_{N,\mathbf D})+\sum_j b_jD_j}{N},\qquad N\ge1.
+\end{equation}
+Write \(R_Q(U)\), the \emph{pressure}, for the family of rates.
+We suppress \(Q\) when it is fixed.
+
+\begin{example}[One sector of a wire]\label{ex:wire-sector}
+Let the two ends of a wire of length \(d\) carry the same
+nonnegative integer, at a charge of \(a>0\) per unit.
+Fix the total at 2 across two copies. At either end we have the
+three lists \((2,0),(1,1),(0,2)\). The lists at the two ends
+must agree, so the sector is a three-letter wire. Its price
+is \(d\log3\), its score is \(-2a\), and its rate is
+\((d\log3-2a)/2\).
+\end{example}
+
+Write \(A\preceq B\) for two families if, given one member of
+\(A\) and any \(\epsilon>0\), finitely many tests force some
+member of a specified finite list from \(B\) to be at least the
+requested value minus \(\epsilon\). The list and the tests precede
+the price row. The member may depend on that row. An expression
+such as \(L(v)\log d\) is a family of one member. Use
+\(\simeq\) for both directions and add families by taking all
+sums. For transitivity take the union of the tests for the
+finitely many intermediate answers. For addition split the
+tolerance between summands. Independent choices from \(A\)
+in \(n\) summands give the same bounds as \(n\) times one choice,
+by taking the largest. For any finite chain of comparisons
+first list the sectors and all required positions, including
+the distant translates. Choose \(M\) large enough for their
+union. Use Theorem~\ref{th:insert} and correction to retain the
+earlier weak affine conditions. Evaluate all rates and functions
+of lengths on the same resulting row.
+
+\begin{lemma}\label{lem:sector}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If \(0\preceq D\preceq B\) for a fixed number \(B\), one can
+cancel \(D\) from \(A+D\preceq A'+D\).
+\item For products with separate indices,
+\(R(UV)\simeq R(U)+R(V)\). Without degree indices \(R(U)\simeq Q(U)\).
+\item Each rate is jointly convex in the positions and scores
+to any prescribed tolerance, and so are the families.
+\item For \(R(V)\preceq R(U)+\eta\) it suffices to check one copy.
+In a box bound every degree index separately and keep all ordinary
+indices. For each finite output box require a finite input box
+and one local map per site giving the entire output box.
+For each nonzero contribution before summing, require that
+the input score be at least that of the output entry minus \(\eta\).
+\item If a linear combination of the degree indices is
+nonnegative at each nonzero entry, keeping only entries of
+weight zero cannot increase pressure.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (i), replace the \(n\) copies of \(A\) in turn to get
+\(nA\preceq nA+D\preceq nA'+D\preceq nA'+B\).
+Take \(n>2B/\epsilon\). For (ii), a product sector splits.
+To combine sectors of different lengths repeat to a common
+multiple. Projecting an index to the specified total in each
+block recovers the power of the chosen sector. For (iii), use
+the same sector at both endpoints. Its score is affine.
+
+For (iv), fix an output sector of length \(n\). Its totals bound
+every degree in each copy. Use the box maps on \(N=mn\) copies,
+then project to the output totals in each block of length \(n\).
+This gives the \(m\)-th power of the output sector.
+With \(d\) input degree indices bounded by \(b\) in the box,
+split the input by the totals on all \(N\) copies.
+There are at most \((Nb+1)^d\) terms. Each comes from one
+sector by projection to the box and the stated local maps.
+A nonzero term has a surviving contribution, so the score loss
+is at most \(N\eta\). Add the terms in a balanced binary tree,
+omitting zero terms and zero partial sums.
+Double \(m\) from 1 until
+\(C_S\ceil{d\lgz(Nb+1)}/N<\epsilon/2\), reserving
+the remaining allowance for finitely many price tests.
+List every nonzero input sector used. For (v), any nonzero
+sector of the retained array has total weight zero. In a
+nonzero entry of that sector each copy must already have
+weight zero.
+\end{proof}
+
+\subsubsection{The price of a single wire}
+We specify each degree index by a pair (site, intercept).
+A power at \((x,b)\) selects \(X^n\) at \(x\) and scores \(bn\).
+A row at \((y,c)\) extracts \([X^i]\) at \(y\) and scores \(-ci\). Since \([X^i]X^n=\mathbf1_{i=n}\),
+the two lists must match entry by entry. Write their displacement as
+\((v,-a)=(x-y,b-c)\), with \(a>0\) fixed, and put \(d=L(v)\).
+
+For a fixed total \(k\), let \(M_k\) count the matching lists
+in \(N\) copies. The sector has price \(d\log M_k\) and score
+\(-ak\). For \(d>0\), dividing their sum by \(d\) and
+exponentiating gives \(M_k z^k\), where \(z=e^{-a/d}\).
+We can sum these weights without knowing which total gives
+the largest rate.
+
+\keepspace{8}
+\begin{lemma}\label{lem:weighted-count}
+Select \(G\ge1\) groups with positive weights \(w_1,\ldots,w_G\)
+and put \(W=\max_{1\le g\le G}w_g\). If all other groups together
+weigh between \(0\) and \(DW\), the total weight \(Z\) satisfies, for \(d>0\),
+\[
+ 0\le d\log Z-\max_{1\le g\le G} d\log w_g\le d\log(G+D).
+\]
+\end{lemma}
+\begin{proof}
+We have \(W\le Z\le(G+D)W\).
+\end{proof}
+For \(M_g\) words of charge \(A_g\) in a group, take
+\(w_g=M_g e^{-A_g/d}\). Then \(d\log w_g=d\log M_g-A_g\).
+
+\head{A common degree cutoff for bounded wire lengths}
+Insert \(N-1\) dividers among \(k\) marks, allowing empty parts.
+This gives the number of matching lists and the sector rate
+\[
+ M_k=\binom{N+k-1}{k},\qquad r_{N,k}=\frac{d\log M_k-ak}{N}.
+\]
+We claim that the pressure is equivalent to
+\begin{equation}\label{eq:hingevalue}
+ F_L(v,a)=d\log\frac1{1-e^{-a/d}}\quad(d>0),
+ \qquad F_L(v,a)=0\quad(d=0).
+\end{equation}
+For \(0\le d\le B\), \(N\ge1\) and any integer \(K\) with
+\(Ka\ge NB\) we have
+\begin{equation}\label{eq:wire-list}
+ 0\le F_L(v,a)-\max_{0\le k\le K}r_{N,k}
+          \le \frac{B\log(2K+1)}{N}.
+\end{equation}
+At \(d=0\) the best total is zero. Otherwise give a mark
+weight \(z=e^{-a/d}\) and a divider weight \(1-z\).
+The products of these weights over words of length \(N+K\)
+sum to one. Stop at the \(N\)th divider or the \((K+1)\)st mark.
+Every word reaches one of them. Summing over the unread suffix
+gives a factor one. Group the first case by the number \(k\)
+of marks and the second by the number \(j\) of dividers.
+Fixing the last symbol of the prefix gives the weights
+\[
+ w_k=M_k z^k(1-z)^N\quad(0\le k\le K),\qquad
+ u_j=\binom{K+j}{j}z^{K+1}(1-z)^j\quad(0\le j<N).
+\]
+ Taking \(K=k\) in this partition
+gives \(w_k\le1\) for every \(k\), without using the cutoff condition.
+
+Since \(e^{a/d}\ge1+a/d\ge1+N/K\), we have \(z\le K/(N+K)\).
+Thus \(u_{j-1}/u_j=j/((K+j)(1-z))\le1\) for \(1\le j<N\), and
+\[
+ \sum_j u_j\le Nu_{N-1}=\frac{Nz}{1-z}w_K\le K w_K .
+\]
+Apply Lemma~\ref{lem:weighted-count} to the \(w_k\) with
+\(G=K+1,\ D=K,\ Z=1\). Since \(d\log w_k=N(r_{N,k}-F_L(v,a))\),
+this gives \eqref{eq:wire-list}.
+
+Before choosing a price row take a rational \(B\ge\|v\|_1\)
+and a rational \(0<a_0\le a\). Double \(N\) from 1, setting
+\(K=\ceil{NB/a_0}\), until \(2B\operatorname{bits}(2K+1)<N\epsilon\).
+The binary digit count grows at most logarithmically.
+Request all \(K+1\) wire prices with errors below \(N\epsilon/2\).
+After division by \(N\), \eqref{eq:wire-list} uses the other half
+of the tolerance. Only the maximizing total may depend on the row.
+For the upper comparison use just the given sector. Take the
+union of these tests for any prescribed finite list.
+
+\subsubsection{Adding powers at a second set of positions}
+
+One row with several powers has entries
+\([X^d]\prod_j X^{n_j}=\mathbf1_{d=\sum n_j}\).
+Moving a copy of every power by the same displacement will cost
+one wire. We prove this for \(r\) rows together, at a cost of
+\(r\) wires, since Section~\ref{sec:masks} will compare two such
+systems with equal row counts.%
+\footnote{See \cite[Lemmas~7.6, 7.9--7.10]{dedekind} for the
+transfer and the shift on a Euclidean plane. The lengths here
+are still unknown.}
+
+For rows \(Y_i\) at pairs \(B_i\) and powers of linear forms
+\(u_j(Y)\) at pairs \(C_j\), the entry is
+\([Y^{\mathbf d}]u^{\mathbf n}(Y)\), where
+\(u^{\mathbf n}=\prod_j u_j^{n_j}\).
+At \(B_i\) we can adjoin powers of \(Y_i\) without increasing
+the pressure. To extract degree \(d_i\) after multiplication
+by \(Y_i^n\), use degree \(d_i-n\) in the original row, with
+negative degrees giving zero. Splitting a power index uses the map
+\(e_n\mapsto\sum_{i+j=n}e_i\otimes e_j\).
+Two indices at the same pair give powers of the sum of their
+forms by \(e_i\otimes e_j\mapsto\binom{i+j}i e_{i+j}\).
+This is the binomial theorem. Scalar multiplication is diagonal.
+These maps preserve scores and projecting a new exponent to
+zero recovers the original array.
+
+\begin{lemma}\label{lem:universal}
+Let \(\mathcal M\) be the system just described. Suppose a second
+array \(T\) already has powers of \(x_i\) at \(B_i\) and of
+\(u_j(x)\) at \(C_j\). The \(x_i\) may be polynomials in the rows
+of \(T\), depending on ordinary labels. For each fixed label
+and choice of exponents, the entry of \(T\) extracts a coefficient
+of the product of the corresponding powers. Give \(\mathcal M,T\)
+additional powers of linear forms \(w_j(Y),w_j(x)\) at matching
+pairs. Then
+\[
+               R(T^+)+R(\mathcal M)\preceq R(T)+R(\mathcal M^+).
+\]
+\end{lemma}
+\begin{proof}
+In \(T\mathcal M^+\) duplicate the indicated powers of \(T\).
+Translate \(Y_i\) to \(Y_i+x_i\) at \(B_i\) by sending a
+duplicate exponent \(k\) and row degree \(D\) to
+\(\binom Dk e_{D-k}\), zero for \(k>D\). This preserves score
+since \(k-D=-(D-k)\). At \(C_j\) form the difference
+\(u_j(Y+x)-u_j(x)=u_j(Y)\) by the preceding binomial map,
+\(e_i\otimes e_l\mapsto(-1)^i\binom{i+l}i e_{i+l}\).
+Here \(i\) is the exponent taken from \(T\).
+If the old model exponents requested are \(p_j\) and the new ones
+are \(q_j\), the exponents taken from \(T\) for subtraction plus the
+input \(Y\)-degrees sum to \(\sum_j p_j+\sum_j q_j\) on the support.
+Translation uses at most these \(Y\)-degrees. Increase the corresponding
+input bounds in \(T\) by at most this sum. The original
+powers of \(T\) stay inside its coefficient extraction.
+Thus by Lemma~\ref{lem:sector}(iv) we multiply their product
+before extraction by
+\[
+ [Y^{\mathbf e}]u^{\mathbf p}(Y)w^{\mathbf q}(Y+x).
+\]
+The first factor \(u^{\mathbf p}(Y)\) is homogeneous of
+total degree \(\sum_j p_j\). Thus every nonzero entry has
+\(\sum_i e_i-\sum_j p_j\ge0\). Equality selects the constant
+term of \(w^{\mathbf q}(Y+x)\) in \(Y\), namely \(w^{\mathbf q}(x)\).
+This gives \(T^+\mathcal M\) by Lemma~\ref{lem:sector}(v),(ii).
+\end{proof}
+
+\head{The price of a common shift}
+With no forms in \(\mathcal M\) only zero row degrees contribute.
+Thus once \(T\) has powers at \(B_i\), we can add any specified
+list of linear forms for at most the price of the independent system
+for that list. In particular a copy of one power at displacement
+\(A=(v,-a)\), \(a>0\), costs at most \(F_L(v,a)\).
+
+Start with \(r\) independent rows \(X_i\) at \(B_i\) and powers
+of \(u_j(X)\) at \(C_j\). A row \(X_i\) can contribute at
+\(C_j=B_i\) for free. For every other nonzero coefficient
+require \(C_j-B_i=(v_{ij},-a_{ij})\) with \(a_{ij}>0\).
+Obtain the powers of those \(X_i\) at \(C_j\) separately, then
+form the linear combination there and discard the auxiliaries.
+Since zero degrees are possible, the pressure \(P_0\) satisfies
+\[
+ 0\preceq P_0\preceq \sum_{i,j} F_L(v_{ij},a_{ij})
+ \preceq B_0=\sum_{i,j}\|v_{ij}\|_1^2/a_{ij},
+\]
+summing only over the terms with \(C_j\ne B_i\) and using
+\(\log(1+1/(e^t-1))\le1/t\).
+
+Include the free powers of all rows. Add a copy of every power
+at displacement \(A\). Write \(E(A)\) for the new pressure
+and \(H(A)=rF_L(v,a)\). We claim
+\begin{equation}\label{eq:wire-double}
+ H(A)\preceq E(A)\preceq H(A)+2P_0,\qquad
+       E(2A)+P_0\simeq 2E(A).
+\end{equation}
+Keeping just the shifted row powers gives \(r\) independent wires.
+Conversely first acquire these powers for at most \(H(A)\).
+Now apply Lemma~\ref{lem:universal} with empty lists of old forms
+and with rows at \(B_i+A\) to add all powers at \(C_j+A\).
+The independent system for this addition has price \(P_0\).
+Indeed translating all sites preserves prices, and shifting all
+intercepts changes the score by \(a(\sum_i d_i-\sum_j n_j)=0\)
+by homogeneity.
+
+Take \(T\) to be the array for \(E(A)\), with \(x_i=X_i\).
+Use the original array translated by \(A\) as \(\mathcal M\), so its
+rows and forms match the shifted powers of \(T\).
+Add the same list of forms, including the row powers, at offset
+\(2A\). Then \(\mathcal M^+\) is the array for \(E(A)\) translated by
+\(A\). In \(T^+\) set the middle exponents to zero. This proves
+\(E(2A)+P_0\preceq2E(A)\).
+The reverse follows by interpolating the added powers between
+the displacements \(0,2A\), since \(E(0)\simeq P_0\).
+
+Iterate \eqref{eq:wire-double} until \(m=2^k\).
+Since \(H(mA)=mH(A)\), we have
+\[
+ mH(A)+(m-1)P_0\preceq mE(A)
+ \simeq E(mA)+(m-1)P_0
+ \preceq mH(A)+(m+1)P_0 .
+\]
+For a prescribed tolerance \(\epsilon\), take the first such \(m\)
+exceeding \(2B_0/\epsilon\). With real data, use a strict
+rational upper bound for this threshold.
+The discrepancy after division by \(m\) is at most \(B_0/m\)
+apart from the finite comparison errors. Thus
+\begin{equation}\label{eq:wire-shift}
+               E(A)\simeq P_0+r F_L(v,a).
+\end{equation}
+
+\subsubsection{Comparing several shifts at once}
+
+The pair \((v,-a)\) specifies both a displacement and a charge.
+Regard it as the affine function \(A(P)=v\cdot P-a\) of a test
+vector \(P\in\R^2\). No metric on these test vectors is needed.
+Given \(h=\max(0,A_1,\ldots,A_s)\) with \(A_j(0)<0\), write
+\(T[h]\) for the linear system just considered with each power
+repeated at every listed displacement. Include the free powers
+at the rows themselves. In subsequent applications of the strict
+intercept condition, omit these unshifted copies since they are free. Repeating with a second list gives \(T[h+k]\),
+since the maximum of the pairwise sums is \(h+k\).
+
+\begin{lemma}\label{lem:wire-sums}
+For \(B_i(P)=v_i\cdot P-a_i\) with \(a_i>0\), put
+\(Z=\sum_i c_i(B_i)_+\) with arbitrary signs and write
+\(q_L(Z)=\sum_i c_i F_L(v_i,a_i)\), using the indicated
+representation. Suppose \(E\) is such a sum with nonnegative
+coefficients and \(|h-Z|\le E\) everywhere. For \(r\) rows,
+\begin{equation}\label{eq:priced-sums}
+ R(T)+r(q_L(Z)-q_L(E))\preceq R(T[h])
+ \preceq R(T)+r(q_L(Z)+q_L(E)).
+\end{equation}
+Use rational data here. We will also use the lemma with real data
+when the placement rules permit real positions and fractions.
+\end{lemma}
+
+\begin{proof}
+A power at a pair dominated by a maximum of its existing pairs
+is free. In fact its pair belongs to their convex hull plus the
+downward ray. Otherwise elimination of the convex coefficients
+and the downward displacement gives a strict separating functional.
+Its last component is nonnegative. Perturb this component to be
+positive and normalize to \((P,1)\), contradicting domination.
+Thus we can duplicate the power at each candidate in turn,
+interpolate the added position and score on the same sector by
+Lemma~\ref{lem:sector}(iii), and lower the score if necessary.
+This proves monotonicity in \(h\), by treating one index at a time.
+
+Absorb positive multipliers into the pairs by homogeneity.
+For positive sums the increment is \(r q_L\) by repeated use
+of \eqref{eq:wire-shift}. Write \(Z=Z_+-Z_-\) by separating signs.
+Apply monotonicity to \(h+Z_-\le Z_++E\) and \(Z_+\le h+Z_-+E\).
+The added sums on \(T[h]\) cost the same as on \(T\), which proves
+\eqref{eq:priced-sums} by rearrangement. Take the union of the
+finite tests for both comparisons before choosing a price row.
+\end{proof}
+
+In particular, if \(Z\le Z'\) are two positive sums, then
+\(q_L(Z)\le q_L(Z')+\epsilon\) on a suitable finite test,
+for every \(\epsilon>0\). Use the free power of one row at
+the origin, whose initial pressure is zero. This applies even
+when some lengths vanish.

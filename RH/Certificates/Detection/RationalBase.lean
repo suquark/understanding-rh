@@ -1,3 +1,4 @@
+-- Modified for the v2 source cleanup. See NOTICE.
 module
 public import RH.Certificates.Detection.RationalProgram
 public import RH.Prices.Places.Joint.JointGround
@@ -8,7 +9,7 @@ import Mathlib.Tactic.Positivity
 /-! Round every location on the same mesh. Each finite list of rational
 sites is eventually fixed. The rounding rule does not test rationality. -/
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope Unified Setting FiniteRows
 open Certified Certified.Watch OneTarget Filter Topology Real
 open scoped Classical

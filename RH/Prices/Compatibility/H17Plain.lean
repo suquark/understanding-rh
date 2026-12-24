@@ -1,10 +1,11 @@
+-- Modified for the v2 source cleanup. See NOTICE.
 module
 public import RH.Prices.Compatibility.H17Cube
 
 /-! Transport an entry bound back to the prescribed layout. -/
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open Certified Filter
 open Setting Real
 open scoped Classical

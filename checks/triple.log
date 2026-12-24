@@ -1,0 +1,5 @@
+'UniformDigits.Weight.Table.Audit.bound_e' depends on axioms: [propext]
+'UniformDigits.Weight.Table.Audit.bound_f' depends on axioms: [propext]
+'UniformDigits.Weight.Table.Audit.indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Weight.Table.Audit.pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Whole.End.listing_ok' depends on axioms: [propext, Classical.choice, Quot.sound]

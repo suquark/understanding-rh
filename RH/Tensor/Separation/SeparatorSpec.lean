@@ -11,7 +11,9 @@ darts are at most `(vertices + K * k) / a` and blocks have size at most `K`.
 Importantly, this partition has a local certificate, i.e. is a function of
 additional labels uniquely determined by radius-one tests. Label bits are
 polylogarithmic in name space and shrink parameter; `K` polynomial in the
-latter. A coarse version of this statement is `HasSeparator` below.
+latter. The structure `Cut` records the partition bounds.
+The fields `SepScheme.valid` and `SepScheme.cut` give uniqueness
+of the labels and correctness of the resulting partition.
 
 This will play the role of the genus-`g` canonically certified partition
 in § "A uniquely certified surface separator" of *Exponential Approximate

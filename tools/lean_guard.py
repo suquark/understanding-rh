@@ -17,14 +17,14 @@ import time
 
 GiB = 1 << 30
 ROOT = Path(os.environ.get('RH_GUARD_DIR', Path(__file__).resolve().parents[1] / '.build' / 'guard'))
-LIMITS = dict(footprint=5*GiB, rss=10*GiB, swap=128<<20,slots=5,
+LIMITS = dict(footprint=5*GiB, rss=10*GiB, swap=128<<20,slots=8,
               pool_footprint=14*GiB,pool_rss=24*GiB)
 RAM = os.sysconf('SC_PHYS_PAGES') * os.sysconf('SC_PAGE_SIZE')
 if RAM <= 0:
     raise RuntimeError('Could not determine physical memory for the Lean guard')
-LIMITS['slots'] = min(LIMITS['slots'], max(1, RAM // (16*GiB)))
+LIMITS['slots'] = min(LIMITS['slots'], max(1, RAM // (12*GiB)))
 POLL = .2
-TRACE = Path(os.environ.get('STAGE', str(Path.cwd()/'.build/main/lib'))).resolve().parent/'lean-events.jsonl'
+TRACE = Path(os.environ.get('STAGE', str(Path.cwd()/'.build/main/lib')).split(os.pathsep)[0]).resolve().parent/'lean-events.jsonl'
 TOKEN = str(TRACE)
 
 def snapshot():
@@ -90,15 +90,30 @@ def reserve(root,lim,name):
         h=snapshot()
         with registry(root) as jobs:
             total=totals(jobs)
-            if (h['free']+h['inactive']>=min(32*GiB, RAM//3) and h['pct']>=60
+            # Some jobs map up to 3.5 GiB within four seconds. Their first
+            # sample can still be zero. Reserve that headroom on admission.
+            now=time.time()
+            pending_rss = sum(max(r["rss"], 7*GiB//2 if now-r.get("started",now)<3.6
+                                  else 2*GiB) for r in jobs.values())
+            if (pending_rss+7*GiB//2 <= lim['pool_rss']*.94 and h['free']+h['inactive']>=min(32*GiB, RAM//3) and h['pct']>=60
                     and len(jobs)<lim['slots'] and total['footprint']<lim['pool_footprint']*.7
                     and total['rss']<lim['pool_rss']*.7 and
                     all(time.time()-j['time']<3 for j in jobs.values())):
-                key=next(str(i) for i in range(lim['slots']) if str(i) not in jobs)
-                slot=(root/('slot-'+key)).open('a+')
-                fcntl.flock(slot,fcntl.LOCK_EX|fcntl.LOCK_NB)
-                jobs[key]=dict(name=name,trace=TOKEN,rss=0,footprint=0,time=time.time())
-                return key,slot,h
+                # A departing job may have cleared its registry entry just
+                # before releasing the slot lock. Keep all resource checks
+                # above and try the other slots before the next sample.
+                for i in range(lim['slots']):
+                    key=str(i)
+                    if key in jobs:
+                        continue
+                    slot=(root/('slot-'+key)).open('a+')
+                    try:
+                        fcntl.flock(slot,fcntl.LOCK_EX|fcntl.LOCK_NB)
+                    except BlockingIOError:
+                        slot.close()
+                        continue
+                    jobs[key]=dict(name=name,trace=TOKEN,rss=0,footprint=0,started=now,time=now)
+                    return key,slot,h
         time.sleep(.3)
     raise RuntimeError('no safe slot for 90 seconds')
 

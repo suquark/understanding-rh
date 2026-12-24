@@ -1,129 +1,146 @@
-\subsubsection{Selecting summands by their local norm}\label{sub:local-cut}
+\head{The coefficients used by an integer form}
+Fix a place \(v\). For each letter of the alphabet, group
+identical copies into blocks of some fixed size \(K\), leaving
+fewer than \(K\) single copies. For each block take the
+expansions of the word powers in \eqref{eq:word-saving},
+then apply its binary maps. On a full block of length \(l=hMLK\)
+the number of terms is bounded by a polynomial in \(K\).
+Choose \(K\) so that this number is at most \(2^{l/(16e)}\)
+for every letter and place. The single copies contribute a
+bounded factor, independent of \(\ell\).
 
-At a prime \(v\), dropping terms of norm below \(\tau>0\) gives
-error below \(\tau\), since \(F_v(X+Y)\le\max\{F_v(X),F_v(Y)\}\).
-In \((16,9)=(16,0)+(0,9)\) the norms are \(1/16,1\) at 2 and
-\(1,1/9\) at 3. Thus \(\tau=1\) keeps \((0,9)\) at 2 and
-\((16,0)\) at 3. For \eqref{eq:passing} we must control the
-price of the sum retained at \(\tau=e^{-Nd_v}\).
-
-Enumerate the trees of Lemma~\ref{lem:replacement} up to depth
-\(N(m+1)\) in the order of the tests. Include the separate copies
-of \(A\) in the product at each node. Starting with one summand
-at each leaf, work back to the root. To undo an insertion of
-\(U_i\), evaluate its indices at the first entry of maximum
-\(v\)-adic norm and divide by that entry. To undo a removal,
-multiply by \(U_i\). Product identities and transfers only
-reorder indices. At a sum apply the indicated maps to the
-summands of each child, leaving the other factors unchanged.
-These operations distribute over sums. Thus at the root
-\(A^N=\sum_\pi X_\pi\), with one term per path \(\pi\).
-
-We do not yet know \(d_v\). Sort the nonzero \(X_\pi\) at the
-root by decreasing norm. Start with zero and record the running
-sum after each group of equal norms. With \(s_v\) distinct norms
-this gives at most \(s_v+1\) candidates, including
-\(\sum_{F_v(X_\pi)\ge\tau}X_\pi\) for every \(\tau>0\).
-Take the union over the trees. Request the geometric tests for
-the products, maps and partial sums on each tree at these cuts.
-All lists are fixed by rational calculations before choosing prices.
-
-For a nonzero summand \(X\) at a node with product \(U\),
-let \(\ell\) count the binary additions between the node and its
-leaf. The cost \(R\) of this path, including the final payment, satisfies
+In a block of length \(l\), sum the \(b_v(w)\) over the
+occurrences of the words and denote the result by \(B_v\),
+with mean \(\bar B\) over the places. Add the exponents to get
+\(j\). The term \(Z\) after the binary map satisfies
 \[
-       \mathcal H(X)+\ell w\log 2+b_v(X)-b_v(U)\le R .
+ \lgz F_v(Z)\le B_v+j+
+     \begin{cases}0&v\ne\infty,\\4arl&v=\infty.\end{cases}
 \]
-At a leaf \(X=U\) and the payment is \(\mathcal H(U)\).
-Undoing an insertion changes \(b_v(U)\) by \(-b_i\)
-and \(b_v(X)\) by at most \(-b_i\), without raising the price.
-Restoring a factor adds \(b_i\) to both log norms and costs
-\(H_i\). On branch \(\nu\) of a sum the integral map cannot
-increase the norm or price of the term. The product changes
-from \(YU_{i_\nu}\) to \(YU_i\) with the same other factors \(Y\).
-Thus the left side increases by at most
-\(w\log t+b_{i_\nu}-b_i=c_\nu\).
+Indeed the maps are integral at the primes. At the ordinary
+place the \(2arl\) connecting bits cost \(2arl\) in log norm.
+Each output entry sums a subset of the input entries, and
+there are \(2^{2arl}\) output entries. We omit zero terms.
 
-At the root \(b_v(A^N)=Nb_1\). The shifted row of
-Lemma~\ref{lem:replacement} has first entry at most \(p_v^*-b_1\).
-Thus \eqref{eq:energy} and \(C_h\le Nh\) give
+The sign test below uses \(j+\bar B\) in both bounds of
+\eqref{eq:word-saving}. It keeps the products we can supply
+and controls the norms of those discarded.
+
+The integer form has coefficients of modulus at most
+\(2^{c\ell}\). At \(\infty\) we must also allow \(4ar\ell\)
+for the connecting bits and the output. Put \(\chi=c+4ar+1\).
+For each block take the integer
 \[
- \mathcal H(X_\pi)+\ell_\pi w\log 2+b_v(X_\pi)
- \le N(p_v^*-b_1+h)+C_h+Nb_1\le N(p_v^*+2h).
+ g=j+\ceil{\bar B+1+\chi l},\qquad
+ 1\le g-(j+\bar B+\chi l)<2.
 \]
-If \(d_v>0\), each retained term has \(b_v(X_\pi)\ge-Nd_v\).
-Its price including additions is at most \(N(p_v^*+2h+d_v)=N(H_1-h)\).
-Add in tree order by \eqref{eq:binsum}, omitting zero partial sums.
-Each \(w\log2\) has already been counted on each path.
-The resulting \(Z_v\) satisfies \eqref{eq:passing}.
-For \(d_v=0\) take zero, since \(A\) is integral.
-
-\head{One scaling factor for each tuple}
-Before choosing a geometric row, form the following proposals
-using only the rational entries of the lists.
-Discard candidates with \(F_v(A^N-Z_v)>1\).
-For each remaining candidate find the largest integer \(k_v\ge0\)
-with
+At each place keep a product precisely when
+\(\sum_{\rm blocks}g>0\). The total number kept at all places and
+over all original tests is
 \[
-       v^{k_v}\le2^{2NB},\qquad
-       v^{k_v} F_v(A^N-Z_v)\le1 .
+        O\big((m+1)2^{\ell/(16e)}2^{\ell/(16e)}\big)
+        \le 2^{\ell/(4e)}
 \]
-These are rational comparisons, and \(k_v\le2NB\) even for zero
-error. For instance, at \(v=3\) an error of norm \(1/27\)
-gives \(k_v=3\) whenever \(2^{2NB}\ge27\).
-For every tuple of candidates form the rational number
-\(c=\prod_{v\in V}v^{L-k_v}\). Use target \(cA^N\) and
-approximations \(cZ_v\), with zero approximation at infinity.
-Outside \(V\) the target is integral. At each finite \(v\in V\),
+for large \(\ell\).
+
+Let the integer form \(f\) have height at most \(c\ell\)
+and vanish on the retained products. Fix one original
+product \(W\) of binary images. At each place expand this same
+\(W\) to estimate the integer \(z=f(W)\).
+If \(z\ne0\), only discarded products can contribute. Each
+has \(\sum g\le0\), so the unit of slack in each block gives
+\(\sum_{\rm blocks}(j+\bar B)<-\chi\ell\).
+At a prime the largest term bounds the norm of the sum, hence
 \[
- F_v(c(A^N-Z_v))\le v^{-L}\le2^{-L},\qquad
- F_v(cZ_v)\le v^{k_v-L}\le2^{CL},
+ \lgz |z|_v<\sum_{\rm blocks}(B_v-\bar B)-\chi\ell .
 \]
-since \(Z_v=A^N-(A^N-Z_v)\) is integral there. Retain the proposal if
-\(c^2M^N\le 2^{-2L}\), precisely the error test at infinity.
-
-In particular, if \(\sum_v d_v\ge\log F_\infty(A)+h\),
-every tuple satisfying \eqref{eq:passing} is retained. Indeed
-\(k_v\ge\floor{Nd_v/\log v}\), since this integer passes both
-tests by \(d_v<B\) and \(e<4\). Hence
-\begin{align*}
- \log F_\infty(cA^N)
- &\le N\log F_\infty(A)-N\sum_v d_v+(L+1)\sum_v\log v\\
- &\le -2HL+(L+1)(H-1)\log 2\le -L\log 2 .
-\end{align*}
-Thus one factor chosen from entry norms gives the required
-bounds at all places.
-
-Translate the sites by the negative of a chosen site and dilate
-by a positive integer \(s\) clearing all coordinate denominators.
-Let \(D_*\) be an integer bounding the sum of the resulting lengths,
-counting each distinct site once. It is independent of \(N\).
-Require \(sNh\ge(D_*+22)(3C+3)\). Both size conditions are
-met by doubling \(L\) from 6. In Theorem~\ref{th:height} we may
-take \(\Delta=sNh\), since
-\(1+(CL+3)/\floor{L/2}\le3C+3\).
-
-Use that theorem for all retained proposals and all tasks together.
-Include the geometric tests in the preceding construction and the scalar,
-power, translation and dilation tests giving, in bits at the
-new positions,
+At \(\infty\) there is a single term. It too must have been
+discarded, so the same bound holds with
+\((c+4ar)\ell\) added on the right. The mean \(\bar B\) was taken over places for each fixed
+block of \(W\). Hence \(\sum_v(B_v-\bar B)=0\) block by
+block, even though the terms used to bound \(z\) differ.
+Summing gives
 \[
- p'(cA^N)-p'(cZ_v)
-       =\frac{s}{\log2}\big(NH_1-\mathcal H(Z_v)\big)
-                  \qquad(Z_v\ne0).
+ 0\le\sum_{v\in\mathcal P\cup\{\infty\}}\lgz|z|_v
+   < -(m+1)\chi\ell+(c+4ar)\ell <0 .
 \]
-If a retained tuple satisfied \eqref{eq:passing}, each such
-difference would be at least \(sNh/\log2\ge\Delta\),
-contradicting \eqref{eq:height}. Hence the required bound on \(\sum_v d_v\) holds.
+Hence \(z=0\). The original tests now give \(f(x_*^\ell)=0\).
 
-\head{Choosing all local values together}
-For the common geometric solution given by Theorem~\ref{th:height},
-take at each prime a row attaining \(p_v^*\). Then
+\head{Supplying a retained product}
+We also supply products of total \(g\) equal to zero, since
+these can occur as factors when we split a retained product.
+Take any nonempty product with \(\sum g\ge0\) and write
+\(l\) for its total length. There are
+at most \(l\) blocks, so the upper rounding bound for \(g\)
+gives \(-\sum_{\rm blocks}(j+\bar B)\le(\chi+2)l\).
+Put \(H_l=rNl\).
+The words cost less than \(H_l(D-1)\). By the choice of
+\(N\) and \eqref{eq:word-saving}, the total bound on the
+cost of their coefficients is
 \[
- \sum_v(H_1-p_v^*)\le\sum_v d_v+3|V|h
-    \le\log F_\infty(A)+(1+3|V|)h .
+     \sum_U\xi_U\le H_l(D-1)+\lambda(\chi+2)l
+                     < H_l(D-3/4).
 \]
-All the original inequalities now hold with errors bounded by
-fixed multiples of \(1/Q\), for every \(Q\). Eliminate the
-error from this fixed list, including the original geometric
-demands. This proves Theorem~\ref{th:rough}.
+The last inequality uses \(4\lambda(\chi+2)<rN\).
+We must also supply
+the \(2arl\) connecting bits, with \(rl\) pairs per direction.
+
+Place the internal sites according to one column at a time.
+The positions agree at each joint. Only the fixed ends have
+nonsingleton output indices, so each column gives the same term.
+Grouping the sites, multiplying comparisons and applying local
+maps compares it with products of the \(B_i\) at the following costs.
+\begin{itemize}[nosep]
+\item A factor of charge \(\rho\) needs a supply only in its
+marked column, at cost at most \(\rho+\sigma\).
+In every other column its indices are at one site.
+\item For a line in direction \(d\), the \(N\) columns in row
+\(d\) start at \(-\omega_d\) and end at \(+\omega_d\),
+before division by \(s\). All other columns agree at both ends.
+For these other columns the two linear terms in the bounds
+\(sR_d-\omega\cdot z/R_d+\sigma\) cancel. For the \(N\)
+columns listed in row \(d\), each connection saves \(R_d\).
+Thus the pair
+costs at most \(2aN(sR_d-R_d/a+\sigma)\) across the columns.
+\end{itemize}
+
+Within one copy all factors supplying \(U\) use the same
+marked column. The bound \(\xi_U\) holds for every alternative.
+Summing over the \(aN\) columns gives
+\[
+  \sum_U\xi_U+H_l F\sigma+
+        H_l\big((as-1)D+2a^2\sigma\big)
+    <H_l(asD-1/2)<H_l Q .
+\]
+Dividing by \(aN\) gives one column of cost at most
+\(H_lQ/(aN)=lrQ/a\) for the whole term.
+
+If an alternative there uses \(n_i\) copies of \(B_i\), then
+\[
+      \sum_i n_i/m_i=\frac{a}{rQ}\sum_i n_i t_i\le l.
+\] For \(b=\prod_i m_i\) repetitions
+we can use exactly \(bn_i/m_i\) groups of type \(i\), adding
+unused groups to reach \(bl\). Thus this alternative is
+supplied by \(V^l\) in the comparison. Indeed to pass at
+\(c',e'\) test its \(b\)-th power at \(bc',e'\) and use
+the resulting multiple of \(b\). Composition proves the
+same comparison for the term.
+
+\head{A finite alphabet for substitution}
+To substitute these comparisons we need a fixed finite
+alphabet even for products of unbounded length. Let \(G\ge1\) bound \(|g|\) on the finite list of blocks.
+Split a product of nonnegative total into two nonempty products
+of nonnegative total whenever possible. Each final part contains
+at most \(2G\) blocks. Indeed, for a part with at least two blocks the sum
+is less than \(G\), since otherwise a nonnegative entry can
+be removed. Remove a nonnegative entry whenever the current
+sum is nonnegative and a negative entry otherwise. The sums stay
+in \([-G,G)\). A repetition among the sums before removal
+would give a proper nonempty zero-sum part.
+
+These short products form a finite alphabet. A letter of length
+\(l\) is supplied by \(V^l\). Up to permutations at each site,
+every retained product is a word in the alphabet. Since at most
+\(2^{\ell/(4e)}\) images suffice at arbitrarily large lengths
+\(\ell\), Lemma~\ref{lem:substitution} gives \(x_*\sqsubseteq V\).
+This proves Lemma~\ref{lem:grid-prices}.\hfill\(\square\)

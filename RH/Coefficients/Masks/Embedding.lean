@@ -103,15 +103,5 @@ lemma applied_masks (M : α → Mask) (z : α → Signal R L X) (i : α) :
     (M i).Applied (T.masks M z) (fun y => Sum.inr ⟨i, y⟩) (Signal.rename Sum.inl (z i)) :=
   ((masks_embeds_iff Function.injective_id).mp (.refl _)).2 i
 
-variable {T} {U : Bose R L Z} {f : X → Z}
-
-lemma Embeds.mask (h : T.Embeds U f) (M : Mask) (z : Signal R L X) :
-    (T.mask M z).Embeds (U.mask M (Signal.rename f z)) (Sum.map f id) := by
-  rw [mask_embeds_iff (h.inj.sumMap Function.injective_id)]
-  refine ⟨h.trans (U.embeds_mask _ _), ?_⟩
-  change M.Applied _ _ (Signal.rename (Sum.inl ∘ f) z)
-  rw [← Signal.rename_rename]
-  exact U.applied_mask _ _
-
 end Bose
 end OAI.NumberTheory.ExtendedRiemannHypothesis

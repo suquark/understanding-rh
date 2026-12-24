@@ -1,0 +1,26 @@
+'BinaryUpper.first_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampSingleBand.terminal_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampSingleBand.terminal_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampSingleBand.arithmetic_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampSingleBand.install_binomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.BinomialRead.Rows.install' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampSingleBand.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampSingleBand.checked_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampSingleBand.from_binary_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk.Binary.shifted_prime_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk.Binary.ordinary_prime_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+1498 required declarations reached
+RampSingleBand.from_binary_tables, 2191 exclusions, 87107 constants, [Quot.sound, Classical.choice, propext]
+RampSingleBand.checked, 2191 exclusions, 86350 constants, [Quot.sound, Classical.choice, propext]
+RampSingleBand.checked_at, 2191 exclusions, 86348 constants, [Quot.sound, Classical.choice, propext]
+Disk.Binary.shifted_prime_bins, 2191 exclusions, 86415 constants, [Quot.sound, Classical.choice, propext]
+Disk.Binary.ordinary_prime_bins, 2191 exclusions, 86419 constants, [Quot.sound, Classical.choice, propext]
+RampSingleBand.terminal_reserve uses BinaryUpper.first_bound directly
+RampSingleBand.arithmetic_rows uses RampSingleBand.terminal_reserve directly
+RampSingleBand.arithmetic_rows uses RampSingleBand.terminal_ratio directly
+RampSingleBand.arithmetic_rows uses RampTerminal.schedule directly
+RampSingleBand.install_binomial uses RampSingleBand.arithmetic_rows directly
+RampSingleBand.install_binomial uses UniformDigits.BinomialRead.ramp directly
+UniformDigits.BinomialRead.Rows.install uses RampSingleBand.install_binomial directly
+UniformDigits.Whole.End.Single.no_initial uses UniformDigits.BinomialRead.Rows.install directly
+UniformDigits.Whole.End.Single.no_initial uses UniformDigits.BinomialRead.incompatible directly

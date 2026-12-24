@@ -1,5 +1,6 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Coefficients.Wires.FireWire
+public import RH.Coefficients.Wires.HeatBase
 @[expose] public noncomputable section
 open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope.Setting
@@ -14,28 +15,9 @@ variable {Ω : Type*} {G : Filter Ω} {K : Type} [Field K] {v₀ : AbsoluteValue
 attribute [local implicit_reducible] empty model
 variable (P : PriceDescent.Window.Family G v₀ (id : Plane → Plane)) (j₀ : R →+* K) (hnv : IsNonarchimedean v₀) {t : ℝ}
 
-include hnv in
-theorem fire_model_wire (ht : 0 < t) (r a : Pair) (h : a.b < r.b) :
-    (model (fun _ : Unit => r) (fun _ : Unit => a) (fun _ _ => (1 : R))).fire P j₀ t 1 =
-      value G (‖a.site - r.site‖ *
-        Real.log (1 / (1 - Real.exp ((a.b - r.b) / t / ‖a.site - r.site‖)))) := by
-  let T : Bose R Unit Unit := model (fun _ => r) (fun _ : Unit => a) (fun _ _ => 1)
-  rw [← oldGrid_fire]
-  refine Graded.heat_value P hnv (I := Unit) (T.grid j₀ t) () () ?_
-    (div_neg_of_neg_of_pos (sub_neg.mpr h) ht) ?_
-  · intro l d
-    have htap : T.tap () = Signal.var () := by simp [T, model, Signal.lin]
-    change MvPowerSeries.coeff d.1 (plainSeries j₀ l (T.powers d.2)) = _
-    rw [Finsupp.unique_single d.2, powers_single, htap, map_pow, plainSeries_var,
-      MvPowerSeries.coeff_X_pow]
-    simp [Finsupp.ext_iff, Unique.forall_iff]
-  · intro d hd
-    simp [grid, score, T, model, Finsupp.sum_fintype, hd]
-    ring
-
 theorem fire_nonneg [Finite X] [Finite L] [Nonempty L] (T : Bose R L X) :
-    0 ≤ T.fire P j₀ t 1 := by
-  rw [← oldGrid_fire]
+    0 ≤ T.fire P j₀ t := by
+  rw [← grid_fire]
   let a := T.grid j₀ t
   let l : L := Classical.ofNonempty
   let y : Word 1 (0 : Deg X T.I) := ⟨fun _ => 0, by simp⟩

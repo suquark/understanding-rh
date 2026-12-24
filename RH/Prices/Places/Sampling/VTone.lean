@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Coefficients.Grading.FromGlobal
 public import RH.Prices.Places.Sampling.VGrid
@@ -5,7 +6,7 @@ public import RH.Bounds.Demand.GridBudget
 public import RH.Bounds.Demand.SelectedPrice
 import Mathlib.Tactic.Linarith
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope Unified Setting FiniteRows PriceDescent
 open Certified Certified.Watch OneTarget Filter Topology Real NumberField
 open Envelope.Unified.Ceiling
@@ -50,8 +51,8 @@ lemma near (x : Live K Plane) {δ : ℝ} (hd : 0 < δ) :
   filter_upwards [near_at Z r.lay ht b n hn] with u h
   exact h.trans (add_le_add le_rfl (le_of_lt hb))
 
-lemma ceiling (x : Live K Plane) {δ : ℝ} (hd : 0 < δ) :
-    ∀ᶠ z in series Z, rate v z x ≤ z.2.H x.val + δ + Live.lower v.val.abv x := by
+lemma ceiling {a : ℝ} (ha : 0 < a) (hv : v.At a) (x : Live K Plane) {δ : ℝ} (hd : 0 < δ) :
+    ∀ᶠ z in series Z, reading v a z x ≤ z.2.H x.val + δ + a * Live.lower v.val.abv x := by
   apply (level Z).mpr
   obtain ⟨r,ht,rfl⟩ := Live.exists_raw x
   let x := Live.of r.lay r.val ht
@@ -63,15 +64,19 @@ lemma ceiling (x : Live K Plane) {δ : ℝ} (hd : 0 < δ) :
     exact WithBot.coe_le_coe.mp a
   filter_upwards [(level Z).mp (near Z x hd)] with n hn
   have cap := SmallTests.upper Z (v.current n) (chart s n) (support sub n) ht lim
-  filter_upwards [hn,cap.filter_mono (plus_le Z)] with u h q
-  exact q.trans (add_le_add_left h _)
+  let Y := ticket (r.lay.map (stepTo n)) r.val
+  filter_upwards [hn,cap.filter_mono (plus_le Z),global_nn Z Y] with u h q z
+  have t := mul_le_mul_of_nonneg_left q ha.le
+  rw [mul_add] at t
+  exact t.trans (add_le_add ((paid_hat (hv.le n) z).trans h) le_rfl)
 
-lemma limited (x : Live K Plane) : ∃ C : ℝ, ∀ᶠ z in series Z, rate v z x ≤ C := by
-  obtain ⟨C,a⟩ := (TrivialFamily.column Z).bounds.bounded x
-  change ∀ᶠ u in plus Z, u.H x.val ≤ C at a
-  refine ⟨C + 1 + Live.lower v.val.abv x,?_⟩
-  rw [← forget Z,eventually_map] at a
-  filter_upwards [ceiling Z v x zero_lt_one,a] with z h₁ h₂
+lemma limited {a : ℝ} (ha : 0 < a) (hv : v.At a) (x : Live K Plane) :
+    ∃ C : ℝ, ∀ᶠ z in series Z, reading v a z x ≤ C := by
+  obtain ⟨C,oldPrice⟩ := (TrivialFamily.column Z).bounds.bounded x
+  change ∀ᶠ u in plus Z, u.H x.val ≤ C at oldPrice
+  refine ⟨C + 1 + a * Live.lower v.val.abv x,?_⟩
+  rw [← forget Z,eventually_map] at oldPrice
+  filter_upwards [ceiling Z v ha hv x zero_lt_one,oldPrice] with z h₁ h₂
   exact h₁.trans (add_le_add_left (add_le_add_left h₂ _) _)
 
 end Certified.RationalRead.LocalBound.FiniteDemand.Probe

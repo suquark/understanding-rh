@@ -1,5 +1,6 @@
 module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Tensor.Comparison.Menu
+public import RH.Tensor.Comparison.Codes
 
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.Transcendence.Schanuel.TensorPrice
@@ -103,20 +104,71 @@ lemma shared_slices [Nonempty S] {J R : Type} [Fintype J] [CommMonoid R]
     exact loc.pull (M:=r.lay.prod w.lay) (f:=fun v => ((v.1,fun _ => x),v.2))
       (fun i _ _ u => ⟨⟨u.1,(Raw.label K (id : S → S) J).lay.refl i _⟩,u.2⟩)
 
-/-- Expand k common bits at once into the 2^k constant words. -/
-lemma coin_bits [Nonempty S] {n k : ℕ} {V : Set (Obj K S)} {z x : Obj K S}
-    (hn : 0 < n) (hz : z ∈ V^n) (rel : (z * (coin K S)^k).Res x) :
-    Single (Packets V) n x k := by
-  classical
+/-- Expose the k common bits in the binary image of each input.
+The m inputs have exactly 2^(k*m) joint assignments. -/
+lemma common_bits [Nonempty S] {b k m : ℕ} {V : Set (Obj K S)} {y : Obj K S}
+    (hb : 0 < b) (hy : (m,y) ∈ Ready (V^b * {(coin K S)^k})) :
+    Single (Ready V) (b*m) y (↑(k*m:ℕ)) := by
+  obtain ⟨hm,v,s,hv,e,h⟩ := hy
+  change v.obj ∈ (V^b * {(coin K S)^k})^m at hv
+  rw [mul_pow,← pow_mul,Set.singleton_pow,← pow_mul,coin,Raw.label_pow] at hv
+  obtain ⟨z,hz,_,rfl,eq⟩ := hv
   obtain ⟨r,rfl⟩ := z.exists_rep
-  obtain ⟨w,rfl⟩ := x.exists_rep
-  rw [coin,Raw.label_pow,← Raw.prod_obj] at rel
-  obtain ⟨f,loc,val⟩ := Obj.res_obj.mp rel
-  obtain ⟨sum,pure⟩ := shared_slices (J:=Fin k → Fin 2) r w id f loc val
-  refine Single.of_columns hn w.lay w.val _ (fun _ => 1) sum ?_ ?_
-  · intro j
-    exact ⟨r.obj,hz,Obj.res_obj.mpr ⟨_,pure j,fun _ => rfl⟩⟩
-  · rw [Real.rpow_natCast]; simp
+  let X := Fin (k*m) → Fin 2
+  let u := Raw.label K (id : S → S) X
+  have same : (r.prod u).obj = v.obj := by rw [Raw.prod_obj]; exact eq
+  obtain ⟨f,loc,bd,val⟩ := h.reindex same (u:=s) rfl
+  obtain ⟨split,pure⟩ := shared_slices (J:=X) r s (Int.castRingHom K) f loc val
+  have pos := Nat.mul_pos hb (show 0 < m from hm)
+  rw [← show s.obj = y from e]
+  refine Single.of_columns pos s.lay s.val _ _ split ?_ ?_
+  · exact fun x => ⟨pos,r,_,hz,rfl,_,pure x,fun _ => bd _,fun _ => rfl⟩
+  · rw [Real.rpow_natCast]
+    simp [X]
+
+/-- Keep all binary columns from the finitely many letters. For a word of
+length n the number of choices for the exposed labels is 2^(h*n). -/
+theorem Ready.recode [Nonempty S] {V : Set (Obj K S)} {A : Alpha K S} {b h : ℕ}
+    (hb : 0 < b) (fa : A.Finite) (sub : A ⊆ Ready (V^b * {(coin K S)^h})) :
+    ∃ D : Alpha K S, D.Finite ∧ D ⊆ Ready V ∧ ∀ n y, y ∈ Words A n →
+      AtOne D (b*n) y (↑(h*n:ℕ)) := by
+  let _ : Finite A := fa
+  have buy (i : A) : Single (Ready V) (b*i.val.1) i.val.2 (↑(h*i.val.1:ℕ)) :=
+    common_bits hb (sub i.property)
+  choose E fin ok row using buy
+  refine ⟨⋃ i, E i,Set.finite_iUnion fin, Set.iUnion_subset ok, ?_⟩
+  intro n y hy
+  refine word_induction (p:=fun n y => AtOne _ (b*n) y (↑(h*n:ℕ))) hy ?_ ?_ ?_
+  · rw [mul_zero,mul_zero,Nat.cast_zero]
+    exact AtOne.member word_one
+  · intro i y _ m
+    obtain ⟨s,J,_,w,d,eq,card,sum,cols⟩ := row ⟨(i,y),m⟩
+    exact ⟨s,J,inferInstance,w,d,eq,card,sum,fun j =>
+      words_mono (Set.subset_iUnion _ _) (cols j)⟩
+  · intro i x j y p q
+    rw [mul_add,mul_add,Nat.cast_add]
+    exact p.mul q
+
+/-- The h shared bits and one bit for the word comparison give exactly
+one bit per e letters, at every sufficiently large multiple of e*(h+1). -/
+lemma CertifiedSpan.payment [Nonempty S] {e h c : ℕ} {x : Obj K S} {V : Set (Obj K S)}
+    (test : CertifiedSpan (x^(e*(h+1))) (V^(e*(h+1)) * {(coin K S)^h}))
+    (he : 0 < e) :
+    let b := e*(h+1)
+    ∃ D : Alpha K S, D.Finite ∧ D ⊆ Ready V ∧ ∃ τ : ℕ, ∀ n ≥ τ,
+      DualBound (Words D (b*n)) ((c:ℝ)*(b*n:ℕ)) (1/(e:ℝ)*(b*n:ℕ)) (x^(b*n)) := by
+  let b := e*(h+1)
+  have hb : 0 < b := Nat.mul_pos he (Nat.succ_pos _)
+  obtain ⟨A,fa,sa,τ,checks⟩ := test.cheap (↑(c*b:ℕ)) 1 (by positivity) one_pos
+  obtain ⟨D,fd,sd,rows⟩ := Ready.recode hb fa sa
+  refine ⟨D,fd,sd,τ,?_⟩
+  intro n hn
+  have pay := (checks n hn).trans fun y hy => (rows n y hy).test _
+  rw [one_mul,←pow_mul,Nat.cast_mul,mul_assoc (c:ℝ),←Nat.cast_mul] at pay
+  refine pay.mono Set.Subset.rfl le_rfl (le_of_eq ?_)
+  push_cast
+  field_simp
+  ring
 
 end Compare
 
@@ -159,7 +211,7 @@ lemma relay [Finite X] [Fintype I] [Finite Y] (t : X → K)
       (Raw.of M t).obj :=
   relay_legs (E:=fun _ => Y) t L M c a b hold hnew hsep
 
-/-! ### Sharp shared-label summation -/
 
-/-! ### Wire prices over a field -/
+
+
 end OAI.NumberTheory.Transcendence.Schanuel.TensorPrice

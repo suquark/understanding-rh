@@ -7,8 +7,9 @@ public import RH.Bounds.PrimePowers.Readout.Defs
 # Sensor systems and prices
 
 A sensor has one input and the two-clause mask of a tent over the
-horizontal coordinate. Here we equip a sensor family with labels and a
-price at every positive scale.
+horizontal coordinate. `Sensors.bose` applies the masks to the
+labelled inputs. `Sensors.dummy` sums their reference prices at
+the given scale.
 -/
 
 @[expose] public noncomputable section

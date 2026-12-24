@@ -1,3 +1,6 @@
+% Allow a build from the same sources to reproduce the PDF in another directory.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
 \documentclass[11pt,letterpaper]{article}
 \usepackage[letterpaper,textwidth=6.23in,textheight=8.8in,centering,headheight=16pt,headsep=16pt,footskip=29pt]{geometry}
 \newcommand{\DoNotLoadEpstopdf}{}
@@ -5,12 +8,47 @@
 \usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,fancyhdr,xcolor,tikz}
 \definecolor{links}{HTML}{104F9E}
 
-\usepackage[colorlinks=true,linkcolor=links,citecolor=links,urlcolor=links,bookmarksnumbered=true,bookmarksdepth=3,linktoc=all,pdfauthor={Siyuan Zhuang},pdflang=en,pdftitle={An elementary bound for weighted prime sums in the tensor proof of the Riemann hypothesis}]{hyperref}
+\usepackage[colorlinks=true,linkcolor=links,citecolor=links,urlcolor=links,bookmarksnumbered=true,bookmarksdepth=3,linktoc=all,pdfauthor={Siyuan Zhuang},pdflang=en,pdftitle={A constructive bound for weighted prime sums in the tensor proof of the Riemann hypothesis}]{hyperref}
 \usepackage{bookmark}
+% Parts group consecutively numbered sections. Record the actual endpoints
+% before starting the next part, so a change in the text also updates the PDF.
 \makeatletter
-% Only the main headings are printed. The PDF bookmarks include all levels.
-\renewcommand*\l@section{\@dottedtocline{1}{0pt}{2.3em}}
+\newcommand*{\SectionRange}[3]{%
+  \ifnum#2=#3\relax
+    \expandafter\gdef\csname range@#1\endcsname{#2}%
+    \expandafter\gdef\csname single@#1\endcsname{}%
+  \else
+    \expandafter\gdef\csname range@#1\endcsname{#2--#3}%
+  \fi}
+\newcommand*{\partspan}[1]{\ifcsname range@#1\endcsname\csname range@#1\endcsname\else0--0\fi}
+\newcommand*{\finishpart}{%
+  \ifnum\value{part}>0\relax
+    \immediate\write\@auxout{\string\SectionRange{\thepart}{\firstsection}{\arabic{section}}}%
+  \fi}
+\renewcommand*\toclevel@part{0}
+\newlength{\partnumberwidth}
+\setlength{\partnumberwidth}{5.45em}
+\newcommand*{\partentry}[3]{%
+  \makebox[\partnumberwidth][l]{Part~#1}#2\hfill{\normalfont\small\S\ifcsname single@#1\endcsname\else\S\fi\,#3}}
+\pdfstringdefDisableCommands{%
+  \def\partentry#1#2#3{Part #1 (Section\ifcsname single@#1\endcsname\else s\fi\space #3). #2}}
+\renewcommand*\l@part[2]{%
+  \par\addvspace{1.22em}%
+  {\noindent\bfseries#1\par}%
+  \nobreak\vskip .42em}
+\renewcommand*\l@section{\@dottedtocline{1}{3.35em}{2.1em}}
+\newcommand*{\backmattertoc}{%
+  \par\addvspace{1.45em}%
+  \renewcommand*\l@section{\@dottedtocline{1}{0pt}{2.42em}}}
 \makeatother
+\newcommand{\division}[2]{%
+  \clearpage\finishpart\bookmarksetup{startatroot}%
+  \refstepcounter{part}\label{part:#1}%
+  \edef\firstsection{\number\numexpr\value{section}+1\relax}%
+  \addcontentsline{toc}{part}{\protect\partentry{\thepart}{#2}{\partspan{\thepart}}}%
+  \thispagestyle{plain}\fancyhead[R]{\small Part~\thepart}%
+  \noindent{\Large\bfseries Part \thepart.\quad #2\par}\nobreak\medskip
+  \noindent\ignorespaces}
 \pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\nouppercase{\rightmark}}
 \fancyfoot[C]{\thepage}
 \renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
@@ -46,16 +84,21 @@
 \newcommand{\norm}[1]{\lVert#1\rVert_2}
 \newcommand{\code}[1]{\texttt{#1}}
 \newtheorem{definition}[theorem]{Definition}
+\theoremstyle{definition}
 \newtheorem{example}[theorem]{Example}
+\theoremstyle{plain}
 \newtheorem{claim}[theorem]{Claim}
 \setlength{\textfloatsep}{14pt plus 2pt minus 3pt}
 \setlength{\intextsep}{14pt plus 2pt minus 3pt}
 \setcounter{tocdepth}{3}
 \allowdisplaybreaks[1]
 \input{figure-style}
+\input{example-style}
 \begin{document}
 \input{lead}
 \input{opening}
+\input{guide}
+\input{local}
 \input{comparisons}
 \input{substitution}
 \input{fees}
@@ -63,60 +106,64 @@
 \input{accuracy}
 \input{insertion}
 \input{addition}
-\input{crossing}
-\input{routes}
 \input{unique}
-\input{flat}
-\input{quadratic}
-\input{transfer}
 \input{four-gap}
-\input{gap-patch}
-\input{gap-separator}
-\input{gap-compression}
-\input{gap-recut}
-\input{gap-diagonal}
 \input{square-test}
+\input{flat}
+\input{wiresums}
+\input{quadratic}
 \input{scaling}
+\input{k8macros}
 \input{triangle-block}
+\input{motion}
 \input{copy}
 \input{labels}
-\input{mirror}
-\input{mirror-prefix}
-\input{motion}
 \input{regular}
 \input{grid}
-\input{grid-height}
-\input{local-depth}
-\input{catalogue}
+\input{matrix-price}
 \input{calibrate}
 \input{residues}
 \input{prefix}
-\input{exact-batch}
-\input{k8macros}
+\input{permutations}
+\input{factors}
+\input{mirror}
 \input{k8sharing}
 \input{k8sectors}
+\input{profiles}
 \input{k8masks}
 \input{k8probes}
 \input{k8layout}
 \input{k8angles}
 \input{k8filter}
-\input{k8increment}
 \input{ordered}
 \input{correction}
+\input{pair-examples}
+\input{k8increment}
 \input{k8assembly}
 \input{coefficients}
-\input{cuts}
 \input{digit-proof}
 \input{walk}
 \input{k8sensors}
 \input{k8extraction}
-\input{k8rows}
 \input{search}
+\input{gap-patch}
+\input{gap-separator}
+\input{gap-compression}
+\input{gap-recut}
+\input{gap-diagonal}
+\input{height-proof}
+\input{grid-height}
+\input{local-depth}
+\input{catalogue}
 \input{mixture}
 \input{moments}
 \input{radius}
-\input{recovery}
+\clearpage
+\input{dependencies}
 \input{scope}
+\input{certificate}
+\input{copy-criterion}
+\input{recovery}
 \input{verification}
 \input{literature}
 \input{navigation}

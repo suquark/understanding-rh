@@ -1,11 +1,8 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Geometry.Sharing.Lanes.PaperDemand
 
-/-! A condition on finitely many real readings is imposed uniformly on all
-nonzero targets containing specified factors. At a single optimizer the
-site list may depend on the optimizer. No coherent infinite price is used. -/
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open Certified Certified.Watch OneTarget Filter Topology Certified.Kit.LocalSheet
 open scoped Classical
 namespace Certified.Watch
@@ -24,10 +21,10 @@ lemma paper_prod {J : Type*} (s : Finset J) (y : J → Obj K Plane)
 
 lemma paper_colocate {A : Type} (x : Obj K A) (a : Plane) :
     ∀ᶠ p in paper Z, p (Obj.map (fun _ => a) x) = 0 := by
-  apply paper_raw Z ∅
-  intro T d _ r
-  simp only [Function.comp_apply,Obj.map_map]
-  exact r.colocate x _
+  obtain ⟨v,rfl⟩ := x.exists_rep
+  rw [← Raw.map_obj]
+  exact paper_pure Z (v.map (fun _ => a)) (Layout.At.pure (s := a)
+    (fun _ _ e => congrArg v.val (v.lay.separate (fun i => e i rfl))))
 
 lemma paper_star {I : Type} [Fintype I] (g : I → Plane) (a : Plane) :
     ∀ᶠ p in paper Z, p (Raw.label K g (Fin 2)).obj ≤ ∑ i, dist (g i) a := by
@@ -57,14 +54,5 @@ lemma paper_star_cost {A : Type} [Fintype A] (x : Obj K A) (g : A → Plane) (w 
       paper_star Z g w] with p le pow cap
   rw [pow,mul_comm] at le
   exact le.trans (mul_le_mul_of_nonneg_right cap (Nat.cast_nonneg _))
-
-lemma paper_half (x : Obj K Plane) {δ : ℝ} (hd : 0 < δ) :
-    ∀ᶠ p in paper Z, p x / 2 ≤ p (halfOf x) + δ := by
-  by_cases n : x = 0
-  · filter_upwards [paper_zero Z] with p zero
-    simp only [n,halfOf,map_zero,zero,zero_div,zero_add]
-    exact hd.le
-  refine ⟨{x},δ,hd,fun T nz dvd => Forces.factor nz x ?_ hd⟩
-  simpa only [Check.liveFactor,ite_eq_right n] using dvd x (Finset.mem_singleton_self _)
 
 end Certified.Watch

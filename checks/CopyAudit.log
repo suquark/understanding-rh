@@ -1,0 +1,20 @@
+LineCriterion.free_of_test checked 734 with bodies alone, 741 including types, 4 required proof links, 0 interface checks and 1 exclusions
+LineCriterion.iff_hull checked 1181 with bodies alone, 1188 including types, 6 required proof links, 0 interface checks and 1 exclusions
+LineCriterion.arbitrary_output checked 1197 with bodies alone, 1204 including types, 2 required proof links, 0 interface checks and 1 exclusions
+LineCriterion.witness checked 1049 with bodies alone, 1056 including types, 1 required proof links, 0 interface checks and 1 exclusions
+LineCriterion.copy_criterion checked 1201 with bodies alone, 1208 including types, 2 required proof links, 0 interface checks and 1 exclusions
+Permuted.identical_cuts checked 38 with bodies alone, 38 including types, 6 required proof links, 0 interface checks and 1 exclusions
+Permuted.separation checked 1562 with bodies alone, 1571 including types, 6 required proof links, 0 interface checks and 0 exclusions
+Permuted.at_ten checked 1563 with bodies alone, 1572 including types, 1 required proof links, 0 interface checks and 0 exclusions
+Permuted.compress_many checked 28 with bodies alone, 28 including types, 1 required proof links, 0 interface checks and 1 exclusions
+Permuted.many_words checked 1572 with bodies alone, 1581 including types, 7 required proof links, 0 interface checks and 0 exclusions
+Permuted.large_batch checked 12 with bodies alone, 12 including types, 1 required proof links, 1 interface checks and 1 exclusions
+Permuted.transcript_counts checked 13 with bodies alone, 13 including types, 0 required proof links, 2 interface checks and 1 exclusions
+Permuted.forced_bijection checked 17 with bodies alone, 17 including types, 2 required proof links, 1 interface checks and 1 exclusions
+Copy and permutation tests passed
+'LineCriterion.copy_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Permuted.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Permuted.at_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Permuted.many_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Permuted.large_batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Permuted.transcript_counts' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,84 +1,49 @@
-\subsection{A finite grid for all admissible price assignments}\label{sec:grid}
-Let the finite trial consist of price rules for tensors over
-\(\Q\) on a nonempty finite index set \(I\), with prescribed
-positions \(u_i\in\Q^2\). We will meet all its price rules and
-approximate every prescribed binary wire price to any given
-\(\varepsilon>0\). We use the triangle \(OXZ\) just fixed.
-Choose an integer \(N>0\) and a finite grid \(S\) in the parameter
-triangle \(\tr=\{(s,t):s,t\ge0,\ s+t\le1\}\) before reading the
-prices. Write \(D\) for the distance between marks. On each
-successful row we will find a map \(i\mapsto f_i\in S\) with
+\subsection{Approximating a finite configuration of rational points}\label{sec:grid}
+In the triangle \(OXZ\) the lengths may still vary with the row,
+but the three triangle inequalities have the fixed margin \(g\).
+Take a finite list of price rules over \(\Q\) on a nonempty
+finite set \(I\), with position \(u_i\in\Q^2\) for each site.
+We can satisfy the rules with each wire price in bits equal to
+the Euclidean distance between its endpoints.
+For rational \(\varepsilon>0\) we seek an integer \(N>0\)
+and rational marks \(f_i\) in the triangle with
 \begin{equation}\label{eq:fit}
-      |N D(f_i,f_j)-\norm{u_i-u_j}|\le\varepsilon
-      \quad\text{for every pair }i,j .
+       |N D(f_i,f_j)-\norm{u_i-u_j}|\le\varepsilon
+       \qquad (i,j\in I).
 \end{equation}
-The map can depend on the row.
-
-\head{A lower bound for the height}
-Let \(a=OX,b=OZ,c=XZ\) on this row. Each side is at most one.
-Each is also at least \(g\), by adding the two inequalities of
-Section~\ref{sec:three-rays} with that side on the right.
-Place \(O,X,Z\) at \((0,0),(a,0),(-q,h)\). To obtain the desired
-lengths we need \(q^2+h^2=b^2\) and \((a+q)^2+h^2=c^2\), so put
-\(q=(c^2-a^2-b^2)/(2a)\). Factoring the difference of squares gives
-\begin{align*}
- 4a^2(b^2-q^2)
-   &=(2ab)^2-(c^2-a^2-b^2)^2\\
-   &=(a+b-c)(a+c-b)(a+b+c)(b+c-a).
-\end{align*}
-The first two factors are at least \(g\) and sum to \(2a\), so
-one is at least \(a\). The last two are at least \(2a\) and \(g\),
-respectively. Thus \(b^2-q^2\ge g^2/2\). With \(h=\sqrt{b^2-q^2}\)
-we have \(|q|\le b\le1\) and \(g/2\le h\le1\).
-The linear map \(A(s,t)=(as-qt,ht)\) realizes the form of
-Section~\ref{sec:quadratic-form}. Indeed the squared norm of
-\(A(s,t)\) is \(a^2s^2+b^2t^2+(a^2+b^2-c^2)st\).
-The three possibly nonzero entries of \(A^{-1}\) are
-\(1/a,q/(ah),1/h\). Since \(0<g\le a\le1\), all three have
-absolute value at most \(4/g^2\).
-
-\head{Scaling and rounding}
-Let \(B=\sum_i(|u_{i1}|+|u_{i2}|)\) and take
+Set \(B=\max_i(|u_{i1}|+|u_{i2}|)\) and take
 \[
- N=\lfloor64B/g^2\rfloor+1,\qquad k=\lfloor8N/\varepsilon\rfloor+1,\qquad
- S=\{(i/(2k),j/(2k)):0\le i,j\le k,\ i,j\in\mathbb Z\}.
+ N=\floor{16B/g}+1,\qquad k=\floor{4N/\varepsilon}+1,\qquad
+ \xi=(\varepsilon/(2N))^2 .
 \]
-Request the squared-distance estimates simultaneously on \(S^2\), to
-precision \(\xi=(\varepsilon/(2N))^2\).
-On a successful row the ideal point
-\[
- x_i=(1/4,1/4)+A^{-1}u_i/N
-\]
-has both coordinates in \([1/8,3/8]\), since each displacement is
-at most \(8B/(Ng^2)\). Round both coordinates down to the nearest
-multiple of \(1/(2k)\), obtaining \(f_i\in S\).
-As \(a,|q|,h\le1\), the two coordinates of \(A(f_i)-A(x_i)\) have
-absolute values at most \(1/k\) and \(1/(2k)\). Hence its length is at
-most \(2/k\). This changes the scaled distance of each pair by at most
-\(4N/k\le\varepsilon/2\).
-Also \((v-w)^2\le|v^2-w^2|\) for \(v,w\ge0\), so
-\[
-    N|D(f_i,f_j)-\norm{A(f_i)-A(f_j)}|\le N\sqrt{\xi}=\varepsilon/2 .
-\]
-Adding these errors proves \eqref{eq:fit}, including repeated sites.
+Use the marks with coordinates in \((2k)^{-1}\Z\).
+For every pair include the tests of Section~\ref{sec:quadratic-form}
+that bound the error in squared distance by \(\xi\). Include
+the given price rules for every map from \(I\) to these marks.
+This is a finite list. Grouping indices by such a map preserves products and
+comparisons by Section~\ref{sec:substitution}.
 
-\head{Reading the tensor tests}
-For each of the
-\(|S|^{|I|}\) maps \(f:I\to S\), request the trial's nonnegativity
-tests, product equalities and certified comparisons after grouping
-each tensor at the corresponding marks. Do this before reading
-the row.
-This is legitimate even if some images coincide. Grouping preserves
-products and carries a certified comparison to a certified comparison
-by Section~\ref{sec:power}. Take these requests together with the
-ones giving \eqref{eq:fit}. On the selected map read
-\(p(V)=N p_{\rm row}(fV)\). All the homogeneous price rules survive
-multiplication by \(N\), and \eqref{eq:fit} gives the edge bounds.
-For several finite requests use the union of their sites as
-\(I\), adding singleton indices where necessary. This carries
-each certified comparison to the union by grouping along the
-inclusion. Use one map on the union. The same array at the same
-positions then has one value throughout. With the list fixed,
-elimination as in Section~\ref{sec:rows} removes the edge error
-\(\varepsilon\). The auxiliary grid and the map may change with
-\(\varepsilon\).\hfill\(\square\)
+Take a row and use its Euclidean drawing \(0,X,Z\), so
+\(A(s,t)=sX+tZ\). Each altitude is at least
+\(g/2\). Indeed projecting a vertex onto the opposite line
+makes some triangle inequality an equality, changing the two
+incident lengths by at most the altitude each. The first
+coordinate of \(A^{-1}u_i\) is the signed distance to the line
+\(0Z\) divided by the altitude from \(X\). The second uses
+\(0X\). Thus both have magnitude at most \(2B/g\) and
+\[
+          x_i=(1/4,1/4)+A^{-1}u_i/N\in[1/8,3/8]^2 .
+\]
+Round down to the mesh, obtaining \(f_i\).
+Since \(\norm{X},\norm{Z}\le1\), each displacement in the drawing
+is at most \(1/k\). Using \((v-w)^2\le |v^2-w^2|\) for
+\(v,w\ge0\), the error in \eqref{eq:fit} is at most
+\(N\sqrt{\xi}+2N/k\le\varepsilon\).
+
+Use this one map for the whole list and read
+\(p(V)=Np_{\rm row}(fV)\). The rules are homogeneous.
+This gives the requested rules on the original sites with
+wire prices within \(\varepsilon\) of the prescribed distances.
+Affine elimination on that fixed list, as in Section~\ref{sec:rows},
+makes the prices exact, even though the map and the row may
+change with \(\varepsilon\).

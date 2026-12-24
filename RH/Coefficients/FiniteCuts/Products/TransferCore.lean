@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Coefficients.Bose.TapPL
 public import RH.Coefficients.Phase.Basic
@@ -32,14 +33,6 @@ theorem On.neg (h : On T p i G A x) : On T p i G A (-x) := by
   obtain ⟨f, hf, u⟩ := h
   exact ⟨f, hf.neg, u⟩
 
-theorem On.smul (h : On T p i G A x) (r : R) : On T p i G A (r • x) := by
-  obtain ⟨f, hf, u⟩ := h
-  exact ⟨f, hf.smul r, u⟩
-
-theorem On.sum {ι : Type*} {z : ι → Signal R L X} {s : Finset ι}
-    (h : ∀ j ∈ s, On T p i G A (z j)) : On T p i G A (∑ j ∈ s, z j) :=
-  Finset.sum_induction _ (fun a => On T p i G A a) (fun _ _ => On.add) (On.const Tag.zero) h
-
 theorem On.union (h : On T p i G A x) (k : On T p i G B x) :
     On T p i G (A ∪ B) x := by
   obtain ⟨f, hf, u⟩ := h
@@ -49,9 +42,9 @@ theorem On.union (h : On T p i G A x) (k : On T p i G B x) :
   · exact le_max_of_le_left (u z hz)
   · exact le_max_of_le_right (v z hz)
 
-theorem On.full (h : On T p i G univ x) : T.Tag p i x (.const G) := by
-  obtain ⟨_, hf, v⟩ := h
-  exact hf.mono fun z => v z trivial
+theorem On.ordinary (h : On T p 0 G A x) (a : ℕ) : On T p a G A x := by
+  obtain ⟨f,v,l⟩ := h
+  exact ⟨_,Tag.ordinary v.plain,l⟩
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.FiniteCuts
 end

@@ -1,0 +1,11 @@
+'Disk.Binary.four_in_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk.Binary.phase_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk.Binary.degree_length_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk.Binary.peak_group_at applied at exactly four positions
+Disk.Binary.phase_pick applied at exactly four positions
+'Disk.Binary.pole_bound_frequent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk.Binary.peaks_of_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk.Binary.nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk.Binary.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk.Binary.bad_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk.Binary.Mix.weighted_length' depends on axioms: [propext, Classical.choice, Quot.sound]

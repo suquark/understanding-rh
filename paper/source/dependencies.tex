@@ -1,119 +1,144 @@
+\thispagestyle{plain}
 \art{fig:dependencies}{\pic{%
-  result/.style={font=\fontsize{9.3}{10.9}\selectfont,align=center,inner xsep=2.4pt,inner ysep=2pt,outer sep=1.3pt},
+  result/.style={font=\fontsize{9.2}{10.7}\selectfont,align=center,inner xsep=2pt,inner ysep=1.7pt,outer sep=1.3pt},
   edge/.style={draw=graphite,line width=.58pt,-{Stealth[length=4pt,width=3.7pt]}},
-  key/.style={result,fill=pale,minimum width=202pt,inner ysep=3.3pt}}
+  key/.style={result,fill=pale,minimum width=200pt,inner ysep=3.2pt}}
 \node[anchor=west,inner sep=0pt,font=\sffamily\bfseries] at(0,558)
   {Dependencies of the main theorems};
 \node[anchor=west,inner sep=0pt,font=\small] at(0,539)
-  {An arrow points from a result to a proof that uses it. Some intermediate steps are omitted.};
+  {Each arrow points to a result that uses the preceding one. Some intermediate steps are omitted.};
 \draw[ln] (0,529)--(438,529);
 
-\node[result] (prices) at(219,509)
-  {\textbf{Lemmas~\ref{lem:replacement}, \ref{lem:fees}}\\Finite price comparisons};
-\node[result] (insert) at(67,509)
+\node[result] (finite) at(67,508)
+  {\textbf{Lemmas~\ref{lem:finite-lift}--\ref{lem:all-lengths}}\\Tests on tensor powers};
+\node[result] (prices) at(219,508)
+  {\textbf{Lemmas~\ref{lem:replacement}, \ref{lem:fees}}\\Prices from replacements};
+\node[result] (insert) at(371,508)
   {\textbf{Theorem~\ref{th:insert}}\\Inserting sites};
-\node[result] (obstruction) at(371,509)
-  {\textbf{Theorem~\ref{th:side-obstruction}}\\Four-site obstruction};
-\node[result] (quadratic) at(219,469)
-  {\textbf{\S\ref{sec:quadratic-form}}\\Quadratic form on a triangle};
-\node[result] (square) at(67,469)
-  {\textbf{Theorem~\ref{th:sq}}\\Squared distance inequality};
-\node[result] (gap) at(371,469)
-  {\textbf{\S\ref{sec:four-certificate}, \eqref{eq:pair-margin}}\\Gap between pairings};
-\node[result] (permute) at(67,429)
-  {\textbf{Theorem~\ref{th:rows-reflection}}\\Cost of permuting indices};
-\node[result] (plane) at(371,429)
-  {\textbf{\S\ref{sec:grid}, Lemma~\ref{lem:regular}}\\Euclidean grid and minimum};
-\node[result] (height) at(219,429)
-  {\textbf{Theorem~\ref{th:height}}\\Tensor height};
-\node[result] (local) at(371,389)
-  {\textbf{Theorem~\ref{th:rough}}\\Simultaneous local prices};
-\node[result] (tests) at(219,389)
-  {\textbf{Theorem~\ref{th:prefix}, Corollary~\ref{cor:prefix}}\\Rational and residue tests};
+\draw[edge] (finite) -- (prices);
 \draw[edge] (prices) -- (insert);
-\draw[edge] (prices.south east) -- (gap.north west);
+
+\node[result] (obstruction) at(67,472)
+  {\textbf{Theorem~\ref{th:side-obstruction} (\S\ref{sec:four-proof})}\\Four-site obstruction};
+\node[result] (quadratic) at(219,472)
+  {\textbf{Lemmas~\ref{lem:weighted-count}, \ref{lem:wire-sums}, \S\ref{sec:quadratic-form}}\\Counting powers and \(d^2\)};
+\node[result] (motion) at(371,472)
+  {\textbf{Lemma~\ref{lem:motion}}\\Moving indices};
+\draw[edge] (finite) -- (obstruction);
+\draw[edge] (insert) -- (motion);
+\draw[edge] (motion) -- (quadratic);
+
+\node[result] (gap) at(67,436)
+  {\textbf{\S\ref{sec:four-certificate}, \eqref{eq:pair-margin}}\\Gap between pairings};
+\node[result] (plane) at(219,436)
+  {\textbf{\S\S\ref{sec:three-rays}--\ref{sec:grid}}\\Euclidean distances};
+\node[result] (shared) at(371,436)
+  {\textbf{\eqref{eq:fincopy-price}, \eqref{eq:finlabels}}\\Price of a common index};
 \draw[edge] (obstruction) -- (gap);
-\draw[edge] (insert.south east) -- (quadratic.north west);
-\draw[edge] (quadratic) -- (square);
-\draw[edge] (quadratic.south east) -- (plane.north west);
+\draw[edge] ([xshift=-33pt]prices.south) -- ([xshift=20pt]gap.north);
 \draw[edge] (gap) -- (plane);
-\draw[edge] (square) -- (permute);
-\draw[edge] (square.south east) -- (height.north west);
-\draw[edge] (plane) -- (height);
-\draw[edge] (height.south east) -- (local.north west);
-\draw[edge] (local) -- (tests);
+\draw[edge] (quadratic) -- (plane);
 
-\node[result] (mask) at(219,349)
+\draw[edge] (plane) -- (shared);
+
+\node[result] (local) at(67,400)
+  {\textbf{Theorem~\ref{th:rough} (\S\ref{sec:height-proof})}\\Product inequality};
+\node[result] (height) at(219,400)
+  {\textbf{Lemma~\ref{lem:grid-prices}}\\Bounds from expansions};
+\node[result] (regular) at(371,400)
+  {\textbf{Lemma~\ref{lem:regular}}\\Finite geometric tests};
+\draw[edge] (shared) -- (regular);
+\draw[edge] (motion.east) -- (437,472) -- (437,400) -- (regular.east);
+\draw[edge] (regular) -- (height);
+\draw[edge] (height) -- (local);
+
+\node[result] (tests) at(67,364)
+  {\textbf{Theorem~\ref{th:prefix}, Corollary~\ref{cor:prefix}}\\Rational and residue prices};
+\node[result] (mask) at(219,364)
   {\textbf{Theorems~\ref{th:bose}, \ref{th:mask}}\\Cost of adding powers};
-\node[result] (cycles) at(371,349)
-  {\textbf{Lemma~\ref{lem:dwork}}\\Valuations from a congruence};
-\node[result] (prefix) at(67,309)
-  {\textbf{Lemma~\ref{lem:rows-prefix}}\\A common word length};
-\node[result] (copy) at(219,309)
-  {\textbf{Theorem~\ref{th:probes}}\\Copying from powers};
-\node[result] (valuation) at(371,309)
-  {\textbf{Theorem~\ref{th:finite-tag}}\\Divisibility and local prices};
-\draw[edge] (permute) -- (prefix);
+\node[result] (projection) at(371,364)
+  {\textbf{Lemma~\ref{lem:projection}}\\Divisibility of remainders};
+\draw[edge] (local) -- (tests);
 \draw[edge] (tests) -- (mask);
-\draw[edge] (mask) -- (copy);
-\draw[edge] (mask.south east) -- (valuation.north west);
-\draw[edge] (cycles) -- (valuation);
 
-\node[result] (digits) at(67,269)
-  {\textbf{Theorem~\ref{th:digit}(i), (iii), (iv)}\\Digit costs and sizes};
-\node[result] (multi) at(192,269)
-  {\textbf{Thm.~\ref{th:digit}(ii), Cor.~\ref{cor:finite-digits}}\\Output multiplicity \(m\)};
-\node[result] (transfer) at(287,269)
-  {\textbf{Theorem~\ref{th:finite-transfer}}\\Interval test};
-\node[result] (primes) at(382,269)
+\node[result] (split) at(67,328)
+  {\textbf{Proposition~\ref{prop:read}}\\Cost of a pair};
+\node[result] (copy) at(219,328)
+  {\textbf{Theorem~\ref{th:probes}}\\Copying from powers};
+\node[result] (valuation) at(371,328)
+  {\textbf{Theorem~\ref{th:finite-tag}}\\Divisibility and local prices};
+\draw[edge] (tests) -- (split);
+\draw[edge] (mask) -- (copy);
+\draw[edge] (mask.east) -- ([xshift=-37pt,yshift=5.5pt]valuation.center);
+\draw[edge] (projection) -- (valuation);
+
+\node[result] (permute) at(67,292)
+  {\textbf{Proposition~\ref{prop:vertical}, \eqref{eq:vertical-length}}\\Permuting a word};
+\node[result] (digits) at(219,292)
+  {\textbf{Theorem~\ref{th:digit}}\\Integer rows and digit costs};
+\node[result] (primes) at(371,292)
   {\textbf{Theorem~\ref{th:finite-activation}}\\Savings from primes};
-\draw[edge] (prefix) -- (digits);
-\draw[edge] (copy.south west) -- (digits.north east);
-\draw[edge] (valuation.south) -- (primes.north);
-\node[result] (recover) at(67,229)
-  {\textbf{Proposition~\ref{prop:assembly}}\\Recording the output};
-\node[result] (strip) at(219,229)
-  {\textbf{Lemma~\ref{lem:qualify}}\\One test for all selected points};
-\node[result] (ranges) at(371,229)
-  {\textbf{\S\ref{sec:sensors}}\\Three ranges of powers};
-\draw[edge] (digits) -- (recover);
-\draw[edge] (multi.south) -- ([xshift=-14pt]strip.north);
-\draw[edge] (transfer.south) -- ([xshift=14pt]strip.north);
+\draw[edge] (split) -- (permute);
+\draw[edge] (permute) -- (digits);
+\draw[edge] (copy) -- (digits);
+\draw[edge] (valuation) -- (primes);
+
+\node[result] (recover) at(108,256)
+  {\textbf{Proposition~\ref{prop:assembly}}\\Recording the remainder};
+\node[result] (multi) at(219,256)
+  {\textbf{Theorem~\ref{th:digit-tag}}\\Multiplicity \(m\)};
+\node[result] (transfer) at(318,256)
+  {\textbf{\S\ref{sec:finite-tags}, rule (v)}\\Tag of a product};
+\draw[edge] ([yshift=-6pt]digits.west) -- ([xshift=12pt]recover.north);
+\draw[edge] (digits) -- (multi);
+\draw[edge] (transfer) -- (multi);
+\draw[edge] (transfer.north) -- ([xshift=-53pt]valuation.south);
+\node[result] (strip) at(219,222)
+  {\textbf{Corollary~\ref{cor:finite-digits}, Lemma~\ref{lem:qualify}}\\The tag on a whole strip};
+\node[result] (ranges) at(371,222)
+  {\textbf{\S\ref{sec:sensors}}\\Two families of intervals};
+\draw[edge] (multi) -- (strip);
 \draw[edge] (strip) -- (ranges);
-\draw[edge] (primes.south) -- (ranges.north);
-\node[result] (lift) at(108,189)
-  {\textbf{\S\ref{sec:extraction}, \eqref{eq:recoveredpressure}}\\Recovery before reduction};
-\node[result] (cost) at(330,189)
+\draw[edge] (primes) -- (ranges);
+
+\node[result] (lift) at(108,188)
+  {\textbf{\S\ref{sec:extraction}, \eqref{eq:recoveredpressure}}\\Binomial coefficients modulo two};
+\node[result] (cost) at(330,188)
   {\textbf{\S\ref{sec:extraction}, \eqref{eq:pressureupper}}\\Cost under the prime sum assumption};
 \draw[edge] (recover.south) -- (lift.north);
-\draw[edge] (ranges.south west) -- (lift.north east);
-\draw[edge] (ranges.south) -- (cost.north);
+\draw[edge] ([xshift=-41pt]ranges.south) -- (cost.north);
 
 \node[key] (lower) at(108,144)
-  {\textbf{Theorem~\ref{th:upper}(i)}\\For some group of coefficients on the list,\\the increase per output exceeds \(11.64\).};
+  {\textbf{\S\ref{sec:finite-test}, digit recovery}\\Every admissible pricing gives\\
+\(Y_U>Y_*+13n\) for some \(U\).};
 \node[key] (upper) at(330,144)
-  {\textbf{Theorem~\ref{th:upper}(ii)}\\If all sample sums are at least \(c+b/m\),\\every listed group gives less than \(4.53\).};
+  {\textbf{Prime divisibility}\\A long exceptional set gives a pricing\\
+with \(Y_U<Y_*+4n\) for every \(U\).};
 \draw[edge] (lift) -- (lower);
 \draw[edge] (cost) -- (upper);
 \node[result] (prime) at(219,97)
-  {\textbf{\S\ref{sec:finite-test}, Theorem~\ref{th:moving}}\\For each choice of shifts and intervals, some sample gives a sum below \(c+b/m\).};
+  {\textbf{\S\ref{sec:finite-test}, Theorem~\ref{th:moving}}\\For every choice of shifts the exceptional set has log length less than \(C_0\log 2\).};
 \draw[edge] (lower.south) -- ([xshift=-111pt]prime.north);
 \draw[edge] (upper.south) -- ([xshift=111pt]prime.north);
 \node[result] (average) at(67,55)
-  {\textbf{Theorem~\ref{th:weighted}, Corollary~\ref{cor:translated}}\\Exponential averaging};
+  {\textbf{Theorem~\ref{th:weighted}, Corollary~\ref{cor:translated}}\\Shifts for each weight};
 \node[result] (moment) at(219,55)
-  {\textbf{Lemma~\ref{lem:phase}}\\A small sum near a given phase};
+  {\textbf{Lemma~\ref{lem:phase}}\\One sample for many degrees};
 \node[result] (radius) at(371,55)
   {\textbf{Theorem~\ref{th:radius}}\\Bound on the radius};
 \node[result] (rh) at(219,15)
   {\textbf{Theorem~\ref{th:rh}}\quad Riemann hypothesis};
-\draw[edge] (prime) -- (moment);
+\draw[edge] ([xshift=-152pt]prime.south) -- (average.north);
 \draw[edge] (average) -- (moment);
 \draw[edge] (moment) -- (radius);
 \draw[edge] (radius.south) |- (rh.east);
 \draw[ln] (0,0)--(438,0);
-\stoppic}{Both estimates use the tables of Sections~\ref{sec:angles}--\ref{sec:clock}.
-Their size bounds in Theorem~\ref{th:digit}(i) also enter Section~\ref{sec:sensors}.
-Theorem~\ref{th:prefix} supplies the joint test in Theorem~\ref{th:finite-activation} and a common price assignment for the two
-bounds in Theorem~\ref{th:upper}. Figure~\ref{fig:proofmap} shows the adjusted increase per output.}
+\stoppic}{Both estimates concern the same integer rows
+from Sections~\ref{sec:angles}--\ref{sec:clock} and the same
+finite list of sectors. Theorem~\ref{th:prefix} and
+Corollary~\ref{cor:prefix} allow the upper bound to use a pricing
+admitted by the lower test.
+The radius bound excludes zeros to the right of the critical line,
+and the functional equation excludes those to its left.
+Figure~\ref{fig:proofmap} gives the outline.}
 \clearpage

@@ -1,124 +1,218 @@
-\subsection{The weighted prime average at a selected dilation}
-\label{sec:moments}
+\subsection{An upper bound for the weighted prime averages}\label{sec:moments}
 
-The union of all available translates covers
-\((-\log b,\log b]\) in logarithmic coordinates. We retain half
-this distance on each side of zero. Recalling that
-\(\log b=\nu\log X\), with \(\nu=1/(2J+100)\), put
-\[
-           T=\log X,\qquad \delta=\frac\nu2=\frac1{4J+200},
-           \qquad \delta T=\tfrac12\log b .
-\]
-We take \(\alpha\delta^2\ge 256\), fix \(\alpha\), and let
-\(k=\floor{\alpha T}\). We will show that for at least one of
-the permitted \(s\ge1\),
-\[
-                 B_k(\log s)-c\le 2X^{-\kappa_J}.
-\]
-Here we consider a choice \(\mathcal H\subset[1,b]\) of dilation
-intervals. We must check that \(W_k(T+x)\) meets the two
-hypotheses of Theorem~\ref{th:weighted} and bound the primes
-omitted by the cutoff in \eqref{eq:window}.
+To use Theorem~\ref{th:weighted} we need nonnegative weights
+whose translates sum to at most one. We obtain them by
+integrating a probability density over consecutive intervals
+of length \(c\). The choice of density comes from the series
+\(P(s)\).
 
-\head{The translated density integral}
-Recall that \(W_k(x)\) integrates the density \(f_{\alpha,k}\)
-from \(x\) to \(x+c\). The density vanishes for negative
-arguments, so a window starting to the left of zero can still
-meet the positive half-line. Substitution of \(y=\alpha v\)
-in the integral gives
+\head{The mass in a moving interval}
+Write
 \[
- W_k(x)=\int_{\alpha x_+}^{\alpha(x+c)_+}
-                e^{-y}\frac{y^k}{k!}\,dy,\qquad x_+=\max(x,0).
+      M(v)=\sum_{v-c<\log p\le v} w_p .
 \]
-Write \(P_k(y)=e^{-y}\sum_{i=0}^k y^i/i!\) for \(y\ge0\). Since
-\(P_k'(y)=-e^{-y}y^k/k!\), we have
+
+\art{fig:mass-window}{\pic{}
+\begin{scope}[x=88pt,y=1pt]
+ \foreach \x in {0,1,2,3,4} {
+   \draw[ln] (\x,0)--(\x,66) (\x,89)--(\x,159);
+   \node[below] at (\x,-2){\(\x\)};}
+ \begin{scope}[y=.75pt]
+ \foreach \y/\v in {0/0,30/0.2,60/0.4} {
+   \draw[ln] (0,\y)--(4,\y);
+   \node[left] at (-.045,\y){\(\v\)};}
+ \end{scope}
+ \node[lab,anchor=east] at (-.055,169){\(p\)};
+ \node[lab,anchor=west] at (0,169){Intervals where \(p\) contributes};
+ \node[lab,anchor=west] at (0,78){Mass of the interval \((2^{t-1},2^t]\)};
+ \node[anchor=west] at (4.16,0){\(t\)};
+ \draw[graphite,->] (0,0)--(4.13,0);
+ \node[anchor=east] at (-.045,154){\(2\)};
+ \draw[kept,line width=1.5pt] (1.0000000,154)--(2.0000000,154);
+ \fill[kept] (1.0000000,154) circle (1.9pt);
+ \draw[draw=kept,fill=white] (2.0000000,154) circle (1.8pt);
+ \node[anchor=east] at (-.045,142){\(3\)};
+ \draw[kept,line width=1.5pt] (1.5849625,142)--(2.5849625,142);
+ \fill[kept] (1.5849625,142) circle (1.9pt);
+ \draw[draw=kept,fill=white] (2.5849625,142) circle (1.8pt);
+ \node[anchor=east] at (-.045,130){\(5\)};
+ \draw[kept,line width=1.5pt] (2.3219281,130)--(3.3219281,130);
+ \fill[kept] (2.3219281,130) circle (1.9pt);
+ \draw[draw=kept,fill=white] (3.3219281,130) circle (1.8pt);
+ \node[anchor=east] at (-.045,118){\(7\)};
+ \draw[kept,line width=1.5pt] (2.8073549,118)--(3.8073549,118);
+ \fill[kept] (2.8073549,118) circle (1.9pt);
+ \draw[draw=kept,fill=white] (3.8073549,118) circle (1.8pt);
+ \node[anchor=east] at (-.045,106){\(11\)};
+ \draw[kept,line width=1.5pt] (3.4594316,106)--(4.0000000,106);
+ \fill[kept] (3.4594316,106) circle (1.9pt);
+ \draw[kept,line width=1pt,->] (3.91,106)--(4.085,106);
+ \node[anchor=east] at (-.045,94){\(13\)};
+ \draw[kept,line width=1.5pt] (3.7004397,94)--(4.0000000,94);
+ \fill[kept] (3.7004397,94) circle (1.9pt);
+ \draw[kept,line width=1pt,->] (3.91,94)--(4.085,94);
+ \begin{scope}[y=.75pt]
+ \draw[outside,line width=1.25pt] (0.0000000,0.000000)--(1.0000000,0.000000);
+ \draw[outside,fill=white] (1.0000000,0.000000) circle (1.5pt);
+ \draw[outside,line width=1.25pt] (1.0000000,25.993019)--(1.5849625,25.993019);
+ \fill[outside] (1.0000000,25.993019) circle (1.6pt);
+ \draw[outside,fill=white] (1.5849625,25.993019) circle (1.5pt);
+ \draw[outside,line width=1.25pt] (1.5849625,62.613429)--(2.0000000,62.613429);
+ \fill[outside] (1.5849625,62.613429) circle (1.6pt);
+ \draw[outside,fill=white] (2.0000000,62.613429) circle (1.5pt);
+ \draw[outside,line width=1.25pt] (2.0000000,36.620410)--(2.3219281,36.620410);
+ \fill[outside] (2.0000000,36.620410) circle (1.6pt);
+ \draw[outside,fill=white] (2.3219281,36.620410) circle (1.5pt);
+ \draw[outside,line width=1.25pt] (2.3219281,75.246920)--(2.5849625,75.246920);
+ \fill[outside] (2.3219281,75.246920) circle (1.6pt);
+ \draw[outside,fill=white] (2.5849625,75.246920) circle (1.5pt);
+ \draw[outside,line width=1.25pt] (2.5849625,38.626510)--(2.8073549,38.626510);
+ \fill[outside] (2.5849625,38.626510) circle (1.6pt);
+ \draw[outside,fill=white] (2.8073549,38.626510) circle (1.5pt);
+ \draw[outside,line width=1.25pt] (2.8073549,74.367717)--(3.3219281,74.367717);
+ \fill[outside] (2.8073549,74.367717) circle (1.6pt);
+ \draw[outside,fill=white] (3.3219281,74.367717) circle (1.5pt);
+ \draw[outside,line width=1.25pt] (3.3219281,35.741207)--(3.4594316,35.741207);
+ \fill[outside] (3.3219281,35.741207) circle (1.6pt);
+ \draw[outside,fill=white] (3.4594316,35.741207) circle (1.5pt);
+ \draw[outside,line width=1.25pt] (3.4594316,65.467181)--(3.7004397,65.467181);
+ \fill[outside] (3.4594316,65.467181) circle (1.6pt);
+ \draw[outside,fill=white] (3.7004397,65.467181) circle (1.5pt);
+ \draw[outside,line width=1.25pt] (3.7004397,92.786169)--(3.8073549,92.786169);
+ \fill[outside] (3.7004397,92.786169) circle (1.6pt);
+ \draw[outside,fill=white] (3.8073549,92.786169) circle (1.5pt);
+ \draw[outside,line width=1.25pt] (3.8073549,57.044962)--(4.0000000,57.044962);
+ \fill[outside] (3.8073549,57.044962) circle (1.6pt);
+ \end{scope}
+ \draw[accent,densely dashed] (2.5849625,0)--(2.5849625,66)
+    (2.5849625,89)--(2.5849625,142);
+ \draw[accent,thick,fill=white] (2.5849625,142) circle (2.35pt);
+ \fill[accent] (2.5849625,130) circle (2.4pt);
+ \draw[accent,thick] (2.5849625,28.9698825)--(2.8073549,28.9698825);
+ \fill[accent] (2.5849625,28.9698825) circle (2.3pt);
+ \draw[accent,fill=white] (2.8073549,28.9698825) circle (1.6pt);
+ \draw[accent,fill=white] (2.5849625,56.43519) circle (1.8pt);
+ \node[below,text=accent] at (2.5849625,-2){\(\log_2 6\)};
+\end{scope}\stoppic}{For this example take \(q=2\) and \(t=v/\log 2\).
+At each \(t\) add \(d_p\log p\) for the segments met by
+a vertical line. A filled endpoint counts and an open one does not.
+At the marked value \(2^t=6\) the interval is \((3,6]\).
+The segment for 3 ends there and only 5 contributes, so the height
+drops to \(4(\log 5)/25\).}
+
+\head{Densities from the prime series}
+Put \(s=1+\alpha(1-z)\), where \(\alpha>0\). At \(x=\log p\)
+the factor \(p^{1-s}\) is \(e^{-\alpha x}e^{\alpha xz}\).
+Take the coefficient of \(z^k\) and multiply by \(\alpha\).
+This gives the density
+\[
+ f_{\alpha,k}(x)=\alpha e^{-\alpha x}\frac{(\alpha x)^k}{k!}
+                 \quad (x\ge0,\ k=0,1,\ldots),
+\]
+extended by zero for \(x<0\). Indeed, with
+\(P_k(y)=e^{-y}\sum_{j=0}^k y^j/j!\) for \(y\ge0\), we have
+\(P_k'(y)=-e^{-y}y^k/k!\), \(P_k(0)=1\) and \(P_k(y)\to0\)
+at infinity. Thus the density integrates to one and, writing
+\(x_+=\max(x,0)\), we obtain
 \begin{equation}\label{eq:two-cuts}
-       W_k(x)=P_k(\alpha x_+)-P_k(\alpha(x+c)_+).
+ W_k(x)=\int_x^{x+c}f_{\alpha,k}(v)\,dv
+       =P_k(\alpha x_+)-P_k(\alpha(x+c)_+).
 \end{equation}
-Section~\ref{sec:mixture} gives
-\(\sum_{j\in\Z}W_k(x+jc)=1\) by adjoining the intervals of integration.
-To control a change of endpoint, keep the \(k\)-th term in
-the exponential series. This gives \(0\le f_{\alpha,k}\le\alpha\)
-everywhere. If \(x\le y\), then
-\[
- W_k(y)-W_k(x)
-  =\int_{x+c}^{y+c}f_{\alpha,k}(v)\,dv
-                 -\int_x^y f_{\alpha,k}(v)\,dv .
-\]
-Both integrals lie in \([0,\alpha(y-x)]\).
-For fixed \(\alpha\) we eventually have \(b\ge\alpha\).
-We may therefore apply Theorem~\ref{th:weighted}
-to \(W(x)=W_k(T+x)\).
 
-At a prime the shift by \(T\) cancels the scale in \(y_p\),
+A prime contributes to \(M(v-u)\) for
+\(\log p+u\le v<\log p+u+c\). For \(u\ge0\) we therefore have
+\begin{equation}\label{eq:prime-average}
+ B_k(u)=\sum_p w_p W_k(\log p+u)
+       =\int_0^\infty M(v-u)f_{\alpha,k}(v)\,dv .
+\end{equation}
+The equality follows by summing nonnegative terms.
+To sum over the degrees use the second expression in
+\eqref{eq:two-cuts}. For \(y\ge0,\ |z|<1\), sum first over
+\(\ell\ge j\). The geometric series gives
 \[
- T+y_p=\log X+\log(sp/X)=\log p+\log s .
+ \sum_{\ell\ge0} P_\ell(y)z^\ell
+   =\frac{e^{-y}}{1-z}\sum_{j\ge0}\frac{(yz)^j}{j!}
+   =\frac{e^{(z-1)y}}{1-z}.
 \]
-
-Set \(u=\log s\), so \(0\le u\le\log b\).
-Since \(\delta T=(\log b)/2\), the left side of
-\eqref{eq:window} is the part of \(B_k(u)\) with
-\(|\log p+u-T|\le\delta T\).
-
-\head{A bound outside the central interval}
-For any real \(v\) and \(x\ge0\), keeping the \(k\)-th term of
-\(\exp(\alpha x e^v)\) gives
+The interchange is absolute since \(0\le P_\ell(y)\le1\).
+Subtract at \(y=\alpha x,\alpha(x+c)\). For \(x\ge0\) and
+\(\lambda=\alpha(z-1)\) we get
 \[
- e^{-\alpha x}\frac{(\alpha x)^k}{k!}
-       \le \exp\big(\alpha x(e^v-1)-kv\big).
+ \sum_{\ell\ge0} W_\ell(x)z^\ell
+    = e^{\lambda x}\frac{1-e^{\lambda c}}{1-z}
+    = \alpha e^{\lambda x}\int_0^c e^{\lambda y}\,dy .
 \]
-If \(|\log p+u-T|>\delta T\), every \(x\) between
-\(\log p+u\) and \(\log p+u+c\) satisfies
-\(|x-T|\ge(\delta/4)(x+T)\) for large \(T\).
-Indeed \(c\le\delta T/2\), so either \(x\le(1-\delta/2)T\)
-or \(x\ge(1+\delta)T\). In the first case
-\(T-x\ge\delta T/2\) and \(x+T\le2T\).
-In the second case \((x-T)/(x+T)\ge\delta/(2+\delta)\).
+The first and last expressions agree for every complex \(z\),
+since the defining integral of \(W_\ell\) gives
+\(W_\ell(x)\le\alpha c(\alpha(x+c))^\ell/\ell!\).
+For \(0<z<1\) the generating function at \(x=\log p+u\) is a fixed
+multiple of \(p^{-\alpha(1-z)}\). Equation~\eqref{eq:prime-transform}
+therefore gives convergence after weighting by \(w_p\).
 
-Choose \(v\) of magnitude \(\delta/8\) opposite in sign to
-\(x-T\). For \(|v|\le1\) the exponential series gives
-\(e^v\le1+v+v^2\). The rounding term
-\((\alpha T-k)v\) is at most one. Thus
+\head{The range of the translates}
+The density is largest at \(x=k/\alpha\), so we choose
+the degree to put the maximum near \(T=\log X\). Set
 \[
- \begin{aligned}
-  \alpha x(e^v-1)-kv
-   &\le 1+\alpha\big((x-T)v+xv^2\big)\\
-   &\le 1-\alpha\delta^2(x+T)/32+\alpha\delta^2 x/64\\
-   &\le 1-\alpha\delta^2(x+T)/64\le1-2(x+T).
- \end{aligned}
+ \delta=\frac1{4J+200},\qquad
+ \delta T=\tfrac12\log b,\qquad
+ \alpha\delta^2\ge36,\qquad |k-\alpha T|\le t .
 \]
-Here \(\alpha\delta^2\ge256\). Throughout the window
-\(x\ge\log p+u\ge\log p\), so integrating over length \(c\)
-gives \(W_k(\log p+u)\le e\alpha c e^{-2T}p^{-2}\).
-Multiplying by \(d_p\log p\le(\log p)/p\) and summing
-over both tails bounds the total omitted mass by
-\(e\alpha c e^{-2T}\sum_{n\ge2}(\log n)/n^3=o(1/m)\). Indeed
-\(e^{-2T}=X^{-2}=m^{-4}b^{-200}\), and the remaining sum
-converges by integral comparison.
+We allow several degrees near \(\alpha T\).
+For computable \(\alpha\) a rational approximation to \(\alpha T\)
+within \(1/4\), rounded to the nearest integer with ties downwards,
+gives a starting degree within one of \(\alpha T\).
 
 \begin{corollary}\label{cor:translated}
-At any sufficiently large scale where \eqref{eq:integer} has a
-successful sample for each interval choice, each admissible
-\(\mathcal H\subset[1,b]\) contains a sample \(s\) with
+For \(t\ge\alpha\) and each such degree \(k\), one vector \(e\) satisfies
 \[
-                 B_k(\log s)-c\le 2e^{-\kappa_J T}.
+ B_k(\log s)\le G_e(s)+2/m\qquad (1\le s\le b).
 \]
+In particular \(B_k(\log s)-c\le(32\log m+2)/m\) at every
+successful sample of Section~\ref{sec:opening}.
+Under \eqref{eq:exception-u} the same vector satisfies
+\eqref{eq:block-check} and the set of \(u\in[0,\log b]\) where
+\(B_k(u)-c>\frac{32\log m+3}{m}\) has length less than \(C_0\log 2\).
 \end{corollary}
+
 \begin{proof}
-Use the same \(\mathcal H\) in every estimate.
-The integer test allows \(B=c+b/m+1/(2m)\) in
-Theorem~\ref{th:weighted}. That theorem adds \(1/(2m)\)
-and selects one sample \(s\). At the same \(s\), the primes outside
-the central interval contribute at most \(1/m\) for sufficiently
-large \(b\). Both estimates are uniform in \(A\le b\) and \(\mathcal H\) for
-fixed \(J,\alpha\). Thus
+Since \(2J+102\le36(4J+200)^2\le\alpha\le t\), we have
+\(\log(Xb^2)=(2J+102)t\log2\le t^2\le b\).
+The last inequality follows by induction from \(t=4\).
+Take \(A(y)=P_k(\alpha(T+y)_+)\). It decreases from one
+to zero. By \eqref{eq:two-cuts}, \(W_k(T+y)=A(y)-A(y+c)\),
+as required by Theorem~\ref{th:weighted}.
+
+Take \(u=\log s\) and \(x=\log p+u\), so \(y_p=x-T\).
+Outside the window of \eqref{eq:window},
+\(|x-T|\ge2\delta T\), so
+\(\delta(x+T)\le\delta|x-T|+2\delta T\le2|x-T|\).
+Take \(v\) of magnitude \(\delta/6\) with sign opposite to \(x-T\).
+For \(x\le\xi\le x+c\), keeping term \(k\) of the exponential
+series for \(\alpha\xi e^v\) gives
+\(f_{\alpha,k}(\xi)\le\alpha\exp\{\alpha\xi(e^v-1)-kv\}\).
+Since \(|v|=\delta/6\le1/6\), the exponential series gives
+\(e^v-1\le v+(e-2)v^2\le v+v^2\le1\). The choice of sign gives
+\[
+ 36\big((x-T)v+xv^2\big)=-6\delta|x-T|+x\delta^2
+                         \le-\delta^2(2x+3T).
+\]
+Using \(|k-\alpha T|\le t\) and \(\alpha\delta^2\ge36\), we obtain
 \[
  \begin{aligned}
- B_k(\log s)-c
-   &\le \frac bm+\frac1{2m}+\frac1{2m}+\frac1m\\
-   &=\frac{b+2}{m}\le\frac{2b}{m}=2e^{-\kappa_J T}.
+ \alpha\xi(e^v-1)-kv
+ &\le\alpha c+t+\alpha\big((x-T)v+xv^2\big)\\
+ &\le\alpha c+t-\alpha\delta^2(2x+3T)/36\\
+ &\le\alpha c+t-2x-3T\le-2x-2T .
  \end{aligned}
 \]
-The last equality uses \(T=(2J+100)\log b\) and
-\(\kappa_J=(J-1)/(2J+100)\).
+Here \(\alpha c+t\le t(1+c)\le T\) and \(x\ge\log p\). Integrating over
+\([x,x+c]\) gives \(W_k(x)\le\alpha c/(X^2p^2)\).
+Since \(w_p\le1\), all omitted primes together cost at most
+\[
+ \frac{\alpha c}{X^2}\sum_{d\ge2}\frac{1}{d(d-1)}
+ =\frac{\alpha c}{X^2}\le1/m .
+\]
+Adding this to \eqref{eq:window} bounds the full sum
+\eqref{eq:prime-average}. Now apply \eqref{eq:exception-u} and
+the definition of success.
 \end{proof}

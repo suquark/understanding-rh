@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Certificates.Detection.RationalStage
 public import RH.Certificates.Moves.RawBlend
@@ -72,7 +73,7 @@ def emit : Request → Option RowCode
     if live c.coeff && live d.coeff then
       some (.eq (.var (gridProduct c d)) (.plus (.var c) (.var d))) else none
   | .inr (.inr (.inl (⟨c,u⟩,a,b))) =>
-    if 0 ≤ a ∧ 0 ≤ b then
+    if 0 ≤ a ∧ 0 ≤ b ∧ a+b ≤ 1 then
       some (.le (.var (RawMove.relocate c (a • c.site + b • u)))
         (.plus (.mul a (.var c)) (.mul b (.var (RawMove.relocate c u))))) else none
   | .inr (.inr (.inr (.inl (u,k,d)))) => some (markRow u k d)
@@ -87,9 +88,6 @@ structure GroundInput where
 
 def prefixAt (n : ℕ) : GroundInput :=
   ⟨(List.range n).filterMap Encodable.decode, Issue.panelsThrough n⟩
-
-def GroundInput.grow (q : GroundInput) (n : ℕ) : GroundInput :=
-  ⟨q.geometry ++ (prefixAt n).geometry,q.arithmetic ++ (prefixAt n).arithmetic⟩
 
 def requests (q : GroundInput) : List RowCode := q.geometry.filterMap Request.emit
 

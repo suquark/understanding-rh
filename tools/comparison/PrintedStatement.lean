@@ -1,10 +1,10 @@
-import RH.Theorem
+import RH.RampMainSingle
 
 -- The exact conclusion of Theorem 1 of the manuscript.
 theorem PrintedStatement.openStrip :
     ∀ ρ : ℂ, riemannZeta ρ = 0 → 0 < ρ.re ∧ ρ.re < 1 → ρ.re = 1 / 2 := by
   intro ρ hz h
-  apply ResidueGrowth.Grid.via_integer_test ρ hz
+  apply RampSingleBand.from_binary_tables ρ hz
   · rintro ⟨n, e⟩
     rw [e] at h
     have pos := h.1

@@ -112,11 +112,11 @@ lemma row_product_zero (u : LocalIndex K → ℝ) (x : K) (hi : IsIntegral ℤ x
 
 variable {X Y : Type} [Fintype X] [Fintype Y]
 
-/-- Log-Frobenius (or finite place) bound. -/
+/-- At the ordinary place sum all entry norms. At each prime bound every entry. -/
 def LocalBound (t : LocalIndex K) (v : X → K) (a : ℝ) : Prop :=
   match t with
   | .inl place => ∀ x, RowBound place.val a (v x)
-  | .inr _ => ∑ x, ‖Rows.arch K (v x)‖ ^ 2 ≤ ((2:ℝ) ^ a) ^ 2
+  | .inr _ => ∑ x, ‖Rows.arch K (v x)‖ ≤ (2:ℝ) ^ a
 
 namespace LocalBound
 
@@ -125,14 +125,14 @@ variable {t : LocalIndex K} {a b : ℝ} {v w : X → K}
 theorem zero : LocalBound t (0 : X → K) a := by
   cases t with
   | inl place => exact fun x => RowBound.zero
-  | inr => simp [LocalBound, sq_nonneg]
+  | inr => simp [LocalBound]; positivity
 
 theorem mono (h : LocalBound t v a) (e : a ≤ b) : LocalBound t v b := by
   cases t with
   | inl place => exact fun x => (h x).mono e
   | inr =>
     simp only [LocalBound] at h ⊢
-    exact h.trans (pow_le_pow_left₀ (by positivity) (two_mono e) _)
+    exact h.trans (two_mono e)
 
 theorem comap (h : LocalBound t v a) (e : Y ≃ X) : LocalBound t (v ∘ e) a := by
   cases t with
@@ -141,22 +141,16 @@ theorem comap (h : LocalBound t v a) (e : Y ≃ X) : LocalBound t (v ∘ e) a :=
     simp only [LocalBound, Function.comp_apply] at h ⊢
     simpa only [← e.sum_comp] using h
 
-theorem entry (h : LocalBound (Sum.inr ()) v a) (x) :
-    ‖Rows.arch K (v x)‖ ≤ (2:ℝ) ^ a :=
-  le_of_sq_le_sq ((Finset.single_le_sum
-    (f := fun y => ‖Rows.arch K (v y)‖ ^ 2) (fun _ _ => sq_nonneg _) (Finset.mem_univ x)).trans h)
-    (by positivity)
-
 theorem prod {u : Y → K} (h : LocalBound t v a) (k : LocalBound t u b) :
     LocalBound t (tmul v u) (a+b) := by
   cases t with
   | inl place => exact fun _ => (h _).mul (k _)
   | inr =>
     simp only [LocalBound] at h k ⊢
-    simp_rw [Fintype.sum_prod_type, tmul_apply, map_mul, norm_mul, mul_pow,
+    simp_rw [Fintype.sum_prod_type, tmul_apply, map_mul, norm_mul,
       ← Finset.mul_sum, ← Finset.sum_mul]
-    rw [two_add, mul_pow]
-    exact mul_le_mul h k (Finset.sum_nonneg fun _ _ => sq_nonneg _) (sq_nonneg _)
+    rw [two_add]
+    exact mul_le_mul h k (Finset.sum_nonneg fun _ _ => norm_nonneg _) (by positivity)
 
 end LocalBound
 

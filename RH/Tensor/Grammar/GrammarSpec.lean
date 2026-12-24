@@ -11,18 +11,15 @@ public import RH.Tensor.Diagonal.Near
 This part adapts the framed-map compression and diagonal theorem in
 *Exponential approximate stabilizer rank and Pauli tests for product states*.
 Compare the earlier planar-map architecture under
-`OAI/LinearAlgebra/SpectralBooks`. Two changes:
+`OAI/LinearAlgebra/SpectralBooks`. The construction has two features.
 * The patch rule is modular here (numerics adapted from
   *Robust Euclidean tensor costs and coefficient lower bounds for arithmetic circuits*).
 * We use a grammar generating open disk maps via balanced multisets of finite local
   records. This gives a particularly simple interface on the computation side,
   without isomorphism classes or multiplicity factors.
 
-This file states the compression theorem. It is a pointwise statement, for any tuple
-of small disk maps ("slabs") and any setting of all their terminal bits, and for *one*
-external dyadic factor on the whole tuple. It applies even if the tuple is assembled
-from terms in some larger sum. The compressed data works for all such evaluations
-(only a bound on the total number of terminals is fixed).
+The slab value below sums the signed contributions of all states
+with the prescribed terminal bits. It is the input to the marked rounds.
 -/
 
 @[expose] public section
@@ -66,42 +63,7 @@ def value (x : Fin b → Bool) : ℤ :=
 
 end Slab
 
-namespace Grammar
-
-/-- Result of compressing a library of slabs. -/
-structure Compression (s : Scale) (z t : ℕ) {A : Type} {b : A → ℕ}
-    (S : ∀ a, Slab (b a)) where
-  D : Type
-  [finite : Finite D]
-  dim : Nat.card D ≤ s.B 1
-  costGate : CostGate D
-  slope (d : D) : |costGate.slope d| ≤ 1
-  limit (d : D) : |costGate.limit d| ≤ s.D
-  top : costGate.slope costGate.τ = 1
-  zero : costGate.limit costGate.τ = 0
-  kit (a : A) : Kit (b a) D
-  records (a : A) : Nat.card (kit a).R ≤ 2^(s.B (t+100))
-  charge (a : A) (r : (kit a).R) (d : D) : |(kit a).charge r d| ≤ 2^(s.B 1)
-  near {I : Type} [Fintype I] (a : I → A)
-      (h : ∑ i, b (a i) ≤ s.N * s.B z)
-      (x : ∀ i, Fin (b (a i)) → Bool) (j : ℤ) (hj : j ≤ 0) :
-      Near (err (s.N * s.B z * s.B 1))
-        ((2:ℝ)^j * ((∏ i, (S (a i)).value (x i) : ℤ) : ℝ))
-        (bundleValue (fun i => kit (a i)) costGate x j)
-  bounds {I : Type} [Fintype I] (a : I → A)
-      (h : ∑ i, b (a i) ≤ s.N * s.B z)
-      (x : ∀ i, Fin (b (a i)) → Bool) (j : ℤ) (hj : j ≤ 0)
-      (c : ∀ i, (kit (a i)).Cfg (x i)) :
-      let cost := ∑ i, (kit (a i)).cost (c i).rows
-      costGate.Accept j cost →
-        (∑ i, (c i).rows.card ≤ s.N * s.B z * s.B 1) ∧
-        -(s.D:ℤ) ≤ costGate.exponent j cost ∧ costGate.exponent j cost ≤ 0
-
-attribute [instance] Compression.finite
-
-end Grammar
-
-/-- Both cuts may take the same bound on the number of vertices. -/
+/-- Initial exponent for the bound on the number of vertices. -/
 abbrev cutSize : ℕ := 10^1400
 
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal

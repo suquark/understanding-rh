@@ -1,94 +1,52 @@
-module
 -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
-public import RH.Coefficients.Exchange.SeriesBlocks
+module
+public import Mathlib.Algebra.MvPolynomial.Equiv
+public import RH.Tensor.Identities.Coefficient
 
-/-!
-# Extracting a block of power-series variables (right block outermost)
+/-! First take coefficients of the fresh variables Y. These coefficients
+are polynomials in the old variables X. -/
+@[expose] public noncomputable section
+namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Slices
+open MvPolynomial
+variable {X Y R : Type} [CommSemiring R]
 
-A version of `sumEquiv` useful for extracting coefficients
-in fresh variables added to an existing system. Includes a pure-tensor
-coefficient rule over a commutative semiring.
--/
+def collectRight : MvPolynomial (X ⊕ Y) R ≃ₐ[R] MvPolynomial Y (MvPolynomial X R) :=
+  (sumAlgEquiv R X Y).trans (commAlgEquiv R X Y)
 
-@[expose] public section
-noncomputable section
-
-namespace OAI.NumberTheory.ExtendedRiemannHypothesis.SeriesBlocks
-
-open MvPowerSeries
-
-variable {σ τ R : Type*} [CommSemiring R]
-
-/-- Collect the fresh variables on the outside. -/
-def sumEquivRight :
-    MvPowerSeries (σ ⊕ τ) R ≃ₐ[R] MvPowerSeries τ (MvPowerSeries σ R) :=
-  (renameEquiv R (Equiv.sumComm σ τ)).trans sumEquiv
-
-lemma coeff_sumEquivRight (a : MvPowerSeries (σ ⊕ τ) R) (s t) :
-    coeff s (coeff t (sumEquivRight a)) = coeff (sumIndex (s, t)) a := by
-  rw [sumEquivRight, AlgEquiv.trans_apply, coeff_sumEquiv, renameEquiv_apply]
-  let e := Equiv.sumComm σ τ
-  have h : (sumIndex (s, t)).embDomain e.toEmbedding = sumIndex (t, s) := by
-    rw [Finsupp.embDomain_eq_mapDomain]
-    ext i
-    obtain ⟨i, rfl⟩ := e.surjective i
-    refine (Finsupp.mapDomain_apply_of_injective e.injective _ i).trans ?_
-    cases i <;> rfl
-  rw [← h]
-  exact coeff_embDomain_rename e.toEmbedding _ _
-
-@[simp] lemma sumEquivRight_X_inr (j : τ) :
-    sumEquivRight (X (Sum.inr j) : MvPowerSeries (σ ⊕ τ) R) = X j := by
-  simp [sumEquivRight]
-
-private lemma map_inl (s : σ →₀ ℕ) :
-    s.mapDomain Sum.inl = sumIndex (s, (0 : τ →₀ ℕ)) := by
-  ext (i|i)
-  · exact Finsupp.mapDomain_apply_of_injective Sum.inl_injective _ i
-  · exact Finsupp.mapDomain_of_notMem_range _ _ (by simp)
-
-@[simp] lemma sumEquivRight_rename_inl [Finite σ] (a : MvPowerSeries σ R) :
-    sumEquivRight (τ := τ) (rename Sum.inl a) = C a := by
+lemma coeff_right (f : MvPolynomial (X ⊕ Y) R) (d : X →₀ ℕ) (e : Y →₀ ℕ) :
+  coeff d (coeff e (collectRight f)) = coeff (d.sumElim e) f := by
   classical
-  apply ext_blocks
-  intro t s
-  rw [coeff_sumEquivRight, coeff_rename, coeff_C]
-  split
-  · subst t
-    rw [Finset.sum_eq_single s]
-    · simp [map_inl]
-    · simp [map_inl]
-  · rw [map_zero]
-    rw [Finset.sum_eq_zero]
-    simp [map_inl]
-    grind
+  induction f using MvPolynomial.induction_on' with
+  | add p q hp hq => simp only [map_add,coeff_add_apply,hp,hq]
+  | monomial m r =>
+    obtain ⟨⟨a,b⟩,rfl⟩ := Finsupp.sumFinsuppAddEquivProdFinsupp.symm.surjective m
+    have h : collectRight (monomial (a.sumElim b) r) = monomial b (monomial a r) := by
+      change collectRight (monomial (Finsupp.sumFinsuppAddEquivProdFinsupp.symm (a,b)) r) = _
+      simp [collectRight,sumAlgEquiv,commAlgEquiv,monomial]
+    change coeff d (coeff e (collectRight (monomial (a.sumElim b) r))) =
+      coeff (d.sumElim e) (monomial (a.sumElim b) r)
+    have hh : a.sumElim b = d.sumElim e ↔ a = d ∧ b = e :=
+      Finsupp.sumFinsuppAddEquivProdFinsupp.symm.injective.eq_iff.trans (Iff.of_eq (Prod.mk.injEq a b d e))
+    rw [h]
+    simp only [coeff,coeff_monomial,hh]
+    split_ifs <;> simp_all
 
-private lemma map_inr (t : τ →₀ ℕ) :
-    t.mapDomain Sum.inr = sumIndex ((0 : σ →₀ ℕ), t) := by
-  ext (i|i)
-  · exact Finsupp.mapDomain_of_notMem_range _ _ (by simp)
-  · exact Finsupp.mapDomain_apply_of_injective Sum.inr_injective _ i
+lemma collect_inl (f : MvPolynomial X R) : collectRight (rename (Sum.inl : X → X ⊕ Y) f) = C f := by
+  induction f using MvPolynomial.induction_on with
+  | C r => simp [collectRight]
+  | add p q hp hq => rw [map_add,map_add,hp,hq,map_add]
+  | mul_X p i hp => rw [map_mul,map_mul,hp,map_mul,rename_X]; simp [collectRight]
 
-@[simp] lemma sumEquivRight_rename_inr [Finite τ] (a : MvPowerSeries τ R) :
-    sumEquivRight (σ := σ) (rename Sum.inr a) = map C a := by
-  classical
-  apply ext_blocks
-  intro t s
-  rw [coeff_sumEquivRight, coeff_rename, coeff_map, coeff_C]
-  split
-  · subst s
-    rw [Finset.sum_eq_single t]
-    · simp [map_inr]
-    · simp [map_inr]
-  · rw [Finset.sum_eq_zero]
-    simp [map_inr]
-    grind
+lemma collect_inr (f : MvPolynomial Y R) : collectRight (rename (Sum.inr : Y → X ⊕ Y) f) = map C f := by
+  induction f using MvPolynomial.induction_on with
+  | C r => simp [collectRight]
+  | add p q hp hq => rw [map_add,map_add,hp,hq,map_add]
+  | mul_X p i hp => rw [map_mul,map_mul,hp,map_mul,rename_X]; simp [collectRight]
 
-lemma coeff_block_mul [Finite σ] [Finite τ] (s t)
-    (a : MvPowerSeries σ R) (b : MvPowerSeries τ R) :
-    coeff (sumIndex (s, t)) (rename Sum.inl a * rename Sum.inr b) =
-      coeff s a * coeff t b := by
-  rw [← coeff_sumEquivRight, map_mul, sumEquivRight_rename_inl,
-    sumEquivRight_rename_inr, coeff_C_mul, coeff_map, coeff_mul_C]
+lemma coeff_block_mul (s : X →₀ ℕ) (t : Y →₀ ℕ) (a : MvPolynomial X R) (b : MvPolynomial Y R) :
+    coeff (s.sumElim t) (rename Sum.inl a * rename Sum.inr b) = coeff s a * coeff t b := by
+  rw [← coeff_right,map_mul,collect_inl,collect_inr,coeff_C_mul_apply,coeff_map_apply,
+    mul_comm,coeff_C_mul_apply,mul_comm]
 
-end OAI.NumberTheory.ExtendedRiemannHypothesis.SeriesBlocks
+end OAI.NumberTheory.ExtendedRiemannHypothesis.Slices
+end

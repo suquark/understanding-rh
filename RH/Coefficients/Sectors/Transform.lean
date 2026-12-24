@@ -1,6 +1,7 @@
 module
 -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Coefficients.Sectors.Axes
+public import RH.Coefficients.Bose.Face
 
 /-!
 # Blocking a local transformation: algebra
@@ -74,8 +75,9 @@ structure Transform (v : AbsoluteValue K ℝ)
   hp : (a.label.center.prod (a.degreeView.prod (b.degreeView.prod (View.atom s Q)))).Pure
     (fun z => U z.1 z.2.1 z.2.2.1 z.2.2.2)
   hfin : ∀ l e j, (Function.support (fun d => a.coeff l d * φ (U l d e j))).Finite
-  hcoeff : ∀ l' e j, (if g l' = j then b.coeff l' e else 0) =
-    ∑ᶠ l : {l // f l = l'}, ∑ᶠ d, a.coeff l d * φ (U l d e j)
+  hcoeff : ∃ w : Deg Y J →+ ℝ, ∀ l' e j, Bose.OnFace (w e)
+    (∑ᶠ l : {l // f l = l'}, ∑ᶠ d, a.coeff l d * φ (U l d e j))
+    (if g l' = j then b.coeff l' e else 0)
   hscore : ∀ l d e j, a.coeff l d * φ (U l d e j) ≠ 0 → b.score e ≤ a.score d + η
 
 /-- Sector indices of length `N`, total `d`. -/
@@ -137,21 +139,40 @@ theorem score (h : T.Live m n e d) :
   have := Finset.sum_le_sum (s := Finset.univ) (fun i _ => T.hscore _ _ _ _ (h i))
   simpa [← map_sum, sum_deg, Finset.sum_add_distrib] using this
 
-/-- Expand the single-letter output term over source labels, still leaving an
-inner sum over degree. -/
-private theorem expand [Fintype L] (y : T.Dst m n e) (i : Fin (m * n)) :
-    (if T.g (y.1 i) = y.2.2 i then b.coeff (y.1 i) (T.deg y.2 i) else 0) =
-      ∑ l, if T.f l = y.1 i then ∑ᶠ d, T.term y.2 i l d else 0 := by
-  rw [T.hcoeff, finsum_eq_sum_of_fintype, ← Finset.sum_filter]
-  symm
-  exact Finset.sum_subtype _ (fun l => by simp) _
+/-- The kernel may first produce higher-weight terms. On each live
+target sector the total weight is zero, so none of those terms contributes.
+The auxiliary index may itself depend on the label. -/
+private theorem expand [Fintype L] (good : b.sector n e ≠ 0) (y : T.Dst m n e) :
+    T.output m n e y =
+      ∏ i, ∑ l, if T.f l = y.1 i then ∑ᶠ d, T.term y.2 i l d else 0 := by
+  obtain ⟨w,hw⟩ := T.hcoeff
+  have hw0 : w e = 0 := by
+    obtain ⟨x,hx⟩ := Function.ne_iff.mp good
+    have hn : b.sector n e x ≠ 0 := hx
+    rw [← x.2.sum_eq, map_sum]
+    exact Finset.sum_eq_zero (fun i hi =>
+      (hw (x.1 i) (x.2 i) (T.g (x.1 i))).weight_zero
+        (by rw [ite_eq_left rfl];exact Finset.prod_ne_zero_iff.mp hn i hi))
+  have part (i : Fin (m*n)) : Bose.OnFace (w (T.deg y.2 i))
+      (∑ l, if T.f l = y.1 i then ∑ᶠ d, T.term y.2 i l d else 0)
+      (if T.g (y.1 i) = y.2.2 i then b.coeff (y.1 i) (T.deg y.2 i) else 0) := by
+    have hh := hw (y.1 i) (T.deg y.2 i) (y.2.2 i)
+    rw [finsum_eq_sum_of_fintype] at hh
+    rw [←Finset.sum_filter]
+    suffices (∑ l ∈ Finset.univ.filter (fun l => T.f l = y.1 i),
+        ∑ᶠ d, T.term y.2 i l d) =
+        ∑ l : {l // T.f l = y.1 i}, ∑ᶠ d, T.term y.2 i l d by rw [this]; exact hh
+    exact Finset.sum_subtype _ (fun l => by simp) _
+  have prod := Bose.OnFace.hot_product part
+  rw [←map_sum, T.sum_deg,map_nsmul,hw0,smul_zero] at prod
+  exact prod.eqn.trans (ite_eq_left rfl)
 
-theorem output_eq_sum [Finite L] (t : Finset (Deg X I)) (ht : ∀ d, T.Live m n e d → d ∈ t) :
+theorem output_eq_sum [Finite L] (good : b.sector n e ≠ 0) (t : Finset (Deg X I)) (ht : ∀ d, T.Live m n e d → d ∈ t) :
     T.output m n e = ∑ d ∈ t, T.piece m n e d := by
   let := Fintype.ofFinite L
   let (d : Deg X I) := Fintype.ofFinite (Word (m * n) d)
   funext y
-  simp_rw [output, T.expand, Finset.sum_apply, piece, finsum_eq_sum_of_fintype,
+  simp_rw [T.expand good, Finset.sum_apply, piece, finsum_eq_sum_of_fintype,
     Fintype.sum_prod_type]
   rw [Fintype.prod_sum, Finset.sum_comm]
   refine Finset.sum_congr rfl fun l _ => ?_

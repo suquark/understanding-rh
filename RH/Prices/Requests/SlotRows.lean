@@ -1,11 +1,11 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Station.FiniteTests
-public import RH.Prices.Derivation.Joint
+public import RH.Prices.Derivation.Global
 
 /-! Exact observations on a prescribed finite list of menu entries, including
 all product identities and the specified admissible disjunctions. -/
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice WireGeometry Cube
+open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice WireGeometry
 open Filter Topology GridApprox Book Schedule Tensor.Tropical.Units
 open OneTarget FinitePrice
 open scoped Classical Pointwise
@@ -72,9 +72,6 @@ theorem batch (X : I → Plane) (s : Finset (Item K I)) (e : Checks K I) :
 
 variable {B : Kit K} {X : I → Plane} {s : Finset (Item K I)} {e : Checks K I}
   {T : Obj K I} {b : ℝ}
-
-def Eligible (B : Kit K) (X : I → Plane) (T : Obj K I) (a : LowerTest K I) :=
-  a.T = T ∧ a.Allows (B.rules I).use ∧ Sized a X
 
 /-- Index just this finite set. Every table on the numbered slots gives
 the very same values on all the specified products and alternatives. -/

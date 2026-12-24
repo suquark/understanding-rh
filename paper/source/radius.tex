@@ -1,217 +1,92 @@
 \subsection{The radius of convergence of the series of prime counts}\label{sec:poles}
 
-Theorem~\ref{th:weighted} and Corollary~\ref{cor:translated}
-give an upper bound for the coefficients at a dilation \(s\).
-We show how a pole affects those same coefficients as we vary
-the intervals in which \(s\) is chosen.
-
-\head{The generating function of the weighted counts}
-Put \(\lambda=\alpha(z-1)\). Summing the exponential series
-gives \(\sum_{k\ge0} f_{\alpha,k}(x)z^k=\alpha e^{\lambda x}\)
-for \(x\ge0\). Integrate from \(\log p+u\) to \(\log p+u+c\)
-and then sum over the primes. We obtain
+For \(u\ge0\), sum the one-prime generating identity of
+Section~\ref{sec:moments} at \(x=\log p+u\), with weights \(w_p\).
+Taking \(\lambda=\alpha(z-1)\) gives
 \begin{equation}\label{eq:prime-generator}
  \sum_{k\ge0} B_k(u)z^k
     =e^{\lambda u}\frac{1-e^{c\lambda}}{1-z}P(1-\lambda),
            \qquad |z|<1 .
 \end{equation}
 The computation at \(|z|\) proves absolute convergence because
-\(1+\alpha(1-|z|)>1\). The pole at \(z=1\) contributes \(c/(1-z)\).
-Let \(R_\alpha\) denote the radius of convergence of
+\(1+\alpha(1-|z|)>1\). Subtract the expected mass \(c\)
+from each coefficient and write \(R_\alpha\) for the radius
+of \(H_0\), where
 \begin{equation}\label{eq:radius-series}
-              \sum_{k\ge0}\big(B_k(0)-c\big)z^k .
+ H_u(z)=\sum_{k\ge0}(B_k(u)-c)z^k .
 \end{equation}
 
-A pole \(a\) contributes a multiple of
-\(e^{\alpha(a-1)u}a^{-k}\) to the coefficient of degree \(k\).
-The contribution of a conjugate pair can change sign. To use
-our upper bound we need the contribution to be positive.
-Writing \(u=\log s\), we can choose the intervals for \(s\)
-after the degree has been fixed. We first show how this places
-\(u\) near a maximum of the cosine from a given pair.
-We also need \(u\to\infty\) to distinguish poles of equal modulus
-by their real parts, and \(u=o(k)\) to keep the poles of larger
-modulus negligible.
-
-\begin{lemma}\label{lem:phase}
-Fix \(J\) and \(\alpha\) as in Section~\ref{sec:moments}. At
-each \(A=1,2,\ldots\) choose a scale \(t\) passing all the integer
-tests in Section~\ref{sec:opening}, with \(b\ge A\). Let
-\(\gamma\ne0\) be fixed. Prescribe a phase \(\phi\) separately at
-each scale. There are samples \(s\), for all sufficiently large
-\(A\), with \(u=\log s\) satisfying
-\[
- \begin{gathered}
-      u\to\infty,\qquad u/T\to0,\qquad
-                 e^{i(\gamma u+\phi)}\to1,\\
-          B_k(u)-c\le2e^{-\kappa_J T},
-          \qquad k=\floor{\alpha T}.
- \end{gathered}
-\]
-\end{lemma}
-\begin{proof}
-Theorem~\ref{th:moving} ensures that each scale can be chosen.
-We use just one successful \(t\) for each \(A\).
-Once \(t\) is fixed, so are \(T=(2J+100)\log b\) and
-\(k=\floor{\alpha T}\). In particular the prescribed phase
-may depend on \(k\). We will select the intervals after fixing
-this phase, then use the arithmetic bound to select a sample.
-We have \(T\to\infty\) since \(b\ge A\). Write
-\(v=\floor{\log_2m}\) and take \(h=\ceil{v/A}\). Then
-\(v\le Ah\) and \(h\le v\le Av\).
-Mark the first \(h\) solutions of
-\(\gamma x+\phi\in2\pi\Z\) on \([\sqrt{T},\infty)\).
-The first is within \(2\pi/|\gamma|\) of \(\sqrt T\) and
-successive ones are \(2\pi/|\gamma|\) apart. Thus the last
-is at most \(\sqrt{T}+2\pi h/|\gamma|\). This is \(o(T)\)
-because \(v\le2\log m\le T\) and
-\(h/T\le1/T+1/A\), regardless of how quickly \(t\) grows.
-
-By the interval observation in Section~\ref{sec:opening},
-at most \(h-1\) of the \(h\) intervals \([x,x+3/A]\) around
-the marked points \(x\), in logarithmic coordinates, can lack
-a sample satisfying Corollary~\ref{cor:translated}.
-Indeed these intervals are disjoint for large \(A\), since
-\(3/A<2\pi/|\gamma|\), and
-\[
- \sqrt T+\frac{2\pi h}{|\gamma|}+\frac3A
-       <\frac{T}{2J+100}=\log b
-\]
-eventually for fixed \(J\). Hence one has a sample \(s\)
-with \(0\le\log s-x\le3/A\). As \(e^{i(\gamma x+\phi)}=1\),
-\[
- |e^{i(\gamma\log s+\phi)}-1|
-    = |e^{i\gamma(\log s-x)}-1|\le 3|\gamma|/A .
-\]
-Also \(\sqrt T\le\log s\le\sqrt T+2\pi h/|\gamma|+3/A=o(T)\).
-\end{proof}
-
-\art{fig:phases}{\pic{}
-\begin{scope}[shift={(10,18)}]
- \foreach \x in {44,186,328}{
-   \fill[midfill](\x,-22) rectangle (\x+15,31);
-   \draw[ink,line width=2pt] (\x+3,-6)--(\x+8,-6);}
- \draw[ln,->] (0,0)--(404,0) node[right]{\(u\)};
- \draw[smooth,domain=0:395,samples=240,graphite]plot(\x,{25*cos((\x-44)/142*360)});
- \draw[accent,dotted,thick](192,-6)--(192,{25*cos(6/142*360)});
- \fill[accent](192,{25*cos(6/142*360)})circle (2.4pt);
- \fill[accent](192,-6)circle (2.1pt);
- \draw[accent](192,{25*cos(6/142*360)})--(209,31)--(216,31);
- \node[lab,anchor=west,text=accent]at(218,31){selected sample};
- \node[lab,anchor=east] at(88,44){\(\cos(\gamma u+\phi)\)};
- \node[lab,anchor=north] at(51,-23){\(3/A\)};
- \draw[graphite] (44,-25)--(44,-22) (59,-25)--(59,-22) (44,-24)--(59,-24);
-\end{scope}\stoppic}{Mark intervals of length \(3/A\) to the right of successive
-maxima, beginning at the first maximum beyond \(\sqrt T\).
-Each shaded interval contains one of the allowed intervals for
-\(\log s\) (black segment). The bound holds at a sample in at
-least one of them. The horizontal lengths are schematic.}
-
-\head{Continuation and the real axis}
-We need the zeta function only for \(\operatorname{Re}s>0\)
-until the final symmetry argument. Partial summation gives
+\head{Continuation of the zeta function and its real pole}
+For \(\operatorname{Re}s>1\), partial summation gives
 \[
  \zeta(s)=s\int_1^\infty\frac{\floor{x}}{x^{s+1}}\,dx
-      =\frac{s}{s-1}-s\int_1^\infty\frac{x-\floor{x}}{x^{s+1}}\,dx .
+   =\frac{s}{s-1}-s\int_1^\infty\frac{x-\floor{x}}{x^{s+1}}\,dx .
 \]
-The first integral is used for \(\operatorname{Re}s>1\).
-The last integral converges locally uniformly in
-\(\operatorname{Re}s>0\), even after differentiation, since
-\(\int_1^\infty(1+\log x)x^{-1-\epsilon}\,dx<\infty\) for
-\(\epsilon>0\). This gives continuation with a simple pole at 1.
-For \(0<s<1\) both terms on the right are negative.
-There is no zero in \(\operatorname{Re}s>1\), by the absolutely
-convergent Euler product.
+The last integral and its derivative converge locally uniformly
+for \(\operatorname{Re}s>0\) by comparison with
+\((1+\log x)x^{-1-\epsilon}\) for suitable \(\epsilon>0\).
+Thus there is a simple pole at 1 and no real zero in \((0,1)\),
+where both terms are negative. The Euler product excludes zeros
+for \(\operatorname{Re}s>1\).
 
-To exclude zeros on \(\operatorname{Re}s=1\), write
-\(D(s)=-\zeta'(s)/\zeta(s)\). For real \(v\ne0,\ \sigma>1\),
+At a zero of order \(l\), logarithmic differentiation of
+\(\zeta(s)=(s-\rho)^lH(s)\), \(H(\rho)\ne0\), gives
+\(D(s)=-l/(s-\rho)-H'(s)/H(s)\). At 1 the residue of \(D\) is 1.
+For \(v\ne0,\ \sigma>1\),
 \[
-     3D(\sigma)+4\operatorname{Re}D(\sigma+iv)
-          +\operatorname{Re}D(\sigma+2iv)\ge0 .
+ 3D(\sigma)+4\operatorname{Re}D(\sigma+iv)
+              +\operatorname{Re}D(\sigma+2iv)\ge0
 \]
-For each prime power \(d=p^\nu\), \(\nu\ge1\), the coefficient
-\((\log p)d^{-\sigma}\) is multiplied by the nonnegative factor
-\(3+4\cos x+\cos(2x)=2(1+\cos x)^2\) with \(x=v\log d\).
-At a zero of order \(l\), writing
-\(\zeta(s)=(s-\rho)^l H(s)\), \(H(\rho)\ne0\), gives
-\(D(s)=-l/(s-\rho)-H'(s)/H(s)\).
-At the pole \(s=1\) the residue of \(D\) is \(1\).
-Multiply the inequality by \(\sigma-1\) and let
-\(\sigma\downarrow1\). A zero at \(1+iv\) would give a limit
-at most \(3-4<0\).
+since each prime power \(d\) has multiplier
+\(3+4\cos x+\cos(2x)=2(1+\cos x)^2,\ x=v\log d\).
+A zero at \(1+iv\) would give a limit at most \(3-4<0\)
+after multiplication by \(\sigma-1\) and passage to \(\sigma=1\).
 
-\head{The residues of the translated series}
-Let
+\head{The residue contributed by each pole}
+For \(\lambda=\alpha(z-1)\) write the window factor in
+\eqref{eq:prime-generator} as
 \[
-       H_u(z)=\sum_{k\ge0}(B_k(u)-c)z^k,\qquad
-       \lambda=\alpha(z-1).
+ \frac{1-e^{c\lambda}}{1-z}=\alpha V(\lambda),\qquad
+ V(\lambda)=\int_0^c e^{\lambda x}\,dx .
 \]
-The generating identity gives the continuation and the exact formula
+A simple pole of residue \(h\) at \(s=\rho\) in the prime series
+is sent to \(a=1+(1-\rho)/\alpha\). Since
+\(s-\rho=-\alpha(z-a)\), its contribution to the residue at
+\(a\) is \(-hV(\lambda_a)e^{\lambda_a u}\), where
+\(\lambda_a=\alpha(a-1)=1-\rho\).
+
+At \(\rho=1\), \(h=1\) and \(V(0)=c\). Subtracting \(c/(1-z)\)
+therefore removes this pole and gives
 \begin{equation}\label{eq:shift}
-          H_u(z)=e^{\lambda u} H_0(z)
-                  +c\,\frac{e^{\lambda u}-1}{1-z}.
+ H_u(z)=e^{\lambda u}H_0(z)+c\,\frac{e^{\lambda u}-1}{1-z},
 \end{equation}
-The last term extends to an entire function, since its
-numerator vanishes at \(z=1\). To check \(H_0\) there, use
-\(P(1-\lambda)=-1/\lambda+O(1)\) and
-\((1-e^{c\lambda})/(1-z)=\alpha c+O(\lambda)\). The product
-has principal part \(-\alpha c/\lambda=c/(1-z)\), precisely
-the term subtracted in \(H_0\).
-By \eqref{eq:prime-part}, \(P(s)-D(s)\) is holomorphic for
-\(\operatorname{Re}s>1/2\). For \(|z|<r_\alpha=1+1/(2\alpha)\)
-we have
-\[
-       \operatorname{Re}(1-\lambda)
-             \ge1+\alpha-\alpha|z|>\tfrac12 .
-\]
-All poles of \(H_0\) in this disk are therefore simple, nonreal,
-and of the form
-\[
-     a=1+(1-\rho)/\alpha,\qquad \lambda_a=\alpha(a-1)=1-\rho .
-\]
-For a zero \(\rho\) of multiplicity \(l\) we have
-\(1-\lambda-\rho=-\alpha(z-a)\), so the principal part
-\(-l/(s-\rho)\) of \(P(s)\) contributes \(l/(\alpha(z-a))\)
-before the window factor is applied.
-The residue of \(H_0\) there is
-\(r_a=l(1-e^{c\lambda_a})/(\alpha(1-a))\). It is nonzero since
-\(\operatorname{Re}\lambda_a>0\). Translation multiplies this
-residue by \(e^{\lambda_a u}\).
+with the last term entire by cancellation at \(z=1\). For \(|z|<r_\alpha=1+1/(2\alpha)\)
+we have \(\operatorname{Re}(1-\lambda)>1/2\).
+By \eqref{eq:prime-part}, the remaining poles here come from
+zeros \(\rho\) of order \(l\), with \(h=-l\). They are simple
+and nonreal. Their residues at \(u=0\) are
+\(r_a=l(1-e^{c\lambda_a})/(\alpha(1-a))\), nonzero since
+\(\operatorname{Re}\lambda_a>0\).
 
 \input{disks}
 
 \head{The radius of convergence and the real parts of the zeros}
-The split into even and odd powers in \eqref{eq:prime-part}
-gives a continuation past the boundary,
+By \eqref{eq:prime-part},
 \begin{equation}\label{eq:even}
- P(s)=D(s)-D(2s)-E(s),\qquad \operatorname{Re}s>1/3 ,
+ P(s)=D(s)-D(2s)-E(s),\qquad \operatorname{Re}s>1/3,
 \end{equation}
-with \(E\) holomorphic there. This identifies a pole without
-locating any zeros.
-
-At \(s=1/2\), \(D(s)\) is regular and \(D(2s)\) has principal
-part \(1/(2s-1)\). Thus \(P\) has residue \(-1/2\) there,
-independently of Theorem~\ref{th:rh}.
-
-Under \(s=1+\alpha-\alpha z\) this point becomes
-\(r_\alpha=1+1/(2\alpha)\). The change of variable multiplies the residue by \(-1/\alpha\).
-By \eqref{eq:prime-generator}
-the residue of \(H_u\) at \(r_\alpha\) is
+with \(E\) holomorphic there. At \(s=1/2\), \(D(s)\) is regular
+and \(D(2s)\) has principal part \(1/(2s-1)\). Hence \(h=-1/2\)
+and \(H_u\) has a pole at \(r_\alpha\) of residue
 \[
-       \frac{e^{u/2}}{2\alpha}
-          \frac{1-e^{c/2}}{1-r_\alpha}
-                   =(\sqrt q-1)e^{u/2}.
+ \tfrac12 V(1/2)e^{u/2}=(\sqrt q-1)e^{u/2}.
 \]
-In particular \(R_\alpha\le r_\alpha\).
+In particular \(R_\alpha\le r_\alpha\) independently of
+Theorem~\ref{th:rh}.
 
-We can now express the information about the zeros contained in
-\(R_\alpha\). Let
-\[
- {\cal Z}=\{\rho:\zeta(\rho)=0,\quad 0<\operatorname{Re}\rho<1\}.
-\]
-The following identity uses only the continuation just established.
 \begin{proposition}\label{prop:distance}
-For the series of prime counts in \eqref{eq:radius-series},
+For \({\cal Z}=\{\rho:\zeta(\rho)=0,\ 0<\operatorname{Re}\rho<1\}\)
+and the radius of \(H_0\) in \eqref{eq:radius-series},
 \begin{equation}\label{eq:radius-distance}
  \lim_{\alpha\to\infty}\alpha\log R_\alpha
   =\inf\big(\{\tfrac12\}\cup
@@ -233,138 +108,177 @@ gives the real pole. Inside that circle, the other displayed
 points are exactly the poles, by the residue calculation above.
 Points outside have no effect on the infimum.
 
-Thus for each \(\lambda\in L\)
+Since \(|1+\lambda/\alpha|\ge1+d/\alpha\), for each fixed
+\(\lambda\in L\) we have
 \[
- d\le \alpha(R_\alpha-1)
- \le\alpha(|1+\lambda/\alpha|-1)
- =\frac{2\operatorname{Re}\lambda+|\lambda|^2/\alpha}
-              {|1+\lambda/\alpha|+1}.
+ \alpha\log(1+d/\alpha)\le\alpha\log R_\alpha\le
+ \tfrac{\alpha}{2}\log(1+2\operatorname{Re}\lambda/\alpha+|\lambda|^2/\alpha^2).
 \]
-The lower bound uses \(|z|\ge\operatorname{Re}z\).
-The upper bound tends to \(\operatorname{Re}\lambda\) for
-each fixed \(\lambda\), hence the upper limit is at most \(d\).
-Finally \(1<R_\alpha\le1+1/(2\alpha)\), and
-\((R_\alpha-1)/R_\alpha\le\log R_\alpha\le R_\alpha-1\)
-gives the stated logarithmic limit.
+The outer terms tend to \(d\) and \(\operatorname{Re}\lambda\)
+by \(\log(1+x)/x\to1\). Hence the lower limit is at least
+\(d\), and the upper limit is at most
+\(\inf_{\lambda\in L}\operatorname{Re}\lambda=d\).
 \end{proof}
 
-\head{Reading the coefficients from a circle}
+\head{The contribution of the nearest poles}
 Fix \(1<R<1+2/(3\alpha)\) with no pole on \(|z|=R\).
-The poles of \(H_0\) inside this circle are finite and simple,
-by \eqref{eq:even} and the logarithmic derivative formula.
-For each such pole \(a\) let \(r_a\) be its residue and put
-\(\lambda_a=\alpha(a-1)\), \(C_a=-r_a/a\).
-Uniformly for \(k\ge0,\ u\ge0\) we have
+By \eqref{eq:even} only finitely many poles occur inside,
+all simple. Write \(r_a\) for the residue of \(H_0\) at \(a\),
+and \(C_a=-r_a/a\). Then for \(u\ge0\),
 \[
- B_k(u)-c
-    =\sum_{|a|<R} C_a e^{\lambda_a u}a^{-k}
-           +O_{\alpha,q,R}\big(e^{\alpha(R-1)u}R^{-k}\big),
+ B_k(u)-c=\sum_{|a|<R} C_a e^{\lambda_a u}a^{-k}
+         +O_{\alpha,q,R}\big(e^{\alpha(R-1)u}R^{-k}\big).
 \]
-the sum being over these poles. Indeed \eqref{eq:shift} shows
-that subtracting \(r_a e^{\lambda_a u}/(z-a)\) at each pole
-leaves a holomorphic function on the closed disk. On the circle,
-\(H_0\) is bounded, the denominators \(1-z\) and \(z-a\) stay
-away from zero, and every exponential has modulus at most
-\(e^{\alpha(R-1)u}\). Apply Cauchy's estimate to the difference
-and expand \(1/(z-a)=-\sum_{k\ge0}z^k/a^{k+1}\) at zero.
+Indeed subtract \(r_a e^{\lambda_a u}/(z-a)\) at every pole.
+On the circle all denominators in these terms and \eqref{eq:shift}
+stay away from zero, and every exponential has modulus at most
+\(e^{\alpha(R-1)u}\). Apply Cauchy's estimate to the holomorphic
+remainder and expand \(1/(z-a)\) at zero.
 
-\head{A lower bound for the radius from selected coefficients}
-The arithmetic estimate is one-sided. If the nearest poles are
-nonreal, their combined contribution changes sign. We use the
-freedom to choose the translation intervals in Lemma~\ref{lem:phase}
-to obtain a positive contribution at the selected sample.
+Each extra degree multiplies a pole's term by \(1/a\).
+Each translation by \(h\) multiplies it by \(e^{\lambda_a h}\).
+We use successive degrees to detect the sign and later
+to estimate the pole.
 
 \begin{lemma}\label{lem:leading}
-Suppose \(R_\alpha<r_\alpha\).
-Among poles of \(H_0\) with \(|a|=R_\alpha\), take the one
-with largest real part and positive imaginary part.
-Put \(C_a=-r_a/a\).
-For \(k\to\infty,\ u\to\infty,\ u=o(k)\), one has
+Let \(b_k(u)\) be \(B_k(u)-c\), optionally subtracting
+the terms of all poles in some disk centred at zero.
+Suppose the nearest remaining poles lie inside
+\(|z|<1+2/(3\alpha)\) and those with largest real part among
+them are \(a,\bar a\), with \(\operatorname{Im}a>0\).
+For fixed \(d\in\{0,1\}\) and fixed \(h\ge0\), as \(k,u\to\infty\)
+with \(u=o(k)\),
 \begin{equation}\label{eq:wave}
- B_k(u)-c
-  =2\operatorname{Re}\big(C_a e^{\lambda_a u}a^{-k}\big)
-         +o\big(e^{u\operatorname{Re}\lambda_a}R_\alpha^{-k}\big).
+ \begin{gathered}
+ b_{k+jd}(u+jh)=2\operatorname{Re}(A\xi^j)+o(|A|),
+                   \qquad j=0,1,2,3,\\
+ A=C_a e^{\lambda_a u}a^{-k},\qquad \xi=e^{\lambda_a h}a^{-d}.
+ \end{gathered}
 \end{equation}
+In particular this holds without subtractions if
+\(R_\alpha<r_\alpha\).
 \end{lemma}
 \begin{proof}
-Apply the circle formula with \(R>R_\alpha\) so close that
-only the nearest poles occur. Divide the error by
-\(e^{u\operatorname{Re}\lambda_a}R_\alpha^{-k}\).
-The ratio is
-\(O(\exp(\alpha(R-\operatorname{Re}a)u-k\log(R/R_\alpha)))\),
-which tends to zero since \(u=o(k)\).
-A different pole \(z\) of smaller real part contributes a ratio
-\(O(\exp(\alpha u(\operatorname{Re}z-\operatorname{Re}a)))\),
-tending to zero since \(u\to\infty\).
-On this circle only \(a\) and \(\bar a\) have the maximal
-real part, and their terms are conjugate.
+Take \(R>|a|\) so close that only the nearest remaining poles
+contribute. Relative to \(|A|\), the circle error is
+\(O(\exp(\alpha(R-\operatorname{Re}a)u-k\log(R/|a|)))=o(1)\).
+On the nearest circle any other pole \(z\) has smaller real
+part, so its relative contribution is
+\(O(\exp(\alpha u(\operatorname{Re}z-\operatorname{Re}a)))=o(1)\).
+Fixed changes of degree or translation only multiply these
+bounds by constants. If \(R_\alpha<r_\alpha\), all nearest
+poles are nonreal and a vertical line meets their circle in
+at most two points, giving the required pair.
 \end{proof}
+
+\head{A common rational dilation for consecutive coefficients}
+The arithmetic bound is one-sided. To use it we need a
+positive real part in \eqref{eq:wave}. At a fixed dilation the
+factor \(1/a\) changes the argument with each degree. We will
+bound several consecutive degrees at once. Each has its own
+shift vector in Corollary~\ref{cor:translated}.
+
+\begin{lemma}\label{lem:phase}
+Assume \eqref{eq:exception-u}, \(\alpha\delta^2\ge36\)
+and \(t\ge\alpha\).
+For integers \(r\ge2\), \(C_0r^2\le t\) and \(|k-\alpha T|\le1\),
+there is a rational \(s\) with
+\[
+  2^{C_0r}\le s\le 2^{2C_0r},\qquad
+  B_l(\log s)-c\le(32\log m+2)/m
+         \quad(k\le l<k+r).
+\]
+\end{lemma}
+\begin{proof}
+Here \(2C_0r\le C_0r^2\le t\) and \(|l-\alpha T|\le r\le t\).
+Apply the joint test of Theorem~\ref{th:weighted} to
+\(W_l(T+\,\cdot\,)\) for \(k\le l<k+r\).
+At the first common success, Corollary~\ref{cor:translated}
+gives all the stated bounds.
+\end{proof}
+
+For the radius bound we keep the common dilation \(s\) fixed
+and vary the degree.
 
 \begin{theorem}\label{th:radius}
-For \(J\ge100000\) and \(\alpha\delta^2\ge256\), with
-\(\delta=1/(4J+200)\), the radius in \eqref{eq:radius-series}
-satisfies \(\alpha\log R_\alpha\ge\kappa_J\).
+For integers \(J\ge100000\), \(\delta=1/(4J+200)\) and
+\(\alpha\delta^2\ge36\), we have
+\(\alpha\log R_\alpha\ge J/(2J+100)\).
 \end{theorem}
 \begin{proof}
-If \(R_\alpha=r_\alpha\), integration of \(1/x\)
-on \([1,r_\alpha]\) gives
-\(\log r_\alpha\ge (r_\alpha-1)/r_\alpha\). Thus
-\[
- \alpha\log R_\alpha\ge\frac{\alpha}{2\alpha+1}
-    =\frac12-\frac{1}{4\alpha+2}\ge\kappa_J .
-\]
-The last inequality uses \(\alpha\ge J+100\) and
-\(\kappa_J=1/2-51/(2J+100)\).
-If \(R_\alpha<r_\alpha\), take \(a,C_a,\lambda_a\) as in
-Lemma~\ref{lem:leading}. Apply Lemma~\ref{lem:phase} with
-\[
-       \gamma=\operatorname{Im}\lambda_a,\qquad
-       \phi=\arg C_a-k\arg a .
-\]
-Here \(\gamma\ne0\) because \(a\) is nonreal. At the selected
-samples \(k/T\to\alpha>0\), so \(u=o(T)\) also gives \(u=o(k)\).
-Divide \eqref{eq:wave} by the positive quantity
-\(|C_a|e^{u\operatorname{Re}\lambda_a}R_\alpha^{-k}\).
-The result is \(2\cos(\gamma u+\phi)+o(1)\), which tends to 2.
-Thus the sampled values satisfy
-\[
-    |C_a|e^{u\operatorname{Re}\lambda_a} R_\alpha^{-k}
-       \le B_k(u)-c\le2e^{-\kappa_J T}
-\]
-for sufficiently large \(A\). Taking logarithms of the
-outer terms and dividing by \(T\) gives
-\[
- \frac{\log|C_a|}{T}+\frac uT\operatorname{Re}\lambda_a
-   -\frac kT\log R_\alpha
- \le\frac{\log 2}{T}-\kappa_J .
-\]
-Since \(u/T\to0\) and \(k/T\to\alpha\), this gives
-\(-\alpha\log R_\alpha\le-\kappa_J\).
-\end{proof}
+If \(R_\alpha=r_\alpha\), use
+\(\log r_\alpha\ge(r_\alpha-1)/r_\alpha\). Then
+\(\alpha\log R_\alpha\ge\alpha/(2\alpha+1)\ge J/(2J+100)\),
+since \(100\alpha\ge J\).
 
+If \(R_\alpha<r_\alpha\), keep \(\alpha\) fixed. Take the
+rightmost pair \(a,\bar a\) on the first pole circle as in
+Lemma~\ref{lem:leading}. Let \(R_\alpha<R<r_\alpha\) be small
+enough to exclude all other pole circles. For \(l\ge0\) set
+\[
+ D_l(u)=|C_a|e^{u\operatorname{Re}\lambda_a}R_\alpha^{-l}.
+\]
+The ratio of the magnitude of any other first-circle term to
+\(D_l(u)\) is
+\[
+ \frac{|C_z|}{|C_a|}e^{\alpha u(\operatorname{Re}z-\operatorname{Re}a)} .
+\]
+This is independent of \(l\) and tends to zero. Choose \(u_0\)
+so that their sum is at most \(1/2\) for \(u\ge u_0\).
+
+At each large scale take the largest integer \(r\) with \(C_0r^2\le t\).
+Apply Lemma~\ref{lem:phase} with \(k=\floor{\alpha T}\) and
+put \(u=\log s\) at the returned point. We have \(r\to\infty\),
+\(u\ge C_0r\log 2\to\infty\) and \(u/T\le2/r\to0\).
+Take \(a\) in the upper half-plane and put
+\(\theta=\arg a\in(0,\pi/2)\).
+Reduce \(\arg C_a+u\operatorname{Im}\lambda_a-k\theta\)
+modulo \(2\pi\) to \(\phi\in[0,2\pi)\). Choose
+\[
+ j=\floor{\phi/\theta+1/2},\qquad l=k+j .
+\]
+Then \(0\le j<2\pi/\theta+1\), so \(j<r\) for all large \(t\).
+At this degree the phase is \(\phi-j\theta\) modulo \(2\pi\).
+This representative has absolute value at most
+\(\theta/2<\pi/4\). Thus \(l=k+O_a(1)\) and the cosine
+is at least \(1/\sqrt2\).
+
+The pair contributes at least \(\sqrt2 D_l(u)\). By the
+preceding estimate and the circle bound used in \eqref{eq:wave},
+for a fixed \(M\) and all sufficiently large \(t\),
+\[
+ \tfrac12 D_l(u)\le B_l(u)-c+M e^{\alpha(R-1)u}R^{-l}
+       \le (32\log m+2)/m + M e^{\alpha(R-1)u}R^{-l}.
+\]
+Multiply by \(R_\alpha^l\). The left side is at least
+\(|C_a|/2\). The circle error tends to zero since \(u=o(T)\)
+and \(l/T\to\alpha\). If
+\(\alpha\log R_\alpha<\kappa<J/(2J+100)\), the first term on
+the right tends to zero too. Indeed
+\(\log m=JT/(2J+100)\) gives
+\((32\log m+2)/m\le2e^{-\kappa T}\) eventually.
+This contradiction proves the bound.\footnote{One can also vary the
+dilation at a fixed degree. In Corollary~\ref{cor:translated},
+let \(h=\pi/(2|\gamma|)\), \(\gamma\ne0\). In a closed interval
+\(I\subseteq[0,\log b]\) of length \(>3h+8C_0\log2\), the starts
+\(v\) of four points \(u=v+jh\), \(0\le j\le3\), have length
+\(|I|-3h\). Each test \(B_k(u)-c\le\frac{32\log m+3}{m}\)
+excludes length \(<C_0\log2\), so some start passes all four.
+For every \(\phi\), one point has \(\cos(\gamma u+\phi)\ge1/\sqrt2\)
+since the four cosines give a sine and cosine with both signs.
+The four translates of this condition cover all starts. Thus it
+holds on length at least \((|I|-3h)/4\), and in particular
+\((\sqrt T-2\pi/|\gamma|)/4\) for \(I=[\sqrt T,2\sqrt T]\)
+at large \(T\). Imposing the test removes less than \(C_0\log2\).}
+\end{proof}
 \begin{proof}[Proof of Theorem~\ref{th:rh}]
 Fix \(J\ge100000\). Theorem~\ref{th:radius} applies for all
-sufficiently large \(\alpha\).%
-\footnote{For the deduction it suffices to choose arbitrarily
-large \(\alpha\) with at most one conjugate pair on the nearest
-circle inside \(|z|<r_\alpha\). Lean bounds the distance to a nearest pair inside the disk
-for this choice of \(\alpha\). This suffices since a point
-outside the disk already has modulus at least \(r_\alpha\).
-It does not require the separate real pole calculation. For \(\alpha\) in a fixed
-bounded interval \([A,A+1]\), every zero giving a pole in the disk
-lies in \(|\rho|\le 2A+4\), hence belongs to a finite set.
-Two zeros giving the same distance satisfy
-\(2\alpha\operatorname{Re}(\rho_1-\rho_2)
-=|1-\rho_1|^2-|1-\rho_2|^2\).
-Unless they agree or are conjugate this excludes at most one
-\(\alpha\). Choose \(\alpha\) outside the resulting finite
-exceptional set.}
-By \eqref{eq:radius-distance},
+sufficiently large \(\alpha\). By \eqref{eq:radius-distance},
 each zero \(\rho\in{\cal Z}\) satisfies
 \[
   1-\operatorname{Re}\rho
       \ \ge\ \lim_{\alpha\to\infty}\alpha\log R_\alpha
-      \ \ge\ \frac{J-1}{2J+100}.
+      \ \ge\ \frac{J}{2J+100}.
 \]
 Letting \(J\) increase gives \(\operatorname{Re}\rho\le1/2\).
 The functional equation in the form

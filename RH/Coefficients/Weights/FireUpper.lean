@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Coefficients.Weights.FireTap
 import all RH.Coefficients.Masks.Proof
 @[expose] public noncomputable section
@@ -15,7 +15,8 @@ variable {Ω : Type*} {G : Filter Ω} {K : Type} [Field K] {v₀ : AbsoluteValue
   {R L X Y I J : Type} [CommRing R]
 
 namespace Cook
-variable (S : Cook R K G v₀)
+variable (S : Cook R K G v₀) (hcal : S.P.Calibrated)
+include hcal
 
 open BoseInsertion.Setup
 variable [Finite L] [Finite X] (M : Mask)
@@ -23,19 +24,19 @@ variable [Finite L] [Finite X] (M : Mask)
 def side := ∑ y, quote S.t (M.sideProfile y - (M.row y).pl)
 
 private lemma side_formula :
-    (model M.row (facets M) (fun j => coord j.1)).fire S.P S.j S.t 1 =
+    (model M.row (facets M) (fun j => coord j.1)).fire S.P S.j S.t =
       value G (S.side M) := by
   unfold facets
   rw [← cost, S.diagonal]
-  have hm (y : M.Y) := S.scalar_eq (side_taps M y)
+  have hm (y : M.Y) := S.scalar_eq hcal (side_taps M y)
   simp_rw [hm]
   unfold side
   exact (map_sum (⟨⟨value G,rfl⟩,value_add _⟩ : ℝ →+ Panel G) _ _).symm
 
-lemma upper (T : Bose R L X) (w : BoseWeight K L X)
+lemma upper (T : Bose R L X)
     {z : Signal R L X} {g : PL} (hz : T.Read z g) (h0 : M.profile 0 < g 0) :
-    (T.mask M z).fire S.P S.j S.t (BoseWeight.rename Sum.inl w) ≤
-      T.fire S.P S.j S.t w + value G (M.dummy S.t) +
+    (T.mask M z).fire S.P S.j S.t ≤
+      T.fire S.P S.j S.t + value G (M.dummy S.t) +
       value G (quote S.t (M.profile - g)⁺) := by
   -- Before adding head taps, the head share can be read at the
   -- minimum of the input read and all side clauses.
@@ -74,10 +75,10 @@ lemma upper (T : Bose R L X) (w : BoseWeight K L X)
   let U := (T.addRows M.row).addTaps (facets M) (fun j => Signal.var (.inr j.1))
   let x := M.share Sum.inr (Signal.rename Sum.inl z) none
   let V := U.addTaps M.head (fun _ => x)
-  have hU : U.fire S.P S.j S.t (BoseWeight.rename Sum.inl w) =
-      T.fire S.P S.j S.t w + value G (S.side M) := by
-    simpa only [S.side_formula, lin_coord] using
-      fire_add_model S.P S.j S.hnv S.t T M.row (facets M) (fun j => coord j.1) w
+  have hU : U.fire S.P S.j S.t =
+      T.fire S.P S.j S.t + value G (S.side M) := by
+    simpa only [S.side_formula hcal, lin_coord] using
+      fire_add_model S.P S.j S.hnv S.t T M.row (facets M) (fun j => coord j.1)
   have e : T.Embeds U Sum.inl := (T.embeds_addRows M.row).trans (embeds_addTaps ..)
   have e' : U.Embeds V id := embeds_addTaps ..
   have hs (y : M.Y) (i : Option (M.J y)) :
@@ -98,7 +99,7 @@ lemma upper (T : Bose R L X) (w : BoseWeight K L X)
   rw [add_assoc, ← Panel.value_add]
   refine le_trans ?_ (add_le_add_right (value_le hcharge) _)
   rw [Panel.value_add, ← add_assoc, ← hU]
-  exact (S.same hv (BoseWeight.rename Sum.inl w)).trans (S.taps U (BoseWeight.rename Sum.inl w) M.head hr rh)
+  exact (S.mono hv).trans (S.taps hcal U M.head hr rh)
 
 end Cook
 end OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion

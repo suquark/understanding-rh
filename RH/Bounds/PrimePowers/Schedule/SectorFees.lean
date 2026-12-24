@@ -1,10 +1,10 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Bounds.PrimePowers.Sector.SectorCover
 import all RH.Bounds.PrimePowers.Sensors.ProductFormula
 public import RH.Coefficients.Bose.TapPL
 
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope Unified Setting FiniteRows
 open Certified Certified.Watch OneTarget Filter Topology Real
 open Envelope.Unified.Ceiling
@@ -72,51 +72,6 @@ lemma append_le {T : Sensors (𝓞 ℚ) L} {t : ℝ} (ht : 0 < t)
   rintro (j | j)
   · exact .inr ⟨_, S.has j, fun _ => le_max_left ..⟩
   · exact .inl (h j)
-
-lemma lower_cost (T : Sensors (𝓞 ℚ) L)
-    (p d : S.I → ℝ) (hp : ∀ i, 0 ≤ p i)
-    (hd : ∀ i, (S.tent i).ValidCut (d i)) :
-    ∀ t > 0, Costs (plus Z) (point i V (S ++ T) t) (point i V (S.lower p ++ T) t) (∑ j, p j / d j) := by
-  intro t ht
-  refine (fee_cost Z i V (S ++ T) (S.lower p ++ T) ht
-    (Sum.elim p (fun _ => 0)) (Sum.elim d (fun _ => 1))
-    (Sum.rec hp fun _ => le_rfl)
-    (Sum.rec (fun i => (hd i).1) (fun _ => zero_lt_one)) ?_).mono ?_
-  · rintro (i | i)
-    · refine .inr ⟨_, ((S.lower p).has i).inl T, fun x => ?_⟩
-      change (S.tent i).W x ≤ max (((S.tent i).lower (p i)).W x) 0 +
-        Tent.fee (p i) (d i) x
-      rw [Tent.W_lower, max_eq_left (hp i), Tent.fee]
-      split_ifs with hx
-      · exact sub_le_iff_le_add.mp (le_max_left ..)
-      · rw [add_zero]
-        exact ((hd i).nonpos (le_of_not_gt hx)).trans (le_max_right ..)
-    · refine .inr ⟨_, (T.has i).inr _, fun x => ?_⟩
-      change (T.tent i).W x ≤ max ((T.tent i).W x) 0 + (if 1 < x then 0 else 0)
-      split <;> rw [add_zero] <;> exact le_max_left ..
-  · simp [sum_append]
-
-lemma peak_cost (T : Sensors (𝓞 ℚ) L)
-    {p : ℝ} (hp : 0 ≤ p)
-    (d : T.I → ℝ) (hd : ∀ i, (T.tent i).ValidCut (d i))
-    (hl : ∀ i x, (T.tent i).W x ≤ p) :
-    ∀ t > 0, Costs (plus Z) (point i V (S ++ T) t) (point i V S t) (∑ j, p / d j) := by
-  intro t ht
-  refine (fee_cost Z i V (S ++ T) S ht
-    (Sum.elim (fun _ => 0) (fun _ => p)) (Sum.elim (fun _ => 1) d)
-    (Sum.rec (fun _ => le_rfl) (fun _ => hp))
-    (Sum.rec (fun _ => zero_lt_one) (fun i => (hd i).1)) ?_).mono ?_
-  · rintro (i | i)
-    · refine .inr ⟨_, S.has i, fun x => ?_⟩
-      change (S.tent i).W x ≤ max ((S.tent i).W x) 0 + (if 1 < x then 0 else 0)
-      split <;> rw [add_zero] <;> exact le_max_left ..
-    · refine .inl (fun x => ?_)
-      change (T.tent i).W x ≤ Tent.fee p (d i) x
-      rw [Tent.fee]
-      split_ifs with hx
-      · exact hl i x
-      · exact (hd i).nonpos (le_of_not_gt hx)
-  · simp [sum_append]
 
 end Certified.RationalRead.LocalBound.FiniteDemand
 end

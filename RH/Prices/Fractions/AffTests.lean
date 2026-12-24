@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Interpolate.Gap
 public import RH.Prices.Sampling.FitPull
 
@@ -40,10 +40,6 @@ theorem add (ha : LinearTest a) (hb : LinearTest b) :
 theorem mul (r : ℝ) (ha : LinearTest a) : LinearTest (fun d => r*a d) := by
   obtain ⟨g,h⟩ := ha
   exact ⟨.mul r g,fun d => by rw [Line.val,h]⟩
-theorem right (r : ℝ) (ha : LinearTest a) : LinearTest (fun d => a d*r) :=
-  by simpa only [mul_comm r] using ha.mul r
-theorem div (r : ℝ) (ha : LinearTest a) : LinearTest (fun d => a d/r) :=
-  by simpa only [div_eq_mul_inv] using ha.right r⁻¹
 theorem pull (f : I → J) (ha : LinearTest a) :
     LinearTest (fun d : Distance J => a (d.pull f)) := by
   obtain ⟨g,h⟩ := ha

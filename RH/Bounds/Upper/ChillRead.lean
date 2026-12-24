@@ -1,8 +1,11 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Bounds.Upper.ChillChange
 public import RH.Bounds.Upper.DemandQuote
+public import RH.Certificates.Detection.RationalBase
+public import RH.Prices.Places.Sampling.JFactor
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope Unified Setting FiniteRows PriceDescent
 open Certified Certified.Watch OneTarget Filter Topology Real NumberField
 open Envelope.Unified.Ceiling
@@ -15,8 +18,6 @@ variable {K : Subfield ℂ} [NumberField K] {p : ℕ} [Fact p.Prime]
 
 namespace Sheet
 variable (b : Sheet K p)
-
-open Replay.Thin
 
 abbrev price (n : ℕ) (u : ℕ × Unified.Row K) (x : Live (ZMod p) Plane) : ℝ :=
   let r := (Live.exists_raw x).choose
@@ -56,20 +57,82 @@ abbrev measured (z : ℕ × ℕ × Unified.Row K) := b.price z.1 z.2
 
 abbrev lock := Patch.closeRows b.source b.measured
 
-private theorem outer {Ω : Type*} (G : Filter Ω) :
-    Filter.map Prod.snd ((atTop : Filter ℕ).bind (fun n =>
-      G.map (fun t => (n,t)))) = G := by
-  apply Filter.ext
-  intro s
-  change (∀ᶠ z in (atTop : Filter ℕ).bind (fun n =>
-      G.map (fun t => (n,t))), z.2 ∈ s) ↔ (∀ᶠ u in G, u ∈ s)
-  simp only [eventually_bind,eventually_map]
-  exact ⟨fun h => h.exists.choose_spec,fun h => Eventually.of_forall fun _ => h⟩
+open PriceDescent.Named.Joint (period absorbs period_ge)
 
-lemma recover : Filter.map (fun z => z.1.2.2) b.lock = plus b.Z := by
-  have orig : Filter.map Prod.snd b.source = Probe.series b.Z := outer _
-  change Filter.map (Prod.snd ∘ Prod.snd ∘ Prod.fst) b.lock = _
-  rw [← Filter.map_map,← Filter.map_map,Patch.projection_eq,orig,Probe.forget]
+lemma exact_factor (a : ℚ) (ha : 0 < a) {d : ℕ} (hd : a.den ≤ d+1) :
+    Probe.factor (a:ℝ) (period d) = a := by
+  obtain ⟨m,hm⟩ := absorbs a.den_pos hd
+  let n := period d
+  have ha' : (0:ℝ) < a := by exact_mod_cast ha
+  have hp : 0 < (a:ℝ)*((n:ℝ)+1) := by positivity
+  let j := ⌈(a:ℝ)*((n:ℝ)+1)⌉₊
+  have den : (n:ℝ)+1 = (↑a.den:ℝ)*m := by exact_mod_cast hm
+  have num : (a:ℝ) * ((n:ℝ)+1) = (((a.num*(m:ℤ):ℤ)):ℝ) := by
+    have h : (a.den:ℚ) ≠ 0 := by exact_mod_cast a.den_ne_zero
+    have e := ((div_eq_iff h).mp (Rat.num_div_den a)).symm
+    have f : (a:ℝ) * (a.den:ℝ) = (a.num:ℝ) := by exact_mod_cast e
+    rw [den,←mul_assoc,f]
+    push_cast
+    rfl
+  have integer : (j:ℤ) = a.num*(m:ℤ) := by
+    have h1 : (a:ℝ)*((n:ℝ)+1) ≤ j := Nat.le_ceil _
+    have h2 : (j:ℝ) < (a:ℝ)*((n:ℝ)+1)+1 := Nat.ceil_lt_add_one hp.le
+    rw [num] at h1 h2
+    have k : a.num*(m:ℤ) ≤ j := by exact_mod_cast h1
+    have l : (j:ℤ) < a.num*(m:ℤ)+1 := by exact_mod_cast h2
+    omega
+  have h : 1 ≤ j := Nat.ceil_pos.mpr hp
+  change (↑(max 1 j) : ℚ) / ((n:ℚ)+1) = _
+  rw [max_eq_right h,div_eq_iff (by positivity)]
+  rw [← integer] at num
+  exact_mod_cast num.symm
+
+/-- Choose one lift precision and one mesh for an arbitrary finite
+request, before receiving the row. At that mesh every specified
+rational column and positive rational scale is unchanged. -/
+theorem fixed_columns (I : Finset (Obj K Plane)) (D : Finset ℚ)
+    (sites : ∀ x ∈ I, gridColumn x) (scales : ∀ a ∈ D, 0 < a)
+    {P : _ → Prop} (tests : ∀ᶠ z in b.lock, P z) :
+    ∃ r n : ℕ, (∀ x ∈ I, Obj.map (stepTo n) x = x) ∧
+      (∀ a ∈ D, Probe.factor (a:ℝ) n = a) ∧
+      ∀ᶠ u in plus b.Z, ∃ y, P ((r,n,u),y) := by
+  have supply : ∀ᶠ z in b.source, ∃ y, P (z,y) := by
+    rw [← Patch.projection_eq b.source b.measured,eventually_map]
+    exact tests.mono fun z h => ⟨z.2,h⟩
+  simp only [source,eventually_bind,eventually_map] at supply
+  obtain ⟨r,hr⟩ := supply.exists
+  have keep : ∀ᶠ d : ℕ in atTop, ∀ x ∈ I, Obj.map (stepTo (period d)) x = x :=
+    (eventually_all_finset I).mpr fun x h => ExactPrice.RationalOnly.same (sites x h)
+  have rate : ∀ᶠ d : ℕ in atTop, ∀ a ∈ D, Probe.factor (a:ℝ) (period d) = a := by
+    apply (eventually_all_finset D).mpr
+    intro a ha
+    exact (eventually_ge_atTop a.den).mono fun _ e => exact_factor _ (scales a ha) (e.trans (Nat.le_succ _))
+  obtain ⟨n,hn⟩ := eventually_atTop.1 ((Probe.level b.Z).mp hr)
+  obtain ⟨d,hs,hd,h⟩ := (keep.and (rate.and (eventually_ge_atTop n))).exists
+  exact ⟨r,period d,hs,hd,hn _ (h.trans (period_ge _))⟩
+
+lemma on_inputs (t : Set (Unified.Row K)) (h : ∀ᶠ z in b.lock, z.1.2.2 ∈ t) :
+    ∀ᶠ u in plus b.Z, u ∈ t := by
+  have ret := fixed_columns b (∅ : Finset (Obj K Plane)) (∅ : Finset ℚ)
+    (fun x hx => (Finset.notMem_empty x hx).elim)
+    (fun a ha => (Finset.notMem_empty a ha).elim)
+    (P:=fun z => z.1.2.2 ∈ t) h
+  obtain ⟨r,n,_,_,pay⟩ := ret
+  filter_upwards [pay] with u hu
+  obtain ⟨_,hy⟩ := hu
+  exact hy
+
+lemma on_outputs (t : Set (Unified.Row K)) (h : ∀ᶠ u in plus b.Z, u ∈ t) :
+    ∀ᶠ z in b.lock, z.1.2.2 ∈ t := by
+  rw [← Probe.forget b.Z,eventually_map] at h
+  have hz : ∀ᶠ z in b.source, z.2.2 ∈ t := by
+    simp only [source,eventually_bind,eventually_map]
+    exact Eventually.of_forall fun _ => h
+  rw [← Patch.projection_eq b.source b.measured,eventually_map] at hz
+  exact hz
+
+lemma recover : Filter.map (fun z => z.1.2.2) b.lock = plus b.Z :=
+  Filter.ext fun t => ⟨b.on_inputs t,b.on_outputs t⟩
 
 end Sheet
 end Certified.RationalRead.LocalBound.FiniteDemand.Visit

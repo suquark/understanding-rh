@@ -4,6 +4,6 @@ example : RiemannHypothesis = (∀ s : ℂ, riemannZeta s = 0 →
   (¬ ∃ n : ℕ, s = -2 * (n + 1)) → s ≠ 1 → s.re = 1 / 2) := rfl
 
 -- This is the question only. The solution export never imports this file.
-theorem ResidueGrowth.Grid.via_integer_test : RiemannHypothesis := by sorry
+theorem RampSingleBand.from_binary_tables : RiemannHypothesis := by sorry
 
 #print RiemannHypothesis

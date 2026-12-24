@@ -44,17 +44,4 @@ theorem IRes.res (h : L.IRes R T M U) : L.Res T M U := by
   obtain ⟨_, hf, e⟩ := h
   exact ⟨_, hf.hom R.subtype, e⟩
 
-theorem ires_top : L.IRes ⊤ T M U ↔ L.Res T M U := by
-  refine ⟨IRes.res, ?_⟩
-  rintro ⟨_, hf, e⟩
-  let i : K →+* (⊤ : Subring K) := (RingHom.id K).codRestrict ⊤ (by simp)
-  exact ⟨_, hf.hom i, e⟩
-
-theorem IRes.pull [Finite X] (R : Subring K) (T : X → K)
-    {f : Y → X} (hf : M.Local L f) : L.IRes R T M (fun y => T (f y)) := by
-  classical
-  let := Fintype.ofFinite X
-  refine ires_iff.mpr ⟨_, pure_eq (L.local_fst M) (hf.comp (L.local_snd M)), fun y => ?_⟩
-  simp [apply_ite (fun x : R => (x : K))]
-
 end OAI.NumberTheory.Transcendence.Tensor.Layout

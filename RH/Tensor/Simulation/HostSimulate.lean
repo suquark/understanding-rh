@@ -4,25 +4,10 @@ public import RH.Tensor.Simulation.HostVerify
 public import RH.Tensor.Diagonal.Jobs
 import RH.Tactics.Diagonal
 
-/-!
-# Simulating a soup
-
-It remains to show the score universal. Fix a small, simple soup to simulate.
-
-* Define legal payloads, ordinary (blank or soup row) and exterior (according
-  to the site header: identifier, input bit, pin). The same list of charges
-  tests the original inequalities and the two signs of the pin equality.
-* The local format of the soup lets us test payload legality. By pair lifting
-  there is an input which will enforce legality via the packet permissions,
-  including unique associated script. We take this input for our simulation.
-* There is no circularity: legality is defined for **all** headers, including
-  both values of the input bit. It will then work in particular at the bits
-  of this very input.
-* Thus the score counts legal packets ordered by row name alone,
-  with exterior packets forced, subject to address thresholds. Check this
-  counts exactly the multisets in the corresponding soup pin count on the
-  same input.
--/
+/-! The input encodes a table of permitted row and charge data. The
+permission rule is defined for both values of every address bit before
+we choose the encoding. For every exterior input, a legal sequence of
+ordered packets represents one multiset with the prescribed exponent. -/
 
 @[expose] public section
 noncomputable section
@@ -222,20 +207,22 @@ theorem allowed_some (h u) :
 
 abbrev Tape (A : Soup s) := Block (s.L + qh s) (Option A.Row)
 
+variable (x : s.Input)
+
 def plans (i : s.Pin) (a : Tape A) : Plans s :=
   fun p => fun
-    | none => J.ext (header J.input i p)
+    | none => J.ext (header x i p)
     | some j => J.ord (a (slot s _ (p, j)))
 
 variable (i : s.Pin)
 
-theorem permitted_plans (a) : Permitted J.input i (J.plans i a) := by
+theorem permitted_plans (a) : PermittedAt J.input x i (J.plans x i a) := by
   rintro p (_|j)
   · exact (J.allowed_some ..).mpr rfl
   · exact (J.allowed_none ..).mpr ⟨_, rfl⟩
 
-theorem plans_surj {v} (h : Permitted J.input i v) :
-    ∃ a, J.plans i a = v := by
+theorem plans_surj {v} (h : PermittedAt J.input x i v) :
+    ∃ a, J.plans x i a = v := by
   choose u hu using fun p j => (J.allowed_none ..).mp (h p (some j))
   refine ⟨flatten s _ u, funext fun p => funext ?_⟩
   rintro (_|j)
@@ -245,13 +232,13 @@ theorem plans_surj {v} (h : Permitted J.input i v) :
 
 open Recut
 
-theorem queue_plans (a) : queue (J.plans i a) = S.name ∘ a := by
+theorem queue_plans (a) : queue (J.plans x i a) = S.name ∘ a := by
   funext k
   obtain ⟨⟨p, j⟩, rfl⟩ := (slot s _).surjective k
   rw [queue, flatten_slot]
   rfl
 
-theorem plans_injective : Function.Injective (J.plans i) := by
+theorem plans_injective : Function.Injective (J.plans x i) := by
   intro a b e
   have he := congrArg queue e
   rw [queue_plans, queue_plans] at he
@@ -262,9 +249,9 @@ theorem plans_injective : Function.Injective (J.plans i) := by
 variable (a : Tape A)
 
 theorem prod_plans {M : Type} [CommMonoid M] (f : Payload s → M) (h : f (blank s) = 1) :
-    (∏ p, ∏ k, f (J.plans i a p k).body) =
+    (∏ p, ∏ k, f (J.plans x i a p k).body) =
       ((contents a).map (f ∘ S.row)).prod *
-        ∏ p, f (S.exterior (header J.input i p)) := by
+        ∏ p, f (S.exterior (header x i p)) := by
   simp only [Fintype.prod_option, Finset.prod_mul_distrib]
   rw [mul_comm, prod_contents, ← (slot s (qh s)).prod_comp (fun k => Option.elim (a k) 1 (f ∘ S.row)),
     Fintype.prod_prod_type]
@@ -276,29 +263,29 @@ theorem prod_plans {M : Type} [CommMonoid M] (f : Payload s → M) (h : f (blank
   · rfl
 
 theorem sum_plans (f : Payload s → ℤ) (h : f (blank s) = 0) :
-    (∑ p, ∑ k, f (J.plans i a p k).body) =
+    (∑ p, ∑ k, f (J.plans x i a p k).body) =
       ((contents a).map (f ∘ S.row)).sum +
-        ∑ p, f (S.exterior (header J.input i p)) :=
-  J.prod_plans (M := Multiplicative ℤ) i a f h
+        ∑ p, f (S.exterior (header x i p)) :=
+  J.prod_plans (M := Multiplicative ℤ) x i a f h
 
 theorem weights_plans :
-    weights (J.plans i a) = A.weights (contents a) := by
-  have he := J.prod_plans i a (fun y => y.wt.val) rfl
+    weights (J.plans x i a) = A.weights (contents a) := by
+  have he := J.prod_plans x i a (fun y => y.wt.val) rfl
   change weights _ = A.weights _ * ∏ _ : s.pid, (1 : ℤ) at he
   rwa [Finset.prod_const_one, mul_one] at he
 
 theorem box_plans (c : A.PinCoord) :
-    (∑ p, ∑ k, notesAmt (J.plans i a p k).body.notes (S.box c)) =
+    (∑ p, ∑ k, notesAmt (J.plans x i a p k).body.notes (S.box c)) =
       ((contents a).map (fun r => A.pinRow r c)).sum +
-        ∑ p, A.pinExt (header J.input i p) c := by
-  refine (J.sum_plans i a (fun y => notesAmt y.notes (S.box c)) (blank_notes _)).trans ?_
+        ∑ p, A.pinExt (header x i p) c := by
+  refine (J.sum_plans x i a (fun y => notesAmt y.notes (S.box c)) (blank_notes _)).trans ?_
   congr 1
   · exact congrArg (fun f => ((contents a).map f).sum)
       (funext fun r => S.notes_box S.rowEm r c)
   · exact Finset.sum_congr rfl fun p _ => S.notes_box S.extEm _ c
 
 theorem box_outside {b} (hb : b ∉ Set.range S.box) :
-    (∑ p, ∑ k, notesAmt (J.plans i a p k).body.notes b) = 0 := by
+    (∑ p, ∑ k, notesAmt (J.plans x i a p k).body.notes b) = 0 := by
   refine Finset.sum_eq_zero fun p _ => Finset.sum_eq_zero fun k _ => ?_
   cases k with
   | none => exact S.notes_outside S.extEm _ hb
@@ -309,18 +296,19 @@ theorem box_outside {b} (hb : b ∉ Set.range S.box) :
     · exact S.notes_outside S.rowEm _ hb
 
 def Pinned (m : Multiset A.Row) : Prop :=
-  A.Valid J.input m ∧ A.exponent m = -(i.1.val : ℤ)
+  A.Valid x m ∧ A.exponent m = -(i.1.val : ℤ)
 
+include S in
 theorem pinned_iff (m : Multiset A.Row) (hm : m.card ≤ s.N * s.B (peak-gap/10)) :
-    J.Pinned i m ↔ ∀ c, (m.map (fun r => A.pinRow r c)).sum +
-      ∑ p, A.pinExt (header J.input i p) c ≤ (A.pinLimit c).toNat := by
-  have valid : J.Pinned i m ↔
-      (∀ c, A.charges m c + ∑ p, A.extCharge p (J.input p) c ≤ (A.threshold c).toNat) ∧
+    Pinned (A:=A) x i m ↔ ∀ c, (m.map (fun r => A.pinRow r c)).sum +
+      ∑ p, A.pinExt (header x i p) c ≤ (A.pinLimit c).toNat := by
+  have valid : Pinned (A:=A) x i m ↔
+      (∀ c, A.charges m c + ∑ p, A.extCharge p (x p) c ≤ (A.threshold c).toNat) ∧
       A.exponent m = -(i.1.val : ℤ) := by
     refine ⟨fun h => ⟨h.1.charges, h.2⟩, fun ⟨hc, he⟩ => ⟨?_, he⟩⟩
     have : i.1.val ≤ s.D := Nat.le_of_lt_succ i.1.isLt
     exact ⟨hm.trans_eq S.capacity.symm, by omega, by omega, hc⟩
-  have ext (b : Bool) : ∑ p, A.pinExt (header J.input i p) (.inr b) =
+  have ext (b : Bool) : ∑ p, A.pinExt (header x i p) (.inr b) =
       Soup.signs i.1.val b := by
     rw [Finset.sum_eq_single_of_mem (fun _ => false) (Finset.mem_univ _)]
     · simp [header, Soup.pinExt]
@@ -338,8 +326,8 @@ theorem pinned_iff (m : Multiset A.Row) (hm : m.card ≤ s.N * s.B (peak-gap/10)
     omega
 
 theorem admissible_plans :
-    Admissible J.input i (J.plans i a) ↔
-      Monotone (S.name ∘ a) ∧ J.Pinned i (contents a) := by
+    AdmissibleAt J.input x i (J.plans x i a) ↔
+      Monotone (S.name ∘ a) ∧ Pinned (A:=A) x i (contents a) := by
   have card : (contents a).card ≤ s.N * s.B (peak-gap/10) := by
     rw [contents, Multiset.card_sum]
     refine (Finset.sum_le_sum (g := fun _ => (1 : ℕ))
@@ -347,36 +335,36 @@ theorem admissible_plans :
     simp only [Finset.sum_const, smul_eq_mul, mul_one, Finset.card_univ, Fintype.card_fin,
       pow_add, pow_qh]
     exact le_rfl
-  rw [← J.queue_plans i, J.pinned_iff _ _ card]
+  rw [← J.queue_plans x i, pinned_iff (S:=S) x i _ card]
   constructor
   · intro h
     refine ⟨h.sorted, fun c => ?_⟩
-    rw [← J.box_plans i]
+    rw [← J.box_plans x i]
     exact h.box _
   · rintro ⟨hs, h⟩
-    refine ⟨J.permitted_plans i a, hs, fun b => ?_⟩
+    refine ⟨J.permitted_plans x i a, hs, fun b => ?_⟩
     by_cases hb : b ∈ Set.range S.box
     · obtain ⟨c, rfl⟩ := hb
       rw [box_plans]
       exact h _
-    · rw [box_outside _ _ _ hb]
+    · rw [box_outside _ _ _ _ hb]
       exact Int.natCast_nonneg _
 
 /-! ## Matching counts -/
 
-abbrev Good := {a : Tape A // Monotone (S.name ∘ a) ∧ J.Pinned i (contents a)}
+abbrev Good := {a : Tape A // Monotone (S.name ∘ a) ∧ Pinned (A:=A) x i (contents a)}
 
 theorem score_eq :
-    score J.input i = ∑ᶠ a : J.Good i, A.weights (contents a.val) := by
-  unfold score
-  refine transport (fun a => ⟨J.plans i a.val, (J.admissible_plans ..).mpr a.property⟩)
-    (fun _ _ e => Subtype.ext (J.plans_injective i (congrArg Subtype.val e)))
-    (fun a => J.weights_plans i a.val) ?_
+    scoreAt J.input x i = ∑ᶠ a : Good (S:=S) x i, A.weights (contents a.val) := by
+  unfold scoreAt
+  refine transport (fun a => ⟨J.plans x i a.val, (J.admissible_plans ..).mpr a.property⟩)
+    (fun _ _ e => Subtype.ext (J.plans_injective x i (congrArg Subtype.val e)))
+    (fun a => J.weights_plans x i a.val) ?_
   rintro ⟨v, hv⟩ -
-  obtain ⟨a, rfl⟩ := J.plans_surj i hv.permitted
+  obtain ⟨a, rfl⟩ := J.plans_surj x i hv.permitted
   exact ⟨⟨a, (J.admissible_plans ..).mp hv⟩, rfl⟩
 
-theorem score_pinCounts : score J.input i = A.pinCounts J.input i.1.val := by
+theorem score_pinCounts : scoreAt J.input x i = A.pinCounts x i.1.val := by
   let : LinearOrder (Option A.Row) := LinearOrder.lift' S.name S.name_injective
   rw [score_eq, Soup.pinCounts]
   symm
@@ -395,20 +383,6 @@ theorem score_pinCounts : score J.input i = A.pinCounts J.input i.1.val := by
     obtain ⟨a, ha, rfl⟩ := exists_contents_eq m h
     exact ⟨⟨a, ha, hm, he⟩, rfl⟩
 
-theorem diagonal :
-    (verifier s).val J.input = 1 + A.val J.input := by
-  apply val_eq_one_add _ _ _ (verifier_unit _)
-  intro j
-  rw [verifier_count, J.score_pinCounts]
-
 end Session
 end Sim
-
-theorem assemble_gates : ListedHost := by
-  intro s
-  refine ⟨verifier s, verifier_fast s, ?_⟩
-  rintro A ⟨d⟩
-  obtain ⟨J⟩ := Sim.exists_session (A := A) d
-  exact ⟨J.input, J.diagonal⟩
-
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal.Host

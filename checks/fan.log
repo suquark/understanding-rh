@@ -1,0 +1,17 @@
+Checked 47 declaration paths from UniformDigits.Whole.from_bits
+Checked 1 declaration paths from UniformDigits.Whole.End.Single.charge
+Checked 4 declaration paths from UniformDigits.BinomialRead.Rows.full_eq
+Checked 3 declaration paths from UniformDigits.Whole.End.listing_ok
+Checked 5 declaration paths from UniformDigits.Whole.End.Single.no_initial
+Checked 3 declaration paths from UniformDigits.Whole.End.x_left
+Checked 2 declaration paths from UniformDigits.Whole.Tag.lines
+Checked 6 declaration paths from UniformDigits.Whole.read_raw
+Checked 4 declaration paths from UniformDigits.Whole.Tag.individual
+Checked 3 declaration paths from UniformDigits.BinaryCompute.Seed.signal
+'UniformDigits.Whole.digit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Whole.from_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Whole.Tag.lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Whole.read_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Whole.Tag.individual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Whole.End.Single.no_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.BinomialRead.Rows.full_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

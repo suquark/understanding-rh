@@ -3,7 +3,7 @@ module
 public import RH.Coefficients.Sectors.Defs
 
 /-!
-# Sector rates and optimizing over sectors
+# Sector coefficients and separation of degree words
 -/
 
 @[expose] public section

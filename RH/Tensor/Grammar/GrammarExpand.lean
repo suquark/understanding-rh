@@ -16,10 +16,10 @@ Let the width parameter be `w`, and write `W = 2*w` for the patch width.
 * All others use the patch expansion. Deposit heat on the alternatives
   near either extreme of the exponent window. The logarithmic state
   count at temperature `h` stays within a bound linear in `(h+1)*w`.
-* Introduce three charges: old volume, a combined loss, and the new exponent.
+* Introduce three charges: old volume, the denominator cost, and the new exponent.
   This selects precisely the terms in `Combined`.
-* The volume accounting ensures shrinkage, to be applied when the high and
-  low tails are sparse.
+* The two inequalities in the gate give one bound for all marked parts
+  and for the depth of the new exponent.
 
 Here we set this up and check all the local bounds. Global (bundle) estimates
 are handled separately.
@@ -57,7 +57,7 @@ def q := 4*p.a*(p.K+1)
 /-- Damage allowance for a high or low alternative. -/
 def damage := 48*p.a*p.K * p.q^p.K
 
-/-- Density denominator for each exceptional tail. -/
+/-- Twice the cost of one marked part. -/
 def B := 2*p.damage
 
 /-- Wide state-count and message budget multiplier. -/
@@ -72,11 +72,8 @@ theorem port_budget : 4*p.F + 4 ≤ p.C := by
   unfold C
   omega
 
-/-- Low patch window. -/
+/-- Use the same scale on both sides of zero. -/
 def L := 8*p.B*(p.C+2)
-
-/-- High patch window. -/
-def H := 2*p.B*p.L
 
 /-- Common wide bit bound. -/
 def bits (w : ℕ) := p.F * patchBits w
@@ -97,17 +94,9 @@ theorem window_size : 2*(12000*p.K+3) < p.L := by
   exact lt_of_lt_of_le (show 2*(12000*p.K+3) < 8*(p.C+2) by omega)
     (Nat.mul_le_mul_right _ (Nat.le_mul_of_pos_right _ p.bpos))
 
-theorem lpos : 0 < p.L := (Nat.zero_le _).trans_lt p.window_size
-
-theorem LH : p.L ≤ p.H := Nat.le_mul_of_pos_left _ (Nat.mul_pos (by decide) p.bpos)
-
-def low (w : ℕ) (e : ℤ) : ℕ :=
-  if 2*e ≤ -(p.L:ℤ) * patchBits w then 1 else 0
-
-def high (w : ℕ) (e : ℤ) : ℕ :=
-  if 2*(p.B:ℤ)*p.L*patchBits w ≤ e then 1 else 0
-
-theorem low_le_one (w : ℕ) (e : ℤ) : p.low w e ≤ 1 := by unfold low; split <;> simp
+/-- One charge per wide part, on either side of the narrow interval. -/
+def marked (w : ℕ) (e : ℤ) : ℕ :=
+  if -(p.L:ℤ) * patchBits w < 2*e ∧ e < (p.L:ℤ) * patchBits w then 0 else 1
 
 end Params
 
@@ -162,43 +151,31 @@ def gate (w N : ℕ) (G : CostGate D) : CostGate (Extended D) where
   limit := three G.limit N (lossUnit p.C (patchBits w)* (N:ℤ)) 0
   τ := .inr .exponent
 
-def tariff (w : ℕ) (G : CostGate D) (old : D → ℤ) (m : ℕ) (e : ℤ) :=
-  three old m ((lossUnit p.C (patchBits w):ℤ)*p.B*p.low w e - old G.τ) (old G.τ + e)
-
-theorem unit_le (w : ℕ) : lossUnit p.C (patchBits w) * p.B ≤ p.L * patchBits w :=
-  unit_fee le_rfl
+def tariff (G : CostGate D) (old : D → ℤ) (m : ℕ) (e : ℤ) :=
+  three old m (denom e - old G.τ) (old G.τ + e)
 
 /-- Budget paid for exponent depth in this round. -/
-def depth (w N : ℕ) := 2*p.L * patchBits w * N
+def depth (w N : ℕ) := 4*(p.C+2) * patchBits w * N
 
 theorem gate_ok {w N S : ℕ} {G : CostGate D}
     (h : GateOK G S) (hw : 0 < w) (hd : p.depth w N ≤ S) :
     GateOK (p.gate w N G) S := by
-  have hL : p.L * patchBits w * N ≤ S :=
-    le_trans (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
-      (Nat.le_mul_of_pos_left _ (by decide : 0 < 2)))) hd
-  have hN : N ≤ S :=
-    (Nat.le_mul_of_pos_left _ (Nat.mul_pos p.lpos (Nat.mul_pos (by decide) hw))).trans hL
+  have hN : N ≤ S := (Nat.le_mul_of_pos_left _
+    (show 0 < 4*(p.C+2) * patchBits w by unfold patchBits; positivity)).trans hd
   refine ⟨three_bound h.slope (by simp) (by simp) (by simp),
     three_bound h.limit (by simpa) ?_ (by simp), rfl, rfl⟩
   rw [abs_of_nonneg (by positivity)]
-  have hu := (Nat.le_mul_of_pos_right _ p.bpos).trans (p.unit_le w)
-  exact_mod_cast (Nat.mul_le_mul_right _ hu).trans hL
+  change ((4*(p.C+2)*patchBits w:ℕ):ℤ)*N ≤ S
+  exact_mod_cast hd
 
 section
 variable {I : Type} [Fintype I] (w N : ℕ) (G : CostGate D) (j : ℤ)
   (old : I → D → ℤ) (m : I → ℕ) (e : I → ℤ)
 
 theorem exponent_sum :
-    (p.gate w N G).exponent j (∑ i, p.tariff w G (old i) (m i) (e i)) =
+    (p.gate w N G).exponent j (∑ i, tariff G (old i) (m i) (e i)) =
       G.exponent j (∑ i, old i) + ∑ i, e i := by
   simp [CostGate.exponent, gate, tariff, three, Finset.sum_add_distrib, add_assoc]
-
-theorem sum_low : ∑ i, p.low w (e i) =
-    Finset.card {i | 2*e i ≤ -(p.L:ℤ) * patchBits w} := by simp [low]
-
-theorem sum_high : ∑ i, p.high w (e i) =
-    Finset.card {i | 2*(p.B:ℤ)*p.L*patchBits w ≤ e i} := by simp [high]
 
 private theorem forall_fields (P : Extended D → Prop) :
     (∀ d, P d) ↔
@@ -209,13 +186,13 @@ private theorem forall_fields (P : Extended D → Prop) :
   · cases f <;> assumption
 
 theorem accept_sum :
-    (p.gate w N G).Accept j (∑ i, p.tariff w G (old i) (m i) (e i)) ↔
+    (p.gate w N G).Accept j (∑ i, tariff G (old i) (m i) (e i)) ↔
     G.Accept j (∑ i, old i) ∧ (∑ i, m i) ≤ N ∧
-      Combined p.B p.C p.L (patchBits w) N (G.exponent j (∑ i, old i)) e := by
+      Combined p.C (patchBits w) N (G.exponent j (∑ i, old i)) e := by
   rw [CostGate.Accept, forall_fields]
   simp only [Finset.sum_apply, gate, tariff, three, zero_mul, add_zero, one_mul,
-    Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum,
-    CostGate.Accept, Combined, CostGate.exponent, ← sum_low]
+    Finset.sum_sub_distrib, Finset.sum_add_distrib,
+    CostGate.Accept, Combined, CostGate.exponent]
   simp only [neg_mul, one_mul, ← Nat.cast_sum, ← Nat.cast_mul, Int.ofNat_le]
   apply and_congr Iff.rfl
   omega
@@ -229,11 +206,11 @@ variable {b : ℕ} {U : CutDeck b D p.rate p.K} {w Z n : ℕ}
 /-- Estimate on the volume coming from one part. -/
 def allowance (d : U.Desc) (w : ℕ) (e : ℤ) : ℕ :=
   d.mass p.q + 4*p.a*p.K*d.terms + p.rate*d.k +
-    p.damage * (p.low w e + p.high w e)
+    p.damage * p.marked w e
 
 structure AltBounds (w : ℕ) {d : U.Desc} (a : Alt d) : Prop where
   lower : -(p.L:ℤ) * patchBits w ≤ a.e
-  upper : a.e ≤ ((p.H:ℤ)+p.H) * patchBits w
+  upper : a.e ≤ ((p.L:ℤ)+p.L) * patchBits w
   size : a.size ≤ 12 * d.size
   heat (v : a.W.V) : a.heat v ≤ p.K
   small (v : a.W.V) : (a.rule v).Small (p.bits w)
@@ -316,7 +293,7 @@ private theorem cooled_bounds (h : Ready U w Z n) (d : U.Desc)
 section
 
 variable (d : U.Desc) (hd : d.terms = 0)
-  (t : Patch.Piece d.k) (ht : t.Bounds p.K p.L p.H (patchBits w))
+  (t : Patch.Piece d.k) (ht : t.Bounds p.K p.L (patchBits w))
 
 private def fresh : Alt d where
   W := {
@@ -329,22 +306,20 @@ private def fresh : Alt d where
     inj := t.inj
     fixed := t.fixed
     terminal _ := none
-    term_fixed := by simp
-    sep := by simp
   }
   subs := .replace _ (d.terms_zero.mp hd) (fun _ => rfl) d.layout.lift t.disk
   bit _ := false
   obs := by
     refine Eq.trans ((observations_eq_zero ..).mpr (fun _ _ => rfl)) ?_
     exact (Multiset.card_eq_zero.mp hd).symm
-  heat _ := if p.low w t.e + p.high w t.e = 0 then 0 else p.K
+  heat _ := if p.marked w t.e = 0 then 0 else p.K
   rule := t.rule
   cheap v := (ht.wide v).wt
   e := t.e
 
-private theorem mild {e : ℤ} (h : p.low w e + p.high w e = 0) :
-    -(p.L:ℤ) * patchBits w < 2*e ∧ e < (p.H:ℤ) * patchBits w := by
-  simpa [low,high,H] using h
+private theorem mild {e : ℤ} (h : p.marked w e = 0) :
+    -(p.L:ℤ) * patchBits w < 2*e ∧ e < (p.L:ℤ) * patchBits w := by
+  simpa [marked] using h
 
 private theorem fresh_bounds : p.AltBounds w (fresh p d hd t ht) where
   lower := ht.lower
@@ -388,7 +363,7 @@ end
 
 /-! ## Catalog assembly -/
 
-def CanPatch (w : ℕ) := Patch.CanExpand p.K p.L p.H (patchBits w)
+def CanPatch (w : ℕ) := Patch.CanExpand p.K p.L (patchBits w)
 
 private theorem alternatives (h : Ready U w Z n) (patch : p.CanPatch w) (d : U.Desc) :
     ∃ (c : ℕ) (a : Fin c → Alt d), c ≤ 2^(2 * patchBits w) ∧
@@ -416,18 +391,12 @@ structure Correct (w Z n : ℕ) (G : CostGate D) (A : U.Catalog (Extended D)) : 
   exact_expansion (d : U.Desc) (y : Fin d.k → Socket ℕ) :
     (d.value y : ℝ) = ∑ i : A.J d, (2:ℝ) ^ (A.alt d i).e * (A.alt d i).value y
   charge (d : U.Desc) (i : A.J d) :
-    A.charge d i = p.tariff w G d.cost (d.mass p.q) (A.alt d i).e
-
-theorem catalog (h : Ready U w Z n) (patch : p.CanPatch w) (G : CostGate D) :
-    ∃ A : U.Catalog (Extended D), p.Correct w Z n G A := by
-  choose c a hc ha he using alternatives p h patch
-  exact ⟨⟨c,a, fun d i => p.tariff w G d.cost (d.mass p.q) (a d i).e⟩,
-    h,hc,ha,he,fun _ _ => rfl⟩
+    A.charge d i = tariff G d.cost (d.mass p.q) (A.alt d i).e
 
 /-! ## Updating local invariants -/
 
 /-- Enough charge headroom on the old side to cleanly state the update. -/
-def buffer (w : ℕ) := p.K*p.q^p.K + p.B + (p.H+p.H)*patchBits w
+def buffer (w : ℕ) := p.K*p.q^p.K + p.B + (p.L+p.L)*patchBits w
 
 namespace Correct
 
@@ -518,26 +487,19 @@ theorem charge_bound (hz : p.buffer w ≤ Z) (d : U.Desc) (i : A.J d) (f : Exten
     · refine le_trans ?_ (h.alt d i).lower
       rw [neg_mul, neg_le_neg_iff]
       exact_mod_cast (Nat.mul_le_mul_right (patchBits w)
-        (p.LH.trans (Nat.le_add_right _ p.H))).trans (show (p.H+p.H)*patchBits w ≤ Z by omega)
+        (Nat.le_add_right _ p.L)).trans (show (p.L+p.L)*patchBits w ≤ Z by omega)
     · refine (h.alt d i).upper.trans ?_
-      exact_mod_cast (show (p.H+p.H)*patchBits w ≤ Z by omega)
+      exact_mod_cast (show (p.L+p.L)*patchBits w ≤ Z by omega)
   rw [h.charge, tariff, add_mul]
   have hn : (0:ℤ) ≤ p.K * Z := by positivity
   refine three_bound (fun f => (h.desc_cost d f).trans (by omega)) ?_ ?_ ?_ _
   · rw [abs_of_nonneg (by positivity)]
     have := h.desc_mass d
     omega
-  · have fee : (lossUnit p.C (patchBits w):ℤ)*p.B*p.low w (A.alt d i).e ≤ Z := by
-      have u := (Nat.mul_le_mul_left _ (p.low_le_one w (A.alt d i).e)).trans
-        (le_trans (Nat.mul_one _).le (p.unit_le w))
-      have v := Nat.mul_le_mul_right (patchBits w) p.LH
-      have q := Nat.mul_le_mul_right (patchBits w) (Nat.le_add_right p.H p.H)
-      exact_mod_cast u.trans (v.trans (q.trans (by omega)))
-    apply (abs_sub ..).trans
-    rw [abs_of_nonneg (by positivity)]
-    have := h.desc_cost d G.τ
+  · have cost := h.desc_cost d G.τ
+    unfold denom
+    rw [abs_le] at he cost ⊢
     omega
-
   · exact (abs_add_le ..).trans (add_le_add (h.desc_cost ..) (he.trans (by omega)))
 
 theorem well (hw : 12*p.K ≤ w) (hz : p.buffer w ≤ Z) :
@@ -605,7 +567,7 @@ theorem joint_value [DecidableEq I] {Y : Type} [Fintype Y]
     Near (err (4 * patchBits w * N))
       (G.coeff j (∑ i, q i) * ((∑ y, ∏ i, x y i : ℤ) : ℝ))
       (∑ z : ∀ i, J i, (p.gate w N G).coeff j
-        (∑ i, p.tariff w G (q i) (m i) (e i (z i))) *
+        (∑ i, tariff G (q i) (m i) (e i (z i))) *
         ((∑ y, ∏ i, v y i (z i) : ℤ) : ℝ)) := by
   classical
   simp_rw [Int.cast_sum, Finset.mul_sum]
@@ -613,8 +575,8 @@ theorem joint_value [DecidableEq I] {Y : Type} [Fintype Y]
   refine Near.sum_budget (n := p.C * patchBits w * N)
     (k := 4 * p.bits w * N) ?_ (by simpa using hy) ?_
   · intro y _
-    have h := combined_product p.B p.C p.L (patchBits w) N (G.exponent j (∑ i, q i)) e (v y)
-      (fun i => (x y i : ℝ)) p.bpos (Nat.mul_pos (by decide) hw) le_rfl
+    have h := combined_product p.C (patchBits w) N (G.exponent j (∑ i, q i)) e (v y)
+      (fun i => (x y i : ℝ)) (Nat.mul_pos (by decide) hw)
       hc hj (fun i => by exact_mod_cast hx y i) (hv y) (hex y)
     rw [Finset.sum_filter] at h
     simp only [CostGate.coeff, accept_sum, exponent_sum,
@@ -626,32 +588,44 @@ theorem joint_value [DecidableEq I] {Y : Type} [Fintype Y]
 
 /-- Joint expense accounting. -/
 theorem joint_shrink (m k t m' : I → ℕ) (d : ℤ) (e : I → ℤ)
-    (hw : 0 < w) (hc : Fintype.card I ≤ N)
-    (hm : ∑ i, m i ≤ N)
+    (hw : 0 < w) (hm : ∑ i, m i ≤ N)
     (hk : p.rate * ∑ i, k i ≤ N)
     (ht : 4*p.a*p.K * ∑ i, t i ≤ N)
     (hd : d ≤ 0)
-    (hclip : Combined p.B p.C p.L (patchBits w) N d e)
-    (he : ∀ i, -(p.L:ℤ) * patchBits w ≤ e i)
+    (hclip : Combined p.C (patchBits w) N d e)
     (hlocal : ∀ i, 4*p.a * m' i ≤ m i + 4*p.a*p.K * t i + p.rate*k i +
-      p.damage * (p.low w (e i) + p.high w (e i))) :
+      p.damage * p.marked w (e i)) :
     p.a * ∑ i, m' i ≤ N ∧ -(p.depth w N : ℤ) ≤ d + ∑ i, e i := by
-  have hclip := hclip.bounds hd p.bpos (Nat.mul_pos (by decide) hw) le_rfl
+  let F : ℤ := lossUnit p.C (patchBits w)
+  have hF : 0 < F := by unfold F lossUnit patchBits; positivity
+  have fee : (p.L:ℤ)*patchBits w = 2*(F*p.B) := by
+    unfold L F lossUnit
+    push_cast
+    ring
+  -- Each marked term costs at least half a window in absolute value.
+  have loc (i : I) : F*p.B*↑(p.marked w (e i)) ≤ e i + 2*denom (e i) := by
+    unfold marked denom
+    rw [neg_mul,fee]
+    split <;> simp only [Nat.cast_zero,Nat.cast_one,mul_zero,mul_one] <;> omega
+  have all := Finset.sum_le_sum (s := Finset.univ) fun i _ => loc i
+  simp only [Finset.sum_add_distrib, ← Finset.mul_sum, ← Nat.cast_sum] at all
+  obtain ⟨cost,top⟩ := hclip
+  change (∑ i, denom (e i)) - d ≤ F*N at cost
   constructor
-  · have lo := hclip.2.1
-    have hi := hclip.high_bound he hc p.lpos (Nat.mul_pos (by decide) hw)
-    rw [← sum_low, B, mul_assoc] at lo
-    rw [← sum_high] at hi
-    change (2*p.damage) * (∑ i, p.high w (e i)) ≤ N at hi
-    rw [mul_assoc] at hi
+  · have paid : p.damage * ∑ i, p.marked w (e i) ≤ N := by
+      rw [← Int.ofNat_le, Int.natCast_mul]
+      apply le_of_mul_le_mul_left _ (show 0 < 2*F by positivity)
+      rw [B,Nat.cast_mul,Nat.cast_ofNat] at all
+      linarith only [all,cost,top,hd]
     have h := Finset.sum_le_sum (s := Finset.univ) fun i _ => hlocal i
     simp only [Finset.sum_add_distrib, ← Finset.mul_sum] at h
-    rw [mul_add p.damage, mul_assoc] at h
+    rw [mul_assoc 4 p.a (∑ i, m' i)] at h
     omega
-  · have h := hclip.lower he hc
-    unfold depth
-    push_cast
-    simpa only [neg_mul] using h
+  · have h := Finset.sum_le_sum (s:=Finset.univ) fun i _ => le_max_left (-e i) (0:ℤ)
+    change ∑ i, -e i ≤ ∑ i, denom (e i) at h
+    rw [Finset.sum_neg_distrib] at h
+    rw [show (p.depth w N:ℤ) = F*N by unfold F depth lossUnit; push_cast; rfl]
+    omega
 
 end Params
 

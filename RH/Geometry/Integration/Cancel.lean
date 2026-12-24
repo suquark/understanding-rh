@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Geometry.Integration.Annulus
 public import RH.Geometry.Integration.Reverse
 
@@ -14,7 +14,7 @@ variable {ρ f : Plane → ℝ} {a b m q : ℝ} {k : ℕ}
 variable {g : Plane → ℝ} {K M t h : ℝ}
 
 /-- The two prices use the same angular samples.  The second shell has radii
-multiplied by t and the angular observation is reversed and multiplied by t. -/
+multiplied by t. The angles may be unchanged or reversed. -/
 structure Pairing (f g : Plane → ℝ) (K M t : ℝ) : Prop where
   tp : 0 < t
   kp : 0 ≤ K
@@ -24,7 +24,28 @@ structure Pairing (f g : Plane → ℝ) (K M t : ℝ) : Prop where
   cap : ∀ P, f P ≤ M
   atR : ∀ r : ℝ, ∃ u, ArcCost.circle (fun x => f (point r x)) u
   shift : ∀ r r' x, |f (point r x) - f (point r' x)| ≤ K*|r-r'|
-  reflect : ∀ r x, g (point r x) = t*f (point (r/t) (2*π-x))
+  match_angles : ∃ φ : ℝ → ℝ,
+    (∀ {u m}, circle u m → circle (fun x => u (φ x)) m) ∧
+    ∀ r x, g (point r x) = t*f (point (r/t) (φ x))
+
+theorem Pairing.of_pl (p : PL) (ht : 0 < t) (hm : 0 ≤ M)
+    (off : ∀ P, ‖P‖ ≤ 1 → p P = 0)
+    (nn : ∀ P, 0 ≤ p P) (cap : ∀ P, p P ≤ M)
+    (φ : ℝ → ℝ) (same : ∀ {u m}, circle u m → circle (fun x => u (φ x)) m)
+    (eq : ∀ r x, g (point r x) = t*p (point (r/t) (φ x))) :
+    ∃ K, Pairing p g K M t := by
+  obtain ⟨K,hK⟩ := p.exists_lipschitz
+  refine ⟨K,ht,K.coe_nonneg,hm,off,nn,cap,?_,?_,φ,same,eq⟩
+  · intro r
+    obtain ⟨u,hc⟩ := (Pieces.pl (p.preScale r)).admits
+    refine ⟨u,?_⟩
+    simpa only [Has,PL.preScale_apply,point_mul r] using hc
+  · intro r s x
+    have u := hK.dist_le_mul (point r x) (point s x)
+    rw [Real.dist_eq,dist_eq_norm,point_mul r,point_mul s,← sub_smul,norm_smul,
+      point_one,mul_one,Real.norm_eq_abs] at u
+    rw [point_mul r,point_mul s]
+    exact u
 
 def mesh (h : ℝ) (n : ℕ) := 1 + n*h
 
@@ -37,6 +58,7 @@ lemma Pairing.grid (s : Pairing f g K M t) (hp : 0 < h) (N : ℕ) :
     ∃ C D, Budget (inside f (mesh h N)) C ∧
       Budget (inside (fun P => -g P) (t * mesh h N)) D ∧
       C+D ≤ 2*π*(K*h)*(1-1/mesh h N) := by
+  obtain ⟨φ,same,reflect⟩ := s.match_angles
   have tp := s.tp
   induction N with
   | zero =>
@@ -45,7 +67,7 @@ lemma Pairing.grid (s : Pairing f g K M t) (hp : 0 < h) (N : ℕ) :
       have l : r ≤ 1 := by simpa [mesh] using le
       exact (s.off _ (by simpa [point_norm,abs_of_pos hr] using l : ‖point r x‖ ≤ 1)).le
     · intro r _ _ x _
-      rw [s.reflect,neg_nonpos]
+      rw [reflect,neg_nonpos]
       exact mul_nonneg tp.le (s.nn _)
   | succ n ih =>
     obtain ⟨C,D,c,d,paid⟩ := ih
@@ -57,7 +79,7 @@ lemma Pairing.grid (s : Pairing f g K M t) (hp : 0 < h) (N : ℕ) :
     have ab : a < b := by rw [inc]; linarith
     obtain ⟨w,u⟩ := s.atR a
     have left := u.add (circle.const (K*h))
-    have right := ((circle.const (K*h)).sub u.reverse).scale t
+    have right := ((circle.const (K*h)).sub (same u)).scale t
     have bound (r x) (ar : a < r) (rb : r ≤ b) :
         |f (point r x) - f (point a x)| ≤ K*h := by
       refine (s.shift _ _ _).trans (mul_le_mul_of_nonneg_left ?_ s.kp)
@@ -68,13 +90,13 @@ lemma Pairing.grid (s : Pairing f g K M t) (hp : 0 < h) (N : ℕ) :
       intro r ar rb x _
       linarith only [(abs_le.mp (bound r x ar rb)).2]
     have reverse : ∀ r, t*a < r → r ≤ t*b → ∀ x ∈ Ioo (0:ℝ) (2*π),
-        -g (point r x) ≤ t*(K*h - f (point a (2*π-x))) := by
+        -g (point r x) ≤ t*(K*h - f (point a (φ x))) := by
       intro r ar rb x _
-      rw [s.reflect,←mul_neg]
+      rw [reflect,←mul_neg]
       apply mul_le_mul_of_nonneg_left _ tp.le
       have l := (lt_div_iff₀ tp).mpr ((mul_comm a t).trans_lt ar)
       have r' := (div_le_iff₀ tp).mpr (rb.trans_eq (mul_comm t b))
-      linarith only [(abs_le.mp (bound _ (2*π-x) l r')).1]
+      linarith only [(abs_le.mp (bound _ (φ x) l r')).1]
     refine ⟨_,_,c.layer a0 ab left part,
       d.layer (mul_pos tp a0) (mul_lt_mul_of_pos_left ab tp) right reverse,?_⟩
     have same : t * (π*(K*h)-w) * (1/(t*a)-1/(t*b)) = (π*(K*h)-w)*(1/a-1/b) := by
@@ -90,6 +112,7 @@ lemma Pairing.grid (s : Pairing f g K M t) (hp : 0 < h) (N : ℕ) :
 /-- Choose the mesh width and the truncation before sampling any angle. -/
 theorem Pairing.balance (s : Pairing f g K M t) {ε : ℝ} (ep : 0 < ε) :
     ∃ C D, Budget f C ∧ Budget (fun P => -g P) D ∧ C+D ≤ ε := by
+  obtain ⟨_,_,reflect⟩ := s.match_angles
   have kp := s.kp
   have mp := s.mp
   let h := ε/(4*π*K+1)
@@ -109,7 +132,7 @@ theorem Pairing.balance (s : Pairing f g K M t) {ε : ℝ} (ep : 0 < ε) :
   obtain ⟨C,D,c,d,fee⟩ := s.grid hp N
   refine ⟨_,_,c.beyond pos s.cap,d.extend ?_,?_⟩
   · intro r _ _ x _
-    rw [s.reflect,neg_nonpos]
+    rw [reflect,neg_nonpos]
     exact mul_nonneg s.tp.le (s.nn _)
   · have c' := fee.trans (mul_le_of_le_one_right (by positivity)
       (sub_le_self _ (by positivity : 0 ≤ 1/mesh h N)))

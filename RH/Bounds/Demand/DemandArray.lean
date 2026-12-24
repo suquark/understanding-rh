@@ -1,13 +1,20 @@
+-- Modified for the binary proof. See NOTICE.
 module
-public import RH.Bounds.Demand.DemandFan
-public import RH.Digits.Labels.Baseline
-import RH.Digits.Labels.CenteredPrice
+public import RH.Bounds.Demand.DemandSeats
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Data.Fintype.Perm
+public import RH.Digits.Arithmetic.Width
+public import RH.Digits.Labels.CenteredPrice
+public import RH.Digits.Labels.Holds
+public import RH.Geometry.Width.Generate
 
 /-! Finite products of independent labels have the same limiting reference
     costs in every field. The direction used here is the upper estimate. -/
 
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice WireGeometry Cube
+open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice WireGeometry
 open OAI.NumberTheory.ExtendedRiemannHypothesis
 open Filter Topology Real
 open scoped Classical
@@ -38,7 +45,7 @@ theorem batch (V : ∀ i, View Plane (A i)) :
     Raw.obj_ne.mpr (((V i).separates_center.expand_eq_zero _).not.mpr one_ne_zero)
   have h : (Layout.pi fun i => (U i).layout).view.comap
       (fun x i => (U i).encode (x i)) = View.pi U := by ext; simp
-  filter_upwards [realize rows _ _ h (tpi T),rows.prod _ e nz] with p a b
+  filter_upwards [realize rows.toReading _ _ h (tpi T),rows.prod _ e nz] with p a b
   rw [View.push_tpi] at a
   have eq : tpi T = (1: (∀ i, A i) → K) := by ext; simp [T]
   unfold valueAt seat

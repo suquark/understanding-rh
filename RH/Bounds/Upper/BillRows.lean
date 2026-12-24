@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Bounds.Replay.PeakBook
 public import RH.Certificates.Tables.PageRule
@@ -8,7 +9,7 @@ public import RH.Certificates.Tables.ReadCore
 public import RH.Certificates.Tables.SparsePrime
 
 @[expose] public section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope Unified Setting FiniteRows
 open Certified Certified.Watch OneTarget Filter Topology Real
 open Envelope.Unified.Ceiling
@@ -43,7 +44,7 @@ theorem asked (d : Unified.Task K) (I : Finset (Unified.Item d)) (E : Finset Uni
 variable (d : Unified.Task K) (v : ↥d.primes)
 
 lemma hot {t} (h : CertifiedOn v.val t) (visible : hits t) :
-    ∀ᶠ u in demand Z, t.loss v.val.resPrime.val u.H (u.P d v) ≤ 0 := by
+    ∀ᶠ u in demand Z, t.loss v.val.resPrime.val (d.hat u.H) (u.P d v) ≤ 0 := by
   obtain ⟨B,r,a⟩ := h
   let i : Unified.Item d := ⟨v,B,r,t,a,visible⟩
   filter_upwards [asked Z d {i} ∅] with u ok

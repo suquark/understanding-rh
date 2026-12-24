@@ -1,12 +1,11 @@
 module
 -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
-public import Mathlib.RingTheory.MvPowerSeries.Substitution
 public import RH.Coefficients.Bose.Defs
 
 /-!
 # Row translation
 
-Operations on signals and weights.
+Translations act on the polynomial taps.
 -/
 
 @[expose] public section
@@ -35,13 +34,5 @@ end Signal
 def Bose.shift (T : Bose R L (X ⊕ Y)) (z : Y → Signal R L X) :
     Bose R L (X ⊕ Y) :=
   { T with tap := fun i => Signal.shift z (T.tap i) }
-
-/-- Apply a row translation to a series. We will only use this when
-all the shifts have zero constant coefficient; formal substitution
-then converges. -/
-def BoseWeight.shift (z : Y → Signal R L X) (w : BoseWeight R L (X ⊕ Y)) :
-    BoseWeight R L (X ⊕ Y) :=
-  fun l => MvPowerSeries.subst
-    (fun i => (↑(Signal.shiftVar z i l) : MvPowerSeries (X ⊕ Y) R)) (w l)
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis

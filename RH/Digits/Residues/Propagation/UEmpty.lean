@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Digits.Residues.Propagation.URates
 @[expose] public noncomputable section
@@ -15,7 +16,7 @@ theorem at_empty (T : View Plane E) (_ht : 0 < t) :
     (meter J t E).run (Bose.empty (ZMod q) T) = base J T := by
   let ρ := RingHom.id (ZMod q)
   let P := J.toFamily
-  let A : Graded (ZMod q) E Empty Empty := ((Bose.empty _ T).map ρ).graded t 1
+  let A : Graded (ZMod q) E Empty Empty := ((Bose.empty _ T).map ρ).graded t
   have ones (x : E) : A.coeff x 0 = 1 := by simp [A,Bose.graded,Bose.powers]
   apply le_antisymm _ (J.under_empty (t:=t) ρ T)
   change showRows G (P.grade A) ≤ showRows G (fun _ : Unit => J.center T)

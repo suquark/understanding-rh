@@ -6,19 +6,11 @@ public import Mathlib.SetTheory.Cardinal.Finite
 public import Mathlib.Algebra.BigOperators.Finprod
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
-/-!
-# The two description formats for scalar expressions in the diagonal
-
-* `Host`: contraction with a uniform tensor at each processor of
-  a hypercube, thick cable on each edge, with a weighted sum over "pins".
-* `Soup`: weighted enumeration of multisets of rows subject to
-  additive global constraints, called "charges". (For instance,
-  balancing message sends/receives.)
-
-Both compute a scalar given the same external `Input`. This file
-defines the formats and their semantics; complexity constraints on
-formats are given separately.
--/
+/-! A configuration is a multiset of rows. For each coordinate, the sum
+of its charges and the external charges must stay below the given threshold.
+At exponent -i, the signed count of these configurations supplies the
+coefficient of 2⁻ⁱ. The same input bits will also be read at the first
+station of each address on the ring. -/
 
 @[expose] public section
 noncomputable section
@@ -117,22 +109,6 @@ def val (x : s.Input) : ℝ := ∑ᶠ m : S.Config x, S.term m.val
 def pinCounts (x : s.Input) (i : ℕ) : ℤ :=
   ∑ᶠ m : S.Config x, if S.exponent m.val = -(i : ℤ) then S.weights m.val else 0
 
-open Classical in
-def group (m : Multiset S.Row) (k : S.Key) : Multiset S.Row :=
-  m.filter (fun r => S.key r = k)
-
-/-- Only the nonzero net charges of each group are transmitted. -/
-def sparsity (m : Multiset S.Row) : ℕ :=
-  ∑ᶠ k, Nat.card {c // S.charges (S.group m k) c ≠ 0}
-
-structure SmallA : Prop where
-  complete : ∀ x m, (∀ c, S.charges m c + ∑ p, S.extCharge p (x p) c ≤
-    (S.threshold c).toNat) → S.Valid x m
-  read_exp : ∃ d, (∀ r, S.charge r d = S.exp r) ∧
-    (∀ p b, S.extCharge p b d = 0) ∧ S.threshold d = false
-  sparse : ∀ x m, S.Valid x m → S.sparsity m ≤ s.N * s.B (peak-gap)
-  group : ∀ x m, S.Valid x m → ∀ k, (S.group m k).card ≤ s.B (10^950)
-
 theorem val_by_pin (x : s.Input) :
     S.val x = ∑ i : Fin (s.D+1), (2 : ℝ) ^ (-(i.val : ℤ)) * S.pinCounts x i.val := by
   let := Fintype.ofFinite (S.Config x)
@@ -161,8 +137,6 @@ variable (s : Scale)
 one at index zero, while the false branch evaluates the programmed sum. -/
 abbrev Pin := Fin (s.D+1) × Bool
 
-abbrev Cables := Fin s.L → Fin s.n → Bool
-
 /-- Flip pid in one hypercube dimension. -/
 def neighbor (p : s.pid) (i : Fin s.L) : s.pid :=
   fun j => if j = i then !(p j) else p j
@@ -172,40 +146,6 @@ theorem neighbor_neighbor (p : s.pid) (i : Fin s.L) :
   funext j
   by_cases h : j = i <;> simp [neighbor, h]
 
-/-- Each cable is shared by its two processors in reverse order. -/
-def Paired (c : s.pid → s.Cables) : Prop :=
-  ∀ p i j, c p i j = c (s.neighbor p i) i j.rev
-
-abbrev Wiring := {c : s.pid → s.Cables // s.Paired c}
-
 end Scale
 
-/-- See file header. -/
-abbrev Host (s : Scale) := s.pid → Bool → s.Pin → s.Cables → ℤ
-
-namespace Host
-
-variable {s : Scale} (F : Host s)
-
-def pinCounts (x : s.Input) (i : s.Pin) : ℤ :=
-  ∑ᶠ c : s.Wiring, ∏ p, F p (x p) i (c.val p)
-
-def val (x : s.Input) : ℝ :=
-  ∑ i : s.Pin, (2 : ℝ) ^ (-(i.1.val : ℤ)) * F.pinCounts x i
-
-/-- To show `F.val x = 1 + S.val x` (for diagonalization), it suffices to check
-integer pin counts. -/
-theorem val_eq_one_add (S : Soup s) (x : s.Input)
-    (unit : ∀ i, F.pinCounts x (i,true) = if i.val = 0 then 1 else 0)
-    (h : ∀ i, F.pinCounts x (i,false) = S.pinCounts x i.val) :
-    F.val x = 1 + S.val x := by
-  rw [val, Fintype.sum_prod_type, S.val_by_pin]
-  simp only [Fintype.sum_bool, unit, h, Finset.sum_add_distrib]
-  congr 1
-  rw [Finset.sum_eq_single_of_mem (0 : Fin (s.D+1)) (Finset.mem_univ _)]
-  · simp
-  · intro i _ hi
-    rw [ite_eq_right (by exact fun e => hi (Fin.ext e)), Int.cast_zero, mul_zero]
-
-end Host
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal

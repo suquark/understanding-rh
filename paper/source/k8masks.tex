@@ -1,14 +1,17 @@
-\subsection{The increment for a prescribed set of powers}\label{sec:masks}
-The matrix in \secref{sec:sectors} kept track of powers of \(z\) using the two polynomials \(Y+z\) and \(Y\). Their difference gives back \(z\). We now allow several such decompositions. To isolate the increment due to \(z\), we subtract the value of the corresponding construction for \(z=0\).
+\subsection{The change in pressure on adjoining powers}\label{sec:masks}
+The coefficient matrix of \secref{sec:sectors} uses
+\(z=(Y+z)-Y\). We now allow several decompositions of \(z\)
+and measure the increase in price over the case \(z=0\).
 
 \subsubsection{Bounds from polynomial decompositions}
-At one argument \(P\), a decomposition of \(z\) as a sum is usable only up to the smallest bound for any summand. Of several decompositions one may choose the best. This explains the minimum inside the maximum below. For example, if the first sum has bounds \(6,2\) and the second \(3,5\), the resulting bound is \(\max(2,3)=3\). Here the profiles may have constant terms, since scores for degrees now enter the calculation.
-
+Each summand has a bound that includes the score for its
+degree. At each point \(P\) we can choose the decomposition
+with the largest lower bound on \emph{all} its summands.
 For piecewise affine \(g\), a \emph{read by decomposition} of a polynomial signal \(z\) on \(g\) consists of finitely many identities
 \[
  z=\sum_j x_{ij},\qquad g\le\max_i\min_j g_{ij},
 \]
-where \(x_{ij}\) has power indices on the convex profile \(g_{ij}\). The identities are polynomial identities for each label. A sum of two such signals can be read on the minimum of their profiles by taking all pairs of expressions. Alternative expressions for the same signal give the maximum. In a product one must take care. The choice of expressions for the two factors may depend on the decomposition \(P=P'+P''\). For this reason we shall use the product rule directly for \emph{single} decompositions or convex power profiles, where the infimum commutes with finite minima.
+where \(x_{ij}\) has power indices on the convex profile \(g_{ij}\). The identities are polynomial identities for each label. A sum of two such signals can be read on the minimum of their profiles by taking all pairs of expressions. Alternative expressions for the same signal give the maximum. For a product, the choice of expressions for the two factors may depend on the decomposition \(P=P'+P''\). For this reason we shall use the product rule directly for \emph{single} decompositions or convex power profiles, where the infimum commutes with finite minima.
 
 \head{Adding powers of the sum}
 Suppose we have a read by decomposition on \(g\) and want
@@ -20,16 +23,18 @@ power indices for \(z\) on a convex profile \(A\) with
 Here \(T^+\) appends just those indices to \(T\). For local prices
 all the summand signals must be integral. They may be zero.
 
-\begin{example}\label{ex:sum-shift}
-Take \(z=X_1+X_2=Y_1+Y_2\). With \(x=P_1\), give the
-summands the respective affine profiles
+\begin{example}[Two decompositions of a sum]\label{ex:sum-shift}
+For \(z=X_1+X_2=Y_1+Y_2\), use the following profiles with \(x=P_1\)
 \[
  (1+5x,2),\qquad (4-x,5).
 \]
-At zero the second sum has the larger minimum, 4.
-Use \(Y_1,Y_2,X_2\) as independent rows. The omitted summand
-\(X_1=Y_1+Y_2-X_2\) has intercept 1, strictly below all three
-row intercepts. At \(x=1\) the bounds are \(6,2\) and \(3,5\).
+At \(x=0\) the second decomposition gives the larger minimum, 4.
+At \(x=1\) the bounds are \(6,2\) and \(3,5\), so the best
+bound is \(\max(2,3)=3\).
+Treat the four rows as independent. At the first pair, adjoining
+powers of \(Y_1+Y_2-X_1-X_2\) lets us recover \(Y_1+Y_2\) by
+adding the difference to \(X_1+X_2\). After substitution the two
+sums agree, so these extra powers cost nothing.
 The first minimum \(\min(1+5x,2)\) is not convex. Add
 \(h_1=(5x-1)_+\) to turn it into \(1+5x\), since
 \(h_1=1+5x-\min(1+5x,2)\). Similarly use \(h_2=(-1-x)_+\)
@@ -40,82 +45,99 @@ To obtain the profile \(A=4x\) we now seek \(A+H=8\)
 there. The excess is still \(8-7=4-3=1\).
 \end{example}
 
-\head{An independent system with the same sum}
-First write each expression repeatedly, choosing one affine
-piece per summand in every possible way. For a fixed \(P\)
-one choice attains each summand's maximum simultaneously.
-Hence the maximum of the minima is unchanged. Use duplicates
-of these power indices with intercepts lowered by amounts in
-\((0,\delta)\), keeping the originals in \(T\). Make the new
-intercepts distinct, avoiding finitely many forbidden values
-at each step. These indices cost nothing by \lemref{lem:taps}(i).
-Write \(C_{ij}\) for the new affine functions and put
+\head{Differences between decompositions of a sum}
+First take affine bounds for the summands. A convex profile
+is a maximum of affine functions. Choosing one piece for each
+summand in every possible way gives the same read, since
+\(\min_j\max_k C_{jk}=\max_{(k_j)}\min_j C_{j k_j}\).
+Give each occurrence a separate index. Lower each intercept by
+less than \(\delta>0\) so they are all distinct. Duplicate the
+power at this lower intercept for free by \lemref{lem:taps}(i).
+For the resulting affine functions \(C_{ij}\), put
 \[
  m_i=\min_j C_{ij},\qquad g_*=\max_i m_i\ge g-\delta .
 \]
 Choose \(\delta\) small enough that \(g_*(0)>A(0)\).
-In each sum let \(d_i\) be the affine term with smallest
-intercept and \(p_i\) its index. Take \(i_*\) with largest
-\(d_i(0)\).
+Let \(d_i\) be the unique piece attaining \(m_i(0)\), and
+take \(i_*\) maximizing \(d_i(0)\).
 
-Make a system \(M\) with a separate row \(X_{ij}\) at
-\(C_{ij}\) for every summand of \(i_*\), and for every
-summand except \(p_i\) in each other sum. Put
+In the independent system \(M\) put a row \(X_{ij}\) at
+each \(C_{ij}\). Write \(Z_i=\sum_j X_{ij}\), \(Z=Z_{i_*}\).
+For every \(i\ne i_*\) give \(Z-Z_i\) powers at \(d_i\).
+All the rows involved have higher intercepts, except for
+the row already at \(d_i\). Its own powers are free.
+In \(M^+\) also give \(Z\) powers on \(A\).
+Substitute \(X_{ij}=x_{ij}\). Now \(Z\) becomes \(z\),
+and each \(Z-Z_i\) becomes zero, whose powers are available
+everywhere. Lemma~\ref{lem:universal} therefore gives
 \[
- Z=\sum_j X_{i_*j},\qquad
- X_{i p_i}= Z-\sum_{j\ne p_i}X_{ij}\quad(i\ne i_*).
-\]
-For each omitted summand add powers of this form at \(d_i\).
-Its intercept is below every row intercept it uses, since
-\(d_i(0)<d_{i_*}(0)\). In \(M^+\) add powers of \(Z\) on
-\(A\), again strictly below all the rows used at zero.
-Substituting the corresponding \(x_{ij}\) for the rows recovers
-every omitted summand and sends \(Z\) to \(z\). In particular
-the old powers required by \lemref{lem:universal} are available.
-That lemma gives
-\[
-              R(T^+)+R(M)\preceq R(T)+R(M^+).
+ R(T^+)+R(M)\preceq R(T)+R(M^+).
 \]
 
-\head{Making all the minima convex}
-The difference \(h_i=d_i-m_i=\max_j(d_i-C_{ij})\)
-is convex and vanishes near zero. Put \(H=\sum_i h_i\).
-In \(M[H]\) every summand in expression \(i\) is available on
+\head{One shift for all the sums}
+Put \(h_i=d_i-m_i\) and \(H=\sum_i h_i\). Each \(h_i\)
+is a maximum of affine functions and vanishes near zero.
+By \eqref{eq:all-shifts}, shifting \(M,M^+\) by \(H\)
+adds the same amount to both prices, since their row counts
+agree. In \(M[H]\) all the summands of \(Z_i\), and the
+difference \(Z-Z_i\), have powers on the convex profile
 \[
-             m_i+H=d_i+\sum_{k\ne i}h_k .
+ m_i+H=d_i+\sum_{k\ne i} h_k .
 \]
-Indeed the right side is convex and is bounded by \(C_{ij}+H\)
-for each \(j\). Use \lemref{lem:taps}(i) on its affine
-pieces, then (iii) to add the summands. Thus \(Z\) has powers
-on \(U=g_*+H\), the maximum of these convex profiles. Near zero
-\(U=d_{i_*}\). The extra indices in \(M^+[H]\) have profile
-\(A+H\), so \eqref{eq:one-row} bounds the increase by
-\[
-            \int(A+H-U)_+\dd\nu=\int(A-g_*)_+\dd\nu .
-\]
-The two applications of \eqref{eq:all-shifts} have the same
-number of rows. Cancel their identical numerical terms to
-obtain the bound for \(R(M^+)\) over \(R(M)\). Now cancel
-\(R(M)\) in the comparison for \(T\) by \lemref{lem:sector}(i).
-Its finite bound was proved at the start of the single-shift
-calculation.
+Indeed each of their shifted profiles dominates it.
+Adding gives \(Z\) on each such profile, hence on their
+maximum \(U=g_*+H\), which equals \(B=d_{i_*}\) near zero.
 
-Choose \(a>0\) so that \(g-A\) exceeds half its gap at zero
-on \(|P|\le a\), using a Lipschitz bound. Take \(\delta\) below
-this half-gap. Both excesses vanish on the disk, and outside it
-\((A-g_*)_+\le(A-g)_++\delta\). By \lemref{lem:radial}
-the extra integral is at most \(\pi\delta/a\). Taking this below
-half the requested tolerance proves \eqref{eq:read-sum}.
+Apply \lemref{lem:universal} to \(Z\) with one independent
+row at \(B\), old powers on \(U\) and new powers on \(A+H\).
+By \eqref{eq:all-shifts} the row prices are the integrals of
+\(U-B\) and \(\max(U,A+H)-B\). Their difference gives
+\begin{equation}\label{eq:one-row}
+ R(M^+[H])\preceq R(M[H])+\int(A-g_*)_+\dd\nu .
+\end{equation}
+Both systems have bounded pressure by the single-shift
+estimate and \eqref{eq:all-shifts}. Cancel the common terms
+by \lemref{lem:sector}(i).
+
+Finally fix \(r>0\) so small that \(g-A\) has a positive
+lower bound on \(|P|\le r\). A Lipschitz bound for \(g-A\)
+and its value at zero suffice. For \(\delta\) below that
+lower bound both positive parts vanish there. Elsewhere
+\((A-g_*)_+\le(A-g)_++\delta\). By \lemref{lem:radial},
+\[
+  \int(A-g_*)_+\dd\nu\le \int(A-g)_+\dd\nu
+      +\delta\int_{|P|>r}\dd\Lambda
+    = \int(A-g)_+\dd\nu+\pi\delta/r .
+\]
+Taking \(\delta\) small enough for the requested tolerance
+proves \eqref{eq:read-sum}.
 
 \subsubsection{The price of adjoining a decomposition}
-If we freely introduce a new variable \(Z\), we can always write \(z=(z-Z)+Z\). The variable itself can contribute to the pressure even when \(z=0\). We will compare the two pressures to isolate what is gained from \(z\). To add a particular decomposition, choose convex piecewise affine functions \(f_0,\dots,f_l\) with \(f_0(0)<f_j(0)\) for \(j>0\), the latter affine near zero. Introduce independent rows \(Z_j\), \(j>0\), at their affine pairs near zero. Introduce power indices for
+An extra variable can produce pressure even when the signal
+vanishes. For instance the decomposition \(z=(z-Z)+Z\) at
+\(z=0\) still requires powers of \(-Z\) and \(Z\). To measure
+the contribution of \(z\), we use the same decomposition twice,
+first with \(z=0\) and then with the given signal.
+
+Choose convex piecewise affine functions \(f_0,\ldots,f_l\).
+For \(j>0\) assume \(f_j\) agrees with an affine function \(B_j\)
+near zero and \(f_j(0)>f_0(0)\). At the pair corresponding to
+\(B_j\) introduce an independent row \(Z_j\). Adjoin power
+indices for
 \[
  z_0=z-\sum_{j>0} Z_j\text{ on }f_0,\qquad
- Z_j\text{ on }f_j,\qquad f=\min_{0\le j\le l} f_j .
+ Z_j\text{ on }f_j\quad(j>0).
 \]
-Use only the essential affine pieces and omit a row's power index at its own pair. We call the addition a \emph{mask} with profile \(f\), and the functions \(f_j\) its clauses. Given a continuous piecewise affine profile \(F\) with finitely many pieces and any \(\delta>0\), use the minimum representation after \eqref{eq:pairmatch}. Lower its intercepts by distinct generic amounts between \(\delta/2\) and \(\delta\) so that no two intercepts agree. Order the clauses by their values at zero. This gives an admissible mask with \(F-\delta\le f\le F-\delta/2\).
+Use the essential affine pieces of each function and omit the
+power index of \(Z_j\) at its own pair. We call this addition
+a \emph{mask}. Its clauses are the functions \(f_j\), and its
+profile is \(f=\min_{0\le j\le l}f_j\).
 
-The \emph{reference system} consists of this mask alone with \(z=0\). Write \(B_j\) for the affine piece of \(f_j\) at zero, \(j>0\). At scale \(t>0\) divide all intercepts by \(t\) in computing sector scores, keeping positions fixed. Use the original profiles in integrals against \(\nu_t\). In fact the scaled profile at \(P\) is \(f(tP)/t\), as in \eqref{eq:hinge}.
+The \emph{reference system} consists of the mask alone with \(z=0\).
+At scale \(t>0\) divide the intercepts in the sector scores by
+\(t\), leaving the positions fixed. The scaled profile is then
+\(f(tP)/t\). Thus \eqref{eq:hinge} lets us integrate the original
+profiles against \(\nu_t\).
 
 \begin{theorem}[Reference pressure]\label{th:bose}
 The pressure of the mask alone with \(z=0\) is equivalent to
@@ -134,114 +156,157 @@ pressures at scale \(t\),
 \begin{equation}\label{eq:mask}
  R_0+R_{\rm d}\preceq R_1\preceq R_0+R_{\rm d}+\int (f-g)_+\dd\nu_t .
 \end{equation}
-For the local price take integral signals and operations. The
-coefficients of the series \(H_\ell\) in \eqref{eq:bosearray}
-need not be integral.
+For the local price take signals and operations integral at
+the given prime.
 \end{theorem}
 
 \begin{proof}[Proof of both theorems]
-All the preceding comparisons apply at scale \(t\). Replacing each
-profile \(u(P)\) by \(u(tP)/t\) divides just its intercepts by
-\(t\), and \(\int u(tP)/t\dd\nu(P)=\int u\dd\nu_t\) for the
-integrands by \eqref{eq:hinge} and the scaling identity after it.
+Scaling \(u(P)\) to \(u(tP)/t\) replaces \(\nu\) by \(\nu_t\)
+in the comparisons by \eqref{eq:hinge}. Write \(F=(f_0,\ldots,f_l)\).
+For any nonempty list \(C\), put
+\(S(C)=\sum_j C_j-\min_j C_j=\max_j\sum_{k\ne j}C_k\).
+The integrand in \eqref{eq:bose} is
+\(S(F)-\sum_{j>0}B_j\). One summand can be omitted
+because in the reference system each is the negative sum
+of the others. We prove the two inequalities giving this formula.
 
-\head{Upper bounds}
-First add the independent rows \(Z_j\) with their powers on
-\(f_j\), \(j>0\). By \eqref{eq:all-shifts} on the separate rows
-this adds \(\int\sum_{j>0}(f_j-B_j)\dd\nu_t\).
-For \(l>0\) put \(b=\min_{j>0}f_j\).
-The signal \(z_0=z-\sum_{j>0} Z_j\) has a read on
-\(\min(g,b)\). Its value there at zero exceeds \(f_0(0)\).
-By \eqref{eq:read-sum}, the extra power indices on \(f_0\)
-cost at most the integral of
+First adjoin the independent rows \(Z_j\) on \(f_j\), \(j>0\).
+By \eqref{eq:all-shifts} they cost \(\int\sum_{j>0}(f_j-B_j)\dd\nu_t\).
+The remaining signal \(z_0=z-\sum_{j>0}Z_j\) has a read on
+\(b=\min(g,f_1,\ldots,f_l)\) with \(b(0)>f_0(0)\).
+By \eqref{eq:read-sum} it adds at most the integral of
 \[
- (f_0-\min(g,b))_+
-   = f_0-\min(g,b,f_0)= f_0-f+(f-g)_+ .
+   (f_0-b)_+=f_0-\min(f,g)=f_0-f+(f-g)_+ .
 \]
-For the reference take just the sum of the negative rows. Its
-read on \(b\) gives \((f_0-b)_+=f_0-f\). If \(l=0\) the actual
-bound is \eqref{eq:read-sum} and the reference has pressure zero,
-since positive powers of zero vanish.
+This proves the upper bounds, taking \(g=f_0+1\) for the zero signal.
 
-\head{Recovering the reference cost}
-In the reference system the \(l+1\) signals sum to zero.
-We can thus express each as the negative sum of all the others.
-Use this fact to bound the cost of enlarging each \(f_j\), \(j>0\),
-in turn to \(\max(f_j,f_0)\). At the end the rows separately
-supply the negative sum on \(f_0\). Their prices add exactly.
-We check that the upper bounds on the way to this final price
-leave no room for a smaller initial value.
-
-Write \(F_i\) for the current profiles, \(F_0=f_0\). When changing
-\(F_j\), put \(b=\min_{i\ne j}F_i\le f_0\). From its two
-expressions \(Z_j\) has a read on \(\max(F_j,b)\), strictly
-above \(f_0\) at zero. Thus getting powers of \(Z_j\) on \(f_0\)
-costs at most the integral of \((f_0-\max(F_j,b))_+\).
-In \eqref{eq:bose} the affine pair \(B_j\) stays fixed and
-the minimum changes from \(\min(F_j,b)\) to \(b\). The increase
-in the displayed integrand is exactly
+In the reference system raise \(f_j\), \(j>0\), in turn to
+\(\max(f_j,f_0)\). Denote the current profiles by \(F_i\),
+with \(F_0=f_0\). Put \(b=\min_{i\ne j}F_i\le f_0\).
+From its own powers and its expression as the negative sum of
+the other signals, \(Z_j\) has a read on \(u=\max(F_j,b)\).
+The increase in \(S\) is
 \[
- (f_0-F_j)_+ + \min(F_j,b)-b=(f_0-\max(F_j,b))_+ .
+ (f_0-F_j)_++\min(F_j,b)-b=(f_0-u)_+ .
 \]
-After all changes, the minimum is \(f_0\) and
-\lemref{lem:taps}(iii) supplies the negative sum at no cost.
-By \eqref{eq:all-shifts} the resulting pressure equals the
-final integral. Subtracting the successive numerical increases
-gives the lower bound in \eqref{eq:bose}.
+Since \(u(0)>f_0(0)\), \eqref{eq:read-sum} bounds each cost
+by the integral of the corresponding increase.
 
-\head{Lower bound in the original system}
-Prescribe equal total degrees in the new powers and the new
-rows. Using \(z\) even once in the expansion of a new power
-would lower the new row degree. Hence the sector factors as
-the old sector times the reference sector. Conversely every
-nonzero reference sector has equal totals by homogeneity.
-Repeat the requested old and reference sectors to a common
-length as in \lemref{lem:sector}(ii). Their product gives
-\(R_0+R_{\rm d}\preceq R_1\).
+At the end the minimum is \(f_0\) and the independent rows supply
+the negative sum on \(f_0\) by \lemref{lem:taps}(iii).
+Their price equals the final integral by \eqref{eq:all-shifts}.
+Subtracting the increases proves the reference lower bound.
+
+In the enlarged system give an entry weight equal to the new
+power total minus the new row total. Each use of \(z\) in place
+of a row contributes one. Weight zero gives the old array times
+the reference array. Apply \lemref{lem:sector}(v),(ii).
 \end{proof}
 
-For one signal with a read on \(g\), take any finite family of masks with profiles strictly below \(g\) at zero. Subtract just their numerical reference costs from the family of sector rates of the enlarged system. Denote the result by \(C_1\), and let \(E_1\) be the maximum of \(g\) and the mask profiles. Define \(C_2,E_2\) for a second family on the same original system. Then
+\head{One decomposition for each prescribed bound}
+Suppose a polynomial \(z\) has a read on \(f-e\), \(e>0\).
+Given profiles \(f_i\) with \(\min_i f_i\le f\), write each
+as a finite minimum of convex clauses as after \eqref{eq:pairmatch}.
+Use all lists in a single mask on \(z\), lowering each affine
+intercept by an amount in \((2e,3e)\) to make the new intercepts
+distinct. The lowest clause at zero comes first. We may then
+lower all mask intercepts by a further \(0\le b\le e\).
+The mask lies below \(f-2e\), so it adds only its reference by
+\eqref{eq:mask}, unchanged by \(b\).
+
+Group the shares by their original lists. They give
+\begin{equation}\label{eq:split-lists}
+ z=\sum_i w_i,\qquad w_i\text{ has a read on } f_i-3e-b .
+\end{equation}
+Indeed \(w_i\) is the sum of the shares on list \(i\), each
+read on its own clause. This is one fixed polynomial decomposition
+valid for every \(P\). The shares are independent of \(b\).
+
+With a single list for each of two factors, multiply all pairs
+of shares by \eqref{eq:pairmatch}. If \(f*g\) is finite, every
+pair has finite convolution, since its two clauses dominate
+\(f,g\) up to constants. The minimum over pairs equals the
+convolution of the two minima. Thus the product has a read on
+\(f*g-6e-2b\) for input reads on \(f-e,g-e\).
+
+\head{Comparing lists of masks}
+Append masks with fresh rows, allowing each signal to use
+starting rows and earlier rows in the list. Let \(u_i\)
+be the profile of mask \(i\) and \(d\) the sum of the numerical
+references. Iterating \eqref{eq:mask} from pressure \(B\) to
+pressure \(B'\) gives
+\begin{equation}\label{eq:undo-mask}
+ B+d\preceq B'\preceq B+d+\sum_i\int(u_i-g_i)_+\dd\nu_t .
+\end{equation}
+Only the upper bound needs reads \(g_i\) just before each
+addition, with \(u_i(0)<g_i(0)\).
+If \(A'\preceq B'+c\) after the same additions on two systems,
+use \(A+d\preceq A'\) and cancel \(d\) once. The starting
+power indices may differ. The list can go last by permuting
+indices if its signals use only common starting rows and earlier
+rows in the list. Fixed constants may be subtracted throughout.
+
+For two families on one signal with initial read \(g\), suppose
+all mask profiles are strictly below \(g\) at zero.
+Let \(C_i\) be the resulting pressure less family \(i\)'s
+references and \(E_i\) the maximum of \(g\) and its profiles.
+Then
 \begin{equation}\label{eq:envelope}
  C_1\preceq C_2+\int(E_1-E_2)_+\dd\nu_t .
 \end{equation}
-Indeed append both families with independent rows. Appending the second family last gives the lower comparison with \(C_1\). In the opposite order each new decomposition improves the available read to the maximum of the old read and its profile. The integrands in the upper comparisons telescope from \(E_2\) to \(\max(E_1,E_2)\). For several signals sum these estimates. In particular, any number of repeated masks below one prescribed profile can be bounded using its excess only once.
+Append both families with separate rows and subtract all
+references. Starting with family one gives at least \(C_1\).
+Starting with family two, each new mask raises the read
+to the maximum with its profile. Thus the excesses telescope
+from \(E_2\) to \(\max(E_1,E_2)\). For several signals add
+the bounds for their respective envelopes. For one signal,
+repeating a mask whose profile lies below the current maximum
+does not increase this bound.
 
-If a profile changes by at most \(\delta\) and the excesses vanish on \(|P|<a\), the integral changes by at most \(\pi\delta/a\) by \lemref{lem:radial}. More generally one may first bound the integral outside a chosen annulus by an integrable majorant and use this estimate for the error on the annulus.
+\subsubsection{Recovering a label from powers}
 
-\head{Removing the same auxiliary masks from two systems}
-Suppose we know a pressure comparison after adding the same auxiliary masks to two systems. We want a comparison for the original systems. The two systems can contain different power indices on their original rows. Each auxiliary signal uses only common starting rows and earlier auxiliary rows. We can therefore put these masks after the original power indices on each side by permuting row and power indices.
-
-Write \(A,B\) for the pressures before the last auxiliary mask and \(A',B'\) for the pressures after it, all at scale \(t\). The reference system has pressure equivalent to the same number \(d\) on both sides by \thref{th:bose}, also for a local price. Only the right side needs a read on \(g\) for the new profile \(f\), with \(f(0)<g(0)\). If \(A'\preceq B'+c\), the lower bound in the proof of \thref{th:mask} and the upper bound in \eqref{eq:mask} give
-\begin{equation}\label{eq:undo-mask}
- A+d\preceq A'\preceq B'+c\preceq B+d+c+\int(f-g)_+\dd\nu_t .
-\end{equation}
-Cancel \(d\) and repeat in reverse order. Each step adds only its own integral to the error. The calculation also allows a fixed constant to be subtracted on either side throughout.
-
-\subsubsection{Recovery from powers in a multiplicative interval}
-We now show how a set of powers suffices to copy a finite value. Write \(s=s(P)=P\cdot D\). A nonempty set \(S_0\) with a positive minimum and a finite maximum covers modulo \(\ell^\Z\) if its dilates \(\ell^j S_0\), \(j\in\Z\), cover \((0,\infty)\).
+Work over \(\F_q\). The centre determines \(z\), and at the
+power sites we have \(X=z-\sum_iY_i\) with fresh rows \(Y_i\).
+To copy \(z\) at a prescribed site \(V\), we use
+\[
+ X^q-X=\sum_i(Y_i-Y_i^q).
+\]
+The left side uses only powers of \(X\), the right side only
+the rows. We can choose the better description in each direction.
 
 \begin{lemma}\label{lem:frobread}
-In prime characteristic \(\ell\), suppose \(z\in\F_\ell\) is a label signal with a power index at \((O,0)\) with a read on \(F\) at scale \(t\). Suppose \(F(P)\ge v s\) when \(s\in S_0\), for \(v>0\), where \(S_0\) has a positive minimum and a finite
-maximum and covers modulo \(\ell^\Z\). The pressure after appending \(e_z\) at \(vD\) is \(\preceq\) the old geometric pressure plus \((\ell-1)C/t\) for any \(C>v\max S_0\).
+Suppose \(X\) has powers at \((U_j,-a_j)\) and row \(Y_i\)
+is at \((W_i,b_i)\), with \(a_j,b_i\ge0\). Put \(r=V\cdot P\).
+Let \(C>0\). Suppose that for every \(P\) we have
+\[
+ \max_j(U_j\cdot P-qa_j)\ge r
+ \quad\text{or}\quad
+ \min\{C,\min_i(W_i\cdot P+b_i)\}\ge r.
+\]
+Then at scale \(t>0\) adjoining the label of \(z\) at \(V\)
+costs at most \(2(q-1)C/t\).
 \end{lemma}
 \begin{proof}
-Raise each expression to the \(\ell\)-th power. Additivity of Frobenius, \(z^\ell=z\), and the product rule for power indices give a read on \(\ell F(P/\ell)\). For \(s>\max S_0\) the covering exponent is positive. Up to any cutoff \(L>\max S_0\) we need only integers \(j\ge0\) with \(\ell^j\min S_0\le L\). Take the maximum of these reads and zero from the central power index. Add a power index with profile \(vs-C\). Its intercept is negative and it exceeds the available read only for \(s>L\). By \thref{th:mask} its extra cost is at most
-\[
- \int_{s>L}vs\dd\nu_t
- =v\int_L^\infty s a_t(s)\dd s
- =v\left(b_t(L)+\frac{L}{t(e^{L/t}-1)}\right).
-\]
-Here \(D=(1,0)\), and the last equality follows by integration by parts. Double \(L\) until this bound is below half the desired tolerance. Both terms tend to zero exponentially at fixed \(t\).
+In the first case \(X^q-X\) has intercept at least \(-qa_j\)
+at \(U_j\). In the second each \(Y_i-Y_i^q\) has intercept
+at least \(b_i\) at \(W_i\). This gives a read on \(r\).
+The same alternatives give \(X\) a read on \(r-C\), since
+in the second case the centre supplies \(z\) on zero.
 
-At the new index take powers \(0,\dots,\ell-1\). Their values at the \(\ell\) elements of \(\F_\ell\) form an invertible Vandermonde matrix, so a local map produces \(e_z\). There are at most \(1+N(\ell-1)\) possible totals on \(N\) copies, with score loss at most \(N(\ell-1)C/t\). Apply \lemref{lem:sector}(iv).
-
-The same proof works for a linear function \(V\cdot P\) if, whenever \(V\cdot P>C\), a nonnegative \(j\) satisfies \(\ell^j F(P/\ell^j)\ge V\cdot P\) and a finite set of \(j\)'s suffices on every bounded disk. For \(V=0\) the central label suffices. Otherwise choose all the required exponents on a disk of radius
-\(R\). Outside this disk the excess is at most \(|V||P|\), since
-the central index gives the zero profile. The radial construction gives
+Raising a sum to a \(q\)-th power multiplies intercepts by
+\(q\) and leaves sites fixed, so a read on \(g\) gives one on
+\(qg(P/q)\) for the new sum. This leaves \(r\) unchanged. Hence
 \[
- \int_{|P|>R}|V||P|\dd\nu_t
- \le 2|V|\int_R^\infty r^2(-a_t'(r))\dd r
- =2|V|\left(R^2a_t(R)+2b_t(R)-2R b_t'(R)\right).
+ X+\sum_{j=0}^{k-1}(X^q-X)^{q^j}
+       =X^{q^k}=z-\sum_i Y_i^{q^k}
 \]
-Indeed the point \(P\) has length at most \(r\). Double \(R\) until this bound is below half the tolerance.
+has a read on \(r-C\) for every \(k\). By \eqref{eq:read-sum}
+its powers at \((V,-2C)\) cost zero.
+For each requested sector take \(q^k\) larger than every
+row total. Every term using a \(Y_i^{q^k}\) then vanishes
+in coefficient extraction, even after multiplying by the
+other polynomials. We have the powers of \(z\) on that sector.
+Taking the coefficients of \(1-(Z-u)^{q-1}\), \(u\in\F_q\),
+gives the indicators of \(z=u\). The degree bound gives
+the stated cost by Lemma~\ref{lem:sector}(iv).
 \end{proof}

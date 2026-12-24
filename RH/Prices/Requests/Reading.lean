@@ -1,11 +1,11 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Derivation.TrialRows
 public import RH.Tensor.Edges.EdgeCharge
-public import RH.Prices.Requests.Adaptive
+public import RH.Prices.Requests.AllSites
 public import RH.Bounds.Demand.GridLaw
 
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice WireGeometry Cube
+open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice WireGeometry
 open Filter Topology GridApprox Book Schedule Tensor.Tropical.Units
 open OneTarget FinitePrice
 open Certified.Watch

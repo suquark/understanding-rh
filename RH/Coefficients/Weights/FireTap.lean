@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Coefficients.Weights.FireInsertion
 public import RH.Coefficients.Masks.ProofTap
 import all RH.Coefficients.Masks.ProofPath
@@ -19,7 +19,7 @@ variable {Ω : Type*} {G : Filter Ω} {K : Type} [Field K] {v₀ : AbsoluteValue
 
 namespace Cook
 lemma path_bound [Finite L] [Finite X] [Finite Y] [Finite I] [Finite J] [Nonempty J]
-    (S : Cook R K G v₀) (T : Bose R L X) (w : BoseWeight K L X)
+    (S : Cook R K G v₀) (hcal : S.P.Calibrated) (T : Bose R L X)
     (b : J → Pair) {z : Signal R L X} {g : PL}
     (h0 : env b 0 < g 0)
     (x : Y → Signal R L X) (r : Y → Pair)
@@ -28,7 +28,7 @@ lemma path_bound [Finite L] [Finite X] [Finite Y] [Finite I] [Finite J] [Nonempt
     (s : I → Finset Y) (hs : ∀ i, (s i).Nonempty)
     (hz : ∀ i, ∑ y ∈ s i, x y = z)
     (hg : ∀ p, ∃ i, ∀ y ∈ s i, g p ≤ r y p) :
-    (T.addTaps b (fun _ => z)).fire S.P S.j S.t w ≤ T.fire S.P S.j S.t w +
+    (T.addTaps b (fun _ => z)).fire S.P S.j S.t ≤ T.fire S.P S.j S.t +
       value G (quote S.t (env b - g)⁺) := by
   let := Fintype.ofFinite Y
   -- Choose pivots d i and a best reference path i₀.
@@ -73,8 +73,10 @@ lemma path_bound [Finite L] [Finite X] [Finite Y] [Finite I] [Finite J] [Nonempt
   -- After extrusion the model has the required taps.
   obtain ⟨W, _, _, offsets, hl, v, hv, he, hall⟩ :=
     path_taps r hinj hg d hmem hmin i₀ hmax
-  rw [← hB]
-  refine S.insertion hreg hf B hb h0 hl hv he ?_ T x hx ha w
+  rw [← hB, ← (S.cost_finite hreg).cancel.add_le_add_iff_right,
+    add_right_comm (T.fire S.P S.j S.t), add_assoc]
+  refine (S.increment r a A b (fun _ => B) T x hx ha).trans
+    (add_le_add_right (S.spread_cost_insertion hcal hreg hf B hb h0 hl hv he ?_) _)
   let M := model r (spread a offsets) (fun ix => A ix.1)
   intro k
   obtain ⟨i, hi⟩ := hall k
@@ -91,14 +93,14 @@ lemma path_bound [Finite L] [Finite X] [Finite Y] [Finite I] [Finite J] [Nonempt
   simpa only [lin_sub, sub_add_cancel, M] using hr.add hp
 
 private lemma selected [Finite L] [Finite X] [Finite J] [Nonempty J]
-    (S : Cook R K G v₀) (T : Bose R L X) (w : BoseWeight K L X)
+    (S : Cook R K G v₀) (hcal : S.P.Calibrated) (T : Bose R L X)
     (b : J → Pair) {z : Signal R L X} {g : PL}
     (h : T.Read z g) {ε : ℝ} (hε : 0 < ε) (hs : ε < g 0 - env b 0) :
-    (T.addTaps b (fun _ => z)).fire S.P S.j S.t w ≤ T.fire S.P S.j S.t w +
+    (T.addTaps b (fun _ => z)).fire S.P S.j S.t ≤ T.fire S.P S.j S.t +
       value G (quote S.t (env b - (g - PL.const ε))⁺) := by
   obtain ⟨Y, I, _, _, x, r, s, hx, hs', hz, hg⟩ := Setup.paths h
   obtain ⟨r', hinj, hr⟩ := Pair.exists_b_injective_approx r hε
-  refine S.path_bound T w b (g := g - PL.const ε) (show env b 0 < g 0 - ε by linarith)
+  refine S.path_bound hcal T b (g := g - PL.const ε) (show env b 0 < g 0 - ε by linarith)
     x r' hinj (fun y => (hx y).tapped.2 _ (fun p => (hr y p).2.le)) s hs' hz ?_
   intro p
   obtain ⟨i, hi⟩ := hg p
@@ -127,10 +129,10 @@ private lemma perturb_bound (S : Cook R K G v₀) {f g : PL} {r ε : ℝ}
 
 /-- Cost of adding a batch of taps in an arbitrary system. -/
 lemma taps [Finite L] [Finite X] [Finite J] [Nonempty J]
-    (S : Cook R K G v₀) (T : Bose R L X) (w : BoseWeight K L X)
+    (S : Cook R K G v₀) (hcal : S.P.Calibrated) (T : Bose R L X)
     (b : J → Pair) {z : Signal R L X} {g : PL}
     (h : T.Read z g) (h0 : env b 0 < g 0) :
-    (T.addTaps b (fun _ => z)).fire S.P S.j S.t w ≤ T.fire S.P S.j S.t w +
+    (T.addTaps b (fun _ => z)).fire S.P S.j S.t ≤ T.fire S.P S.j S.t +
       value G (quote S.t (env b - g)⁺) := by
   let δ := (g 0 - env b 0)/2
   have hδ : 0 < δ := half_pos (sub_pos.mpr h0)
@@ -144,7 +146,7 @@ lemma taps [Finite L] [Finite X] [Finite J] [Nonempty J]
   have hu := (le_div_iff₀ (show 0 < 16/r by positivity)).mp (min_le_right (δ/2) (y/(16/r)))
   have hd : ε < g 0 - env b 0 := by unfold δ at hε; linarith
   rw [add_assoc,← value_add]
-  refine (S.selected T w b h he hd).trans (add_le_add_right (value_le
+  refine (S.selected hcal T b h he hd).trans (add_le_add_right (value_le
     ((S.perturb_bound hr he ?_).trans (add_le_add_right hu _))) _)
   intro p hp
   have hh := (le_div_iff₀' (show 0 < (L + 1 : ℝ) by positivity)).mp hp

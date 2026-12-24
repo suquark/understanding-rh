@@ -8,15 +8,9 @@ public import RH.Coefficients.Bose.Bridge
 # The face principle on taps
 
 Weight row variables and taps with arbitrary signed numbers.
-A series lies above a plane if the row weight at each degree of its
-support is at least the given charge. Its face series keeps only
-the coefficients exactly at the charge.
-
-We develop just enough elementary face algebra to use the following rule.
-If each tap series lies above a plane (charge given by the tap weight),
-we can replace it by its face series without increasing pressure, provided
-the system weight series has weight zero on its support. See
-`Bose.count_pressure` for the equality test on two natural numbers.
+If all monomials of a tap polynomial have degree at least its tap weight,
+the terms at equality form its face. Replacing each tap by this part
+does not increase the pressure.
 -/
 
 @[expose] public section
@@ -25,7 +19,7 @@ noncomputable section
 
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Bose
 
-section Series
+section Coefficients
 
 variable {B K : Type} [CommSemiring K]
 
@@ -74,26 +68,38 @@ lemma weight_zero (hx : OnFace h x y) (hy : y ≠ 0) : h = 0 := by
 
 end OnFace
 
-open MvPowerSeries
+lemma OnFace.hot_product {D : Type} [Fintype D] {x y : D → K}
+    {f : D → ℝ} (hp : ∀ i, OnFace (f i) (x i) (y i)) :
+    OnFace (∑ i, f i) (∏ i, x i) (∏ i, y i) := by
+  classical
+  generalize (Finset.univ : Finset D) = s
+  induction s using Finset.induction_on with
+  | empty => constructor <;> simp
+  | @insert i s hi ih =>
+    rw [Finset.sum_insert hi,Finset.prod_insert hi,Finset.prod_insert hi]
+    exact (hp i).mul ih
 
-/-- All coefficients are at or above a plane, with a specified face series. -/
-def IsFace (w : B → ℝ) (c : ℝ) (F G : MvPowerSeries B K) : Prop :=
-  ∀ d, OnFace (Finsupp.weight w d - c) (coeff d F) (coeff d G)
+
+open MvPolynomial
+
+/-- All coefficients are at or above a plane, with a specified face polynomial. -/
+def IsFace (w : B → ℝ) (c : ℝ) (F G : MvPolynomial B K) : Prop :=
+  ∀ d, OnFace (Finsupp.weight w d - c) (F.coeff d) (G.coeff d)
 
 namespace IsFace
 
-variable {w : B → ℝ} {c r : ℝ} {F G H U : MvPowerSeries B K}
+variable {w : B → ℝ} {c r : ℝ} {F G H U : MvPolynomial B K}
 
-lemma homogeneous (h : ∀ d, coeff d F ≠ 0 → Finsupp.weight w d = c) :
+lemma homogeneous (h : ∀ d, F.coeff d ≠ 0 → Finsupp.weight w d = c) :
     IsFace w c F F := by
   intro d
-  by_cases hd : coeff d F = 0
+  by_cases hd : F.coeff d = 0
   · constructor <;> simp [hd]
   · constructor <;> simp [h d hd]
 
 lemma zero_lower (h : IsFace w c F G) (hr : r < c) : IsFace w r F 0 := by
   intro d
-  by_cases hd : coeff d F = 0
+  by_cases hd : F.coeff d = 0
   · constructor <;> simp [hd]
   · have hs : 0 < Finsupp.weight w d - r :=
       sub_pos.mpr (hr.trans_le (sub_nonneg.mp ((h d).nonneg hd)))
@@ -124,13 +130,13 @@ lemma var (w : B → ℝ) (i : B) : IsFace (K := K) w (w i) (X i) (X i) := by
 
 lemma add (h : IsFace w c F G) (h' : IsFace w c H U) : IsFace w c (F + H) (G + U) := by
   intro d
-  rw [map_add, map_add]
+  simp only [AddMonoidAlgebra.coeff_add,Finsupp.add_apply]
   exact (h d).add (h' d)
 
-lemma sum {ι : Type} {s : Finset ι} {F G : ι → MvPowerSeries B K}
+lemma sum {ι : Type} {s : Finset ι} {F G : ι → MvPolynomial B K}
     (h : ∀ i ∈ s, IsFace w c (F i) (G i)) : IsFace w c (∑ i ∈ s, F i) (∑ i ∈ s, G i) := by
   intro d
-  rw [map_sum, map_sum]
+  rw [coeff_sum,coeff_sum]
   exact OnFace.sum fun i hi => h i hi d
 
 lemma mul (h : IsFace w c F G) (h' : IsFace w r H U) : IsFace w (c + r) (F * H) (G * U) := by
@@ -146,21 +152,18 @@ lemma pow (h : IsFace w c F G) (n : ℕ) : IsFace w (n • c) (F ^ n) (G ^ n) :=
   | zero => rw [zero_smul, pow_zero, pow_zero]; exact one _
   | succ _ ih => rw [succ_nsmul, pow_succ, pow_succ]; exact ih.mul h
 
-lemma rename_zero {A : Type} [Finite A] {f : A → B} (hf : ∀ x, w (f x) = 0)
-    (F : MvPowerSeries A K) : IsFace w 0 (rename f F) (rename f F) := by
+lemma rename_zero {A : Type} {f : A → B} (hf : ∀ x, w (f x) = 0)
+    (F : MvPolynomial A K) : IsFace w 0 (rename f F) (rename f F) := by
   apply homogeneous
   intro d hd
-  rw [coeff_rename] at hd
-  obtain ⟨e, he, -⟩ := Finset.exists_ne_zero_of_sum_ne_zero hd
-  rw [Set.Finite.mem_toFinset] at he
-  change e.mapDomain f = d at he
+  obtain ⟨e,he,-⟩ := coeff_rename_ne_zero _ _ _ hd
   rw [← he, Finsupp.weight_apply, Finsupp.sum_mapDomain_index (by simp) (by simp [add_smul])]
   simp [hf]
 
 end IsFace
 
-end Series
+end Coefficients
 
-/-! ## Application to Bose systems -/
+
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Bose

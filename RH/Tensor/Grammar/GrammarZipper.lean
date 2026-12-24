@@ -23,7 +23,7 @@ We prove:
 We also factor a configuration's numerical weight over a glued family.
 
 These are abstract formulations of the "zipper" for diagonal compression.
-See `Replace` for application to windows substituting for others in a disk.
+See `GrammarReplace` for application to windows substituting for others in a disk.
 -/
 
 @[expose] public section

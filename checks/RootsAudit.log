@@ -1,0 +1,58 @@
+RampSingleBand.from_binary_tables : RiemannHypothesis
+RampSingleBand.checked : Disk.Binary.IntegerCriterion
+Disk.Binary.shifted_prime_bins (ε : ℚ) (hε : 0 < ε) (half : ε < 1 / 2) (N : ℕ) :
+  let J := Disk.Binary.requestedJ ε;
+  let t := Disk.Binary.requestedA ε N;
+  have n := Disk.Binary.explicitX ε N;
+  N < n ∧
+    ∀ (e : Fin (Disk.Binary.C J t) → ℤ),
+      (∀ (i : Fin (Disk.Binary.C J t)), -↑t ≤ e i ∧ e i < ↑t) →
+        have answers := Disk.Binary.explicitAnswers ε hε N e;
+        ↑(List.count none answers) < ε * ↑answers.length ∧
+          (∀ (j : ℕ), j < answers.length ↔ (1 + ↑ε) ^ (j + 1) ≤ ↑n ^ (1 / (2 * ↑J + 100))) ∧
+            ∀ j < answers.length,
+              (answers[j]? = some none ↔
+                  ∀ x ∈ Set.Icc ((1 + ↑ε) ^ j) ((1 + ↑ε) ^ (j + 1)),
+                    ¬Disk.Binary.Pass (Disk.Binary.m J t) (Disk.Binary.selected J t e x)) ∧
+                ∀ (s : ℚ),
+                  answers[j]? = some (some s) →
+                    have probes := Disk.Binary.probePoints (Disk.Binary.marks J t e) ((1 + ε) ^ j) ((1 + ε) ^ (j + 1));
+                    have P := Disk.Binary.rationalPrimes J t e s;
+                    (1 + ε) ^ j ≤ s ∧
+                      s ≤ (1 + ε) ^ (j + 1) ∧
+                        s ∈ probes ∧
+                          Disk.Binary.passAt J t e s = true ∧
+                            (∀ v ∈ probes, v < s → Disk.Binary.passAt J t e v = false) ∧
+                              (∀ (p : Nat.Primes),
+                                  p ∈ P ↔
+                                    ∃ i,
+                                      2 ^ e i * Disk.Binary.z J t ↑i < ↑s * ↑↑p / ↑n ∧
+                                        ↑s * ↑↑p / ↑n ≤ 2 ^ e i * Disk.Binary.z J t (↑i + 1)) ∧
+                                ∑ p ∈ P, Primes.dLog p < Real.log 2 + ↑n ^ (-1 / 2 + ↑ε)
+Disk.Binary.ordinary_prime_bins (ε : ℚ) (hε : 0 < ε) (half : ε < 1 / 2) (N : ℕ) :
+  have n := Disk.Binary.explicitX ε N;
+  have answers := Disk.Binary.explicitAnswers ε hε N fun x => 0;
+  N < n ∧
+    ↑(List.count none answers) < ε * ↑answers.length ∧
+      (∀ (j : ℕ), j < answers.length ↔ (1 + ↑ε) ^ (j + 1) ≤ ↑n ^ (1 / (2 * ↑(Disk.Binary.requestedJ ε) + 100))) ∧
+        ∀ j < answers.length,
+          ∀ (s : ℚ),
+            answers[j]? = some (some s) →
+              (1 + ε) ^ j ≤ s ∧
+                s ≤ (1 + ε) ^ (j + 1) ∧
+                  (∑' (p : Nat.Primes), if ↑n < ↑s * ↑↑p ∧ ↑s * ↑↑p ≤ 2 * ↑n then Primes.dLog p else 0) <
+                    Real.log 2 + ↑n ^ (-1 / 2 + ↑ε)
+'RampSingleBand.from_binary_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampSingleBand.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk.Binary.shifted_prime_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk.Binary.ordinary_prime_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Modules containing PowerSeries in their names in the complete import graph: 0
+RampSingleBand.from_binary_tables reaches all 29 specified declarations
+CHECK RampSingleBand.from_binary_tables 18453 1861633140 3310484270
+RampSingleBand.checked reaches all 29 specified declarations
+CHECK RampSingleBand.checked 18153 1451916467 145782639
+Disk.Binary.shifted_prime_bins reaches all 29 specified declarations
+CHECK Disk.Binary.shifted_prime_bins 18204 3265256990 602992334
+Disk.Binary.ordinary_prime_bins reaches all 29 specified declarations
+CHECK Disk.Binary.ordinary_prime_bins 18208 3639280633 935937705
+COMBINED 18508

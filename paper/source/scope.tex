@@ -1,96 +1,80 @@
 \clearpage
+\bookmarksetup{startatroot}
+\finishpart\fancyhead[R]{}
+\addtocontents{toc}{\protect\backmattertoc}
 \appendix
 \section{Constructivity and the scope of the elementary argument}\label{sec:scope}
 
-\head{Inputs, outputs and termination}
-The input consists of two integers \(J\ge100000\) and \(A\ge1\).
-The output is an exponent \(t\) and a list of rational dilations,
-one for every allowed choice of cells and intervals at that exponent.
-For the inputs \(\epsilon,N\) of Corollary~\ref{cor:prime-bins},
-the prescribed \(J,A\) reduce the task to this same computation.
-The endpoints \((1+\epsilon)^j\) are rational. We form the
-intervals in order until the next right endpoint exceeds \(b\).
-For each entry in the list one recomputes the primes and checks
-the integer inequality \eqref{eq:integer}. All decisions in this
-test are exact. Section~\ref{sec:finite-test} specifies the order of
-enumeration and the condition for stopping. A certificate for one
-input says nothing about the next. The mathematical assertion is
-that the algorithm terminates on every input in this range.
+\head{Rational witnesses}
+Given rational \(0<\epsilon<1/2\) and an integer \(N\ge1\),
+Corollary~\ref{cor:prime-bins} computes \(J,t,X\) by integer
+arithmetic. The same \(X>N\) works for all allowed shifts.
+Zero shifts give the interval \(X<sp\le2X\).
 
-A proof that a search eventually succeeds can involve estimates
-whose thresholds the program never computes. For example, a
-search may enumerate pairs \((i,j)\) with \(i+j=0,1,\ldots\),
-using increasing \(i\) at each sum. If for all large \(i\) some
-\(j\) works, and success can be decided for a given pair, this
-loop halts. Trying \(j=0,1,\ldots\) to exhaustion at \(i=0\)
-could fail to halt. This distinction matters when a cutoff for
-the number of coefficients depends on a previously chosen exponent.
-We give no practical running time for the full search.
+For every prime \(p\le U_*\) and cell \(i\), mark
+\(2^{e_i}z_iX/p\) and \(2^{e_i}z_{i+1}X/p\).
+In each interval \([(1+\epsilon)^j,(1+\epsilon)^{j+1}]\)
+with \(j\ge0\) and \((1+\epsilon)^{j+1}\le2^t\), test its
+endpoints and the marks it contains in increasing order.
+Return the first point passing \eqref{eq:integer}, or report
+failure. Replacing a point by the least listed point at or above
+it preserves the prime set, so this finite test detects every interval
+containing a solution.
 
-\head{Elementary tools in the arithmetic argument}
-We use \emph{elementary} for the proof of the prime sum estimate
-through Section~\ref{sec:finite-test}. Its tools are integer and
-rational arithmetic, divisibility,
-finite counting, finite-dimensional linear algebra, polynomials
-and formal series with finite calculations at each degree.
-For estimates we use Euclidean geometry, real inequalities,
-sequences, elementary functions and one-variable real calculus,
-including iterated integrals.
+For \(F_e\) in \eqref{eq:block-check} use the same marks on
+\([1/b,b]\), add both endpoints and test the right end of each
+gap. For \(2t\ge C_0\) the proof uses one length
+\eqref{eq:vertical-length} from Section~\ref{sec:rows-reflection}
+and one prime grid from Section~\ref{sec:sensors}, both fixed
+before the shifts. Computing the witnesses requires neither
+construction. We give no practical running time.
 
-\head{Coefficients}
+\head{Elementary tools}
+Our elementary proof of the prime sum estimate in
+Parts~\ref{part:prime}--\ref{part:foundations} uses integer and
+rational arithmetic, divisibility, finite counting, linear
+algebra in finite dimensions and polynomials. For estimates
+we use Euclidean geometry, real inequalities, sequences,
+elementary functions and one-variable real calculus, including
+iterated integrals.
+
 The height comparison in Section~\ref{sec:height} uses rational
-tensors. At a prime \(p\) the norm of each nonzero entry is
-determined by the exponent of \(p\) in that rational number.
-The only finite fields needed are prime fields \(\F_p=\Z/p\Z\).
-Section~\ref{sub:digitcopy} recovers a digit \(z\) by evaluating
-\(1-(z-a)^{q-1}\) for each \(a\in\F_q\). For \(e\) digits we use
-the residue ring \(\Z/q^e\Z\). In Section~\ref{sec:extraction}
-the prime \(\ell>q^{5m}\) separates the integer labels
-\(0,\ldots,q^{5m}-1\) by reduction modulo \(\ell\).
-The interpolation takes place over \(\Q\).
+tensors. The exponent of \(p\) in a nonzero entry gives its
+\(p\)-adic norm. In Section~\ref{sec:projection} reduction by
+\(A^p-a,B^p-b\) uses only a table of \(p^2\) coefficients.
+All finite fields are prime fields.
+Lemma~\ref{lem:frobread} gives the label \((1-z,z)\) for a bit
+\(z\) over \(\F_2\). For \(e\) digits we use \(\Z/q^e\Z\).
+We evaluate \(\binom zk\) at the integer \(z\) before reducing
+the integral entries in \eqref{eq:binarytranslation} modulo two.
 
 \head{Finite comparisons}
-The argument uses ideas from the asymptotic spectrum of
-tensors \cite{strassen,wz}. For a fixed finite list of weak
-affine inequalities with alternatives, we prove feasibility
-to every positive tolerance. The auxiliary tests can depend
-on the tolerance. They include the old tests needed after a
-new site is added. Eliminating the variables of the fixed list
-gives exact feasibility. This requires neither a price assignment
-on an infinite set of tensors nor an algorithm deciding a comparison
-at all powers. Section~\ref{sec:minimum} gives an exact sign
-test for the geometric endpoints. With a strict margin we use
-rational enclosures. The search never decides equality of
-arbitrary real numbers.
+We use ideas from the asymptotic spectrum of tensors
+\cite{strassen,wz}. For a fixed finite list of weak affine
+inequalities with alternatives, the auxiliary tests can depend
+on the tolerance. Elimination gives exact feasibility from
+feasibility at every positive tolerance. This requires neither a global price assignment nor a
+decision procedure for comparisons at all powers. Appendix~\ref{sec:certificate} uses the rational
+bounds of Section~\ref{sec:price-computation} to compute
+a finite certificate for given shifts. The certificate search
+is separate from the computation of rational witnesses.
 
 \head{Prime number theorem}
-The input in Section~\ref{sec:sensors} is
-\(\vartheta(x)=\sum_{p\le x}\log p=x+o(x)\), which has
-Selberg's elementary proof \cite[p.~305, (1.1)]{selberg}.
-We fix the interval endpoints before taking the limit.
-This suffices for the repeated interval tests to terminate
-as the horizontal coordinate tends to zero. We need no error
-rate uniform in the endpoints. At \(x=q^{5m}\), the same
-estimate gives \(\vartheta(2x)-\vartheta(x)>0\) for large \(m\),
-so \(\ell\le 2q^{5m}\). This use of the prime number theorem is elementary
-in the written proof. Lean can use a different proof of the same estimate.
+The search \eqref{eq:integercheck} uses
+\(\vartheta(x)=\sum_{p\le x}\log p=x+o(x)\), which has Selberg's
+elementary proof \cite[p.~305, (1.1)]{selberg}. Doubling the
+endpoints preserves a fixed finite list of ratios, so
+\eqref{eq:pntband} proves termination without a rate. Lean uses
+a Tauberian argument and nonvanishing of \(\zeta\) on
+\(\operatorname{Re}s=1\) away from the pole.
 
-\head{Complex analysis in the deduction about the zeros}
-In the series \eqref{eq:radius-series}, the displacement
-\(1-\rho\) of a zeta zero determines the position
-\(1+(1-\rho)/\alpha\) of a pole. Cauchy's coefficient bound in
-Section~\ref{sec:poles} separates the nearest poles from all the
-others by a geometric factor. Translation then separates equal
-moduli by their real parts. This explains why the arithmetic
-estimate needs a choice of short intervals and why an upper bound
-suffices. The conclusion about zeros also uses analytic continuation,
-isolation of zeros and the functional equation. These steps are
-outside the elementary arithmetic assertion. The additional
-Rouch\'e argument in Section~\ref{sec:recovery} certifies one
-numerical example and has no role in the general estimate.
-
-The construction of the prime sets is uniform in the integer
-inputs. The implication from these sets to a statement about
-all complex zeros is classical. In particular the limiting formula
-of Section~\ref{sec:recovery} does not give a stopping rule for
-listing all zeros to a prescribed accuracy.
+\head{Complex analysis}
+The deduction of Theorem~\ref{th:rh} in Section~\ref{sec:zeros}
+uses analytic continuation, isolation of zeros, Cauchy's
+coefficient bound and the functional equation. It lies outside
+the elementary argument. The common dilation bounds consecutive
+coefficients, while the poles of their generating function
+determine the possible rates of decay. Appendix~\ref{sec:recovery} uses
+Rouch\'e's theorem to certify one numerical example. Its limiting
+formula gives no stopping rule for listing all zeros to prescribed
+accuracy.

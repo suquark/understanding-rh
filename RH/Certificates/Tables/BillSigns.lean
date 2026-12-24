@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Certificates.Tables.ReadCore
 public import RH.Certificates.Tables.CodeGeometry
@@ -25,6 +26,8 @@ def unitJob (s : Finset Nat.Primes) : Job where
   cell := ⟨1,0,Fin.elim0,Fin.elim0,fun _ => 1,
      ⟨fun _ _ _ => Subsingleton.elim ..,fun x _ => ⟨x,fun i => Fin.elim0 i⟩⟩⟩
   ok := by decide
+  rate := 1
+  rate_pos := by decide
 
 end Certified.RationalRead
 end

@@ -13,7 +13,6 @@ set (all extreme points, not necessarily including zero).
 
 Addition is Minkowski sum, supremum is convex hull of union,
 and scalar multiplication (all real scalars) is scaling from 0.
-Intersection will be provided separately.
 -/
 
 @[expose] public section
@@ -81,13 +80,9 @@ lemma vertices_subset_iff {S : Set Plane} (hS : Convex ℝ S) :
     (K.vertices : Set Plane) ⊆ S ↔ (K : Set Plane) ⊆ S :=
   ⟨fun h => K.convexHull_vertices ▸ convexHull_min h hS, K.vertices_subset.trans⟩
 
-/-! ### Radius -/
-
 /-! ### Supremum and bottom -/
 
 instance : Zero Cell := ⟨⟨{0}, rfl, {0}, by simp⟩⟩
-
-@[simp] lemma coe_zero : ((0 : Cell) : Set Plane) = {0} := rfl
 
 @[simp] lemma mem_zero {x : Plane} : x ∈ (0 : Cell) ↔ x = 0 := Iff.rfl
 
@@ -171,8 +166,6 @@ instance : Add Cell where
     fg' := ⟨_, sum_vertices K L⟩
   }
 
-lemma coe_add : ((K + L : Cell) : Set Plane) = (K : Set Plane) + L := rfl
-
 instance : AddCommMonoid Cell where
   nsmul := nsmulRec
   zero_add K := SetLike.ext' (zero_add (K : Set Plane))
@@ -182,22 +175,6 @@ instance : AddCommMonoid Cell where
 
 instance : IsOrderedAddMonoid Cell where
   add_le_add_left _ _ h _ := Set.add_subset_add_right h
-
-lemma scaled_vertices (r : ℝ) :
-    convexHull ℝ ((K.vertices.image (r • ·) : Finset Plane) : Set Plane) =
-      r • (K : Set Plane) := by
-  rw [Finset.coe_image]
-  change convexHull ℝ (r • _) = _
-  rw [convexHull_smul, convexHull_vertices]
-
-instance : SMul ℝ Cell where
-  smul r K := {
-    carrier := r • (K : Set Plane)
-    zero_mem' := ⟨0, K.zero_mem, smul_zero _⟩
-    fg' := ⟨_, K.scaled_vertices r⟩
-  }
-
-lemma coe_smul (r : ℝ) : ((r • K : Cell) : Set Plane) = r • (K : Set Plane) := rfl
 
 end Cell
 

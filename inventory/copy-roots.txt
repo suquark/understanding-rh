@@ -1,0 +1,13 @@
+LineCriterion.free_of_test
+LineCriterion.witness
+LineCriterion.iff_hull
+LineCriterion.arbitrary_output
+LineCriterion.copy_criterion
+Permuted.identical_cuts
+Permuted.separation
+Permuted.at_ten
+Permuted.compress_many
+Permuted.transcript_counts
+Permuted.many_words
+Permuted.large_batch
+Permuted.forced_bijection

@@ -60,17 +60,6 @@ namespace FiniteHeight
 
 def integer (D : ℕ) (q : ℚ) : ℤ := ((D/q.den : ℕ):ℤ) * q.num
 
-def billRat (A : Finset ℚ) : ℕ :=
-  Nat.clog 2 (A.sup fun q => (integer (A.lcm Rat.den) q).natAbs)
-
-def bill (E : Finset K) : ℕ :=
-  if h : Nonempty (ℚ ≃+* K) then billRat (E.image h.some.symm) else 0
-
-lemma bill_rat (e : ℚ ≃+* K) (E : Finset K) : bill E = billRat (E.image e.symm) := by
-  have h : Nonempty (ℚ ≃+* K) := ⟨e⟩
-  have eq : h.some = e := by ext; simp
-  rw [bill,dite_eq_left h,eq]
-
 /-- Both height tests use the same denominator and the same cleared integers. -/
 def factor (e : ℚ ≃+* K) (E : Finset K) : K := e ((E.image e.symm).lcm Rat.den : ℕ)
 def entry (e : ℚ ≃+* K) (E : Finset K) (x : K) : ℤ :=
@@ -89,22 +78,6 @@ lemma clears (e : ℚ ≃+* K) (E : Finset K) :
   change (integer D q:K) = e D*x
   rw [← map_intCast e,eq,map_mul]
   exact congrArg (e D * ·) (e.apply_symm_apply x)
-
-lemma paid (E : Finset K) : ∃ d : K, d ≠ 0 ∧ ∀ x ∈ E, ShortEntry (bill E) (d*x) := by
-  by_cases h : Nonempty (ℚ ≃+* K)
-  swap
-  · exact ⟨1,one_ne_zero,fun _ _ e => (h ⟨e⟩).elim⟩
-  obtain ⟨e⟩ := h
-  obtain ⟨nz,hx⟩ := clears e E
-  refine ⟨factor e E,nz,fun x m _ => ⟨entry e E x,hx x m,?_⟩⟩
-  rw [bill_rat e,Real.rpow_natCast,← Int.cast_abs,← Nat.cast_natAbs]
-  let A := E.image e.symm
-  have cap := Nat.le_pow_clog (by decide : 1 < 2)
-    (A.sup fun y => (integer (A.lcm Rat.den) y).natAbs)
-  have bound : (entry e E x).natAbs ≤ 2^(billRat A) :=
-    (Finset.le_sup (f:=fun y => (integer (A.lcm Rat.den) y).natAbs)
-      (Finset.mem_image_of_mem _ m)).trans cap
-  exact_mod_cast bound
 
 end FiniteHeight
 
@@ -264,10 +237,6 @@ lemma word_mul (h : x ∈ Words A m) (g : y ∈ Words A n) :
 lemma word_one : (1 : Obj K S) ∈ Words A 0 :=
   ⟨Empty,inferInstance,Empty.elim,Empty.elim,fun i => i.elim,fun i => i.elim,by simp,by simp⟩
 
-lemma words_mul (A : Alpha K S) (m n : ℕ) :
-    Words A m * Words A n ⊆ Words A (m+n) := by
-  rintro _ ⟨_,h,_,g,rfl⟩; exact word_mul h g
-
 lemma words_mono (h : A ⊆ B) : Words A n ⊆ Words B n :=
   fun _ ⟨I,_,l,w,hl,hw,h1,h2⟩ =>
     ⟨I,inferInstance,l,w,hl,fun i => h (hw i),h1,h2⟩
@@ -285,68 +254,18 @@ lemma word_induction {p : ℕ → Obj K S → Prop} (h : x ∈ Words A n)
     rw [Finset.sum_insert hi,Finset.prod_insert hi]
     exact mul _ _ _ _ (atom _ _ (hl i) (hw i)) ih
 
-/-- The positive part as generators for the word monoid. -/
-def Alpha.generators (A : Alpha K S) : Set (Multiplicative ℕ × Obj K S) :=
-  (fun p => (Multiplicative.ofAdd p.1,p.2)) '' (A ∩ {p | 0 < p.1})
-
-lemma words_iff :
-    x ∈ Words A m ↔ (Multiplicative.ofAdd m,x) ∈ Submonoid.closure A.generators := by
-  constructor
-  · intro h
-    refine word_induction h ?_ ?_ ?_
-    · exact Submonoid.one_mem _
-    · exact fun i x hi hx => Submonoid.subset_closure ⟨(i,x),⟨hx,hi⟩,rfl⟩
-    · exact fun _ _ _ _ h g => Submonoid.mul_mem _ h g
-  · intro h
-    refine Submonoid.closure_induction (motive := fun i _ => i.2 ∈ Words A i.1.toAdd) ?_ ?_ ?_ h
-    · rintro _ ⟨⟨i,x⟩,⟨hx,hi⟩,rfl⟩
-      exact word_single hx hi
-    · exact word_one
-    · exact fun _ _ _ _ h g => word_mul h g
-
-lemma words_zero (A : Alpha K S) : Words A 0 = {1} := by
-  refine Set.Subset.antisymm ?_ (Set.singleton_subset_iff.mpr word_one)
-  rintro x ⟨I,_,l,w,hl,_,h,rfl⟩
-  have : IsEmpty I :=
-    ⟨fun i => (hl i).ne' (Finset.sum_eq_zero_iff_of_nonneg
-      (fun _ _ => Nat.zero_le _)|>.mp h i (Finset.mem_univ _))⟩
-  simp
-
-lemma words_empty (hm : 0 < m) : Words (∅ : Alpha K S) m = ∅ := by
-  apply Set.eq_empty_of_forall_notMem
-  rintro x ⟨I,_,l,w,_,hw,rfl,rfl⟩
-  have : IsEmpty I := ⟨hw⟩
-  simp at hm
-
-lemma word_union (h : x ∈ Words (A ∪ B) m) :
-    ∃ i j, i+j=m ∧ x ∈ Words A i * Words B j := by
+/-- Collect all occurrences of one letter, leaving a word in the other letters. -/
+lemma word_insert (h : x ∈ Words (insert (n,y) A) m) :
+    ∃ k j, n*k+j=m ∧ ∃ z ∈ Words A j, y^k*z=x := by
   refine word_induction h ?_ ?_ ?_
-  · exact ⟨_,_,zero_add _,_,word_one,_,word_one,one_mul _⟩
-  · rintro n x hn (g|g)
-    · exact ⟨_,_,add_zero _,_,word_single g hn,_,word_one,mul_one _⟩
-    · exact ⟨_,_,zero_add _,_,word_one,_,word_single g hn,one_mul _⟩
-  · rintro _ _ _ _ ⟨i,j,rfl,a,ha,b,hb,rfl⟩ ⟨k,l,rfl,c,hc,d,hd,rfl⟩
-    exact ⟨i+k,j+l,add_add_add_comm ..,_,word_mul ha hc,_,word_mul hb hd,mul_mul_mul_comm ..⟩
-
-lemma word_singleton (h : x ∈ Words {(n,y)} m) :
-    ∃ k ≤ m, m = n*k ∧ x = y^k := by
-  refine word_induction h ?_ ?_ ?_
-  · exact ⟨0,le_rfl,(mul_zero _).symm,(pow_zero _).symm⟩
-  · intro m x hm hx
-    have e := Prod.mk.inj (Set.mem_singleton_iff.mp hx)
-    rw [e.1,e.2]
-    exact ⟨1,e.1 ▸ hm,(mul_one _).symm,(pow_one _).symm⟩
-  · rintro _ _ _ _ ⟨i,hi,rfl,rfl⟩ ⟨j,hj,rfl,rfl⟩
-    exact ⟨i+j, Nat.add_le_add hi hj,(mul_add ..).symm,(pow_add ..).symm⟩
-
-lemma goods_of_word {U : Set (Obj K S)} (h : x ∈ Words (Packets U) m) : (m,x) ∈ Packets U := by
-  refine word_induction h ?_ (fun _ _ _ h => h) ?_
-  · exact ⟨1,by simp,.refl _⟩
-  · rintro m x n y ⟨a,ha,g⟩ ⟨b,hb,j⟩
-    exact ⟨_,pow_add U m n ▸ Set.mul_mem_mul ha hb,g.mul j⟩
-
-lemma Packets.mono {U V : Set (Obj K S)} (h : U ⊆ V) : Packets U ⊆ Packets V :=
-  fun _ ⟨x,hx,g⟩ => ⟨x, Set.pow_subset_pow_left h hx,g⟩
+  · exact ⟨0,0,by simp,1,word_one,by simp⟩
+  · rintro b t hb (e|g)
+    · obtain ⟨rfl,rfl⟩ := Prod.mk.inj e
+      exact ⟨1,0,by simp,1,word_one,by simp⟩
+    · exact ⟨0,b,by simp,t,word_single g hb,by simp⟩
+  · rintro _ _ _ _ ⟨k,j,rfl,v,hv,rfl⟩ ⟨a,b,rfl,w,hw,rfl⟩
+    exact ⟨k+a,j+b,by rw [mul_add,add_add_add_comm],_,word_mul hv hw,
+      by rw [pow_add,mul_mul_mul_comm]⟩
 
 end
 
@@ -376,9 +295,6 @@ lemma Obj.light_obj {r : Raw K S} : r.obj.Light c ↔ r.Light c := by
 lemma Obj.Light.mono (h : x.Light a) (hab : a ≤ b) : x.Light b :=
   let ⟨r,e,d,hd,g⟩ := h
   ⟨r,e,d,hd,fun i => (g i).mono (by gcongr)⟩
-
-lemma Obj.Light.zero (a : ℝ) : (0 : Obj K S).Light a :=
-  ⟨Raw.zero K S,rfl,1,one_ne_zero,fun i => by rw [one_mul]; exact ShortEntry.zero _⟩
 
 lemma Obj.Light.one : (1 : Obj K S).Light 0 :=
   ⟨Raw.one K S,rfl,1,one_ne_zero,fun _ => by
@@ -423,42 +339,25 @@ lemma bits_le_coins (r : Raw K S) (z : r.obj ≠ 0) :
   rw [ite_eq_right z]
   exact bits_le_clog _
 
-/-- The finite set of distinct entries, with every zero table represented by the empty set. -/
-def Obj.entrySet : Obj K S → Finset K :=
-  Quotient.lift (fun r : Raw K S =>
-    if r.obj = 0 then ∅ else (Set.finite_range r.val).toFinset) (by
-    intro r t h
-    have eq : r.obj = t.obj := Raw.obj_eq.mpr h
-    rw [eq]
-    split
-    · rfl
-    next hn =>
-      obtain ⟨e,_,v⟩ := Raw.iso_of eq (eq.symm ▸ hn)
-      ext x
-      simp only [Set.Finite.mem_toFinset, Set.mem_range]
-      exact ⟨fun ⟨a,h⟩ => ⟨e a,(v a).symm.trans h⟩,by
-        rintro ⟨b,h⟩
-        obtain ⟨a,rfl⟩ := e.surjective b
-        exact ⟨a,(v a).trans h⟩⟩)
-
-def Obj.capacity (x : Obj K S) : ℕ := coinBits x + FiniteHeight.bill x.entrySet
-
-lemma Obj.shape_cost (r : Raw K S) (z : r.obj ≠ 0) :
-    bits r.X ≤ r.obj.capacity :=
-  (bits_le_coins r z).trans (Nat.cast_le.mpr (Nat.le_add_right ..))
-
-lemma Obj.light_capacity (x : Obj K S) : x.Light x.capacity := by
+/-- One representative suffices. Clear its finite set of entries once. -/
+private lemma light_bound (x : Obj K S) : ∃ b : ℕ, x.Light b := by
   obtain ⟨r,rfl⟩ := x.exists_rep
-  by_cases z : r.obj = 0
-  · rw [z]
-    exact Obj.Light.zero _
-  obtain ⟨d,hd,h⟩ := FiniteHeight.paid r.obj.entrySet
-  refine ⟨r,rfl,d,hd,fun i => (h _ ?_).mono ?_⟩
-  · change r.val i ∈ if r.obj = 0 then (∅ : Finset K) else (Set.finite_range r.val).toFinset
-    rw [ite_eq_right z,Set.Finite.mem_toFinset]
-    exact Set.mem_range_self i
-  · rw [Obj.capacity,Nat.cast_add]
-    linarith [bits_le_coins r z]
+  by_cases h : Nonempty (ℚ ≃+* K)
+  swap
+  · exact ⟨0,r,rfl,1,one_ne_zero,fun _ e => (h ⟨e⟩).elim⟩
+  obtain ⟨e⟩ := h
+  let E := (Set.finite_range r.val).toFinset
+  let a t := (FiniteHeight.entry e E t).natAbs
+  let b := Nat.clog 2 (E.sup a)
+  obtain ⟨nz,hx⟩ := FiniteHeight.clears e E
+  refine ⟨b + Nat.clog 2 (Nat.card r.X),r,rfl,_,nz,fun i => ?_⟩
+  have hi : r.val i ∈ E := (Set.finite_range r.val).mem_toFinset.mpr (Set.mem_range_self i)
+  rw [← hx _ hi]
+  refine (ShortEntry.int _ (a:=(b:ℝ)) ?_).mono ?_
+  · rw [Real.rpow_natCast,← Int.cast_abs,← Nat.cast_natAbs]
+    exact_mod_cast (Finset.le_sup (f:=a) hi).trans (Nat.le_pow_clog (by decide : 1 < 2) _)
+  · rw [Nat.cast_add]
+    linarith [bits_le_clog r.X]
 
 private lemma pierce [Fintype X] (t : X → K) (W : Finset (X → K))
     (h : ∀ f : X → K, (∀ x, ShortEntry (c+a) (f x)) →
@@ -510,18 +409,18 @@ lemma DualBound.mul {A B : Set (Obj K S)} {p q : ℝ}
     simp_rw [mul_comm (v _) _]
     exact eq
 
-def wordLimit {A : Alpha K S} (h : A.Finite) : ℕ :=
-  h.toFinset.sup fun z => z.2.capacity
-
+/-- Take the maximum over letters before their multiplicities are known. -/
 lemma words_light {A : Alpha K S} (h : A.Finite) :
-    ∀ n, ∀ x ∈ Words A n, x.Light ((wordLimit h:ℝ)*n) := by
-  intro n x g
+    ∃ d : ℕ, ∀ n, ∀ x ∈ Words A n, x.Light ((d:ℝ)*n) := by
+  choose b hb using (fun p : A => light_bound p.val.2)
+  let := h.fintype
+  let d := Finset.univ.sup b
+  refine ⟨d,fun n x g => ?_⟩
   refine word_induction g ?_ ?_ ?_
   · simpa using (Obj.Light.one (K:=K) (S:=S))
   · intro m x hm hx
-    have hu : x.capacity ≤ wordLimit h :=
-      Finset.le_sup (f:=fun p => p.2.capacity) (h.mem_toFinset.mpr hx)
-    exact x.light_capacity.mono ((Nat.cast_le.mpr hu).trans
+    have hu : b ⟨(m,x),hx⟩ ≤ d := Finset.le_sup (f:=b) (Finset.mem_univ _)
+    exact (hb ⟨(m,x),hx⟩).mono ((Nat.cast_le.mpr hu).trans
       (le_mul_of_one_le_right (Nat.cast_nonneg _) (by exact_mod_cast hm)))
   · intro _ _ _ _ a b
     rw [Nat.cast_add,mul_add]
@@ -531,33 +430,12 @@ end
 
 /-! ### Exact-cost tickets -/
 
-/-- One layout, one list of columns and one exact linear combination.
-The real number N bounds the length of the list. -/
-def LinearRows (U : Raw K S → Prop) (x : Obj K S) (N : ℝ) : Prop :=
-  ∃ (s : Raw K S) (I : Type) (_ : Fintype I) (w : I → s.X → K) (d : I → K),
-    s.obj = x ∧ (Fintype.card I : ℝ) ≤ N ∧
-    (∀ i, s.val i = ∑ j, d j * w j i) ∧ ∀ j, U (Raw.of s.lay (w j))
-
-lemma LinearRows.times {U V W : Raw K S → Prop} {a b N : ℝ} {x y : Obj K S}
-    (h : LinearRows U x a) (g : LinearRows V y b)
-    (prod : ∀ s t, U s → V t → W (s.prod t)) (bound : a*b ≤ N) :
-    LinearRows W (x*y) N := by
-  obtain ⟨s,I,_,w,d,rfl,hi,he,hf⟩ := h
-  obtain ⟨v,J,_,z,e,rfl,hj,hg,hk⟩ := g
-  refine ⟨s.prod v,I × J,inferInstance,fun l => tmul (w l.1) (z l.2),
-    fun l => d l.1 * e l.2,Raw.prod_obj ..,?_,?_,fun l => prod _ _ (hf l.1) (hk l.2)⟩
-  · rw [Fintype.card_prod,Nat.cast_mul]
-    exact (mul_le_mul hi hj (Nat.cast_nonneg _) ((Nat.cast_nonneg _).trans hi)).trans bound
-  · rintro ⟨p,q⟩
-    change s.val p * v.val q = _
-    rw [he,hg,Fintype.sum_prod_type, Finset.sum_mul]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Finset.mul_sum]
-    exact Finset.sum_congr rfl fun j _ => mul_mul_mul_comm _ _ _ _
-
-/-- The same finite columns work simultaneously for all tests. -/
+/-- One layout and one exact expansion into words of length m.
+The same finite columns work simultaneously for all test heights. -/
 def AtOne (A : Alpha K S) (m : ℕ) (x : Obj K S) (p : ℝ) : Prop :=
-  LinearRows (fun r => r.obj ∈ Words A m) x (2^p)
+  ∃ (s : Raw K S) (I : Type) (_ : Fintype I) (w : I → s.X → K) (d : I → K),
+    s.obj = x ∧ (Fintype.card I : ℝ) ≤ 2^p ∧
+    (∀ i, s.val i = ∑ j, d j * w j i) ∧ ∀ j, (Raw.of s.lay (w j)).obj ∈ Words A m
 
 lemma AtOne.member {A : Alpha K S} {m : ℕ} {x : Obj K S} (h : x ∈ Words A m) :
     AtOne A m x 0 := by

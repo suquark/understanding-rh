@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 BUILD = ROOT / ".build"
 PROOF = BUILD / "main/lib"
-TARGET = "ResidueGrowth.Grid.via_integer_test"
+TARGET = "RampSingleBand.from_binary_tables"
 LEGAL = ["propext", "Quot.sound", "Classical.choice"]
 PRIMITIVES = """Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble
 Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat
@@ -88,7 +88,7 @@ def make_exports():
     proof = environment(lean,[PROOF,*libs])
     run("question",["lean","-j1","--memory=4500","-o","Question.olean","Question.lean"],ref,question)
     run("printed",["lean","-j1","--memory=4700","-DautoImplicit=false","PrintedStatement.lean"],proof,HERE)
-    for key,module,env in (("question","Question",ref),("solution","RH.Theorem",proof)):
+    for key,module,env in (("question","Question",ref),("solution","RH.RampMainSingle",proof)):
         path = work/(key+".ndjson")
         run("export-"+key,[work/"export34",module,"--","Quot","Quot.mk","Quot.lift","Quot.ind",
                            TARGET,*LEGAL,*PRIMITIVES],env,output=path)
@@ -114,12 +114,18 @@ def extra():
     for name in ("con-leche","con-ron"):
         run(name,[name,"solution.ndjson"],env)
 
-def external_replay(checkout):
+def external_replay(checkout, bundle=None):
     # This kernel needs the primitive definitions of Lean 4.34, including the old Decidable.
     d = work/"checker34"
     d.mkdir()
     archive = d/"sources.tar"
-    checked(["git","-C",checkout,"archive","--output",archive,L4L,"Lean4Lean","LICENSE"],dict(os.environ))
+    if bundle is None:
+        checked(["git","-C",checkout,"archive","--output",archive,L4L,"Lean4Lean","LICENSE"],dict(os.environ))
+    else:
+        shutil.copyfile(bundle, archive)
+        if digest(archive) != "1406c71d657ab526db1c3d45246964d9dd8b027d4166bc40694ef2845f054ca4":
+            sys.exit("Unexpected Lean4Lean source archive")
+        print("Verified cached Lean4Lean archive", digest(archive),flush=True)
     sp.run(["tar","-xf",archive],cwd=d,check=True)
     (d/"LeanExport").mkdir()
     for name in ("Json","Parse"):
@@ -136,9 +142,11 @@ def external_replay(checkout):
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--extra", action="store_true", help="also run Nanoda, paranoid, con-leche and con-ron")
-    parser.add_argument("--lean4lean",type=Path,help="path to a Git checkout containing Lean4Lean commit "+L4L)
+    srcs = parser.add_mutually_exclusive_group()
+    srcs.add_argument("--lean4lean-archive",type=Path,help="cached git archive of Lean4Lean and LICENSE, verified by SHA-256")
+    srcs.add_argument("--lean4lean",type=Path,help="path to a Git checkout containing Lean4Lean commit "+L4L)
     opts = parser.parse_args()
-    if not (PROOF/"RH/Theorem.olean").is_file():
+    if not (PROOF/"RH/RampMainSingle.olean").is_file():
         sys.exit("Run sh verify.sh first.")
     os.chdir(ROOT)
     lean = Path(os.environ.get("LEAN_SYSROOT") or sp.check_output(["lean","--print-prefix"],text=True).strip()).resolve()
@@ -161,4 +169,6 @@ if __name__=="__main__":
         extra()
     if opts.lean4lean:
         external_replay(opts.lean4lean.resolve())
+    if opts.lean4lean_archive:
+        external_replay(None,opts.lean4lean_archive.resolve())
     print("All requested checks passed.")

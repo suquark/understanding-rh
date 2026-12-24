@@ -1,565 +1,506 @@
-\sect{The residue of a selected power}{sec:increment}
-At each multiplication in \secref{sec:filter} we kept a specified range of output slopes and discarded the other summands. The resulting expression can differ from the original power. We first prove that every retained product has nearly equal horizontal coordinates per degree. This is the condition needed for adding multiplicities in Section~\ref{sec:k9-input}. For the value estimate we need the converse. We give a quadratic lower bound which forces every contribution that could affect the estimate to pass the selection.
+\sect{The cost of one binary update}{sec:increment}
+At \(m\le j<N\) the update \eqref{eq:actual-bit} adds one
+bit \(\rho_j\) per lane at \(D=(1,0)\). Its cost above the
+current table and residues is
+\[
+ \Delta_j=\JJ(\mathcal P_{j+1})-\JJ(\mathcal P_j)-\Pi_j,
+ \qquad \Pi_j=\HH(T_j)+\BB_j .
+\]
+We seek \(\Delta_j/n\succeq c/2-1/R_j\) as in \eqref{eq:balance}.
+Since \(V=(0,1)\) lies on \([O,Q_*]\), we can copy \(Y\)
+there for free. The label \(\pi\) is supplied on the triangle
+below the axis. To append \(b_\pi=\pi Y\) at \(V\) for all
+\((Y,\pi)\) costs nearly \(c=\log2\) per lane by
+Proposition~\ref{prop:vertical}. We estimate how much remains
+to pay once we have \(\rho_j\).
 
-\subsubsection{Bounds on the horizontal coordinates of the factors}
-Here and in this subsection only, \(t=s/i\) denotes the horizontal coordinate per degree at \(P=(s,r)\). Write \(h_x\) for the holding support of \(x\). Suppose \(z=x\diamond_i y,\ s\ge B^{-2}\) and \(r/s\in I_{xy}\). Then
-\begin{equation}\label{eq:pin}
- \begin{gathered}
- P=P_x+P_y,\quad h_x(P_x),h_y(P_y)\le B^4\\
- \Longrightarrow\quad
- \left|\frac{s(P_x)}s-\frac1i\right|\le3\chi .
- \end{gathered}
+By \eqref{eq:actual-bit}, \(f=o_j\bmod 2=\rho_j-\omega_j+d_j\)
+over \(\F_2\). The carry \(\omega_j\) is at \(O\) and \(d_j\) is at \(D_+\).
+To bound the depth of \(b_\pi=f-(f-b_\pi)\), we take the smaller
+of the two depth bounds. Where the error \(f-b_\pi\) has greater
+depth, increasing the depth of \(f\) saves part of the copy cost.
+We use this saving to bound \(\Delta_j\) from below. Fix \(B=R_j,\ T_0=B^{120},\ H_0=B^{5000}\) as in
+Section~\ref{sec:filter}.
+
+\subsubsection{The depth gained from unequal arguments}
+The identity \eqref{eq:fork} uses all products, but we select
+products by slope. In the depth rule write \(P=P_x+P_y=(s,r)\)
+and \(s_x+s_y=s=2t\). For nearly equal arguments the support
+bounds in \eqref{eq:pin} place the slope in \(I_{xy}\).
+For unequal arguments we want the sum of the input depths
+to exceed \(2\psi(t)\), where \(\psi\) bounds each input
+depth from below.
+
+With spacing \(\chi=B^{-12}\) from \eqref{eq:retain} and
+\(\eta=B^{-2}\), increase the slope by \(\eta\chi\) at each
+interior grid point \(a_d=1+d\chi\). Take
+\[
+ \psi(t)=(1-4\eta)t-\eta+
+         \eta\chi\sum_{d=1}^{B^{12}-1}(t-a_d)_+ .
+\]
+All the slopes lie between \(1-4\eta\) and \(1-3\eta\).
+Thus \(\psi\) is convex and \(1\)-Lipschitz, \(\psi(0)=-\eta\),
+and \((1-6\eta)t\le\psi(t)\le t\) on \([1,2]\).
+
+Put \(h=|s_x-s_y|/2\). In the second difference at \(t-h,t,t+h\)
+the affine terms cancel. A breakpoint \(a_d\) contributes
+nothing outside the interval. Inside, the second difference of
+\((z-a_d)_+\) is the distance to the nearer end.
+Thus
+\begin{equation}\label{eq:linegap}
+ \psi(s_x)+\psi(s_y)-2\psi(t)
+   =\eta\chi\sum_{d=1}^{B^{12}-1}(h-|t-a_d|)_+ .
 \end{equation}
-Indeed each point lies in its sector or has norm at most \(B^4/H_0\). Use its actual slope in the sector and any slope of its interval in the small ball. Thus
-\(r=a_xs(P_x)+a_ys(P_y)\) up to an error of at most \(4(1+U_0)B^4/H_0\), since \(|a_x|,|a_y|\le U_0\) and each point outside its sector has norm at most \(B^4/H_0\). Since \(a_y-a_x\ge2g\), the additional error in the fraction is at most
-\[
-      \frac{4(1+U_0)B^4}{2H_0 g B^{-2}}<\chi .
-\]
-Add \(\chi+w/d<2\chi\) from \secref{sec:filter}.
-
-Call each input and each output of a sum, permutation, split or selected
-product a node. Count \(x\diamond_i y\) as one operation. Neither \(xy\)
-nor its three discarded pieces are nodes. The length \(e\) of the longest
-path to an input is zero. Passing through one operation adds 1 to the
-largest length among its operands. We use
-\begin{equation}\label{eq:pathdepth}
-                   e\le 2^{15} k\log B,\qquad eB^{-8}<B^{-4}.
+For \(1+\eta/4\le t\le2-\eta/4\), a nearest interior grid
+point lies within \(\chi/2\) since \(\eta/4>\chi\).
+If \(h\ge3\chi/2\) this one term gives at least
+\(\eta\chi^2=B^{-26}\). Thus a smaller gain forces
+\begin{equation}\label{eq:close-fraction}
+ |s_x-t|=|s_y-t|=h<3\chi/2,
+ \qquad \left|\frac{s_x}s-\frac12\right|
+             =\frac{h}{2t}<\frac{3\chi}{4}.
 \end{equation}
-Indeed a stage has at most two input fans along any product path, one
-four-piece fan, a sum, two permutations and one split at zero.
-Even counting individual cuts, each input fan uses at most \(1000\log B\)
-steps along a path. A balanced sum of at most \(2(4B^{380})^2\) entries
-uses at most \(2000\log B\) more. This bounds each stage, including the
-initial inputs and split, by \(2^{15}\log B\). Finally \(k\le B\).
 
-For a closed interval \(J_0\subset[B^{-2},q]\) let \(J_e\) be
-what remains after removing \(eB^{-8}\) at either end.
-At a node of degree \(i\) and path length \(e\) we need the
-estimate only when \(s/i\in J_e\).
-One step towards any operand allows \(s/i\) to change by
-\(B^{-8}\) since its path length is at most \(e-1\).
-The following facts hold for either entry of the computation.
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item At an ordinary split at most one piece has holding support
-at most \(B^4\). The same holds for the split of a product.
-Indeed \(s\ge B^{-2}\), so both \(H_0s\) and \(B^{10}s\)
-exceed \(B^4\). At a fan all pieces outside their open sectors
-have the first bound, and at a split about zero at least one side
-has the second bound by Section~\ref{sec:filter}.
-\item A permutation is a sum of products with entries of its
-matrix. For the point \(P'=(s',r')\) assigned to such an entry,
-\begin{equation}\label{eq:permshift}
- h_S(P')=B^{6000}\max(3|s'|,-4r')
- \ge B^{6000}\big(|s'|+(-r')_+\big).
-\end{equation}
-Thus \(h_S(P')\le B^4\) implies
-\(|s'|\le B^{-5996}\), so \((s-s')/i\) is in the preceding interval.
-\item If the retained piece \(x\diamond_i y\) has holding
-support at most \(B^4\), then \(r/s\in I_{xy}\).
-For every \(P=P_x+P_y\) with both input supports at most \(B^4\),
-put \(t_x=s(P_x)\), \(t_y=s(P_y)/(i-1)\).
-By \eqref{eq:pin} both differ from \(t=s/i\) by at most
-\(3\chi s\le3qB^{-11}<B^{-8}\). Thus both are positive and
-belong to the respective preceding intervals.
-\end{enumerate}
-In particular every possible pair of small supports gives
-operands in the required ranges. We will use this same calculation
-in Section~\ref{sec:k9-input} for the integer multiplicities.
-
-\begin{lemma}\label{lem:propagate}
-Fix a convex \(2\)-Lipschitz function
-\(\psi:J_0\to[0,q]\) and \(0<\gamma\le1\).
-Suppose the probes in \(T_{j*}\) give every coordinate of \(Y\)
-depth at least \(\gamma\psi(s)\) for \(s\in J_0\).
-Then at each first-entry node of degree \(i\) and length \(e\),
-each coordinate has depth at least \(\gamma i\psi(s/i)\)
-for \(s/i\in J_e\).
-\end{lemma}
-\begin{proof}
-Use induction with the depth rules in Section~\ref{sec:probes}.
-Always take the maximum with the holding bound.
-A support above \(B^4\) suffices since the target is at most
-\(Bq\). A sum at fixed degree takes the minimum of the bounds.
-By (a), for a split with input bound \(f\) and output \(z\),
-subtract the other pieces. This gives the single bound
-\(\max(h_z,\min(f,\min_{z'\ne z}h_{z'}))\).
-In particular it suffices to check the unsplit product only
-where the retained piece has small support.
-
-For a permutation, (b) allows the inductive bound at \(P-P'\).
-Its loss is at most \(2\gamma|s'|\), supplied by \(h_S(P')\).
-For a selected product, (c) allows both inductive bounds and
-\(it=t_x+(i-1)t_y\) gives
-\[
- \gamma\psi(t_x)+\gamma(i-1)\psi(t_y)\ge\gamma i\psi(t)
-\]
-by convexity. The bounds hold for every decomposition in the
-respective infima, hence also for the infima.
-\end{proof}
-
-\subsubsection{The correction at an early digit}\label{sub:tilted}
-For the residue calculation we need copies at actual vertices. At one multiplication the two summands in
-\begin{equation}\label{eq:twoterms}
- D_i(xy)=D_1(x)\widetilde y+qxD_{i-1}(y),\qquad
- D_i(v)=\widetilde v-q^i v\pmod{q^{j+1}}
-\end{equation}
-are available on different segments. Indeed expanding the two terms cancels \(qx\widetilde y\) and leaves \(\widetilde x\widetilde y-q^ixy\). We choose these segments so that \propref{prop:partition} applies to the four pieces of the product. This is the reason for retaining both boundary rays in \eqref{eq:retain}.
-
-\begin{lemma}\label{lem:earlyread}
-For an early digit and each lane, \(D_i(v_i)\) in \secref{sec:filter} is readable on the horizontal segment of support \(r_i s_+\), where
-\[
-                  r_i=\frac{2k-(i-1)/4}{i},\qquad 1\le i\le k .
-\]
-\end{lemma}
-\begin{proof}
-At degree one \(D_1(Y)=A_1\bmod q^{j+1}\) is known at \(10kD\) in \(T_{j*}\), since \(A_1+qY\bmod q\) determines the digit \(A_1\). This suffices for \(r_1=2k\). Sums and permutations at a fixed degree preserve the assertion by \propref{prop:knowledge}, since the permutation is available on the segment. At an ordinary split, all but at most one holding support dominate \(r_i s_+\) in each direction. This follows from \(r_i\le2k\), the bound \(H_0|P|\) outside the open sectors and, for the split about zero, the bound \(B^{10}s\) on one side when \(s>0\). The one-group case of \propref{prop:partition} thus applies to the differences of the pieces. They sum to the original difference because both entries split additively.
-
-\head{One coordinate for the two factors}
-Let \(a=\max I_x,\ b'=\min I_y,\ d=b'-a,\ [c_0,c_1]=I_{xy}\).
-Use the linear coordinate
-\[
- \ell(P)=\frac{r-as}{d},\qquad s-\ell(P)=\frac{b's-r}{d}.
-\]
-At the two nearest input slopes \(a,b'\), the ratios \(\ell/s\)
-are \(0,1\). Put \(\epsilon=B^{-50}\). Since \(w/d\le\epsilon\),
-the slope estimate following Figure~\ref{fig:fork} gives
-\[
-\begin{array}{c|ccc}
- &I_x&I_y&I_{xy}\\ \hline
- \ell/s &[-\epsilon,0]&[1,1+\epsilon]&
- [1-1/i-2\chi,1-1/i+2\chi].
-\end{array}
-\]
-For the last entry take \(a_x=a,\ a_y=b'\) in that estimate.
-This same coordinate will measure displacements at the late digits.
-
-We want the two terms of \eqref{eq:twoterms} on segments whose
-smaller support switches at the lower cut \(r=c_0s\). The ratio
-\((s-\ell)/s\) there is \(\lambda=(b'-c_0)/d\in(0,1)\).
-Use the segment supports
-\[
- f=\frac{\beta}{\lambda}(s-\ell)_+,\qquad
- g_1=\frac{\beta}{1-\lambda}\ell_+,\qquad
- \beta=\frac{\min\{r_1\lambda,r_{i-1}(1-\lambda)\}}{1+\epsilon}.
-\]
-Before taking positive parts the difference of the two expressions
-has the sign of \((1-\lambda)s-\ell=(c_0s-r)/d\).
-Positive parts preserve the weak order.
-
-\art{fig:tilts}{\pic{}
-\begin{scope}[shift={(20,26)}]
-\fill[pale](165,0) rectangle (195,121);
-\foreach \x/\z in {0/{-1},165/{5/6},195/{7/6},270/{2}}{
- \draw[ln](\x,0)--(\x,121);
- \node[lab]at(\x,-10){\(\z\)};}
-\draw[ln](0,44)--(270,44);
-\draw[graphite,->](-3,0)--(282,0)node[right]{\(r\)};
-\draw[graphite,->](0,0)--(0,128);
-\node[lab,anchor=east]at(-2,44){\(1\)};
-\draw[ink,thick](0,113.14286)--(270,0);
-\draw[graphite,dashed,thick](0,0)--(270,72);
-\draw[accent,line width=1.85pt](0,0)--(165,44)--(270,0);
-\fill[accent](165,44)circle(2.4pt)(195,31.42857)circle(2.4pt);
-\node[lab]at(35,111){\(f/\beta\)};
-\node[lab]at(242,81){\(g_1/\beta\)};
-\node[lab,text=accent]at(88,59){\(g_1\le f\)};
-\node[lab,text=accent]at(253,31){\(f\le g_1\)};
-\node[lab,fill=white]at(180,109){kept slopes};
-\draw[graphite,->](180,100)--(180,61);
+\begin{example}[The gain at two neighbouring grid points]\label{ex:gain}
+For \eqref{eq:linegap} alone, take eight intervals with
+\(\chi=1/8\) and \(t=25/16\).
+\art{fig:windows}{\pic{}
+\begin{scope}[shift={(14,19)}]
+\node[tagx,anchor=west]at(-12,104){One summand in units of \(\eta\chi^2\)};
+\fill[pale](72,0)rectangle(120,81);
+\draw[ln,dashed](0,48)--(192,48);
+\draw[graphite,->](-3,0)--(203,0)node[right]{\(x\)};
+\draw[graphite,->](0,-2)--(0,84)node[above]{\(y\)};
+\draw[accent,line width=1.4pt](0,0)--(24,0)--(96,72)--(168,0)--(192,0);
+\draw[ink,dashed,line width=1pt](72,0)--(96,24)--(120,0);
+\foreach \x in {72,120}{
+ \draw[ln](\x,0)--(\x,48);
+ \fill[accent](\x,48)circle(2.2);
+ \fill[ink](\x,0)circle(2.1);}
+\foreach \x/\v in {0/{-2},48/{-1},72/{-1/2},96/0,120/{1/2},144/1,192/2}
+  {\node[lab]at(\x,-11){\(\v\)};}
+\foreach \y/\v in {24/{1/2},48/1,72/{3/2}}{\node[lab,anchor=east]at(-3,\y){\(\v\)};}
 \end{scope}
-\draw[ln](332,7)--(332,150);
-\node[tagx,align=center]at(384,132){Smaller support\\in units of \(\beta\)};
-\node[lab]at(384,99){\(s=1\)};
-\node at(384,71){\(r=5/6:\quad 1\)};
-\node at(384,43){\(r=7/6:\quad 5/7\)};
-\stoppic}{In the example of Figure~\ref{fig:fork} take \(s=1\), so
-\(r=a_w\), \(a=-1,\ b'=2\) and \([c_0,c_1]=[5/6,7/6]\).
-In units of \(\beta\), the smaller support follows the heavy
-line. On this interval it decreases from 1 to
-\(1-(c_1-c_0)/(b'-c_0)=1-2/7=5/7\).
-The proof uses the narrower interval of \eqref{eq:retain}.}
+\draw[ln](238,0)--(238,130);
+\begin{scope}[shift={(248,0)}]
+\node[tagx,anchor=west]at(0,123){Contribution of \(a_d\)};
+\node[anchor=west]at(0,101){\(x=(a_d-t)/\chi\)};
+\node[anchor=west]at(0,80){\(y=(h/\chi-|x|)_+\)};
+\draw[accent,line width=1.4pt](2,58)--(24,58);
+\node[anchor=west]at(30,58){\(h=3\chi/2\)};
+\draw[ink,dashed,line width=1pt](2,36)--(24,36);
+\node[anchor=west]at(30,36){\(h=\chi/2\)};
+ \node[lab,anchor=west]at(0,13){Grid points at \(x=\pm1/2\)};
+\end{scope}
+\stoppic}{The nearest grid
+points are the ends of \(C=[3/2,13/8]\). Their offsets
+are \(x=\pm1/2\). For \(h=\chi/2\) the arguments
+\(s_x=3/2\), \(s_y=13/8\) give the first fraction
+\(12/25=1/2-1/50\) and no gain. For \(h=3\chi/2\) the
+arguments are \(s_x=11/8\), \(s_y=7/4\). Each marked
+point on the solid graph contributes \(\eta/64\).}
+\end{example}
 
-Both supports are at most \(H_0|P|\), since their coefficients
-are at most \(2k\) and both linear coordinates have norm at most
-\((1+U_0)/d\). On \(I_x\) we have \(f\le r_1s\) and \(g_1=0\).
-On \(I_y\) we have \(f=0\) and \(g_1\le r_{i-1}s\).
-Outside each input sector the corresponding holding support
-suffices. By Proposition~\ref{prop:knowledge}, \(D_1(x)\) and
-\(\widetilde y\) can both be read on the first segment, \(x\)
-and \(D_{i-1}(y)\) on the second. Multiply locally to obtain
-the two terms of \eqref{eq:twoterms}.
 
-Assign the pieces above \(r=c_0s\) to \(f\) and those below
-to \(g_1\). The line is a cut in both directions.
-In its own open sector each piece is assigned the smaller
-support, and every other holding support is at least \(H_0|P|\).
-Outside that sector the piece has this bound itself.
-These are the alternatives of \eqref{eq:digitroom}. Apply
-Proposition~\ref{prop:partition} to the differences of the four
-pieces. The retained difference is now readable on \(f\).
-
-It remains to recover the horizontal segment from \(f\) and the
-holding of this piece. Put \(A=(i-1)r_{i-1}=2k-(i-2)/4\le r_1\)
-and \(z=2i\chi\). On the retained sector both \((s-\ell)/s\)
-and \(\lambda\) lie in \([(1-z)/i,(1+z)/i]\).
-Also \(1-\lambda\ge(i-1)(1-z)/i\).
-Hence \(\beta\ge A(1-z)/(i(1+\epsilon))\), and
+Choose \(\gamma=B^{-60}\), \(\sigma=B^{-45}\) and
+\(v_\star=\gamma(1+\sigma)\). On \([1,2]\) we have
+\(2\sigma\psi(t)\le4\sigma<B^{-26}\). Write
+\(J_a=[1+a\eta,2-a\eta]\) and
 \[
- \frac{f}{s}\ \ge\ \frac A i\left(\frac{1-z}{1+z}\right)^2
- \ \ge\ \frac{A-4Az}{i}\ \ge\ r_i .
+ \Psi=\psi_+,\qquad d_1(s)=B^{20}\min(s-1,2-s)_+ .
 \]
-Here \(\epsilon\le z\), the square equals \(1-4z/(1+z)^2\),
-and \(4Az\le16 B^{-10}<1/4\). Off the sector the holding
-support suffices. The hull gives the required segment.
-\end{proof}
-
-Since \(r_k\ge1\) and \(j\ge m=k\), multiplication by \(q^{j-k}\) at \(D\) supplies the required residue \(z_j-q^jo_j\). This proves \thref{th:digit}(iii) for early digits.
-
-\subsubsection{Error from unequal horizontal coordinates}
-Return to the illustrative slopes \(-1,2\) in Figure~\ref{fig:fork},
-with degrees \(1,2\). Keep total horizontal coordinate 9. Equal
-horizontal coordinates per degree give the sum
-\((3,-3)+(6,12)=(9,9)\). Instead take \(2,7/2\) per degree.
-Then \((2,-2)+(7,14)=(9,12)\), and the slope \(4/3\) lies
-outside the illustrated interval \([5/6,7/6]\).
-A linear function of the horizontal coordinate gives the same
-total in both cases. A quadratic term \(\eta t^2\) gives the
-second decomposition a strictly larger total, by
+Apply one mask per coordinate of \(Y\) with profile
 \[
-       \eta\bigl(2^2+2(7/2)^2-3\cdot3^2\bigr)=3\eta/2 .
+ f_X=\gamma\min\{\psi(s),B^{20}(s-1),B^{20}(2-s)\},\qquad
+ X_0=(f_X)_+=\gamma\min(\Psi,d_1).
 \]
-We will use this difference to bound the error from discarding
-terms. For both types of digit put
-\[
- \eta=B^{-2},\quad \gamma=B^{-60},\quad
- \sigma=B^{-45},\quad \zeta_0=B^{-40},\qquad
- Q(t)=(1-3q\eta)t+\eta t^2 .
-\]
-Let \(\psi\) interpolate \(Q\) linearly on a uniform mesh of \([1,q]\) of step \(B^{-50}\). The chord slopes \(1-3q\eta+\eta(a+b')\) on consecutive intervals \([a,b']\) increase and lie in \([0,2]\). Thus it is convex and \(2\)-Lipschitz, with \((1-3q\eta)t\le\psi(t)\le t\). On a mesh interval \([a,b']\) we have \(0\le\psi(t)-Q(t)=\eta(t-a)(b'-t)\le B^{-102}\). Probe each entry of \(Y\) at \(X_0(P)=\gamma\psi(s)\) for \(1\le s\le q\), tapering linearly to zero over width \(\gamma\) on either side. Call this list \(\mathcal X\). Apply Lemma~\ref{lem:propagate} to \(J_0=[1,q]\). Since \(eB^{-8}<B^{-4}\le\eta/2\), every degree \(i\) node has depth
+Thus \(X_0\) vanishes off \([1,2]\), is at most \(\gamma s_+\)
+and equals \(\gamma\psi\) on \(J_{1/4}\).
+Squaring a bit gives twice the depth bound at twice the argument. At
+\(P=(s,r)\), put \(t=s/2\). We want this doubled depth on the
+interior and zero where the second share has no support. Use
 \begin{equation}\label{eq:good}
-        \ge\gamma i\psi(s/i)\qquad (1+\eta/2\le s/i\le q-\eta/2).
+ f_{\rm out}=\min\{2\psi(t),\tfrac4\eta(t-1-\eta),
+                 \tfrac4\eta(2-\eta-t),s+H_*r\},\qquad
+ \Phi=(f_{\rm out})_+.
 \end{equation}
-The selected product can differ from \(b_\pi\). On the region used
-to recover this label we need its difference from \(b_\pi\) to have
-greater depth. The increase from \(\gamma\) to \(\gamma(1+\sigma)\)
-will give the coefficient \(\lambda=\gamma\sigma/(\tau-\gamma)\)
-of the unknown price in \eqref{eq:sec1}. Our errors must still
-be small after division by \(\lambda\). Here and in the proof all signal identities
-are over \(\F_q\).
+In both profiles the second clause alone is lowest near zero.
+When \(\Phi>0\), \(t\in J_1\) and \(r/s>-1/H_*>-g\).
+Also \(\Phi\le\min(s_+,(s+H_*r)_+)\), and
+\(\Phi=2\psi(t)\) on \(t\in J_2,\ r\ge0\).
 
 \begin{lemma}\label{lem:strictdepth}
-After \(\mathcal X\), the depth of \(o_j-b_\pi\) is at least
+With just the input masks the depths of \(b_\pi\) and the error
+in \(f=o_j\bmod2\) satisfy
 \begin{equation}\label{eq:boost}
- \gamma(1+\sigma)k\psi(s/k)\quad
- \text{if }s/k\in J_*=[1+2\eta,q-2\eta],\quad 1+2\gamma\le r/s\le T_0.
+ \operatorname{depth}(b_\pi)\ge 2X_0(t)\ge\gamma\Phi,\qquad
+ \operatorname{depth}(f-b_\pi)\ge v_\star\Phi .
 \end{equation}
 \end{lemma}
 \begin{proof}
-Divide depth bounds by \(\gamma\). The product rule keeps the
-same form since \((\gamma f)*(\gamma g)=\gamma(f*g)\).
-We may still use the holding supports themselves as lower
-bounds, since \(\gamma\le1\).
-
-\head{A common tangent for both factors}
-For \(z\in J_*\) the tangent to \(Q\) at \(z\) is
-\[
- Q_z(t)=(1-3q\eta+2\eta z)t-\eta z^2
-       = Q(t)-\eta(t-z)^2 .
-\]
-At a product compare both inputs with this \emph{same} tangent.
-For \(t=(t_1+(i-1)t_2)/i\) the affine terms add exactly, so
-\begin{equation}\label{eq:squaregap}
- Q(t_1)+(i-1)Q(t_2)-iQ_z(t)
-   =\eta\big((t_1-z)^2+(i-1)(t_2-z)^2\big).
+Use the rules of Section~\ref{sec:probes}, in units of \(\gamma\).
+For each permutation entry the support in the original units is
+\begin{equation}\label{eq:permshift}
+ h_S(P')=H_*\max(3|s'|,-4r')\ge B^{6000}|s'|.
 \end{equation}
-The gap is smallest for the point of \(J_*\) nearest to \(t\).
-In particular a small gap forces both inputs close to a single
-\(z\).
+Thus a horizontal bound \(u\) of Lipschitz constant at most
+\(B^{20}\) survives permutation, since
+\(h_S(P')/\gamma+u(s-s')\ge u(s)\).
+In particular \(b_\pi\) inherits \(X_0/\gamma\) from \(Y\).
+Squaring the actual bit proves the first bound.
 
-\art{fig:windows}{\pic{}
-\begin{scope}[shift={(24,12)}]
-\draw[graytext,->](0,0)--(110,0)node[right]{\(t_1\)};
-\draw[graytext,->](0,0)--(0,135)node[above]{\(t_2\)};
-\foreach \i in {1,2,3,4,5}{
- \draw[ln](17*\i,0)node[lab,below]{\i}--(17*\i,125);
- \draw[ln](0,24.04163*\i)node[lab,left]{\i}--(103,24.04163*\i);}
-\begin{scope}[shift={(34,48.08326)},rotate=54.73561]
-\foreach \r/\c in {20.82066/pale,8.5/midfill}{
-\filldraw[fill=\c,draw=second!48] (0,-\r)--(58.88973,-\r) arc(-90:90:\r)--(0,\r) arc(90:270:\r);}
-\draw[graphite,densely dashed](-25,0)--(0,0);
-\draw[accent,very thick](0,0)--(58.88973,0);
-\end{scope}
-\draw[graphite,thick](17,36.06245)--(34,48.08326) (34,84.1457)--(51,72.1249);
-\draw[graphite,dotted](17,36.06245)--(22.666667,32.05551);
-\draw[graphite,fill=white](22.666667,32.05551)circle(1.35pt);
-\begin{scope}[shift={(51,72.1249)},rotate=54.73561]
-\draw[graphite](0,4)--(4,4)--(4,0);
-\end{scope}
-\foreach \x/\y in {34/48.08326,51/72.1249,68/96.16652}{\fill[accent](\x,\y)circle(2.3);}
-\fill[graphite](17,36.06245)circle(2.5)node[lab,below=2pt]{\(B'\)};
-\fill[graphite](34,84.1457)circle(2.5)node[lab,above left]{\(A\)};
-\end{scope}
-\draw[ln](166,1)--(166,152);
-\begin{scope}[shift={(188,0)}]
-\node[tagx,anchor=west]at(0,143){Projection onto the common interval};
-\node[anchor=west]at(0,119){\(t=(t_1+2t_2)/3,\qquad z=\min(4,\max(2,t))\)};
-\foreach \x/\txt in {8/{},61/{(t_1,t_2)},120/{t},158/{z},210/{\text{gap}/\eta}}{\node at(\x,92){\(\txt\)};}
-\draw[ln](0,80)--(238,80);
-\foreach \y/\pt/\xx/\tt/\zz in {65/A/{(2,7/2)}/3/3,42/{B'}/{(1,3/2)}/{4/3}/2}{
-\node[text=graphite]at(8,\y){\(\pt\)};\node at(61,\y){\(\xx\)};
-\node at(120,\y){\(\tt\)};\node[text=kept]at(158,\y){\(\zz\)};\node at(210,\y){\(3/2\)};}
-\draw[ln](0,30)--(238,30);
-\node[anchor=west]at(0,13){\(\text{gap}/\eta=(t_1-z)^2+2(t_2-z)^2\)};
-\end{scope}
-\stoppic}{For illustration use \([2,4]\) for \(J_*\) and weights
-\(1,2\). Stretching the vertical axis by \(\sqrt2\) makes
-the gap in \eqref{eq:squaregap} divided by \(\eta\) the squared
-distance to the segment \(t_1=t_2\in[2,4]\).
-The perpendicular from \(B'\) meets its extension at \(4/3\),
-so the closest point has \(z=2\). Both examples give \(3/2\).
-Inside the inner contour the gap divided by \(\eta\) is at
-most \(1/4\), so \(|t_1-z|\le1/2\) and
-\(|t_2-z|\le1/(2\sqrt2)\) for the same \(z\).}
+All packet identities in the proof are over \(\F_2\).
+We need the second bound only for \(\Phi>0\).
+Take \(2\psi(t)+B^{-26}\) as the target, since
+\((1+\sigma)\Phi\le2\psi(t)+4\sigma<2\psi(t)+B^{-26}\).
+It is less than 5 for \(t\in J_{1/2}\). A permutation preserves
+this target on \(J_1\) if it holds on \(J_{1/2}\).
+Indeed a permutation term of depth below 5 moves \(s\) by at
+most \(5B^{-6000}\) and pays for that change by its depth.
+Here \(t\mapsto\psi(t)\) is \(1\)-Lipschitz and
+\(2\psi((s-s')/2)\ge2\psi(t)-|s'|\).
+The same argument carries a bound of 5 from \(s\in J_{1/4}\)
+to \(s\in J_{1/2}\).
 
-We must also keep the relevant slopes within the grid.
-Subtract a small linear function of the two coordinates, putting
+\head{The factors in one selected product}
+In both fans of \eqref{eq:vertical-bins} the packet depths are at least \(\min(\Psi,d_1)\).
+Outside a packet's sector use its support \(h_x\ge Z|P|\).
+Inside, subtract all the others from the word. Apply this
+first to \(b_\pi\), then to \(Y+v\), since the first fan
+supplies \(u\) and \(v=\pi^{-1}u\).
+Split each selected packet once by rule (iv), giving
+\begin{equation}\label{eq:star-bounds}
+ \widehat x\text{ depth }\max(\Psi,h_x),\qquad
+ x-\widehat x\text{ depth }\max(d_1,h_x).
+\end{equation}
+Their minimum is \(\max(\min(\Psi,d_1),h_x)\), the available
+bound. Use the same formal part
+in every pair.
+
+Write \(f_{xy}=b_\alpha-b_\beta\) as in \eqref{eq:full-poly}.
+For \(t\in J_{1/2}\) we claim that \(f_{xy}-\widehat x\widehat y\)
+reaches the target. Outside \(I_{xy}\) the two cuts of
+\eqref{eq:full-poly} give \(f_{xy}\) depth 5. If \(\widehat x\widehat y\) fell below the target, then
+some \(P_x+P_y=P\) would satisfy
 \[
- \Theta_i^z(P)=(1-3q\eta+2\eta z)s-\eta i z^2
-               -\kappa_0(2T_0s+r),\qquad \kappa_0=\sigma/T_0 .
+ \max(\Psi(s_x),h_x(P_x))+\max(\Psi(s_y),h_y(P_y))
+                 < 2\psi(t)+B^{-26}.
 \]
-This equals \(iQ_z(s/i)-\kappa_0(2T_0s+r)\) for \(i>0\).
-It is defined also at degree zero, and
-\[
- \Theta_{i+j'}^z(P+P')=\Theta_i^z(P)+\Theta_{j'}^z(P').
-\]
-All certified profiles below are independent of \(z\).
-Only the comparisons with them use \(z\).
+Both supports are below 5 and \(s_x,s_y\) are within \(3\chi/2\) of \(t\)
+by \eqref{eq:close-fraction}. Equation~\eqref{eq:pin} then
+puts the slope in \(I_{xy}\).
+Inside \(I_{xy}\) the cuts give \(xy-f_{xy}\) depth 5.
+In \(xy-\widehat x\widehat y=(x-\widehat x)y+
+\widehat x(y-\widehat y)\) a support reaching 5 suffices.
+Otherwise \eqref{eq:pin} and \(|\ell(P)-t|\le2\chi s\) give
+\(|s_i-t|\le12\chi<\eta/4\) for \(i=x,y\),
+so the difference factor has depth \(d_1(s_i)\ge5\).
 
-\head{Two endpoint tangents suffice to split each node}
-Put \(J'=[a,b']=[1+\eta,q-\eta]\).
-For a coordinate \(x\) of degree \(i>0\), let \(f_x\) be its
-certified depth bound from \eqref{eq:good}, in our new units,
-including the holding bound \(h_x\) by a maximum.
-For \(t=s/i\in J'\) we have \(f_x\ge i\psi(t)\ge iQ(t)\).
-Apply rule (iv) of Section~\ref{sec:probes} with
-\[
- f_x^*=\max(f_x,\Theta_i^a,\Theta_i^{b'}),\qquad
- f_x^\circ=f_x+B^{20}\dist(t,\R\setminus J').
-\]
-The two extra functions use the same affine formula at \(a,b'\).
-Use one indeterminate \(x^*\) at all occurrences of this coordinate
-and put \(x^\circ=x-x^*\). This changes no integer or holding.
+\head{The error after summing the products}
+Let \(L^\pm,R^\pm\) be the sums of formal parts on each side
+of the two fans. Write \(X=\pi L^+\), \(U=\pi R^+\).
+On \(s\in J_{1/2}\), \(L^-,R^-,X,U\) agree with
+\(b_\pi-u,u,b_\pi,u\), respectively, up to errors of depth 5.
+For the first fan this follows from \eqref{eq:star-bounds}
+and the copies of omitted packets at \(D\).
+For the second, subtract \(Y,v\) from the actual left and right
+sums. The two errors add to the omitted sum at \(D\).
+The left error is readable at \(A=(0,2/g)\) and the right
+at \(C=(2,-2/g)\). Indeed \(A\in K_1,\ C\in S\) since
+\(2+2/g\le H_*\). Their projections are nonpositive on
+the respective open sectors, and the support \(Z|P|\)
+suffices outside. In particular \(C\) holds every right packet of the
+first fan and the permutation, hence \(v=\pi^{-1}u\).
+Since \(D=(A+C)/2\), Proposition~\ref{prop:partition} gives
+both errors at \(D\). Indeed the projections of \(A,C\), multiplied
+by \(g\), are \(2r,2(gs-r)\). Use \(A\) if \(r\ge gs/2\),
+and subtract the error at \(C\) from the known sum otherwise.
+Both errors have depth \(s_+/\gamma\) in our units.
+Apply \eqref{eq:star-bounds} and permute.
 
-To verify the split, outside \(J'\) we have \(f_x^\circ=f_x\).
-Inside \(J'\) we claim \(f_x^*=f_x\).
-Indeed for \(r\ge-2T_0s\) all the affine functions with
-\(z\in J'\) are bounded by \(iQ(t)\).
-For \(r<-2T_0s\) put \(D=-T_0s-r>T_0s\). The common holding
-on \(K_c\) gives
-\[
- f_x\ge H_0D>iq+\kappa_0 D+\zeta_0\ge\Theta_i^z(P)+\zeta_0 ,
-\]
-using \(s\ge i\) and \((H_0-\kappa_0)T_0>q+2\). Thus the two assigned
-profiles have minimum \(f_x\).
-
-Now fix any \(z\in J_*\). Call a bound of degree \(i\)
-\emph{close} at \(P\) if it is below \(\Theta_i^z(P)+\zeta_0\).
-Outside \(J'\) let \(z_0\) be the endpoint of \(J'\) nearest
-to \(t\). Since \(z\) lies at least \(\eta\) farther
-from \(t\), we have
-\[
- \Theta_i^{z_0}(P)-\Theta_i^z(P)
- =\eta i\big((t-z)^2-(t-z_0)^2\big)
- \ge i\eta^3>\zeta_0 .
-\]
-Consequently \(f_x^*\ge\Theta_i^z\) everywhere. If it is close,
-then \(t\in J'\), \(r\ge-2T_0s\), and comparison with \(iQ(t)\)
-gives
-\[
- \eta i(t-z)^2+\kappa_0(2T_0s+r)<\zeta_0 .
-\]
-Thus \(s\ge1\), \(h_x<iq+\zeta_0\),
-\(|t-z|<B^{-19}\) and
-\(-2T_0\le r/s<\zeta_0/\kappa_0=B^{125}<U_0\).
-Also \(f_x^\circ\ge B^4\) whenever \(|t-z|\le\eta/2\),
-since \(B^{20}\eta/2>B^4\).
-
-\head{Transferring the operations to the starred parts}
-Write \(x\equiv_i y\) if both have depth at least \(\Theta_i^z\)
-everywhere and their difference has depth at least
-\(\Theta_i^z+\zeta_0\). Sums preserve this relation and products
-add degrees. Indeed, in \(xx'-yy'=(x-y)x'+y(x'-y')\),
-the linear identity for \(\Theta\) preserves the extra
-\(\zeta_0\) in each convolution. The same identity shows that
-if a convolution is close, some decomposition has both factors
-close, provided each dominates its own \(\Theta\). Otherwise
-every sum in the infimum would have the extra \(\zeta_0\).
-
-For an exact linear relation \(\sum c_xx=0\) at degree \(i\),
-we obtain \(\sum c_xx^*\equiv_i0\). Wherever a starred term is
-close, \(|t-z|<B^{-19}\) and \(\Theta_i^z+\zeta_0<2B^2\).
-There use \(-\sum c_xx^\circ\), whose terms all give \(B^4\).
-Take the maximum of the two certified bounds.
-
-In an input fan every close starred packet lies within the
-grid, in its own open sector, since its holding support is below
-\(B^4\) and \(s\ge1\). At slopes at least \(-2g\) the holdings
-of \(Y,a'\) give at least \(H_0(1-2g)s,B^{10}s\), respectively.
-At slopes at most \(2g\) the right inputs have support at least
-\(B^{10}s\). Since \(w<g\), the whole interval of a close packet
-is therefore negative on the left and positive on the right,
-as required in Section~\ref{sec:filter}. Every omitted star
-is equivalent to zero.
-
-For \(y=Cx\) with \(C=\pi^{\pm1}\), use the actual matrix entries
-in degree zero. By \eqref{eq:permshift},
-\[
- \Theta_0^z(P')\le 3|s'|+\kappa_0(-r')_+\le h_S(P')/2 .
-\]
-A close matrix entry therefore has \(h_S(P')<2\zeta_0\)
-and \(|s'|\le B^{-5996}\). If \(y^*\) or \(Cx^*\) is close,
-we get \(|t-z|<2B^{-19}\) and \(\Theta_i^z+\zeta_0<2B^2\),
-using additivity for the product. In
-\(y^*-Cx^*=Cx^\circ-y^\circ\) each convolution either has
-\(h_S>B^4\) or shifts \(t\) by at most \(B^{-5996}\),
-so a remainder supplies \(B^4\) in the latter case. Again taking
-the maximum proves \(y^*\equiv_i Cx^*\).
-
-Let \(z'=x\diamond_i y\). Wherever \((z')^*\) or \(x^*y^*\)
-is close, \(|t-z|<B^{-19}\), \(\Theta_i^z+\zeta_0<2B^2\)
-and \(r/s\in I_{xy}\). For the product, two close factors
-have positive horizontal coordinates, slopes in their respective
-open sectors, and \(|t_x-z|,|t_y-z|<B^{-19}\). Thus
-\[
- \left|\frac{s(P_x)}s-\frac1i\right|
- =\frac{(i-1)|t_x-t_y|}{i^2 t}<\chi ,
-\]
-which puts their sum in \eqref{eq:retain}.
-On this region write
-\[
- (z')^*-x^*y^*=-(z')^\circ-(xy-z')+x^\circ y+x^*y^\circ .
-\]
-The first two terms give \(B^4\) by the split and the three
-discarded holdings. In either convolution a holding exceeds
-\(B^4\), or \eqref{eq:pin} gives
-\(|t_x-z|,|t_y-z|\le B^{-19}+3qB^{-11}<\eta/2\).
-Then the remainder gives \(B^4\). Taking the maximum with the
-bound from the original difference proves
-\((z')^*\equiv_i x^*y^*\) everywhere, including the boundary rays.
-
-\head{One multiplication at each stage}
-Sum over the selected pairs. By the fan relations and
-\eqref{eq:fork} we have
-\[
- \begin{aligned}
- U_i^*&\equiv_i\pi\big(Y^*(\pi^{-1}v_{i-1}^*)\big)
-                          -(a')^*v_{i-1}^*\\
-      &=\big(\pi Y^*-(a')^*\big)v_{i-1}^*
-        \equiv_i u^*v_{i-1}^* .
- \end{aligned}
-\]
-The middle equality holds in the polynomial ring in the starred variables because
-the entries in each permutation row are orthogonal idempotents
-summing to one. The last comparison uses \(b_\pi=u+a'\).
-
-If \(i<k\), write \(U_i=v_i+d_i\) for the upper and lower
-pieces. Then \(d_i^*\equiv_i u^*v_{i-1}^*-v_i^*\).
-At a close point of \(d_i^*\) we have \(r<0\) by its holding.
-There \(v_i^*\) cannot be close. A close convolution on the
-right would require both \(u^*\) and \(v_{i-1}^*\) close,
-hence both vertical coordinates positive by their upper holdings.
-This too is impossible. The two bounds together give
-\(d_i^*\equiv_i0\). Thus \(v_i^*\equiv_i u^*v_{i-1}^*\),
-also at \(i=k\) where \(v_k=U_k\). Starting at \(v_1=u\)
-gives \(o_j^*\equiv_k(u^*)^k\).
-
-Since \(k\) is a power of the characteristic, raising to the
-\(k\)-th power is additive. Use \(u^k=u\) only for the actual signal.
-Then
-\[
- o_j-b_\pi=\big(o_j^*-(u^*)^k\big)+o_j^\circ-(u^\circ)^k-a' .
-\]
-Every bound above was obtained by fixed finite sums, products,
-splits and maxima independent of the comparison point \(z\).
-On \eqref{eq:boost} we may therefore take \(z=s/k\).
-The remainders give \(B^4\) at \(P\) and \(P/k\), respectively,
-using the power rule. The support of \(a'\) gives \(B^{10}s\).
-The first difference gives
-\[
- \Theta_k^z(P)+\zeta_0
- \ge k\psi(s/k)-kB^{-102}-3qk\sigma+\zeta_0
- \ge(1+\sigma)k\psi(s/k),
-\]
-since \(2T_0s+r\le3T_0kq\) and
-\(kB^{-102}+4qk\sigma<\zeta_0\). Restore the factor \(\gamma\)
-to obtain \eqref{eq:boost}.
+Each selected left packet pairs once with each selected right packet.
+Since \(o_j\equiv\Sigma(f_{xy})\pmod2\) and permutation preserves
+products, the pair estimates give \(f-(XU-L^-R^-)\) the target
+depth for \(t\in J_1\). In characteristic two,
+\begin{equation}\label{eq:four-sums}
+ XU-L^-R^--b_\pi=(X-U-L^-)U+L^-(U-R^-)+(U-b_\pi)^2 .
+\end{equation}
+Here \(X-U-L^-\) agrees with \(b_\pi-u-(b_\pi-u)=0\)
+and \(U-R^-\) agrees with \(u-u=0\) up to depth 5 on
+\(J_{1/2}\). All formal factors have depth \(\Psi\)
+by \eqref{eq:star-bounds} and \eqref{eq:permshift}. Any
+decomposition below the target would put both arguments in
+\(J_{1/2}\) by \eqref{eq:close-fraction}, where the difference
+factor has depth 5. At \(P/2\), \(U-u\) has depth 5. So does \(u-b_\pi\), since
+\(r/s>-g\) misses the left sectors and omitted packets are at \(D\).
+Thus rule (iii) gives the square depth 10 at \(P\).
+Only \(b_\pi^2=b_\pi\) was used, since \(U\) contains formal
+variables. This proves \eqref{eq:boost} after multiplying by
+\(\gamma\).
 \end{proof}
 
-\subsubsection{The normalized increment for the prescribed profile}
-Let \(\mathcal R_j(vF)\) be the normalized increase for reading \(o_j\bmod q\) on the three segments scaled by \(v\) in \(T_{j*}\), over \(\F_q\). Recall that \(0\le F\le s_+\), with \(F=s\) on \(\Omega=\{s>0,\ 2s\le r\le3s\}\). Extend \(\psi\) constantly beyond its endpoints and put
-\[
- \Phi(P)=\min\left\{F(P),k\psi(s/k),
-           \frac q\eta(s-k(1+\eta))_+,
-           \frac q\eta(k(q-\eta)-s)_+\right\}.
-\]
-This shape is supported in the band of \eqref{eq:good} and equals \(k\psi(s/k)\) on \(\Omega\) for \(s/k\in J_*\). Let \(\OO(v)\) probe the entries of \(o_j\) at \(v\Phi\). We seek a per-lane bound \(E_*\), so that \(nE_*\) bounds \(\mathcal X,\OO(v_\star)\) in the sense of \secref{sec:probes}, where \(v_\star=\gamma(1+\sigma)\). Set
-\[
- D_X=\int_{\{1\le s\le q,\ r<-s\}}X_0(P)\dd\Lambda(P).
-\]
-The integral \(D_X\) will occur on both sides of the comparison. We cancel it before estimating the small gain.
+\subsubsection{The cost of copying the permuted word}
+Let \(T_{j*}^V\) be \(T_{j*}\) with \(b_\pi\) added at \(V\).
+We bound \(\JJ(T_{j*}^V)-\Pi_j\) in both orders.
 
-\head{An upper bound by convexity}
-By \eqref{eq:probe}, the input probes can be appended in any context by adding to its bound at most \(\int(X_0-h_{K_1})_+\dd\Lambda\) per lane. On a ray with \(s(\theta)>0\) the substitution \(P=t\theta/s(\theta)\) gives density \(s(\theta)\,dt/t^2\). Each taper has width \(\gamma\), height at most \(q\gamma\) and \(t\ge1/2\). Since \(\int s_+\,d\mu=1\), together they contribute at most \(8q\gamma^2\). For \(1\le s\le q,\ r\ge-s\), the bound \(h_{K_1}\ge H_0(s+r)\) restricts the extra range of slopes to width \(q\gamma/H_0\). Its contribution is at most \(q^2\gamma^2\).
+\head{Recording the word before splitting}
+First, \(\JJ(T_{j*})\preceq\Pi_j=\HH(T_j)+\BB_j\).
+Each assignment has coefficient 1 and its own index at the
+centre. Apply \eqref{eq:red} at 2 and copy each residue
+from \(O\) to \(P_+\) for at most \(V_*\log Q_i\).
 
-At \(v=\gamma\), \eqref{eq:good} supplies the output profile after the inputs. Equation~\eqref{eq:probe} adds zero to their bound. At \(v=\tau\), take the outputs first. Their bound per lane is \(\mathcal R_j(\tau F)/n\) by \thref{th:probes}(b), since \(\Phi\le F\). The three sets are the segments used to define \(F\), scaled by \(\tau\). Adding the inputs now costs at most the same amount as above. Put \(\lambda=(v_\star-\gamma)/(\tau-\gamma)=\gamma\sigma/(\tau-\gamma)\). Since \(0<\gamma<v_\star<\tau\), interpolation in \thref{th:probes}(a) gives the per-lane bound
+Since \(O\) retains \(Y,\pi\), we may copy first at cost
+\(G_V=\JJ(A_n^+)-\JJ(A_n)\) by Proposition~\ref{prop:vertical}.
+The initial word and permutation cost the same in both fields
+by \eqref{eq:finlabels}.
+The independent totals \(A_\Sigma\) start on \([P_-,O]\)
+in \(T_j\) and on \([P_-,P_+]\) in \(T_{j*}^V\). The increase is
+\[
+ n\big(2h_*-(h_*-v_0)\big)\log Q=nV_*\log Q=\BB_j .
+\]
+In both tables split the totals from \([P_-,O]\),
+and \(b_\pi,Y+\pi^{-1}u\) in turn from \(O\).
+The group sizes are \(Q^n,2^n,2^n\). Copies at \(P_+,V\)
+remain extra records. All splits use the same holdings
+and free ranges. Each fan pairs \(n_\circ\) left cells with \(n_\circ\)
+right cells. Thus each lane uses \(2n_\circ^2=2B^{742}\) pairs,
+each with \(r+1\) cuts at \(Q_{\rm row}\) and two at \(H_0\).
+Finally split \(z_j\bmod M_\Sigma\) from \(O\) between
+\(D_-,D_+\) by the group case of Lemma~\ref{lem:split}.
+On the right unit semicircle \(P=(s,r)\), put \(y=r/2\), so
+\(s\dd\mu=\dd y\). The smaller support is zero on the left,
+and on the right
+\[
+ (s-H_*|r|)_+\le s(1-2H_*|y|)_+ .
+\]
+The triangle in \(y\) has area \(1/(2H_*)\), so this last split
+adds at most \(nNc/(2H_*)\) to the error.
+Since \(N<R_m,\ B\le R_m\), we have \(H_*=R_m^{6000}\ge NH_0\).
+For a bound \(E\) on the difference in split costs add, in order,
+the words and auxiliary labels, omitted packets, pair cuts
+and last split. By Lemma~\ref{lem:fan}, \eqref{eq:aux-integer}
+and \eqref{eq:vertical-cutoffs} we may take
+\begin{equation}\label{eq:initial}
+ \begin{aligned}
+ E/n&=\frac{(2+r_i)c}{Q_{\rm row}}+2c(g+W_*^{-2})
+    +2B^{742}\left(\frac{r+1}{2Q_{\rm row}}+\frac1{H_0}\right)+\frac{Nc}{2H_*}\\
+ &\le 8B^{742}/H_0+4B^{-200}\le5B^{-200}<c/T_0 .
+ \end{aligned}
+\end{equation}
+Since \(r_i\le m,\ r+1\le4m\) and \(Q_{\rm row}\ge mH_0\),
+the first term is at most \(2/H_0\), the cost per pair at most
+\(3/H_0\), and the last term at most \(1/(2H_0)\). Use \(g=B^{-200}, W_*=B^{121}\) and \(B\ge16\).
+
+Consequently
+\begin{equation}\label{eq:copylower}
+ \JJ(T_{j*}^V)-\Pi_j\succeq G_V-E\ge n(c-3c/T_0),
+\end{equation}
+since \(G_V\ge nc(1-3/(2T_*))\) in natural units and \(T_*\ge T_0\).
+
+\head{The cost of the update}
+By \eqref{eq:boost}, raising the depth of \(f\) from \(\gamma\Phi\)
+to \(v_\star\Phi\) raises the bound for \(b_\pi\) to the same level.
+The bit supplied at \(D\) is \(\rho_j=f+\omega_j-d_j\).
+In \(\mathcal P_j\) copy the carry \(\omega_j\) to \(v_\star D\),
+giving \(\mathcal P'_j\). This supplies depth \(v_\star s_+\ge v_\star\Phi\).
+The table \(T_{j*}\) holds \(d_j\) at \(D_+\), giving depth
+\((s+H_*r)_+\ge\Phi\) by \eqref{eq:good}.
+
+On \(\mathcal P'_j T_{j*}\) use the input masks and masks of profile
+\(\theta f_{\rm out}\) for the update. Call this collection \(\mathcal A_\theta\). At every scale \(\kappa>0\)
+compare both endpoints to the same budget by putting
+\[
+ \widetilde C_\kappa(\theta)=C_\kappa(\mathcal A_\theta)+\JJ(T_{j*})-\Pi_j .
+\]
+This subtracts \(\JJ(\mathcal P'_j)+\Pi_j\) and the mask references from the pressure.
+The input costs at most \(n\int I\dd\Lambda\),
+where \(I(P)=(X_0(s)-H_0r_+)_+\), by \eqref{eq:probe}
+and \eqref{eq:vertical-support}, since \(H_*\ge H_0\).
+For \(\theta=\gamma\), \eqref{eq:boost} gives \(f\), hence
+\(\rho_j\), depth \(\gamma\Phi\). Thus the output masks cost at most their references.
+Use \(\JJ(T_{j*})\preceq\Pi_j\).
+
+For \(\theta=1\), start with \(\mathcal P_{j+1}\), which already
+records \(\rho_j\) at \(D\). Copy the carry from \(O\) to \(v_\star D\)
+for at most \(ncv_\star\). The bit at \(D\) supplies depth \(s_+\ge\Phi\).
+Apply the masks and forget the bit by sending its basis vectors
+to \(1\). The centre still distinguishes the assignments.
+Since \(\JJ(\mathcal P_{j+1})-\JJ(\mathcal P'_j)-\Pi_j\le\Delta_j\)
+by monotonicity, the two bounds are
+\[
+ \widetilde C_\kappa(\gamma)\preceq n\int I\dd\Lambda,\qquad
+ \widetilde C_\kappa(1)\preceq n\int I\dd\Lambda+\Delta_j+ncv_\star .
+\]
+
+Put \(\lambda=\gamma\sigma/(1-\gamma)\in(0,1)\), so
+\((1-\lambda)\gamma+\lambda=v_\star\). Only the positions,
+scores and references vary, all linearly in \(\theta\) by \eqref{eq:bose}.
+By convexity at fixed degree totals (Lemma~\ref{lem:sector}(iii)),
+the extra price enters with weight \(\lambda\). Thus
 \begin{equation}\label{eq:sec1}
- E_*=D_X+(8q+q^2)\gamma^2+\lambda\frac{\mathcal R_j(\tau F)}n .
+ \widetilde C_\kappa(v_\star)\preceq
+ n\int I\dd\Lambda+\lambda(\Delta_j+ncv_\star).
 \end{equation}
+In \(\rho_j-\omega_j+d_j\) all three depths are now at least
+\(v_\star\Phi\), so the same holds for \(f\). Subtract \(f-b_\pi\) in \eqref{eq:boost}.
+Thus \(b_\pi\) now has depth at least
+\(\max(2X_0(t),v_\star\Phi)\).
 
-\head{A lower bound by reflection}
-Complete the copy of \(b_\pi\) at \(V=(-1,1)\) by \eqref{eq:complete} on the shell
+\subsubsection{The net saving on a vertical copy}
+Put \(\rho(s,r)=\max(|s|,|r|/T_0)/2\). Apply \eqref{eq:complete}
+on \(\mathcal B=\{P:1\le\rho(P)\le2\}\).
+Its dyadic dilates have disjoint interiors. For the depth
+\(g_\pi\) just obtained, put
+\(S(P)=\ind_{\mathcal B}(P)\min(r_+,g_\pi(P))\).
+The result of the copy is \(\mathcal P'_j T_{j*}^V\) with independent
+factors. Subtracting \(\JJ(\mathcal P'_j)+\Pi_j\) as in \eqref{eq:sec1}
+and applying \eqref{eq:copylower} gives
 \[
-              1\le k^{-1}\max(s,T_0^{-1}\|P\|_\infty)\le q .
+ c-\frac{3c}{T_0}
+ \preceq \frac{\JJ(T_{j*}^V)-\Pi_j}{n}
+ \preceq c+\lambda(\Delta_j/n+cv_\star)-\int(S-I)\dd\Lambda .
 \]
-Here \(\rho(P)=k^{-1}\max(s,T_0^{-1}\|P\|_\infty)\) satisfies \(\rho(P)\le|P|\) and \(V\cdot P\le 2kT_0\rho(P)\). For each entry of \(b_\pi\), take the maximum of zero and the
-certified depth profiles used below. Take the minimum over the \(n\)
-entries to get one profile \(g\) for \eqref{eq:complete}. Each lower
-bound below holds for every entry and hence for \(g\). The integer and residue copies agree since each entry is a digit. On \(s>0\) the integral for a copy from zero depth is \(c\int_{\Gamma_+}(r-s)\,d\mu\), since the radii on each ray have ratio \(q\). The point \((-H_0,0)\) belongs to both \(K_1\) and \(S\). For \(K_1\) use the midpoint of its two outer vertices, whose first coordinate is \(-H_0(T_0-1)/2\le-H_0\) on the axis. Thus both \(Y\) and \(\pi\) are available there after free hull copies. On \(s\le0\) the holding bound \(-H_0s\) leaves a possible deficit only at \(r>(H_0-1)|s|\), an arc of length at most \(1/(H_0-1)\). The missing support is at most \(\sqrt 2\) on the unit circle, giving a deficit at most \(4c/H_0\). Thus, by \eqref{eq:copylower}, with the completion tolerances included, \(E_*\) must cover the saving on the positive side less at most \(4c B^{-120}+4c/H_0\).
 
-For \(1+2\gamma\le r/s\le T_0\) the shell is \(1\le t=s/k\le q\) and \(r-s\ge v_\star k\psi(t)\). There are two savings.
-\begin{enumerate}
-\item As \(X_0\) is \(q\)-Lipschitz in \(s\) and \(h_S(P)\ge3E|s|\), \(h_S*X_0=X_0\) by taking the first argument zero after bounding any change of the second. Each matrix entry of the permutation is a function of the label on \(S\). The product rule therefore gives depth \(X_0\) to each term in \((b_\pi)_i=\sum_j\pi_{ij}Y_j\), and the sum retains this bound. The power \(b_\pi^k=b_\pi\) gives depth \(\gamma k\psi(t)\). Under \((s,r)\mapsto(ks,-kr)\) this is \(k\) times the input depth, and \(d\Lambda\) scales by \(1/k\). Its integral is \(D_X\) less the two omitted angular ends. Their slope ranges are \([1,1+2\gamma]\) and \([T_0,\infty)\). With density \((1+u^2)^{-3/2}/2\) in slope \(u\), and \(\psi(t)\le t\), these cost at most \(\gamma c(\gamma+1/T_0)\) together.
-\item On \(\Omega,\ t\in J_*\), use \(b_\pi=o_j-(o_j-b_\pi)\). The output probe and \eqref{eq:boost} give the further depth \(\gamma\sigma k\psi(t)\). The density is now \(s(\theta)\,dt/(kt^2)\), so the extra saving is
+Cancelling \(c\) gives
+\(\int(S-I)\dd\Lambda\preceq\lambda(\Delta_j/n+cv_\star)+3c/T_0\).
+For the reverse bound compare the charge at \(P'=(s,-r)\)
+with the saving at \(2P\). Reflection preserves \(\Lambda\) and
+doubling halves it. Thus
 \[
- \gamma\sigma\Delta\int_{J_*}\psi(t)\frac{dt}{t^2}
-       \ge\gamma\sigma\big(\Delta c-(3qc+6)\eta\big)
+ \int(S-I)\dd\Lambda=\int\big(S(2P)/2-I(P')\big)\dd\Lambda(P).
 \]
-by \eqref{eq:delta} and \((1-3q\eta)t\le\psi(t)\le t\). Indeed, removing the ends of \([1,q]\) shortens its log length by at most \(6\eta\).
-\end{enumerate}
-Set \(\xi=1/(2B)\). In \eqref{eq:complete} take \(e=\lambda\xi/3\) and the last tolerance \(n\lambda\xi/3\). Allow \(\lambda\xi/3\) per lane for the lower comparison for the copy. Thus
+The integrand can be negative only on
+\(1\le s\le2\), where \(I(P')\le X_0(s)\le\gamma s\).
+When \(2\gamma s\le r\le T_0s\), we have \(\rho(2P)=s\in[1,q]\)
+and \eqref{eq:boost} with the output masks gives
 \[
-\begin{aligned}
- E_*+4c B^{-120}+4c/H_0+\lambda\xi
- &\ge D_X-\gamma c(\gamma+1/T_0)\\
- &\quad+\gamma\sigma\big(\Delta c-(3qc+6)\eta\big).
-\end{aligned}
+ S(2P)/2\ge X_0(s)(1+\sigma\ind_{J_2}(s)).
 \]
-Insert \eqref{eq:sec1} and cancel \(D_X\). Apart from these tolerances the losses outside the last integral total at most \(2^{60}B^{-120}\), since \(q<2^{20}\), \(\gamma=B^{-60}\) and \(T_0=B^{120}\). Divide by \(\lambda\), using \(\gamma\sigma=B^{-105}\), to get
+Indeed on \(J_2\) we have \(v_\star\Phi(2P)=2(1+\sigma)X_0(s)\).
+The right side never exceeds \(2\gamma s\le r\).
+
+Put \(x=\log s,\ y=r/(2|P|)\).
+Since \(\partial_r y=\frac{s^2}{2|P|^3}\), we have
+\(\dd\Lambda=\dd x\,\dd y/s\). The height at slope \(u=r/s\)
+is \(y=u/(2\sqrt{1+u^2})\). It increases from at most \(\gamma\)
+at \(2\gamma\) to at least \((1-\gamma)/2\) at \(T_0-1\),
+using \(\sqrt{1+u^2}\le1+u\) for \(u\ge0\) and \(\gamma(T_0-1)\ge1\).
+Thus \(\gamma\le y<(1-\gamma)/2\) implies
+\(2\gamma s\le r<(T_0-1)s\), so the saving covers the input.
+For \(s\in J_3\), i.e. \(1+3\eta\le s\le2-3\eta\), the excess per unit area is at
+least \(\sigma X_0(s)/s\ge\gamma\sigma(1-6\eta)\).
+A positive input charge requires \(r>-\gamma s\), hence \(y>-\gamma/2\).
+This leaves only the two hatched strips in Figure~\ref{fig:paired-saving}.
+Their combined height is \(2\gamma\), their width \(c\)
+and the loss per unit area at most \(X_0(s)/s\le\gamma\).
+
+\art{fig:paired-saving}{\pic{}
+\node[tagx]at(64,161){Reflection and dilation};
+\node[tagx]at(214,161){Saving per unit measure};
+\node[tagx]at(370,161){\(y=r/(2|P|)\)};
+\draw[ln](130,9)--(130,147);
+\draw[ln](300,9)--(300,147);
+\draw[arr](14,9)--(14,145)node[left]{\(r\)};
+\draw[arr](10,76)--(121,76)node[below]{\(s\)};
+\node[below left]at(14,76){\(O\)};
+\draw[ln,densely dashed](14,106)--(54,106);
+\node[left]at(14,106){\(1\)};
+\draw[draw=graphite,densely dashed,->,shorten >=3pt](54,46)--(54,106);
+\draw[draw=second,line width=.7pt](14,76)--(94,16);
+\draw[draw=accent,line width=.95pt](14,76)--(54,106);
+\draw[draw=accent,line width=1.2pt,->,shorten >=3pt](54,106)--(94,136);
+\fill[accent](54,106)circle(2.3);
+\fill[accent](94,136)circle(2.3);
+\fill[second](54,46)circle(2.3);
+\fill[second](94,16)circle(2.3);
+\node[anchor=south east]at(53,107){\(P\)};
+\node[anchor=south west]at(56,44){\(P'\)};
+\node[anchor=west]at(97,136){\(2P\)};
+\node[anchor=west]at(97,16){\(2P'\)};
+\node[below right]at(56,76){\(4/3\)};
+\node at(215,136){\(X_0=\gamma\psi(4/3)\)};
+\node[lab]at(161,113){\(Q\)};
+\node at(226,113){\(P\)};
+\node at(281,113){\(P'\)};
+\draw[ln](137,104)--(293,104);
+\node at(161,91){\(I(Q')\)};
+\node at(226,91){\(X_0\)};
+\node at(161,70){\(S(2Q)/2\)};
+\node at(226,70){\(\ge (1+\sigma)X_0\)};
+\draw[ln](137,58)--(293,58);
+\node[lab]at(161,45){Net saving};
+\node[text=accent]at(226,45){\(\ge\sigma X_0\)};
+\foreach \y in {91,70,45}{\node at(281,\y){\(0\)};}
+\node[lab]at(215,19){\(S(2Q)/2-I(Q')\)};
+\begin{scope}[shift={(332,26)}]
+\fill[pale](0,0)rectangle(83.178,120);
+\fill[midfill](7,66)rectangle(76.178,117);
+\draw[graphite,dashed,line width=.55pt](7,66)rectangle(76.178,117);
+\begin{scope}
+\clip (0,57)rectangle(83.178,66) (0,117)rectangle(83.178,120);
+\foreach \i in {-9,-5,...,83}{
+ \draw[draw=graphite,line width=.32pt](\i,57)--++(9,9);
+ \draw[draw=graphite,line width=.32pt](\i,117)--++(9,9);}
+\end{scope}
+\draw[draw=graphite](0,0)rectangle(83.178,120);
+\draw[draw=graphite](0,60)--(83.178,60);
+\draw[draw=accent,densely dashed](0,96)--(34.522,96)--(34.522,0);
+\draw[draw=second,densely dashed](0,24)--(34.522,24);
+\fill[accent](34.522,96)circle(2.3);
+\fill[second](34.522,24)circle(2.3);
+\node[anchor=west,text=accent]at(38,96){\(P\)};
+\node[anchor=west]at(38,24){\(P'\)};
+\node[lab]at(55,79){Gain};
+\node[lab]at(56,42){No charge};
+\foreach \y/\v in {0/{-1/2},24/{-3/10},60/0,96/{3/10},120/{1/2}}
+ {\node[left]at(-1,\y){\(\v\)};}
+\node[below]at(2,-1){\(0\)};
+\node[below]at(83.178,0){\(c\)};
+\node[below]at(34.522,0){\(\log(4/3)\)};
+\node[lab]at(42,-21){\(x=\log s\)};
+\end{scope}
+\stoppic}{Reflect \(P'=(4/3,-1)\) to \(P=(4/3,1)\), then
+double \(P\). The word at \(Q_*\) gives support \(H_*\) at \(P\)
+and zero at \(P'\), so the input costs \(0\) and \(X_0\),
+respectively. Doubling halves the measure. Thus the output at
+\(2P\) saves at least \((1+\sigma)X_0\) per original unit of
+measure. For either choice of \(Q\) in the table, \(Q'\) denotes
+its reflection. The points \(P,P'\) have coordinates
+\((\log(4/3),\pm3/10)\) since \(|P|=5/3\).
+At right, the rectangle with a dashed border gives the
+lower bound for the excess. The two hatched strips contain
+all possible losses. Narrow margins are enlarged for visibility.}
+
+The rectangle over \(J_3\) has height \((1-3\gamma)/2\ge(1-\eta)/2\)
+and width at least \(c-5\eta\) by
+\(\log(1+3\eta)\le3\eta\) and
+\(\log(2/(2-3\eta))\le3\eta/(2-3\eta)\le2\eta\).
+Since \(c<1\), we have
+\((1-6\eta)(c-5\eta)(1-\eta)/2\ge c/2-6\eta\).
+Subtracting the possible loss \(2c\gamma^2\) gives
+\[
+ \int(S-I)\dd\Lambda\ge \gamma\sigma(c/2-6\eta)-2\gamma^2 .
+\]
+Allow another \(\gamma^2\) each for finite quadrature
+and for completing the copy. With \(3c/T_0\le3\gamma^2\)
+the total loss is at most \(8\gamma^2\). The two bounds for
+the same integral now give
+\[
+ \gamma\sigma(c/2-6\eta)-8\gamma^2
+           \preceq\lambda(\Delta_j/n+cv_\star).
+\]
+The upper half of the strip has area \(c/2\).
+The excess per unit area has the factor \(\gamma\sigma\),
+while the update costs a fraction \(\lambda\) of its full price.
+Since \(\gamma\sigma/\lambda=1-\gamma\), we obtain
 \begin{equation}\label{eq:gainread}
- \mathcal R_j(\tau F)/n\ge(\tau-\gamma)
-       \big(\Delta c-(3qc+6)\eta-2^{60}B^{-15}\big)-\xi
-                  \ge\tau\Delta c-B^{-1}.
+ \frac{\Delta_j}{n}
+ \succeq(1-\gamma)(c/2-6\eta-8\gamma/\sigma)-cv_\star
+          \ge c/2-7/B^2 .
 \end{equation}
-In the last step the loss apart from \(\xi\) is at most \(14B^{-60}+2^{26}B^{-5/2}+2^{60}B^{-31/2}<1/(2B)\) for \(B\ge2^{100}\).
-Together with \eqref{eq:initial} this gives
-\[
- n\tau\Delta c+\tau L_j\preceq \mathcal R_j(\tau F)+3n/B .
-\]
-
-This proves Theorem~\ref{th:digit}(iv) for each early position. At a
-late position we have produced the data of Definition~\ref{def:seed},
-with error \(3n/R_j\). We keep \(o_j\) there. We still need a correction
-whose size stays within the late bound and which gives the full
-multiplicity \(m\), although the selected product now has only \(q\)
-factors. The remaining \(n/R_j\) in \eqref{eq:balance} is available
-for the operations constructing this correction.
+Here \(v_\star\le2\gamma\) and \(8B^{-15}+3B^{-60}\le B^{-2}\)
+for \(B\ge16\).
+For a tolerance \(\delta>0\) in total price, allow at most
+\(\lambda\delta\) in total before division by \(\lambda\).
+Since \(7/B^2\le1/B=1/R_j\), this proves \eqref{eq:balance}
+and completes \thref{th:digit}.

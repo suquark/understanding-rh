@@ -1,4 +1,0 @@
-E: (rank, contains target) (4, True), (9, False)
-I: (rank, contains target) (4, True), (10, True)
-J=320, m=2, source=I, indices per place 8484 -> 2828
-J=400, m=1, source=E, indices per place 384 -> 128

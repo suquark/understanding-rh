@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Places.Family.JTransform
 import Mathlib.Tactic.Linarith
 @[expose] public noncomputable section
@@ -20,17 +20,17 @@ variable [Fintype I] [Nonempty I]
 omit [Nonempty I] in
 def support (X : I → Plane) : Finset Plane := Finset.univ.image X
 omit [Nonempty I] in
-def loss (X : I → Plane) : ℝ := Flat.width (support X) * log 2 + 1
+def loss : ℝ := r.width (support X) * log 2 + 1
 
 lemma support_ne (X : I → Plane) : (support X).Nonempty := Finset.univ_nonempty.image X
 
 include r in
-lemma loss_nn : 0 ≤ loss X :=
+lemma loss_nn : 0 ≤ r.loss :=
   add_nonneg (mul_nonneg (r.laws.nn _ (support_ne X)) (log_nonneg (by norm_num))) zero_le_one
 
 lemma sum_hit (L : Layout I Y) (t : Bool → Y → K) (nz : (∑ j, t j) ≠ 0) :
     ∀ᶠ w in G, ∃ j, t j ≠ 0 ∧
-      r.money L (∑ j, t j) w ≤ r.money L (t j) w + loss X := by
+      r.money L (∑ j, t j) w ≤ r.money L (t j) w + r.loss := by
   have cover : (L.map X).supp ⊆ support X := by
     rw [Layout.supp_map]
     rintro _ ⟨i,_,rfl⟩
@@ -41,7 +41,7 @@ lemma sum_hit (L : Layout I Y) (t : Bool → Y → K) (nz : (∑ j, t j) ≠ 0) 
   filter_upwards [e] with w h
   rw [r.cost _ _ nz] at h
   have hit : ∃ j, (r.money L (∑ j, t j) w:WithBot ℝ) ≤
-      read (r.val w) (L.map X) (t j) + ↑(loss X) := by
+      read (r.val w) (L.map X) (t j) + ↑(r.loss) := by
     rcases le_total (read (r.val w) (L.map X) (t true)) (read (r.val w) (L.map X) (t false))
       with f|f
     · rw [max_eq_right f] at h

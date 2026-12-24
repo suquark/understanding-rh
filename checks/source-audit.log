@@ -1,0 +1,5 @@
+Parsed all 1343 modules
+40 commands reached from the diagonal tactic
+24168 project declarations, 18508 reached, 5306 outside the proof without independent positions, 354 outside with positions
+11703 source commands with a reached declaration and 149 commands to justify by elaboration
+All remaining source commands outside the three proof terms are accounted for.

@@ -1,3 +1,6 @@
 # An empty final TSV field is a tab delimiter.
 inventory/*.tsv whitespace=-blank-at-eol
 paper/anchors.tsv whitespace=-blank-at-eol
+
+checks/*.tsv whitespace=-blank-at-eol
+paper/supplementary-links.tsv whitespace=-blank-at-eol

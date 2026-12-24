@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Coefficients.Weights.FireMove
 public import RH.Coefficients.Wires.FireBase
@@ -35,23 +36,19 @@ variable [Finite L] [Finite X] [Finite Y]
   {T : Bose R L X} {U : Bose R L Y}
 
 lemma mono {f : X → Y} (h : T.Embeds U f) :
-    T.fire S.P S.j S.t 1 ≤ U.fire S.P S.j S.t 1 :=
-  fire_plain_mono S.P S.j S.hnv S.hj S.ht h
-
-lemma same {U : Bose R L X} (h : T.Embeds U id) (w : BoseWeight K L X) :
-    T.fire S.P S.j S.t w ≤ U.fire S.P S.j S.t w :=
-  fire_id S.P S.j S.hnv S.hj S.ht h w
+    T.fire S.P S.j S.t ≤ U.fire S.P S.j S.t :=
+  fire_mono S.P S.j S.hnv S.hj S.ht h
 
 lemma identify (e : X ≃ Y)
     (h : ∀ {W : Type} [Finite W] (V : Bose R L W) (f : Y → W), Function.Injective f →
       (T.Embeds V (f ∘ e) ↔ U.Embeds V f)) :
-    T.fire S.P S.j S.t 1 = U.fire S.P S.j S.t 1 := by
+    T.fire S.P S.j S.t = U.fire S.P S.j S.t := by
   refine le_antisymm (S.mono ((h U id Function.injective_id).mpr (.refl _))) ?_
   exact S.mono ((h T e.symm e.symm.injective).mp (by simpa using Embeds.refl T))
 
 lemma free [Finite J] {b : J → Pair} {z : J → Signal R L X}
     (hz : ∀ j, T.Taps (z j) (b j)) :
-    (T.addTaps b z).fire S.P S.j S.t 1 = T.fire S.P S.j S.t 1 := by
+    (T.addTaps b z).fire S.P S.j S.t = T.fire S.P S.j S.t := by
   refine le_antisymm (S.mono (f:=id) ?_) (S.mono (T.embeds_addTaps b z))
   exact (Embeds.refl T).addTaps fun j => by simpa using hz j
 
@@ -60,7 +57,7 @@ end
 variable [Fintype Y] [Finite I] [Finite J] (r : Y → Pair) (a : I → Pair) (A : I → Y → R)
 
 def cost (S : Cook R K G v₀) (r : Y → Pair) (a : I → Pair) (A : I → Y → R) : Panel G :=
-  (model r a A).fire S.P S.j S.t 1
+  (model r a A).fire S.P S.j S.t
 
 section
 variable {r a A}
@@ -78,16 +75,16 @@ lemma cost_mono_reindex {b : J → Pair} {B : J → Y → R}
 end
 
 lemma plain_addRows [Finite L] [Finite X] (T : Bose R L X) (r : Y → Pair) :
-    (T.addRows r).fire S.P S.j S.t 1 = T.fire S.P S.j S.t 1 := by
-  simpa using fire_addRows S.P S.j S.hnv S.hj S.t T r 1 S.ht
+    (T.addRows r).fire S.P S.j S.t = T.fire S.P S.j S.t := by
+  exact fire_addRows S.P S.j S.hnv S.hj S.t T r S.ht
 
 lemma cost_eq_zero
     (h : ∀ (X : Type) (z : Y → Signal R Unit X) (T : Bose R Unit X),
       (∀ y, T.Taps (z y) (r y)) → ∀ i, T.Taps (Signal.lin (A i) z) (a i)) :
     S.cost r a A = 0 := by
   let T := Bose.empty R (⊥ : View _ Unit)
-  have e := fire_add_model S.P S.j S.hnv S.t T r a A 1
-  rw [map_one,S.free (h _ _ (T.addRows r) (fun y =>
+  have e := fire_add_model S.P S.j S.hnv S.t T r a A
+  rw [S.free (h _ _ (T.addRows r) (fun y =>
       Taps.row (T := T.addRows r) (.inr y))), S.plain_addRows,
     fire_empty S.P S.j S.hnv S.hj S.ht,zero_add] at e
   exact e.symm
@@ -103,12 +100,12 @@ lemma cost_nonneg : 0 ≤ S.cost r a A := by
 lemma increment [Finite L] [Finite X] (b : J → Pair) (B : J → Y → R)
     (T : Bose R L X) (z : Y → Signal R L X)
     (hr : ∀ y, T.Taps (z y) (r y))
-    (ha : ∀ i, T.Taps (Signal.lin (A i) z) (a i)) (w : BoseWeight K L X := 1) :
-    (T.addTaps b (fun j => Signal.lin (B j) z)).fire S.P S.j S.t w + S.cost r a A ≤
-      T.fire S.P S.j S.t w + S.cost r (Sum.elim a b) (Sum.elim A B) := by
+    (ha : ∀ i, T.Taps (Signal.lin (A i) z) (a i)) :
+    (T.addTaps b (fun j => Signal.lin (B j) z)).fire S.P S.j S.t + S.cost r a A ≤
+      T.fire S.P S.j S.t + S.cost r (Sum.elim a b) (Sum.elim A B) := by
   unfold cost
   rw [← model_addTaps]
-  exact fire_increment S.P S.j S.hnv S.hj S.ht T r a b A B z hr ha w
+  exact fire_increment S.P S.j S.hnv S.hj S.ht T r a b A B z hr ha
 
 /-- The model cost for a single row with all tapped forms equal
 to that row coordinate. -/
@@ -125,11 +122,11 @@ lemma scalar_base (c : Pair) (a : I → Pair) (h : ∀ i, a i = c) : S.scalar c 
 
 lemma scalar_increment [Finite L] [Finite X] (c : Pair) (a : I → Pair) (b : J → Pair)
     (T : Bose R L X) (z : Signal R L X)
-    (hc : T.Taps z c) (ha : ∀ i, T.Taps z (a i)) (w : BoseWeight K L X := 1) :
-    (T.addTaps b (fun _ => z)).fire S.P S.j S.t w + S.scalar c a ≤
-      T.fire S.P S.j S.t w + S.scalar c (Sum.elim a b) := by
+    (hc : T.Taps z c) (ha : ∀ i, T.Taps z (a i)) :
+    (T.addTaps b (fun _ => z)).fire S.P S.j S.t + S.scalar c a ≤
+      T.fire S.P S.j S.t + S.scalar c (Sum.elim a b) := by
   have h := S.increment (fun _ : Unit => c) a (fun _ _ => 1) b (fun _ _ => 1) T
-    (fun _ => z) (fun _ => hc) (by simpa using ha) w
+    (fun _ => z) (fun _ => hc) (by simpa using ha)
   have he : (Sum.elim (fun _ _ => 1) (fun _ _ => 1) : I ⊕ J → Unit → R) =
       (fun _ _ => 1) := by funext i; cases i <;> rfl
   simpa only [scalar, he, lin_unit] using h
@@ -155,7 +152,7 @@ lemma diagonal {ι : Y → Type} [∀ y, Finite (ι y)] (d : ∀ y, ι y → Pai
         ← ih _ hlt (fun z : Z => r z) (fun z => d z) rfl, add_comm]
       symm
       unfold scalar cost
-      rw [← fire_add_model S.P S.j S.hnv S.t, map_one]
+      rw [← fire_add_model S.P S.j S.hnv S.t]
       let e : Z ⊕ Unit ≃ Y :=
         (Equiv.optionEquivSumPUnit Z).symm.trans (Equiv.optionSubtypeNe y)
       apply S.identify e

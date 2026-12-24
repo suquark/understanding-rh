@@ -1,5 +1,7 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
-public import RH.Coefficients.Payments.SectorWeighted
+public import RH.Bounds.PrimePowers.Balance.SectorReadout
+public import RH.Coefficients.Payments.SectorScalar
 public import RH.Coefficients.Grading.SectorFamilyReindex
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family
@@ -16,9 +18,9 @@ open Bose
 variable {Y : Type} [Finite Y] (j : R →+* K) (t : ℝ)
 attribute [local implicit_reducible] Bose.map Bose.comap Bose.prod
 
-def readout (hv : IsNonarchimedean v) : WRead G R K L where
-  run T w := r.bose j t T w
-  equiv {X Y _ _} T U e g hl hr ht hk w := by
+def readout (hv : IsNonarchimedean v) : Readout G R L where
+  run T := r.bose j t T
+  equiv {X Y _ _} T U e g hl hr ht hk := by
     let D : Deg X T.I ≃+ Deg Y U.I :=
       AddEquiv.prodCongr (Finsupp.domCongr e) (Finsupp.domCongr g)
     refine r.graded_reindex hv _ _ (Equiv.refl L) D ?_ ?_ ?_ ?_
@@ -37,13 +39,11 @@ def readout (hv : IsNonarchimedean v) : WRead G R K L where
           U.powers (Finsupp.equivMapDomain g d.2) := by
         simp only [powers,Finsupp.prod_equivMapDomain,map_finsuppProd,map_pow,hk]
       erw [Bose.graded_coeff,Bose.graded_coeff,Bose.powers_map,Bose.powers_map]
-      change MvPowerSeries.coeff d.1 (w l * (Signal.map j (T.powers d.2) l : MvPowerSeries X K)) =
-        MvPowerSeries.coeff (Finsupp.equivMapDomain e d.1)
-         (BoseWeight.rename e w l * (Signal.map j (U.powers (Finsupp.equivMapDomain g d.2)) l : MvPowerSeries Y K))
-      rw [←power,Signal.map_rename,Signal.rename_apply,BoseWeight.rename_apply,
-        ←MvPowerSeries.rename_coe,←map_mul]
-      erw [Finsupp.equivMapDomain_eq_mapDomain,←Finsupp.embDomain_eq_mapDomain e.toEmbedding]
-      exact (MvPowerSeries.coeff_embDomain_rename e.toEmbedding _ d.1).symm
+      change (Signal.map j (T.powers d.2) l).coeff d.1 =
+        (Signal.map j (U.powers (Finsupp.equivMapDomain g d.2)) l).coeff
+          (Finsupp.equivMapDomain e d.1)
+      rw [← power,Signal.map_rename,Signal.rename_apply,Finsupp.equivMapDomain_eq_mapDomain]
+      exact (MvPolynomial.coeff_rename_mapDomain e e.injective _ d.1).symm
     intro d
     change T.score t d = U.score t
       (Finsupp.equivMapDomain e d.1,Finsupp.equivMapDomain g d.2)

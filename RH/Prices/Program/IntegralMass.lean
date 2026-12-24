@@ -1,10 +1,10 @@
 module
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Height.Spec
-public import RH.Prices.Rules.Arch
 public import RH.Tensor.Scalars.Value
 
-/-! The input table is an ordinary integer table. The correction tables
-are allowed to have entries in the auxiliary number field. -/
+/-! The input table has integer entries. Its ordinary mass is the
+sum of their absolute values. -/
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis
 open OAI.NumberTheory.Transcendence Tensor Arith NumberField
@@ -31,14 +31,21 @@ lemma IntegerEntry.power {T : X → K} (z : X → ℤ) (hz : ∀ i, T i = z i)
   simp only [tpow,tpi,hz,Int.cast_prod]
 
 namespace Charges
-def mass (T : X → ℤ) : ℕ := ∑ᶠ x, (T x).natAbs ^ 2
+/-- The sum of absolute values of the entries. For a binary image any one
+coordinate is a sum over a subset of these entries. -/
+def mass (T : X → ℤ) : ℕ := ∑ᶠ x, (T x).natAbs
 
 omit [NumberField K] in
-lemma arch_mass {T : X → K} (z : X → ℤ) (eq : ∀ x, T x = z x) (v : InfinitePlace K) :
-    Price.archEu v T = √(mass z : ℝ) := by
+lemma mass_pos {T : X → K} (z : X → ℤ) (eq : ∀ x, T x = z x) (h : T ≠ 0) :
+    0 < mass z := by
   let := Fintype.ofFinite X
-  simp only [Price.archEu,eq,InfinitePlace.map_intCast,mass,finsum_eq_sum_of_fintype,Nat.cast_sum,
-    Nat.cast_pow,Int.norm_eq_abs,Nat.cast_natAbs,Int.cast_abs]
+  obtain ⟨i,hi⟩ := Function.ne_iff.mp h
+  have nz : z i ≠ 0 := by
+    intro hh
+    simp [eq i, hh] at hi
+  rw [mass, finsum_eq_sum_of_fintype]
+  exact (Int.natAbs_pos.mpr nz).trans_le
+    (Finset.single_le_sum (f:=fun i => (z i).natAbs) (fun _ _ => Nat.zero_le _) (Finset.mem_univ i))
 
 end Charges
 

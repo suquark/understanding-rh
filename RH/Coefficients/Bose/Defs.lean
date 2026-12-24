@@ -3,7 +3,6 @@ module
 public import RH.Prices.Views.Defs
 public import RH.Geometry.Approximation.Basic
 public import RH.Coefficients.Bose.Signal
-public import RH.Coefficients.Bose.Weight
 public import RH.Prices.Rules.Defs
 
 /-!
@@ -25,9 +24,6 @@ the taps. The row and tap locations are *pairs* (site plus intercept). These are
 displayed, not physical: to take pressure at a scale `t > 0`, divide intercepts by
 `t`. For a tap leg, the score is the physical intercept; for a row leg, it's minus
 the physical intercept.
-
-Weights (when used) are supplied at pressure evaluation, not a field of the system.
-This includes the exponential weights in the local argument.
 -/
 
 @[expose] public section

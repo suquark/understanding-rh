@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 
 public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.Algebra.MvPolynomial.Rename
@@ -55,9 +55,6 @@ theorem map_apply (f : R →+* S) (z : Signal R L X) (l : L) :
 def comap (f : L' → L) : Signal R L X →ₐ[R] Signal R L' X :=
   AlgHom.pi fun l => Pi.evalAlgHom R _ (f l)
 
-theorem comap_apply (f : L' → L) (z : Signal R L X) (l : L') :
-    comap f z l = z (f l) := rfl
-
 @[simp]
 theorem rename_id (z : Signal R L X) : rename id z = z := by
   funext l
@@ -70,9 +67,6 @@ theorem rename_rename (f : X → Y) (g : Y → Z) (z : Signal R L X) :
 theorem map_rename (f : X → Y) (g : R →+* S) (z : Signal R L X) :
     map g (rename f z) = rename f (map g z) :=
   funext fun _ => MvPolynomial.map_rename _ _ _
-
-theorem comap_rename (f : X → Y) (g : L' → L) (z : Signal R L X) :
-    comap g (rename f z) = rename f (comap g z) := rfl
 
 @[simp]
 theorem rename_C (f : X → Y) (z : L → R) : rename f (C z) = C z :=
@@ -90,12 +84,6 @@ theorem map_C (f : R →+* S) (z : L → R) : map (X := X) f (C z) = C (f ∘ z)
 @[simp]
 theorem map_var (f : R →+* S) (x : X) : map (L := L) f (var x) = var x :=
   funext fun _ => MvPolynomial.map_X _ _
-
-@[simp]
-theorem comap_C (f : L' → L) (z : L → R) : comap (X := X) f (C z) = C (z ∘ f) := rfl
-
-@[simp]
-theorem comap_var (f : L' → L) (x : X) : comap (R := R) f (var x) = var x := rfl
 
 /-- A linear combination, with constant coefficients. -/
 def lin {ι : Type} [Fintype ι] (a : ι → R) (z : ι → Signal R L X) : Signal R L X :=

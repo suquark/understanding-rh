@@ -7,7 +7,7 @@ open Lean
 def main (args : List String) : IO Unit := do
   let [path] := args | throw (IO.userError "Expected one Lean export file")
   let solution ← IO.FS.withFile path .read fun h => LeanExport.parseStream (.ofHandle h)
-  let root := Name.str (Name.str (Name.str .anonymous "ResidueGrowth") "Grid") "via_integer_test"
+  let root := Name.str (Name.str .anonymous "RampSingleBand") "from_binary_tables"
   let target := Name.str .anonymous "RiemannHypothesis"
   for (n, ci) in solution.constMap do
     if ci.isUnsafe || ci.isPartial then

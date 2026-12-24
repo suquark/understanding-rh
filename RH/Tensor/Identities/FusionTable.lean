@@ -1,6 +1,8 @@
 module
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 
-public import RH.Prices.Rules.ProductFormula
+public import RH.Prices.Rules.Defs
+public import RH.Tensor.Scalars.Defs
 public import RH.Tensor.Identities.FusionBox
 
 /-! Archimedean estimate on any finite collection of words. The original

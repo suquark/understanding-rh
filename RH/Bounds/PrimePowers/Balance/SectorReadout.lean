@@ -1,6 +1,7 @@
+-- Modified for the binary proof. See NOTICE.
 module
 public import RH.Prices.Places.Sensors.SectorProfile
-public import RH.Bounds.PrimePowers.Gain.Thermal
+public import RH.Bounds.PrimePowers.Gain.Statement
 public import RH.Bounds.PrimePowers.Gain.Path
 public import RH.Coefficients.Bose.TapPL
 public import RH.Geometry.Sharing.Lanes.PaperParallel

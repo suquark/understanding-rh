@@ -21,20 +21,20 @@ open scoped Classical
 
 open Equiv
 
-variable {K N D I X : Type} [Field K] {S : Finset Plane}
+variable {K N D I X : Type} [Field K] {S : Finset Plane} {Q : Plane}
 
-/-- Wire between copies of the tip. -/
-abbrev spanWire (K : Type) [Field K] (S : Finset Plane) (D : Type) [Finite D] :=
-  Raw.edge K (page1 S tip) (page2 S tip) D
+/-- Wire between copies of Q. -/
+abbrev spanWire (K : Type) [Field K] (S : Finset Plane) (Q : Plane) (D : Type) [Finite D] :=
+  Raw.edge K (page1 S Q) (page2 S Q) D
 
 section Contract
 
-variable [Fintype N] [Fintype D] (htip : tip ∉ S)
+variable [Fintype N] [Fintype D] (htip : Q ∉ S)
 include htip
 
 /-- Contract fixed linear forms on the left and right ends of the wire lanes. -/
 lemma contract_packet (σ : Perm N) (l r : N → D → K) :
-    ∑ z : N → D × D, packet (spanWire K S D) σ z *
+    ∑ z : N → D × D, packet (spanWire K S Q D) σ z *
       (∏ n, l n (z n).1 * r n (z n).2) =
         ∏ n, ∑ d : D, l n d * r (σ n) d := by
   have h (n) :
@@ -43,7 +43,7 @@ lemma contract_packet (σ : Perm N) (l r : N → D → K) :
     simp [Fintype.sum_prod_type, wire]
   simp_rw [h]
   rw [Fintype.prod_sum]
-  let L := Layout.wire (page1 S tip) (page2 S tip) D
+  let L := Layout.wire (page1 S Q) (page2 S Q) D
   apply Fintype.sum_equiv (pullEquiv L (action S σ))
   intro z
   -- The payloads agree exactly at the permuted coordinates.
@@ -51,8 +51,8 @@ lemma contract_packet (σ : Perm N) (l r : N → D → K) :
   apply congrArg (_ * ·)
   have eq (n) : (pullEquiv L (action S σ)) z n = ((z n).1, (z (σ n)).2) := by
     apply Prod.ext
-    · exact (pull_rel L (action S σ) z (page1 S tip) n).1 rfl
-    · have := (pull_rel L (action S σ) z (page2 S tip) n).2 rfl
+    · exact (pull_rel L (action S σ) z (page1 S Q) n).1 rfl
+    · have := (pull_rel L (action S σ) z (page2 S Q) n).2 rfl
       rw [action_page2, ite_eq_right htip] at this
       exact this
   simp only [eq, Finset.prod_mul_distrib]
@@ -67,12 +67,12 @@ lemma match_cv {C : Type} [Finite C] [Finite X] [Nonempty ↥S]
     (l r : N → X → D → K)
     (h : ∀ c n x y,
       ∑ d : D, l n x d * r (π c n) y d = v (w c.1 n) x * v (w c.2 (π c n)) y) :
-    (twist π (spanWire K S D)).Res (cv S (expand v w) ^ 2) := by
+    (twist π (spanWire K S Q D)).Res (cv Q S (expand v w) ^ 2) := by
   let f (p : (N → D × D) × (N → X) × (N → X)) :=
     ∏ n, l n (p.2.1 n) (p.1 n).1 * r n (p.2.2 n) (p.1 n).2
-  -- Payload coordinates are all at the tip after placing.
-  let M := Layout.atom tip (N → X)
-  have hf : ((placed (spanWire K S D) N).prod (M.prod M)).At tip f := by
+  -- Payload coordinates are all at Q after placing.
+  let M := Layout.atom Q (N → X)
+  have hf : ((placed (spanWire K S Q D) N).prod (M.prod M)).At Q f := by
     intro p q e
     apply congrArg f
     refine Prod.ext (funext fun n => ?_) (Prod.ext (e.2.1 rfl) (e.2.2 rfl))
@@ -87,60 +87,43 @@ lemma match_cv {C : Type} [Finite C] [Finite X] [Nonempty ↥S]
 
 end Contract
 
-/-- Blocks on each side, indexed by `A`; a word in each block, all of one
-fixed type. For each letter `i`, prescribe a permutation on blocks. Pair
-the lanes, matching letters, and for each matched pair matching blocks
-according to that letter's permutation. -/
-lemma lane_pairing {A : Type} {n : ℕ} {t : I → Fin (n+1)} [Nonempty (WordsOf t)]
-    (τ : I → Perm A) (left right : A → WordsOf t) :
-    ∃ σ : Perm (A × Fin n), ∀ z,
-      (right (σ z).1).val (σ z).2 = (left z.1).val z.2 ∧
-      (σ z).1 = τ ((left z.1).val z.2) z.1 := by
-  -- First order all blocks according to one reference word.
-  let base := Classical.arbitrary (WordsOf t)
-  choose l hl using fun a => perm_of_wordType_eq ((left a).property.trans base.property.symm)
-  choose r hr using fun a => perm_of_wordType_eq (base.property.trans (right a).property.symm)
-  -- In this ordering we simply change the block coordinate according
-  -- to the common letter at the current within-block position.
-  let middle : Perm (A × Fin n) :=
-    (Equiv.prodComm ..).trans <|
-      ((Equiv.refl _).prodShear (τ ∘ base.val)).trans (Equiv.prodComm ..)
-  refine ⟨((Equiv.refl _).prodShear l).trans
-    (middle.trans ((Equiv.refl _).prodShear r)), ?_⟩
-  rintro ⟨a, j⟩
-  rw [← hl]
-  exact ⟨hr _ _, rfl⟩
 
-/-- Any finite additive coset containing the row outer products suffices.
-    Its cardinal, rather than a bound on the entire matrix space, is the
-    number of blocks on each side. -/
-lemma systems_coset [Nonempty ↥S] [Finite I] [Finite X] (htip : tip ∉ S)
-    (v : I → X → K) {n : ℕ} (t : I → Fin (n+1)) [Nonempty (WordsOf t)]
-    (c : X → X → K) (H : AddSubgroup (X → X → K)) [Fintype H]
-    (cover : ∀ i : I, (fun x y => v i x * v i y) - c ∈ H) :
-    ∃ π : (H → WordsOf t) × (H → WordsOf t) → Perm (H × Fin n),
-      (twist π (spanWire K S (X ⊕ X))).Res
-        ((cvType S v t ^ Fintype.card H) ^ 2) := by
-  let := Fintype.ofFinite X
-  let τ (i : I) : Perm H := Equiv.subLeft ⟨_,cover i⟩
-  choose π hπ using fun z : (H → WordsOf t) × (H → WordsOf t) =>
-    lane_pairing τ z.1 z.2
+/-- At each block both lists are permutations of I. Move from positions
+to row numbers, change the block, then invert the right list. -/
+def pairOrders {A : Type} (τ : I → Perm A) (l r : A → Perm I) : Perm (A × I) :=
+  let middle : Perm (A × I) := (Equiv.prodComm ..).trans
+    (((Equiv.refl I).prodShear τ).trans (Equiv.prodComm ..))
+  ((Equiv.refl A).prodShear l).trans
+    (middle.trans ((Equiv.refl A).prodShear (fun a => (r a).symm)))
+
+lemma pairOrders_row {A : Type} (τ : I → Perm A) (l r : A → Perm I) (z : A × I) :
+    r (pairOrders τ l r z).1 (pairOrders τ l r z).2 = l z.1 z.2 :=
+  Equiv.apply_symm_apply (r (τ (l z.1 z.2) z.1)) _
+
+/-- A copy of each matrix is used for every element of P. Partners
+stay in that copy and their two matrices add to the row outer product. -/
+lemma fixed_orders [Nonempty ↥S] [Fintype I] [Fintype X] (htip : Q ∉ S)
+    (v : I → X → K) (H : AddSubgroup (X → X → K)) [Fintype H]
+    (P : Type) [Fintype P] (cover : ∀ i, (fun x y => v i x * v i y) ∈ H) :
+    ∃ π : ((H × P) → Perm I) × ((H × P) → Perm I) → Perm ((H × P) × I),
+      (twist π (spanWire K S Q (X ⊕ X))).Res
+        ((cv Q S (expand v (fun y : Perm I => (y : I → I))) ^ Fintype.card (H × P)) ^ 2) := by
+  let τ (i : I) : Perm (H × P) :=
+    (Equiv.subLeft (⟨_,cover i⟩ : H)).prodCongr (Equiv.refl P)
+  let π (p : ((H × P) → Perm I) × ((H × P) → Perm I)) := pairOrders τ p.1 p.2
   refine ⟨π, ?_⟩
-  rw [cvType, ← cv_blocks]
+  rw [← cv_blocks]
   let δ (x y : X) := if x = y then (1 : K) else 0
   let l (a : H) (x : X) := Sum.elim (δ x) (a.val x)
-  let r (b : H) (y : X) := Sum.elim (fun x => (c+b.val) x y) (δ y)
+  let r (b : H) (y : X) := Sum.elim (fun x => b.val x y) (δ y)
   have contract (a b : H) (x y : X) :
-      ∑ d, l a x d * r b y d = (c+b.val) x y + a.val x y := by
+      ∑ d, l a x d * r b y d = b.val x y + a.val x y := by
     simp [Fintype.sum_sum_type, l, r, δ]
-  refine match_cv htip _ _ _ (fun z => l z.1) (fun z => r z.1) ?_
+  refine match_cv htip _ _ _ (fun z => l z.1.1) (fun z => r z.1.1) ?_
   intro z u x y
-  simp only [contract, blocksList]
-  rw [(hπ z u).1, (hπ z u).2]
-  have back (i : I) (a : H) :
-      c + (τ i a).val + a.val = (fun s t => v i s * v i t) := by
-    change c + (((fun s t => v i s * v i t) - c) - a.val) + a.val = _
-    rw [add_assoc,sub_add_cancel,add_sub_cancel]
-  exact congrFun (congrFun (back _ _) x) y
+  simp only [contract,blocksList]
+  rw [show z.2 (π z u).1 (π z u).2 = z.1 u.1 u.2 from pairOrders_row τ z.1 z.2 u]
+  change v (z.1 u.1 u.2) x * v (z.1 u.1 u.2) y - u.1.1.val x y + u.1.1.val x y = _
+  rw [sub_add_cancel]
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Twist

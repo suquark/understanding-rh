@@ -1,5 +1,5 @@
-module
-public import RH.Prices.Fractions.PlaneSeed
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
+public import RH.Prices.Fractions.HeatSeed
 
 @[expose] public noncomputable section
 open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice WireGeometry

@@ -1,0 +1,49 @@
+OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.stock reaches OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.inventory
+OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.stock reaches OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.inventory.legal
+OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.stock reaches OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.kernel_pure
+OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.stock reaches OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.cash_at
+OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.stock reaches OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.PowerBound.explicit_restriction
+OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.stock reaches OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.kernel_binary
+OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.stock reaches OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.fits_act_ordinary
+OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.stock reaches OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.act_binary_entry
+OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.stock reaches OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.local_masks
+OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.stock reaches OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Basis.expand
+OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.stock reaches OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.GradedSum.norm
+OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.stock reaches OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.GradedSum.collect
+OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.stock reaches OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.term_count
+OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.stock reaches OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.LocalBound.prod
+OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.SpanBound.exit reaches OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.LocalExpansion.retained_exit
+OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.SpanBound.exit reaches OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.row_product_zero
+OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.GradedSum.norm reaches OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.RowBound.add
+OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.GradedSum.norm reaches OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.LocalBound.prod
+OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.GradedSum.norm reaches OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.LocalBound.comap
+FiniteStock.Direct.reserve reaches OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Reserve.arch
+FiniteStock.Direct.reserve reaches OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Reserve.raw_cost
+FiniteStock.Direct.of_bit reaches FiniteStock.Direct.plain
+FiniteStock.Direct.of_bit reaches OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.LocalBound
+FiniteStock.Direct.of_reserve reaches FiniteStock.Direct.reserve
+FiniteStock.Direct.of_reserve reaches OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Reserve.raw_cost
+FiniteStock.Direct.sale_tap reaches OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Basis.graded
+FiniteStock.Direct.sale_tap reaches FiniteStock.Direct.coefficient
+FiniteStock.Direct.sale_tap reaches FiniteStock.Direct.TermFee.join
+absent RH.Prices.Height.Signs
+absent RH.Prices.Height.RowDigits
+'OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.act_binary_entry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.PowerBound.explicit_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.stock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.SpanBound.exit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FiniteStock.Direct.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteStock.Direct.of_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteStock.Direct.sale_tap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.GradedSum.norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.GradedSum.collect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

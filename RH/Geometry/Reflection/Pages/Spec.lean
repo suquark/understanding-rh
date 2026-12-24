@@ -1,6 +1,5 @@
 module
 -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
-public import RH.Geometry.Reflection.Pages.Data
 public import RH.Prices.Rules.Defs
 public import RH.Prices.Views.Expansion
 

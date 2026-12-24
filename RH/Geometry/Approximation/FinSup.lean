@@ -48,10 +48,6 @@ lemma le_finSup (f : ι → α) (i : ι) : f i ≤ finSup f :=
 lemma le_finSup_of_le (i : ι) (h : a ≤ f i) : a ≤ finSup f :=
   h.trans (le_finSup f i)
 
-@[to_dual (attr := gcongr)]
-lemma finSup_mono {g : ι → α} (h : ∀ i, f i ≤ g i) : finSup f ≤ finSup g :=
-  finSup_le fun i => le_finSup_of_le i (h i)
-
 @[to_dual (attr := simp)]
 lemma finSup_const (a : α) : (finSup fun _ : ι => a) = a :=
   le_antisymm (finSup_le fun _ => le_rfl) (le_finSup (fun _ => a) (Classical.arbitrary ι))
@@ -70,15 +66,6 @@ lemma apply_finSup {β : Type*} [SemilatticeSup β]
   let := Fintype.ofFinite ι
   rw [finSup_eq_sup', finSup_eq_sup']
   exact Finset.apply_sup'_eq_sup'_comp _ _ hg
-
-@[to_dual]
-lemma finSup_equiv {κ : Type*} [Finite κ] [Nonempty κ]
-    (e : ι ≃ κ) {g : κ → α} (h : ∀ i, f i = g (e i)) : finSup f = finSup g := by
-  apply eq_of_forall_ge_iff
-  intro a
-  rw [finSup_le_iff, finSup_le_iff]
-  simp_rw [h]
-  exact ⟨fun H y => by simpa using H (e.symm y), fun H x => H (e x)⟩
 
 end Semilattice
 
@@ -101,11 +88,6 @@ lemma le_finSup_iff : a ≤ finSup f ↔ ∃ i, a ≤ f i := by
     exact fun h => ⟨i, hi.symm ▸ h⟩
   · rintro ⟨i, hi⟩
     exact le_finSup_of_le i hi
-
-@[to_dual finInf_lt_iff]
-lemma lt_finSup_iff : a < finSup f ↔ ∃ i, a < f i := by
-  rw [← not_le, finSup_le_iff]
-  simp only [not_forall, not_le]
 
 @[to_dual lt_finInf_iff]
 lemma finSup_lt_iff : finSup f < a ↔ ∀ i, f i < a := by

@@ -1,121 +1,12 @@
-\clearpage
-\section{The cost of sharing and permuting indices}\label{sec:sharing}
+\section{Shared indices and the perimeter of the convex hull}\label{sec:sharing}
 An index with \(r\) possible values is recorded at each site of
 a set \(K\). If \(K\) consists of two sites at distance \(d\),
 its price in natural logarithmic units is \(d\log r\).
-We will obtain for arbitrary finite \(K\) the formula
+We will obtain for any nonempty finite \(K\) the formula
 \[
    W(K)\log r,\qquad
    W(K)=\tfrac12\,\operatorname{perimeter}(\operatorname{conv}K),
 \]
-counting a segment twice. Copying the index to a point inside
-the hull then costs nothing extra.
-
-We also need to record a word after applying a permutation
-known at other sites. For the configurations of
-Theorem~\ref{th:rows-reflection}, we use an alphabet of prime
-size \(q\) and reflect the destination across the boundary of
-the half-plane containing the permutation sites. Adjoin the
-reflected point to the sites of the original word. The resulting
-increase in \(W\), multiplied by \(\log q\), bounds the extra
-price per letter from below, up to any prescribed positive error.
-The bound holds for suitable
-word lengths fixed before the prices are chosen. This order
-of choice lets us use the same length in all the digit tests.
-
-\subsection{The cost of sharing an index in the plane}\label{sec:planar-label}
-On rational arrays multiply the prices of Section~\ref{sec:grid}
-by \(\log 2\), so that a binary wire costs its length times
-\(\log 2\). All logarithms in this subsection are natural unless the
-base is displayed. We will compute the price of a common letter
-on any prescribed finite set of points. The local maps work over
-every field. In the finite-field application the wire prices
-will be supplied by separate tests in Section~\ref{sec:mirror-prefix}.
-
-\subsubsection{A common label from the three edges of a triangle}
-\label{sec:layer-triangle}
-
-Write \(E_{ab}(q)\) for the tensor that records the same letter from
-a \(q\)-letter alphabet at \(a,b\). Write \(D_{abc}(q)\) for the
-corresponding tensor on all three sites. Each allowed choice gives
-one entry equal to \(1\). All other entries are zero. Products give
-independent choices. We write \(U\le_* V\) if local linear maps on
-\(V\) give \(U\). The sites may coincide. Group all indices at a
-common site. Repeated copies of one label there can be appended or
-removed by the maps \(e_i\mapsto e_i\otimes e_i\) and
-\(e_i\otimes e_j\mapsto\mathbf 1_{i=j}e_i\) on basis vectors.
-
-We want to recover a common label using only the two edge indices
-visible at each site. Put \(x,y,x+y\) on \(ab,bc,ca\), respectively.
-If these are the three indices, each site recovers \((x,y)\).
-The difficulty is that the edges start out independent. For instance,
-the edge values \(1,0,2\) give the three proposed pairs
-\((1,1),(1,0),(2,0)\) at \(a,b,c\). Their squared differences are
-\(0,1,4\). We will retain pairs of a single squared difference.
-
-\begin{lemma}\label{lem:layer-triangle}
-For every field, every integer \(q\ge1\) and every integer \(n\ge3\), put
-\(r=n(n+1)\) and \(s=n(2n-3)\). Then
-\[
-   D_{abc}(q)^s\ \le_*\
-   E_{ab}(q)^r E_{bc}(q)^r E_{ca}(q)^r .
-\]
-The maps use only coordinate selection and relabelling.
-\end{lemma}
-\begin{proof}
-The claim is immediate if \(q=1\). Set \(d=q^n\) for \(q\ge2\).
-Use vectors \(x,y\in\{0,\ldots,d-1\}^n\). The edge alphabets can
-each hold all vectors in \(\{0,\ldots,2d-1\}^n\), since
-\((2d)^n\le(qd)^n=q^r\). Unused letters can be discarded.
-Group the \(d^{2n}\) pairs by the integer
-\(R=\|x-y\|^2=\sum_{i=1}^n(x_i-y_i)^2\).
-There are at most \(n(d-1)^2+1\le nd^2\le d^3\) values, since
-\(n\le2^n\le d\). Take the largest group, breaking ties by the
-smallest \(R\). Keep its first \(q^s=d^{2n-3}\) pairs in lexicographic
-order. Identify the selected pairs, in order, with the words of
-length \(s\) over the \(q\)-letter alphabet, also in lexicographic
-order. These words index \(D_{abc}(q)^s\).
-
-For label \((x,y)\), site \(a\) selects the pair \((x,x+y)\)
-on \(ab,ca\), site \(b\) selects \((x,y)\) on \(ab,bc\), and site
-\(c\) selects \((y,x+y)\) on \(bc,ca\).
-At each site these pairs of indices are distinct for distinct
-labels. The map sends them to the corresponding label basis vectors
-and all other pairs to zero. If the label at \(b\) is \((x,y)\), agreement on the first two edges
-forces the labels at \(a,c\) to be \((x,y+u),(x+v,y)\).
-Agreement on \(ca\) gives \(u=v\). With \(z=x-y\) we now have
-\[
- \|z-u\|^2=\|z\|^2=\|z+u\|^2=R,\qquad
- 2\|u\|^2=\|z-u\|^2+\|z+u\|^2-2\|z\|^2=0 .
-\]
-Thus all three labels coincide. Conversely, every common label gives
-one consistent choice of edge indices. The selected tensor is exactly
-the diagonal. The vectors and their squared lengths are integers, so
-the argument also works in characteristic two.
-\end{proof}
-
-Suppose an evaluation \(p\) is additive on products and monotone under
-restriction. For the fixed alphabet write \(w=p(D_{abc}(q))\) and
-\(D=p(E_{ab}(q))+p(E_{bc}(q))+p(E_{ca}(q))\). Dividing the comparison
-by \(n\) gives
-\[
-       (2n-3)w\le(n+1)D,\qquad
-       2w\le D+\frac{5w}{n+1}.
-\]
-If the same prices apply to every \(n\), then \(2w\le D\).
-For rows that can change with the finite requests, use a common
-bound \(w\le H\). A single
-\(n\ge3\) with \(n\epsilon>5H\) suffices for \(2w\le D+\epsilon\).
-Exact affine correction gives the weak inequality on the corrected rows.
-
-There is a second use where no bound on \(w\) is given in advance.
-Let \(B\ge0\) be the prescribed sum of the three edge values.
-For any \(\epsilon>0\), request each edge with upper error
-\(\epsilon/3\) and take \(n>4+3B/\epsilon\).
-The same comparison gives \(w\le B/2+\epsilon\), since
-\[
- (2n-3)(B/2+\epsilon)-(n+1)(B+\epsilon)
-      =(n-4)\epsilon-\tfrac52 B>0 .
-\]
-In the Euclidean application \(B\) is the perimeter times \(\log q\)
-when the prices are in natural logarithms.
+counting a segment twice and assigning width zero to a point.
+In particular, copying the index inside the hull will cost
+nothing extra.

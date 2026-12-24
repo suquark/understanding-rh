@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Fractions.MarkLines
 
 @[expose] public section
@@ -47,20 +47,5 @@ lemma vertices [Fintype I] (A : Rows K I) (o x z : I) :
   refine ⟨⟨by norm_num [U],o,o,?_,?_,diagPart A _ _⟩,
     ⟨by norm_num [U],x,z,?_,?_,?_⟩,⟨by norm_num [U],x,z,?_,?_,?_⟩⟩ <;>
     filter_upwards [A.meaning] with d m <;> norm_num [Between,m.self]
-
-lemma Mark.radius [Fintype I] (sh : Sharp A) (ma : Mark A o x z w u)
-    {M : ℝ} (hx : A.sees fun d => d o x ≤ M) (hz : A.sees fun d => d o z ≤ M) :
-    A.sees fun d => d o w ≤ M := by
-  obtain ⟨hu,a,b,ax,bz,s⟩ := ma
-  have ht := ratio_bounds hu
-  have h := sh.joint ht (diagPart A o _) s
-  filter_upwards [h,hx,hz,ax,bz,A.meaning] with d l r k i j m
-  have cap := (total_mem hu).2
-  have f := (mul_le_of_le_one_left (Rows.dNonneg m o x) cap).trans r
-  have g := (mul_le_of_le_one_left (Rows.dNonneg m o z) cap).trans k
-  rw [i.1,j.1] at l
-  apply l.trans
-  linarith only [mul_le_mul_of_nonneg_left f (sub_nonneg.mpr ht.2),
-    mul_le_mul_of_nonneg_left g ht.1]
 
 end InsertRows

@@ -1,0 +1,12 @@
+'Certified.RationalRead.LocalBound.FiniteDemand.Visit.Sheet.under_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Certified.RationalRead.LocalBound.FiniteDemand.Visit.Sheet.residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Thermal.Witness.pairedAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.NumberTheory.ExtendedRiemannHypothesis.Thermal.Witness.pairedAt passed 9 positive checks and 17 exclusions, axioms [Quot.sound,
+ Classical.choice,
+ propext]

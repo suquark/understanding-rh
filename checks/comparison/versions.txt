@@ -1,0 +1,4 @@
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Lean4Lean 0985461090fdbfc0d69aaf3454bbf9fc25679431
+Batteries f2effa3d803fda822b1f97b806c47cf2adfbcbc2

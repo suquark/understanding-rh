@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Fractions.RecoverRows
 public import RH.Prices.Sampling.FitBook
 public import RH.Prices.Fit.FitFace
@@ -75,13 +75,5 @@ lemma smallerThan {η : ℝ} (h : 0 < η) :
   rw [div_le_iff₀ (by positivity)]
   have r : (k:ℝ) ≤ n := by exact_mod_cast le
   linarith only [h,(div_lt_iff₀ h).mp hk,mul_le_mul_of_nonneg_left r h.le]
-
-lemma ratBelow {t ε : ℝ} (t0 : 0 ≤ t) (he : 0 < ε) :
-    ∃ r : ℚ, 0 ≤ r ∧ (r:ℝ) ≤ t ∧ t ≤ (r:ℝ) + ε := by
-  obtain ⟨r,left,right⟩ := exists_rat_btwn (show t-ε < t by linarith)
-  refine ⟨max r 0,le_max_right ..,?_,?_⟩
-  · simpa using (show max (r:ℝ) 0 ≤ t from max_le right.le t0)
-  · push_cast
-    linarith only [left,le_max_left (r:ℝ) 0]
 
 end InsertRows

@@ -1,3 +1,4 @@
+-- Modified for the v2 source cleanup. See NOTICE.
 module
 public import RH.Certificates.Unified.UnifiedRequests
 public import RH.Prices.Station.Trial
@@ -5,7 +6,7 @@ public import RH.Prices.Station.Trial
 /-! One family of finite problems. Every test eventually remains in the
 list. A response need not extend any earlier response. -/
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open Certified Certified.Watch OneTarget Filter Topology
 open scoped Classical
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.Unified

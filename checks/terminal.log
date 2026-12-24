@@ -1,0 +1,17 @@
+'UniformDigits.Whole.End.Single.interval_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Whole.End.Single.row_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+UniformDigits.Whole.checked_at: 83809 declarations including libraries, 227 required declarations, axioms [Quot.sound,
+ Classical.choice,
+ propext], Signal.V false
+RampSingleBand.checked: 86350 declarations including libraries, 302 required declarations, axioms [Quot.sound,
+ Classical.choice,
+ propext], Signal.V false
+Disk.Binary.shifted_prime_bins: 86415 declarations including libraries, 326 required declarations, axioms [Quot.sound,
+ Classical.choice,
+ propext], Signal.V false
+Disk.Binary.ordinary_prime_bins: 86419 declarations including libraries, 328 required declarations, axioms [Quot.sound,
+ Classical.choice,
+ propext], Signal.V false
+RampSingleBand.from_binary_tables: 87107 declarations including libraries, 334 required declarations, axioms [Quot.sound,
+ Classical.choice,
+ propext], Signal.V false

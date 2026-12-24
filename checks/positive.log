@@ -1,0 +1,66 @@
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.table_of_embed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.fire_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Net.Board.Bound.joint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Net.Board.combine_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Net.Board.consume' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Net.replace_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Net.shadow_on' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Net.price_seeds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Score.Box.grid_price' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Score.Box.system_price' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Net.Board.terminal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Net.Board.price' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Net.Book.read' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Net.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Net.Board.substitute.{u_1} {Ω : Type u_1} {G : Filter Ω}
+  {R K L I X : Type} [CommRing R] [Field K] {p : ℕ} {T : Bose R L I} {S : Finset (Bose.Net.Seed T p)}
+  {C : Bose.Net.Tables G R K L p} [Finite I] [Fact (Nat.Prime p)] [Finite L] [CharZero K] [Finite X] {ι : Type}
+  [Finite ι] (hot : PriceDescent.Window.Family G C.P id) (cold : PriceDescent.Window.Family G C.H id)
+  (cover : hot.Covers cold 0) (hc : IsNonarchimedean ⇑C.H) (eh : C.hot = hot.readout C.D.φ C.t ⋯)
+  (ec : C.cold = cold.readout C.D.φ C.t hc) (B : Bose.Net.Board C S X) (M : ι → Mask) (x : ι → Signal R L I) (n : ι → ℕ)
+  (f g : ι → PL) (ε : ι → ℝ) (hx : ∀ (i : ι), T.Read (x i) 0) (hg : ∀ (i : ι), T.Read (x i) (g i))
+  (hp : ∀ (i : ι), 0 < ε i) (hn : ∀ (i : ι), (M i).profile 0 < 0)
+  (fit : ∀ (i : ι) (P : OAI.NumberTheory.Transcendence.Tensor.Plane), (M i).profile P + ε i ≤ (f i) P)
+  (low :
+    ∀ (i : ι) (P : OAI.NumberTheory.Transcendence.Tensor.Plane), (M i).profile P ≤ max 0 ((g i) P) + ↑(n i) * C.D.beta)
+  (cert : ∀ (i : ι), Bose.Net.Receipt.With S (n i) (x i) (f i)) :
+  B.ask M x ≤
+    C.cold.run B.low + Panel.value G (↑(Nat.card ↥S) * (↑p - 1) * C.D.beta / C.t) +
+      Panel.value G (Bose.Paper.bill M C.t)
+OAI.NumberTheory.ExtendedRiemannHypothesis.Bose.Net.Board.works.{u_1} {Ω : Type u_1} {G : Filter Ω} {R K L I : Type}
+  [CommRing R] [Field K] {p : ℕ} {T : Bose R L I} {S : Finset (Bose.Net.Seed T p)} {C : Bose.Net.Tables G R K L p}
+  [Finite I] [Fact (Nat.Prime p)] {x : Signal R L I} {n : ℕ} {f : PL} (r : Bose.Net.Receipt.With S n x f) :
+  Bose.Net.Board.Works C S n x f
+PowerProjection.power_eq.{u_1} {R : Type u_1} [CommRing R] {p : ℕ} (hp : 0 < p) (n r : ℕ) {x a : R} {f g : R × R}
+  {v : ℕ → ℤ} (h : PowerProjection.move p f g a v x) :
+  PowerProjection.J p n r x g =
+    ∑ j ∈ Finset.range (n / p + 1), ↑(PowerProjection.coeff p v n j) * a ^ j * PowerProjection.J p (n - p * j) r x f
+PowerProjection.row_eq.{u_1} {R : Type u_1} [CommRing R] {p : ℕ} (hp : 0 < p) (n r : ℕ) {x a : R} {f g : R × R}
+  {v : ℕ → ℤ} (h : PowerProjection.move p f g a v x) :
+  PowerProjection.J p n r x g =
+    ∑ j ∈ Finset.range (n / p + 1), ↑(PowerProjection.rowcoeff p v r j) * a ^ j * PowerProjection.J p n (r + p * j) x f
+'PowerProjection.read_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]

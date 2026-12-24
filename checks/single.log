@@ -1,0 +1,13 @@
+'RampTerminal.per_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampTerminal.payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampTerminal.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampTerminal.trim_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certified.RationalRead.LocalBound.FiniteDemand.Probe.Column.pay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RampTerminal.relay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampTerminal.paid_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampTerminal.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Whole.End.Single.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampSingleBand.install_binomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+4612 project declarations in 495 modules, 54 requirements, 49 exclusions and 17 retired suffixes.

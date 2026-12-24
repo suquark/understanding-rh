@@ -1,6 +1,8 @@
+-- Modified for the v2 source cleanup. See NOTICE.
 module
 public import RH.Tensor.Cost.Labels
-public import RH.Tensor.Wires.Blocks
+public import RH.Tensor.Wires.Basic
+public import RH.Tensor.Cost.Tensor
 
 @[expose] public noncomputable section
 open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice

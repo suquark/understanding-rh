@@ -5,11 +5,10 @@ public import RH.Coefficients.Sectors.Law
 public import RH.Prices.Views.Pure
 
 /-!
-# From sector operations to Bose pressure comparisons
+# Local observations of the row and tap degrees
 
-We give some variants of the sector kernel lemma used to prove the Bose laws.
-For coefficient calculations it helps to work over the pricing field after
-sending each signal to a series.
+The view `seat` retains the degrees visible at each site.
+`seat_rel` expresses this test separately for rows and taps.
 -/
 
 @[expose] public section
@@ -22,15 +21,15 @@ open Graded
 
 variable {R K L X Y : Type} [CommRing R] [Field K]
 
-/-! ## Coefficient formulas -/
+
 
 section
 
-variable (T : Bose R L X) (t : ℝ) (w : BoseWeight K L X)
+variable (T : Bose R L X) (t : ℝ)
 
 /-- Degree leg placement. Independent of prices etc. -/
 def seat [Finite X] : View OAI.NumberTheory.Transcendence.Tensor.Plane (Deg X T.I) :=
-  (T.graded 0 1).degreeView
+  (T.graded 0).degreeView
 
 lemma seat_rel [Finite X] (s : OAI.NumberTheory.Transcendence.Tensor.Plane) (d e : Deg X T.I) :
     T.seat.rel s d e ↔
@@ -39,6 +38,6 @@ lemma seat_rel [Finite X] (s : OAI.NumberTheory.Transcendence.Tensor.Plane) (d e
 
 end
 
-/-! ## Kernel comparisons -/
+
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Bose

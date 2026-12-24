@@ -1,0 +1,6 @@
+'UniformDigits.Weight.Table.Triple.image_onSlot' depends on axioms: [propext, Classical.choice, Quot.sound]
+UniformDigits.Weight.Table.Triple.onSlot takes 4 arguments
+UniformDigits.Weight.Table.Triple.enumerate takes 5 arguments
+UniformDigits.BinaryCompute.Seed.mask takes 5 arguments
+UniformDigits.BinaryCompute.Seed.component takes 5 arguments
+UniformDigits.BinaryCompute.Seed.signal takes 4 arguments

@@ -1,3 +1,4 @@
+-- Modified for the v2 source cleanup. See NOTICE.
 module
 public import Mathlib.Algebra.Order.Round
 public import RH.Bounds.Reading.Numbered
@@ -9,7 +10,7 @@ approximations of arbitrary points below occur only in its proof of
 extension. They are absent from the finite searches.
 -/
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice WireGeometry Cube
+open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice WireGeometry
 open Filter Topology Set OneTarget
 open scoped Classical
 namespace Certified.Watch

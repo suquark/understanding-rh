@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Places.Projection.ResidueMetric
 public import RH.Coefficients.Grading.SectorFamilyPower
 public import RH.Geometry.Sharing.Lanes.PaperJointView
@@ -31,8 +31,15 @@ theorem exact_rows : Window.Local (plus Z) Flat.width (trivAV K) amount where
     rintro _ _ _ _ ⟨s,hs,L,sub,T,U,nt,nu,ne⟩ δ hd
     exact (issued Z).eventually (trial_binary Z hs L sub T U ne hd)
 
+theorem headers : Window.Headers (plus Z) amount := by
+  intro s _ A _ _ δ hd
+  have eq : Finset.univ.image (Subtype.val : s → Plane) = s := by ext; simp
+  filter_upwards [(issued Z).eventually (trial_label Z (Subtype.val : s → Plane) A hd)] with p hp
+  rw [eq] at hp
+  exact sub_le_iff_le_add'.mp (abs_le.mp hp).2
+
 def column : Window.Family (plus Z) (trivAV K) (id : Plane → Plane) := by
-  refine (exact_rows Z).calibrated (fun s _ => Width.nonnegative s) ?_
+  refine (exact_rows Z).calibrated (fun s _ => Width.nonnegative s) (headers Z) ?_
   intro x y A _ _ δ hd
   have h := (requested_wire Z x y A).mono_left (plus_le Z)
   filter_upwards [Metric.tendsto_nhds.mp h δ hd] with u e

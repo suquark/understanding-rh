@@ -1,8 +1,8 @@
 module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
-public import RH.Geometry.Grid.Plane
+public import RH.Geometry.Grid.Geodesic
 
 @[expose] public section
-open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice Cube Set Filter Topology
+open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice Set Filter Topology
 open scoped Classical
 namespace OneTarget
 noncomputable section

@@ -1,9 +1,10 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Prices.Profiles.CodeCheck
 public import RH.Geometry.Sharing.Bounds.PaperBinary
 
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis NumberField
 open Filter Real Certified Certified.Watch
 open scoped Classical Pointwise
@@ -20,6 +21,41 @@ variable {v : FinPlace K} {G : Filter (Money K)} {A B : Type} [Finite A] [Finite
     {r s : Cost K} {x y : Obj K S}
 
 def price (S : Finset Plane) (p : Money K) := p (Width.tag K S Bool) * log 2
+
+/-- Each local calculation uses one positive unit. The positions and the
+underlying geometric row are unchanged. Only the four homogeneous price
+rules below are used in the local tree calculation. -/
+def inCurrency (Z : Kit K) : Filter (Money K) :=
+  ⨆ a : {q : ℚ // 0 < q}, Filter.map (fun p i => p i / (a.val : ℝ)) (paper Z)
+
+namespace Currency
+omit [NumberField K]
+variable (Z : Kit K)
+
+lemma one : ∀ᶠ p in inCurrency Z, p 1 = 0 := by
+  apply eventually_iSup.mpr
+  intro a
+  rw [eventually_map]
+  filter_upwards [paper_one Z] with p hp
+  simp [hp]
+
+lemma mul {x y : Obj K Plane} (hx : x ≠ 0) (hy : y ≠ 0) :
+    ∀ᶠ p in inCurrency Z, p (x*y) = p x+p y := by
+  apply eventually_iSup.mpr
+  intro a
+  rw [eventually_map]
+  filter_upwards [paper_mul Z hx hy] with p h
+  rw [h,add_div]
+
+lemma res {x y : Obj K Plane} (h : x.Res y) :
+    ∀ᶠ p in inCurrency Z, p y ≤ p x := by
+  apply eventually_iSup.mpr
+  intro a
+  rw [eventually_map]
+  filter_upwards [paper_res Z h] with p hp
+  exact div_le_div_of_nonneg_right hp (Rat.cast_nonneg.mpr a.prop.le)
+
+end Currency
 
 namespace LeafCut
 
@@ -121,13 +157,13 @@ theorem Credit.weaken (h : Credit G v x r) (sub : ∀ᶠ p in G, r p ≤ s p) :
   obtain ⟨a,i,e,b⟩ := atp
   exact ⟨_,i,e,b.mono le⟩
 
-theorem unit (v : FinPlace K) {Z : Kit K} (base : G ≤ paper Z) :
+theorem unit (v : FinPlace K) {Z : Kit K} (base : G ≤ inCurrency Z) :
     Credit G v (1 : Obj K S) (fun _ => 0) := by
   let L := Layout.subsingle (↥S) Unit
   let T := fun _ : Unit => (1:K)
   apply adapt (L:=L) (T:=T)
   refine ⟨{.leaf T},?_⟩
-  filter_upwards [(paper_one Z).filter_mono base] with p hp
+  filter_upwards [(Currency.one Z).filter_mono base] with p hp
   refine ⟨.leaf T,Finset.mem_singleton_self _,rfl,fun _ => ?_⟩
   change height (1 : Obj K S) p + signed v (Raw.of L T).obj ≤ 0
   rw [height,map_one,hp,zero_mul,signed,topOrder_of]

@@ -1,3 +1,4 @@
+-- Modified for the v2 source cleanup. See NOTICE.
 module
 public import RH.Bounds.Demand.SelectedPrice
 public import RH.Digits.Arithmetic.RatIntegerLine
@@ -6,7 +7,7 @@ import RH.Tensor.Scalars.Value
 /-! Pointwise divisibility tests for a single prime in a finite request.
     No global hot price is assumed. -/
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope Unified Setting FiniteRows
 open Certified Certified.Watch OneTarget Filter Topology Real NumberField
 open Envelope.Unified.Ceiling

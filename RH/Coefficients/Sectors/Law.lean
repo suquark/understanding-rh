@@ -3,10 +3,10 @@ module
 public import RH.Coefficients.Sectors.Basic
 
 /-!
-# The sector calculus
-## API
+# Products of graded arrays
 
-The heavier results are packaged in `Graded.Law` to separate proof dependencies.
+`split` separates the row and tap degrees of the two factors.
+In `prod` the scores add and the coefficients multiply.
 -/
 
 @[expose] public section

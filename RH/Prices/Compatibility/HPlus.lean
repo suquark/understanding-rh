@@ -1,11 +1,12 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Bounds.Upper.BillRows
 import Mathlib.Tactic.Linarith
 
-/-! Geometric requests come from the six rules in TrialRule.
+/-! Geometric requests come from the five rules in TrialRule.
 The table can be read at finite precision without deciding real equality. -/
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope Unified Setting FiniteRows
 open Certified Certified.Watch OneTarget Filter Topology Real
 open scoped Classical
@@ -51,7 +52,7 @@ theorem prepared [PrimeBase K] (seed : Z.Seed) (funded : PanelFunded Z) (r : Bat
     (δ : ℝ) (hd : 0 < δ) : ∃ x, (t.protect globalKey).holds δ x := by
   have : (paper Z).NeBot := paper_live Z seed
   have j := eventually_all.mpr fun t : ↥r.1 => t.val.prop.certify Z δ hd
-  -- Merge repeated requests for a target in the feasibility proof only.
+  -- Merge only requests for the same task, including its rate.
   -- The numerical calculation reads each bundle exactly as submitted.
   let tasks := r.2.image Sigma.fst
   let I (d : Unified.Task K) := r.2.biUnion fun b =>

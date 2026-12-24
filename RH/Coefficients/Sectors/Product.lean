@@ -11,10 +11,12 @@ import RH.Prices.Rules.Basic
 
 
 /-!
-# Pressure adds under tensor products
+# Degree views for products of graded arrays
 
-For the lower bound each side can use powers of different lengths. We
-project to fixed totals on each block at the least common multiple.
+`split_view` identifies the product view after separating the degrees.
+For the lower bound in `Family.graded_prod`, two requested sectors
+may have different lengths. Repeat to the product of the lengths
+and project to the specified totals in each block.
 -/
 
 public section

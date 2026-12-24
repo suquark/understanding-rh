@@ -1,0 +1,73 @@
+\clearpage
+\thispagestyle{plain}
+\phantomsection\label{notation:second}
+\noindent{\Large\bfseries Notation \normalfont\large (continued)}\par
+\smallskip\noindent
+Prime sums, tensor comparisons and prices are on page~\pageref{notation:first}.
+\notegroup{Powers, coefficients and prices per copy}{
+ \(P=(s,r),\ h_K(P)\)&
+ A planar direction and \(h_K(P)=\max_{x\in K}x\cdot P\).&\S\ref{sec:reads}\\[2pt]
+ \(A=(x,b)\)&
+ \(A(P)=x\cdot P+b\) at site \(x\) with intercept \(b\).&\S\ref{sec:sectors}\\[2pt]
+ \([Y^{\mathbf d}]\prod_j u_j^{n_j}\)&
+ Raise each polynomial to the power \(n_j\), multiply,
+ then extract the coefficient with row degrees \(d_i\).&\eqref{eq:bosearray}\\[2pt]
+ \(U_{N,\mathbf D}\)&
+ A finite array, called a sector. In \(N\) copies fix each
+ degree total \(D_j\) but retain all distributions of the totals.&\eqref{eq:pressure}\\[2pt]
+ \(r_Q,\ R_Q(U)\)&
+ Add the degree scores to \(Q(U_{N,\mathbf D})\) and divide by
+ \(N\). These rates for nonzero sectors give the pressure.&\eqref{eq:pressure}\\[2pt]
+ \(A\preceq B\)&
+ For each rate in \(A\) and tolerance \(\epsilon>0\), finite tests
+ force some rate in a fixed finite list in \(B\) to be at
+ least the given rate minus \(\epsilon\).&\S\ref{sec:wire-sums}\\[2pt]
+ \(F_L(v,a)\)&
+ Pressure for one displacement \(v\), at charge \(a>0\)
+ per degree. For \(d=L(v)>0\) it is \(-d\log(1-e^{-a/d})\).&\eqref{eq:wire-list}\\[2pt]
+ \(\nu_t,\ R_{\rm d}\)&
+ The radial measure at scale \(t\), and the reference
+ pressure of a mask when its signal is set to zero.&\eqref{eq:hinge}, \eqref{eq:bose}\\}
+\notegroup{The integer table and its binary digits}{
+ \(n,\ N,\ w\)&
+ There are \(n\) lanes, positions \(m\le j<N=mb^2\)
+ and \(w=m+2^{138}\) output bits per lane.&\S\ref{sec:k8-digit}\\[2pt]
+ \(z_j,\ U_j^-,U_j^+\)&
+ Contribution at position \(j\) and its two shares,
+ \(U_j^-+U_j^+\equiv z_j\bmod 2^N\).&\eqref{eq:reform}\\[2pt]
+ \(Z_\Sigma,\ S,\ S'\)&
+ \(Z_\Sigma=\sum_j z_j\). Sum the minus and plus shares
+ separately modulo \(2^N\) to obtain \(S\) and \(S'\).&\S\ref{sec:k8-digit}\\[2pt]
+ \(K_y,\ y\)&
+ Signed quotient and nonnegative remainder in
+ \(Z_\Sigma-S'=2^wK_y+y\). In particular \(y=S\bmod 2^w\).&\S\ref{sec:k8-digit}\\[2pt]
+ \(C_j,\ A_j,\ \rho_j\)&
+ \(C_j=z_j-2^jo_j-(U_j^+\bmod 2^j)\).
+ \(A_j=\sum_{m\le i<j}(z_i-U_i^+-C_i)\).
+ Bit \(j\) of \(A_N\) is \(\rho_j\).&\eqref{eq:actual-bit}\\[2pt]
+ \(\mathcal S,\ \mathcal D,\ L_x\)&
+ Linear forms on powers of the variable \(T\).
+ The translation by \(-L_x\) relates their two rows.&\eqref{eq:row-table}\\}
+\notegroup{Divisibility and the comparison of costs}{
+ \(v_p,\ C_d(z;a,b)\)&
+ The exponent of \(p\), and the constant term of
+ \((z-A-B)^d\) after replacing \(A^p,B^p\) by \(a,b\).&\eqref{eq:projection}\\[2pt]
+ \(J_{n,r}(a,b)\)&
+ Corrected entry at power \(n\) and row \(r\). Its two
+ changes of index use separate parts of a split integer.&\eqref{eq:local-totals}\\[2pt]
+ \(\kappa,\ \beta_p\)&
+ Divide intercepts by \(\kappa\) in the scores. A tag of
+ order \(j\) lowers an intercept by \(j\beta_p\).&\S\ref{sec:finite-tags}\\[2pt]
+ \(Y_U,\ Y_*\)&
+ The cost per copy of a retained sector \(U\), including its
+ score, and the common reference for the comparison.&\S\ref{sec:extraction}\\}
+\notegroup{The prime series and the zeros}{
+ \(P(s)\)&
+ \(\sum_p w_p p^{1-s}\), initially for \(\operatorname{Re}s>1\).&\eqref{eq:prime-transform}\\[2pt]
+ \(W_k(x),\ B_k(u)\)&
+ The integral of \(f_{\alpha,k}\) over \([x,x+c]\),
+ and the weighted sum \(\sum_p w_p W_k(\log p+u)\).&\eqref{eq:prime-average}\\[2pt]
+ \(H_u(z),\ R_\alpha\)&
+ The series \(\sum_{k\ge0}(B_k(u)-c)z^k\) and
+ the radius of convergence of \(H_0\).&\eqref{eq:radius-series}\\}
+\endgroup

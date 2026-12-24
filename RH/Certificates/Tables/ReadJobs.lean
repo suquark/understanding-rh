@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Certificates.Tables.BillSigns
 public import Mathlib.Logic.Encodable.Pi
@@ -6,7 +7,7 @@ public import Mathlib.Data.Nat.Pairing
 
 /-! Enumerate exactly one finite list of targets at a time. An integer
 encodes dimensions, rational positions, a partition at each position,
-integer coefficients, the list of primes and the number of rules. -/
+integer coefficients, a positive rational rate, the list of primes and the rules. -/
 @[expose] public section
 open Certified Certified.Watch
 namespace Certified.RationalRead
@@ -24,13 +25,15 @@ local instance : Encodable RawCode := Encodable.ofEquiv _ rawEquiv
 local instance primesOrd : LinearOrder Nat.Primes :=
   LinearOrder.lift' Subtype.val Subtype.val_injective
 
-abbrev Data := List Nat.Primes × {c : RawCode // integerTarget c = true}
+abbrev Data := List Nat.Primes × {c : RawCode // integerTarget c = true} × {q : ℚ // 0 < q}
 
-def pack (j : Job) : Data := (j.primes.sort (· ≤ ·),⟨j.cell,j.ok⟩)
-def unpack (x : Data) : Job := ⟨x.1.toFinset,x.2.val,x.2.property⟩
+def pack (j : Job) : Data :=
+  (j.primes.sort (· ≤ ·),⟨j.cell,j.ok⟩,⟨j.rate,j.rate_pos⟩)
+def unpack (x : Data) : Job :=
+  ⟨x.1.toFinset,x.2.1.val,x.2.1.property,x.2.2.val,x.2.2.property⟩
 
 theorem read_pack : Function.LeftInverse unpack pack := by
-  rintro ⟨s,c,h⟩
+  rintro ⟨s,c,h,r,hr⟩
   simp [pack,unpack]
 
 local instance : Encodable Nat.Primes := inferInstanceAs (Encodable { n : ℕ // n.Prime })

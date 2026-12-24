@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Coefficients.Weights.FireUpper
 public import RH.Geometry.Sharing.Lanes.PaperParallel
 import all RH.Coefficients.Masks.Proof
@@ -16,7 +16,8 @@ variable {Ω : Type*} {G : Filter Ω} {K : Type} [Field K] {v₀ : AbsoluteValue
   {R L X Y I J : Type} [CommRing R]
 
 namespace Cook
-variable (S : Cook R K G v₀)
+variable (S : Cook R K G v₀) (hcal : S.P.Calibrated)
+include hcal
 
 open BoseInsertion.Setup
 variable [Finite L] [Finite X] (M : Mask)
@@ -24,7 +25,7 @@ private lemma independent :
     ∃ _ : Flat (baseAt M ∅),
     value G (quote S.t (baseAt M ∅)) =
     (model M.row (fun j : Σ y, Option (M.J y) ⊕ M.I => columns M j.1 j.2)
-      (fun j => coord j.1)).fire S.P S.j S.t 1 := by
+      (fun j => coord j.1)).fire S.P S.j S.t := by
   have he : baseAt M ∅ = ∑ y, (env (columns M y) - (M.row y).pl) := by
     simp only [baseAt, floor_empty, columns, env_join, Finset.sum_empty,
       sub_zero, sub_self, add_zero]
@@ -37,18 +38,18 @@ private lemma independent :
   have sum := Flat.quote_sum Finset.univ _ (fun y => (hs y).flat) Flat.zero S.ht
   simp only [zero,add_zero] at sum
   rw [← cost, S.diagonal, sum]
-  have hm (y : M.Y) := S.scalar_eq (hs y)
+  have hm (y : M.Y) := S.scalar_eq hcal (hs y)
   simp_rw [hm]
   exact map_sum (⟨⟨value G,rfl⟩,value_add _⟩ : ℝ →+ Panel G) _ _
 
 private lemma fixed_rows {T : Bose R Unit M.Y} (h : M.Applied T id 0) (u : Finset M.Y)
     (done : ∀ y ∉ u, ∀ i, T.Taps (Signal.var y) (M.head i)) :
     ∃ _ : Flat (baseAt M u),
-    value G (quote S.t (baseAt M u)) ≤ T.fire S.P S.j S.t 1 := by
+    value G (quote S.t (baseAt M u)) ≤ T.fire S.P S.j S.t := by
   classical
   induction u using Finset.induction_on generalizing T with
   | empty =>
-    obtain ⟨hi, he⟩ := S.independent M
+    obtain ⟨hi, he⟩ := S.independent hcal M
     refine ⟨hi, he.le.trans (S.mono (f := id) ?_)⟩
     rw [model_embeds_iff _ _ _ Function.injective_id]
     simp only [lin_coord]
@@ -85,7 +86,7 @@ private lemma fixed_rows {T : Bose R Unit M.Y} (h : M.Applied T id 0) (u : Finse
           exact this.mono hf.1
     have h0 : M.headProfile 0 < (M.sideProfile y ⊔ floorAt M u) 0 :=
       ((M.headProfile_lt y).trans_eq (M.sideProfile_zero y).symm).trans_le le_sup_left
-    have hv := hb.trans (S.taps T 1 M.head hr h0)
+    have hv := hb.trans (S.taps hcal T M.head hr h0)
     have ha := Flat.excess h0
     have eq : baseAt M (insert y u) = baseAt M u -
         (M.headProfile - (M.sideProfile y ⊔ floorAt M u))⁺ :=
@@ -98,14 +99,14 @@ private lemma fixed_rows {T : Bose R Unit M.Y} (h : M.Applied T id 0) (u : Finse
     exact hv
 
 lemma stationary_dummy {T : Bose R Unit M.Y} (h : M.Applied T id 0) :
-    value G (M.dummy S.t) ≤ T.fire S.P S.j S.t 1 := by
-  obtain ⟨_,H⟩ := S.fixed_rows M h Finset.univ (by simp)
+    value G (M.dummy S.t) ≤ T.fire S.P S.j S.t := by
+  obtain ⟨_,H⟩ := S.fixed_rows hcal M h Finset.univ (by simp)
   rw [base_full] at H
   exact H
 
-lemma stationary_lower (T : Bose R L X) (w : BoseWeight K L X) (z : Signal R L X) :
-    T.fire S.P S.j S.t w + value G (M.dummy S.t) ≤
-      (T.mask M z).fire S.P S.j S.t (BoseWeight.rename Sum.inl w) := by
+lemma stationary_lower (T : Bose R L X) (z : Signal R L X) :
+    T.fire S.P S.j S.t + value G (M.dummy S.t) ≤
+      (T.mask M z).fire S.P S.j S.t := by
   -- The linear part of the new taps (in mask variables)
   -- is just the dummy model.
   let offset : M.Tap → Signal R L X := Sum.elim (fun _ => z) (fun _ => 0)
@@ -117,8 +118,8 @@ lemma stationary_lower (T : Bose R L X) (w : BoseWeight K L X) (z : Signal R L X
     cases i <;> simp [offset]
   rw [mask, e]
   refine le_trans (add_le_add le_rfl ?_)
-    (fire_affine_lower S.P S.j S.hnv S.t T M.row M.tapLoc (coeff M) offset w)
-  refine S.stationary_dummy M ⟨fun _ => rfl, fun i => ?_⟩
+    (fire_affine_lower S.P S.j S.hnv S.t T M.row M.tapLoc (coeff M) offset)
+  refine S.stationary_dummy hcal M ⟨fun _ => rfl, fun i => ?_⟩
   rw [mask_tapSig, show Sum.elim (fun _ => 0) (fun _ => 0) i =
     (0 : Signal R Unit M.Y) by cases i <;> rfl, add_zero]
   exact model_taps _ _ _ i

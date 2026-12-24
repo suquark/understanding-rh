@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Bounds.Upper.BillAction
 public import RH.Certificates.Tables.EntryIndex
@@ -6,7 +7,7 @@ import RH.Tensor.Scalars.Value
 /-! Pointwise divisibility tests for a single prime in a finite request.
     No global hot price is assumed. -/
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope Unified Setting FiniteRows
 open Certified Certified.Watch OneTarget Filter Topology Real NumberField
 open Envelope.Unified.Ceiling
@@ -23,7 +24,7 @@ include rat sub
 theorem selected (i : X) (nz : T i ≠ 0)
     (top : ∀ x, v.val.abv (T x) ≤ v.val.abv (T i)) :
     ∀ᶠ u in demand Z, log (v.val.abv (T i)) ≤ u.P d v (ticket L T) ∧
-      u.P d v (ticket L T) ≤ u.H (ticket L T) + log (v.val.abv (T i)) := by
+      u.P d v (ticket L T) ≤ d.hat u.H (ticket L T) + log (v.val.abv (T i)) := by
   have cert : AtPrime s v.val (.bounds (ticket L T) (WithZero.log (v.val.reading (T i)))) :=
     .bounds L T sub i nz (fun x => (v.val.abv_le_iff ..).mp (top x)) _ rfl
   have fixed : hits (K:=K) (.bounds (ticket L T) (WithZero.log (v.val.reading (T i)))) := by
@@ -37,7 +38,7 @@ Only the listing and the rational prime enter the scan. -/
 theorem listed {n : ℕ} (w : ℚ ≃+* K) (e : Fin n ≃ X) (c : Fin n → ℚ)
     (ht : ∀ i, w (c i) = T (e i)) (nz : live c = true) {C : ℝ}
     (limit : ∀ x, T x ≠ 0 → log (v.val.abv (T x)) ≤ C) :
-    ∀ᶠ u in demand Z, u.P d v (ticket L T) ≤ u.H (ticket L T) + C := by
+    ∀ᶠ u in demand Z, u.P d v (ticket L T) ≤ d.hat u.H (ticket L T) + C := by
   let i := Entry.chosen v.val.resPrime.val c nz
   obtain ⟨good,top⟩ := (maximum_iff w v.val c i).mp (Entry.valid _ _ nz)
   rw [ht] at good
@@ -50,7 +51,7 @@ theorem listed {n : ℕ} (w : ℚ ≃+* K) (e : Fin n ≃ X) (c : Fin n → ℚ)
 
 theorem upper (nz : T ≠ 0) {C : ℝ}
     (limit : ∀ x, T x ≠ 0 → log (v.val.abv (T x)) ≤ C) :
-    ∀ᶠ u in demand Z, u.P d v (ticket L T) ≤ u.H (ticket L T) + C := by
+    ∀ᶠ u in demand Z, u.P d v (ticket L T) ≤ d.hat u.H (ticket L T) + C := by
   let w := v.val.decode.symm
   obtain ⟨_,⟨labels⟩⟩ := Finite.exists_equiv_fin X
   let e := labels.symm

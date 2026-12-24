@@ -7,9 +7,8 @@ public import RH.Tensor.Comparison.Mask
 /-!
 # Charge at the requested block size
 
-Choose the power stride J before the integer search. Its output length
-is a multiple of D*(k+1)*J. At that exact length the word bound and
-the mask expansion each cost at most half a bit per copy.
+The binary comparison holds for every sufficiently large m. The integer
+search therefore only has to produce a failing multiple of D*(k+1).
 -/
 
 @[expose] public section
@@ -26,24 +25,11 @@ variable {D R k : ℕ}
 by the power bound. No truncation or padding is needed. -/
 theorem forbidden [CharZero K] (hD : 0 < D) (fail : Failures D R)
     (span : CertifiedSpan ((cross K 1).obj^(D*(k+1))) (paid K (D*(k+1)) k)) : False := by
-  let b := D*(k+1)
-  let C := (R+R+8)*b
-  have hc : 0 < C := by unfold C b; positivity
-  obtain ⟨A,sub,J,hj,τ,run⟩ := span C 2 hc (by decide)
-  obtain ⟨d,expand⟩ := mask_words run.finite sub
-  obtain ⟨a,ha,no⟩ := fail ((k+1)*J) (by positivity) (max τ (polyLength 1 d 2/J+1))
-  obtain ⟨late,big⟩ := max_le_iff.mp ha
-  let m := J*a
-  have large : polyLength 1 d 2 < m :=
-    (Nat.lt_mul_div_succ _ hj).trans_le (Nat.mul_le_mul_left _ big)
-  have cost : (((m+1)^d : ℕ) : ℝ) ≤ 2^((1/2:ℝ)*m) := by
-    simpa using poly_at 1 (d:=d) (n:=m) (k:=2) (by decide) large.le
+  obtain ⟨A,_,sub,τ,hit⟩ := span.payment hD (c:=R+R+8)
+  obtain ⟨m,hm,no⟩ := fail (k+1) (by positivity) τ
   apply no
-  rw [← mul_assoc D, mul_assoc (D*(k+1))]
-  have bound := run.sound a late
-  simp only [one_mul,Nat.cast_ofNat] at bound
-  rw [← pow_mul] at bound
-  exact test_blocks (K:=K) hD (k:=k) rfl cost (fun _ h => expand h) bound
+  apply test_of_words (K:=K) R hD (by rw [mul_assoc]; exact dvd_mul_right ..)
+  exact (hit m hm).mono (Ready.merge sub) le_rfl le_rfl
 
 end Schedule
 end OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Book

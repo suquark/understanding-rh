@@ -17,7 +17,7 @@ Here we give the algebra underlying `t:twist`, in particular
   to undo the twist;
 * relative permutations: grouping pairs of list choices by their
   relative permutation;
-* lane change and block sums.
+* reindexing the lanes.
 -/
 
 @[expose] public noncomputable section
@@ -212,27 +212,5 @@ lemma twist_congr (U : Raw K (Pages S)) (e : N ≃ M) :
     · simp [action, Equiv.permCongr_apply]
   symm
   exact Fintype.prod_equiv e _ _ (fun n => congrArg U.val (pull_intertwine _ e h x n).symm)
-
-/-- Permutations within blocks. -/
-def blocks (N M : Type) : Perm N × Perm M → Perm (N ⊕ M) :=
-  fun z => sumCongr z.1 z.2
-
-lemma twist_blocks (U : Raw K (Pages S)) :
-    twist (blocks N M) U = twist (full N) U * twist (full M) U := by
-  unfold twist
-  rw [← tagObj_prod]
-  refine tagObj_congr (Equiv.sumArrowEquivProdArrow N M U.X)
-    (fun _ _ _ h => ⟨fun _ hs n => h _ hs (.inl n), fun _ hs m => h _ hs (.inr m)⟩) ?_
-  intro σ x
-  rw [packet, shuffle, Fintype.prod_sum_type, tmul_apply]
-  congr 1
-  · have h (s n) :
-        action S (blocks N M σ) s (.inl n) = .inl (action S σ.1 s n) := by
-      cases s <;> rfl
-    exact Finset.prod_congr rfl (fun n _ => congrArg U.val (pull_intertwine _ Sum.inl h x n))
-  · have h (s m) :
-        action S (blocks N M σ) s (.inr m) = .inr (action S σ.2 s m) := by
-      cases s <;> rfl
-    exact Finset.prod_congr rfl (fun m _ => congrArg U.val (pull_intertwine _ Sum.inr h x m))
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Twist

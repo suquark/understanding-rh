@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Certificates.Detection.RationalAnswers
 import Mathlib.Tactic.Linarith
@@ -5,7 +6,7 @@ import Mathlib.Tactic.Linarith
 /-! A local price is attached to a rational job. The extension moves no
 site in that job. Only the global column needs to be read at a new site. -/
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope Unified Setting FiniteRows
 open Certified Certified.Watch OneTarget Filter Topology Real
 open scoped Classical
@@ -38,10 +39,6 @@ lemma same_loss {t : LocalTest (Obj K Plane)} (ht : hits t) :
     filter_upwards [held x] with m h
     intro p f g
     simp only [LocalTest.map,LocalTest.loss,Function.comp_apply,h]
-  | binary _ _ _ a =>
-    filter_upwards [held a] with m h
-    intro p f g
-    simp only [LocalTest.map,LocalTest.loss,Function.comp_apply,h]
   | _ => exact .of_forall fun _ _ _ _ => rfl
 
 theorem preserve (b : Unified.Bundle K) :
@@ -59,14 +56,15 @@ theorem preserve (b : Unified.Bundle K) :
   rw [l]
   refine ⟨?_,?_,?_⟩
   · unfold recorded
-    simp only [Function.comp_apply,Task.target,target]
+    simp only [Task.hat,Function.comp_apply,Task.target,target]
     exact (neg_le_neg hd).trans ok.1
   · intro i hi
     have e := wire ⟨i,hi⟩
     unfold recorded
-    simp only [Function.comp_apply,e]
+    simp only [Task.hat,Function.comp_apply,e]
     exact (neg_le_neg hd).trans (ok.2.1 i hi)
   · intro i hi
+    change i.t.loss _ (b.1.hat (response y).H ∘ Obj.map (site m)) _ ≤ _
     rw [loss ⟨i,hi⟩]
     exact (ok.2.2 i hi).trans hd
 

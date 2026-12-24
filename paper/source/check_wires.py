@@ -1,10 +1,9 @@
-"""Contracting wires, count vectors and common direct sums."""
+"""Contracting wires, count vectors and residue classes."""
 if not __debug__:
     raise SystemExit("Run Python without -O to enable every check.")
 
 import collections, itertools, math
 from itertools import product
-from math import comb
 from fractions import Fraction as F
 
 for n in range(1,6):
@@ -19,12 +18,6 @@ for n in range(1,7):
         assert len(orig)<=(n+1)**m
         assert all(M==math.factorial(n)//math.prod(math.factorial(i) for i in a) for a,M in orig.items())
 print('Multinomial multiplicities and group counts verified for m ≤ 4, n ≤ 6')
-
-# Four copies of the same diagonal matrix at 2, grouped by the number of 2s.
-c2=F(3,2)
-terms = [F(comb(4,i), 2**i) for i in range(5)]
-assert terms == [1,2,F(3,2),F(1,2),F(1,16)]
-assert max(terms) == 2 <= sum(terms) == c2**4 <= len(terms)*max(terms) == 10
 
 # A residue class is shared at 3 but not at 2.
 A,B = (1,1,1,1),(1,1,1,4)

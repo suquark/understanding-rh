@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Planar.FiniteGrid
 
 @[expose] public section
@@ -42,9 +42,15 @@ private lemma add_error {N k ε x y z : ℝ} (np : 0 < N) (kp : 0 < k)
     linarith only [aux,big]
   linarith only [left,right]
 
-namespace Chart
-variable {Ω : Type*} {F : Filter Ω} {d : Ω → Distance V} {M : ℝ}
-  (chart : Chart F d M)
+/-- Only the grid used by this trial needs the squared-distance bound. -/
+structure MetricGrid {Ω : Type*} (F : Filter Ω) (d : Ω → Distance V) : Prop where
+  pseudo : ∀ᶠ p in F, IsPseudo (d p)
+  bound : ∀ k, 0 < k → ∀ x y : ↥(grid k), ∀ ε : ℝ, 0 < ε →
+    ∀ᶠ p in F, |d p x y ^ 2 - gram (d p) x y| ≤ ε
+
+namespace MetricGrid
+variable {Ω : Type*} {F : Filter Ω} {d : Ω → Distance V}
+  (chart : MetricGrid F d)
   {g : ℝ} (hg : 0 < g) (wide : ∀ᶠ p in F, Wide (d p) g)
   {I : Type} [Fintype I] (u : I → GridApprox.Site) {ε : ℝ}
 include chart hg wide
@@ -60,8 +66,7 @@ theorem place_grid (he : 0 < ε) {N k : ℕ} (np : 0 < N) (kp : 0 < k)
   have test : ∀ᶠ p in F, ∀ x y : ↥(grid k),
       |d p x y ^ 2 - gram (d p) x y| ≤ (ε/(2*N))^2 := by
     refine eventually_all.mpr fun x => eventually_all.mpr fun y => ?_
-    exact chart.gram_bound (grid_inside kp x x.property) (grid_inside kp y y.property)
-      (by positivity)
+    exact chart.bound k kp x y _ (by positivity)
   filter_upwards [chart.pseudo,wide,test] with p ps w t
   obtain ⟨a,b,h,ax⟩ := axes ps hg w
   choose f hf using fun i => ax.round hg kp (ax.box hg np size (le_radius u i))
@@ -92,5 +97,5 @@ theorem place (he : 0 < ε) :
   have kp : 0 < k := Nat.succ_pos _
   exact ⟨N,grid k,np,grid_inside kp,chart.place_grid hg wide u he np kp size fine⟩
 
-end Chart
+end MetricGrid
 end FiniteRoutes

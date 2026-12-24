@@ -1,3 +1,4 @@
+-- Modified for the v2 source cleanup. See NOTICE.
 module
 public import RH.Bounds.Demand.DemandConvex
 
@@ -5,13 +6,13 @@ public import RH.Bounds.Demand.DemandConvex
     arbitrarily cheap insertion on the actual table. -/
 
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice WireGeometry Cube
+open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice WireGeometry
 open OAI.NumberTheory.ExtendedRiemannHypothesis
 open Filter Topology Real
 open scoped Classical
 namespace Certified.Watch.Direct
 open Kit
-variable {K : Type} [Field K] {G : Filter (Obj K Plane → ℝ)} (rows : Table G)
+variable {K : Type} [Field K] {G : Filter (Obj K Plane → ℝ)} (rows : Width.Reading G)
 include rows
 
 variable {E X : Type} [Finite E]

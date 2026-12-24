@@ -1,0 +1,4 @@
+'Certified.Kit.LocalSheet.Coupling.Audit.one_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certified.Kit.LocalSheet.Coupling.Audit.combined_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certified.Kit.LocalSheet.Coupling.Audit.round_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certified.Kit.LocalSheet.Coupling.Audit.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]

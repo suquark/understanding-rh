@@ -1,117 +1,131 @@
-\subsubsection{The price of a common label in the plane}
-\label{sec:finlabels}
+\subsection{The increase in perimeter on adding sites}\label{sec:width-increase}
 
-Fix a nonempty finite set \(S\) in the plane and use natural
-logarithms. Write \(W(S)\) for half the perimeter of its convex hull,
-counting a segment twice and a point with length zero. Suppose we may request local restrictions, product
-equalities and, for any specified \(a,b,q\) and \(\eta>0\),
+For a new point \(c\) on a segment between two old sites the
+increase in \eqref{eq:fincopy-price} is zero. Hence the letter
+can be copied anywhere in the convex hull at arbitrarily small
+cost, by successive interpolations. For rational data the
+coefficients may be taken rational by solving the linear
+constraints for a convex combination.
+
+For \(c\) outside the old hull, move from a point of contact
+along a supporting line to \(c\). We subdivide this motion so
+that on each piece the increase in half-perimeter is exactly
+the cost in the three-site calculation per unit of \(\log q\).
+
+By strict separation choose affine coordinates \((x,y_0)\)
+with \(c=(0,0)\) and \(x<0\) on \(U\). For
+\(\mu=\min_U y_0/(-x)\) put \(y=y_0+\mu x\).
+Then \(y\ge0\) on \(U\), with equality at a point of contact. Write \(a(t)=(t,0)\) and start at the rightmost
+old site \(a(t_0)\) on this line. These coordinates serve only
+to order the sites. Lengths are measured in the original plane.
+
+For \(t_0\le t\le0\), maximize
+\((x-t)/y\) over old sites with \(y>0\).
+Cut at the intersections of these finitely many affine functions
+of \(t\). On each interval \([t,u]\) a common maximizer \(b\)
+works at both ends. If all sites are on the line take \(b=a(t_0)\).
+With \(K_t=U\cup\{a(t)\}\), we claim
+\begin{equation}\label{eq:wire-width-step}
+ W(K_u)-W(K_t)=W(\{a(t),b,a(u)\})-|a(t)-b|.
+\end{equation}
+
+Indeed in each direction the largest projection increases by
+the same amount for both sets. Only a projection increasing
+along the line with value at \(a(u)\) above that at \(b\) needs
+checking. Every old site projects at most as far as \(a(t)\)
+or \(b\). To see this for \(0<y\le y_b\), the maximizing
+property at \(t\) puts the site to the left of, or on, the
+segment from \(a(t)\) to \(b\) at that height. For \(y>y_b\)
+use the line from \(a(u)\) through \(b\). Beyond \(b\) its
+projection decreases. Sites on the axis precede \(a(t)\).
+
+For \(P=(\cos\theta,\sin\theta)\) write \(h_K(P)=\max_{x\in K}x\cdot P\).
+If \(v_i\) are the successive edge vectors of the convex hull, then
 \[
-   \big|p(E_{ab}(q))-|a-b|\log q\big|\le\eta .
+ 2\big(h_K(P)+h_K(-P)\big)=\sum_i|v_i\cdot P|,
 \]
-We claim that for each \(q\ge1\) and \(\epsilon>0\) finitely many such
-requests suffice for
+since the projected boundary traverses its range twice.
+Integrate over \(0\le\theta\le2\pi\) with weight \(\dd\theta/2\).
+Each edge contributes \(2|v_i|\), so \(\int h_K(P)\,\dd\theta/2=W(K)\).
+Integrating the equal projection increments proves \eqref{eq:wire-width-step}.
+Copy from \(a(t),b\) to \(a(u)\), then discard the intermediate
+copy at \(a(t)\) if it was added. Sum over the intervals and
+add the sites of \(S\setminus U\) one at a time.
+The increases telescope to \eqref{eq:fincopy-price}.
+All cuts can be fixed before the price tests, using rational
+separating directions for rational data. Divide the tolerance
+among these finitely many comparisons.
+
+\phantomsection\label{sec:finlabels}
+\head{The price of a shared index}
+Write \(D_S(q)=\sum_{j=0}^{q-1}\bigotimes_{x\in S}e_j^x\).
+Take \(X=D_U(q)\) in \eqref{eq:fincopy-price}. Repeated copies
+at one site can be removed locally. Thus
+\(E(S)=W(S)\log q-p(D_S(q))\) is nondecreasing under inclusion,
+and is zero on a singleton by projection to and creation from
+the unit.
+
+Add \(z=(R,0),w=(-R,0)\) for an integer \(R>0\). Forgetting the
+old indices leaves the wire on \(z,w\).
+The increase of the support function over that of the two endpoints
+is at most the sum of the individual increases. Thus
+\[
+ 0\le E(S)\le E(S\cup\{z,w\})\le
+ (\log q)\sum_{x\in S}\left(\frac{|x-z|+|x-w|}{2}-R\right)
+ \le\frac{\log q}{2R}\sum_{x\in S}|x|^2 .
+\]
+The mean square distance is \(R^2+|x|^2\). Choose \(R\) first
+to make the last bound below \(\epsilon/2\), then divide the
+remaining tolerance among the comparisons. This proves
 \begin{equation}\label{eq:finlabels}
-       \big|p(D_S(q))-W(S)\log q\big|\le\epsilon .
+                |p(D_S(q))-W(S)\log q|\le\epsilon .
 \end{equation}
-The proof first bounds the increase on adjoining a point. We will use
-the same upper bound twice, starting first from a singleton and then
-from \(S\).
+Inside the hull copying is free by \eqref{eq:fincopy-price}
+and the local map forgetting the copy.
 
-\paragraph{The case of a triangle.}
-Let \(a,b\in S\) and \(c\notin S\). By
-Lemma~\ref{lem:layer-triangle} the label on \(U=\{a,b,c\}\)
-has price at most \(W(U)\log L\) up to any requested error, for
-each alphabet size \(L\). The label at \(a,b\) is a wire.
-The letter of \(D_S(q)\) is available at \(a,b\), so
-\eqref{eq:fincopy-price} with \(P=\{a,b\}\) gives
-\begin{equation}\label{eq:fin-add-point}
- p(D_{S\cup\{c\}}(q))-p(D_S(q))
- \le \tfrac12\big(|a-c|+|b-c|-|a-b|\big)\log q+\eta .
-\end{equation}
-Take \(k>(1+W(U)\log C)/\eta\). Coincident old sites count as
-one site, with old wire price zero. We may discard any old copies
-after this comparison by mapping each of their basis vectors to \(1\).
+\begin{example}[Copying a bit through an intermediate site]\label{ex:third-copy}
+The sites \(O,E,D,B\) in Figure~\ref{fig:shared-bit} initially
+share one bit. We want a copy at \(C\).
+Using just \(O,D\) as the two old sites gives an upper bound
+of \((9+10-\sqrt{73})/2>5\) bits. Insert \(A\) first.
 
-\paragraph{Increasing a convex hull.}
-Suppose \(z\notin S\) and \(|z|\ge\max_{x\in S}|x|\).
-Then \(x\cdot z<|z|^2\) on \(S\), so \(z\) is an exposed vertex.
-For a supporting line through \(z\), take
-\(z^\perp=(-z_2,z_1)\) and minimize
-\((x-z)\cdot z^\perp/(|z|^2-x\cdot z)\) over \(x\in S\).
-The denominator is positive. The line of equality after clearing
-the denominator passes through \(z\) and all minimizers, with
-every other point on one side. Let \(a\) be its last old point
-towards \(z\).
-Move a point \(u\) from \(a\) to \(z\) on this line.
-While the other neighbour \(b\in S\) of the moving vertex stays
-fixed, only the two incident edges change. Hence on advancing
-from \(u\) to \(v\),
-\[
- W(S\cup\{v\})-W(S\cup\{u\})
-     =\tfrac12\big(|u-v|+|b-v|-|b-u|\big).
-\]
-This is exactly the coefficient in \eqref{eq:fin-add-point}
-with old points \(u,b\) and new point \(v\). Discard the extra
-copy at \(u\) if \(u\notin S\). In the collinear case take \(b=a\)
-throughout.
-
-For an explicit subdivision use orthogonal coordinates with \(a=(0,0)\),
-\(z=(T,0)\), \(T>0\), and \(S\) above or on the axis.
-At \(u=(t,0)\) choose the point \(b=(x,y)\) with \(y>0\) maximizing
-\((x-t)/y\). For \(c=(x',y')\) above the axis,
-\((x-t)y'-y(x'-t)\ge0\) by maximality. The same inequality holds
-for old points on the axis since \(x'\le0\). Thus the line to
-\(b\) supports the hull. Each affine function is maximal on
-an interval, obtained by intersecting its pairwise comparisons. Use the successive intervals of positive length,
-at most \(|S|\) in number. At a tie the collinear edge lengths add,
-so the displayed identity holds at the endpoints too.
-For example, for \(S=\{(0,0),(0,1),(-1,2)\}\) and \(z=(3,0)\),
-the two functions are \(-t\) and \((-1-t)/2\).
-The two steps meet at \(t=1\) and add \(\sqrt2/2\) and
-\(1+\sqrt5-\sqrt2\) to the half-perimeter.
-For rational points the two coordinate axes may use the direction
-\(z-a\) and its perpendicular without normalizing their lengths.
-All subdivision points are then rational.
-
-\paragraph{Equality of the two bounds.}
-Put \(m=|S|\) and \(\eta=\epsilon/(2(m+2)^2)\).
-Adjoin the points in order of increasing norm, starting at a
-singleton, whose price is zero by local restriction in both directions
-to the scalar unit. The width differences telescope. At most
-\(m(m-1)/2\) triangle steps give the upper bound in \eqref{eq:finlabels}.
-
-For the lower bound choose an integer \(R\) larger than both
-\(\max_{x\in S}|x|\) and \((\log q)\sum_{x\in S}|x|^2/\epsilon\).
-Put \(z=(R,0)\) and \(V=S\cup\{z,-z\}\).
-Adjoining \(z,-z\) in turn uses at most \(2m+1\) steps.
-Forgetting the old copies gives a wire of length \(2R\). Hence
-\[
- 2R\log q-\eta\le p(D_V(q))
- \le p(D_S(q))+(W(V)-W(S))\log q+(2m+1)\eta .
-\]
-The excess of \(W(V)\) over \(2R\) is at most
-\[
- \sum_{x\in S}\frac{|z-x|+|z+x|-2R}{2}
- \le\sum_{x\in S}\frac{|x|^2}{2R}.
-\]
-To see the first inequality, split the hull into its two chains
-from \(a=-z\) to \(b=z\). For successive interior vertices \(x,y\)
-on one chain the diagonals of the quadrilateral \(a,x,y,b\)
-intersect. Splitting them at the intersection gives
-\[
-              |x-y|+|a-b|\le |x-b|+|a-y| .
-\]
-Sum along the chain and include the first and last edges.
-Its length minus \(|a-b|\) is at most the sum of
-\(|x-a|+|x-b|-|a-b|\) over its interior vertices.
-This also holds for a chain with zero or one interior vertex.
-Adding the two bounds and dividing by two proves the claim,
-since all omitted terms are nonnegative. The last inequality follows
-from \((|z-x|+|z+x|)/2\le\sqrt{R^2+|x|^2}\le R+|x|^2/(2R)\).
-The excess times \(\log q\) is at most \(\epsilon/2\), and the
-errors total at most \((2m+2)\eta\le\epsilon/2\). This proves
-\eqref{eq:finlabels}. On a family closed under finite affine
-correction we can therefore request equality on each specified list.
-Likewise \eqref{eq:fincopy-price} now gives the copying bound
-\(p(Y)-p(X)\le(W(U)-W(P))\log q\) on such a family, by
-choosing \(k\) for each tolerance.
+\art{fig:shared-bit}{\pic{side/.style={draw=ink,line width=.75pt},
+  fresh/.style={draw=accent,line width=1.15pt},
+  past/.style={draw=graphite,dash pattern=on 2.6pt off 1.8pt,line width=.75pt}}
+\foreach \xx/\yy/\name in {0/0/O,3/0/A,3/4/B,3/8/D,0/6/E,9/0/C}{
+  \coordinate (l\name) at ({38+12*\xx},{246+12*\yy});
+  \coordinate (r\name) at ({254+12*\xx},{246+12*\yy});}
+\fill[black!9] (lO)--(lB)--(lA)--cycle;
+\fill[black!9] (rA)--(rD)--(rC)--cycle;
+\draw[side] (lB)--(lD)--(lE)--(lO);
+\draw[side] (rA)--(rO)--(rE)--(rD);
+\draw[ln] (lA)--(lC);
+\draw[past] (lO)--node[above left=1pt]{\(5\)}(lB);
+\draw[fresh] (lO)--node[below]{\(3\)}(lA)--node[right=2pt]{\(4\)}(lB);
+\draw[past] (rA)--(rD);
+\draw[fresh] (rA)--node[below]{\(6\)}(rC)--node[above right]{\(10\)}(rD);
+\draw[graphite] (69,246)--(69,251)--(74,251);
+\draw[graphite] (295,246)--(295,251)--(290,251);
+\node at(313,266){\(AD=8\)};
+\foreach \p in {l,r}{
+  \foreach \v in {O,B,D,E}{\fill[ink] (\p\v) circle (1.85pt);}
+  \node[anchor=east,xshift=-1.5pt] at (\p O){\(O\)};
+  \node[anchor=south,yshift=1.3pt] at (\p D){\(D\)};
+  \node[anchor=east,xshift=-1.5pt] at (\p E){\(E\)};
+  \node[anchor=north west,xshift=.5pt,yshift=-1.8pt] at (\p A){\(A\)};
+  \node[anchor=west,xshift=2.2pt] at (\p C){\(C\)};}
+\node[anchor=west,xshift=1.8pt] at (lB){\(B\)};
+\node[anchor=east,xshift=-1.8pt] at (rB){\(B\)};
+\draw[graphite,fill=white] (lC) circle (2pt);
+\fill[ink] (rA) circle (1.85pt);
+\foreach \pt in {lA,rC}{\fill[accent] ([shift={(-2.3pt,-2.3pt)}]\pt) rectangle ([shift={(2.3pt,2.3pt)}]\pt);}
+\node at (95,218){\((3+4-5)/2=1\)};
+\node at (311,218){\((6+10-8)/2=4\)};
+\stoppic}{Each square marks the next copy. The two solid sides of
+the shaded triangle replace the dashed side on the boundary.
+At \(A\) the new boundary contains all of \(AD\), including \(B\).}
+The two increases sum to 5 bits. Discard the copy at \(A\).
+Since \(BD=AD-AB=8-4=4\), the increase in perimeter is
+\(OC+CD-OB-BD=9+10-5-4=10\).
+Thus \eqref{eq:finlabels} gives the matching lower bound.
+\end{example}

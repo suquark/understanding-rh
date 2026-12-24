@@ -7,7 +7,6 @@ public import RH.Tensor.Layout.Defs
 /-! # Supports and widths
 
 `K.support` bundles the support function of a cell as a piecewise linear function.
-Dual identity for intersections (inf-convolution) comes later.
 
 `K.width` is defined from the support values on the unit circle. Its value is
 the endpoint difference of a piecewise primitive, divided by two.
@@ -30,11 +29,6 @@ def support (K : Cell) : PL :=
 def width (K : Cell) : ℝ := Flat.width K.vertices
 
 variable (K L : Cell)
-
-lemma cvx_support : K.support.Cvx :=
-  ⟨K.vertices.image (fun x => Pair.mk x 0), K.vertices_nonempty.image _, by
-    rw [support, Finset.sup'_image]
-    rfl⟩
 
 lemma support_eq (P : Plane) :
     K.support P = K.vertices.sup' K.vertices_nonempty fun x => ⟪x, P⟫ := by
@@ -88,10 +82,6 @@ lemma mem_iff {x : Plane} : x ∈ K ↔ ∀ P, ⟪x, P⟫ ≤ K.support P := by
   change _ ≤ 0
   simp [support_le]
 
-@[simp] lemma support_at_zero : K.support 0 = 0 := by
-  apply le_antisymm _ (K.support_nonneg_apply _)
-  simp [support_le]
-
 @[simp] lemma support_sup : (K ⊔ L).support = K.support ⊔ L.support := by
   apply le_antisymm _ (sup_le (support_mono le_sup_left) (support_mono le_sup_right))
   intro P
@@ -113,30 +103,6 @@ lemma mem_iff {x : Plane} : x ∈ K ↔ ∀ P, ⟪x, P⟫ ≤ K.support P := by
     obtain ⟨y, hy, hy'⟩ := L.support_attained P
     rw [hx', hy', ← inner_add_left]
     exact (K + L).inner_le_support ⟨x, hx, y, hy, rfl⟩ _
-
-lemma support_smul_eval (a : ℝ) (P : Plane) : (a • K).support P = K.support (a • P) := by
-  refine le_antisymm ((support_le _).mpr ?_) (K.support_le.mpr ?_)
-  · rintro _ ⟨x, hx, rfl⟩
-    rw [real_inner_smul_left, ← real_inner_smul_right]
-    exact K.inner_le_support hx _
-  · intro x hx
-    rw [real_inner_smul_right, ← real_inner_smul_left]
-    exact (a • K).inner_le_support ⟨x, hx, rfl⟩ _
-
-lemma homog_support : K.support.Homog := by
-  intro a ha P
-  refine le_antisymm (K.support_le.mpr ?_) ?_
-  · intro x hx
-    rw [real_inner_smul_right]
-    exact mul_le_mul_of_nonneg_left (K.inner_le_support hx _) ha
-  · obtain ⟨x, hx, hx'⟩ := K.support_attained P
-    rw [hx', ← real_inner_smul_right]
-    exact K.inner_le_support hx _
-
-lemma support_smul {a : ℝ} (ha : 0 ≤ a) : (a • K).support = a • K.support := by
-  ext P
-  rw [support_smul_eval]
-  exact K.homog_support a ha _
 
 lemma support_hull_le (s : Finset Plane) {P : Plane} {r : ℝ} :
     (hull s).support P ≤ r ↔ 0 ≤ r ∧ ∀ x ∈ s, ⟪x, P⟫ ≤ r := by

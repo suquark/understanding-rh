@@ -1,3 +1,4 @@
+-- Modified for the v2 source cleanup. See NOTICE.
 module
 public import RH.Certificates.Detection.RationalStop
 
@@ -55,9 +56,6 @@ theorem verified {n : GroundInput} {l : List Amount} (ok : issue n = some l) :
 def fetch (n : GroundInput) (l : List Amount) (i : Issue.Reading) :=
   value n l (name i)
 
-def answer (n : GroundInput) (l : List Amount) (i : Issue.Reading) : Amount :=
-  if globalBit i then Amount.zero.larger (fetch n l i) else fetch n l i
-
 variable {K : Subfield ℂ} [NumberField K] (w : ℚ ≃+* K) {Z : Kit K}
 open scoped Classical
 
@@ -67,14 +65,6 @@ noncomputable def decodeAt (n : GroundInput) (l : List Amount) : Readings K :=
 theorem fetch_ok (n : GroundInput) (l : List Amount) (i : Issue.Reading) :
     fetch n l i = decodeAt w n l (decode w i) := by
   exact ((label_injective w).extend_apply (value n l) (fun _ => .zero) (name i)).symm
-
-theorem answer_ok (n : GroundInput) (l : List Amount) :
-    read (answer n l) = Algebraic.columns (response (decodeAt w n l)) ∘ Issue.decode w := by
-  funext i
-  rw [read_clip,Function.comp_apply,Test.clip,bit,read,answer,fetch_ok w]
-  split
-  · rw [Amount.val_larger,Amount.val_zero,read]
-  · rfl
 
 theorem confirmed {n : GroundInput} {l : List Amount} (ok : check n l = true) :
     fits w n (decodeAt w n l) := by

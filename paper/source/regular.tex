@@ -1,158 +1,72 @@
-\subsection{A common lower bound for a product}\label{sec:minimum}
+\subsection{Lower bounds from finite tests}\label{sec:minimum}
 
-Suppose the arithmetic argument will test several tensors.
-We need a lower bound on each one that remains useful after
-we add further tests. The tensors are known at this point.
-Form their product \(B_{\rm all}\). For two factors, for example,
-if a reference row has \(p(XY)\le m+\delta\) and a competing row
-has \(q(XY)\ge m-\delta\), then
-\[
-       q(X)-p(X)\ge p(Y)-q(Y)-2\delta .
-\]
-It suffices to keep the price of the other factor from increasing
-too much. For any finite number of factors we may group all the
-others into \(Y\). This subsection obtains the common lower bound by
-minimizing one coordinate.
-
-\head{Prescribed geometric tests}
-Return to tensors over \(\Q\) and measure prices in bits, so a
-binary wire has price equal to length.
-In a \emph{basic system} specify finitely many of the nonnegativity,
-product and comparison rules from Section~\ref{sec:fees}, and
-prescribe Euclidean distances on a finite list of pairs. In a
-system \(F\) we allow in addition any finite list of the following
-conditions on nonzero tensors.
+To apply the preceding inequalities on a finite grid, we must
+specify the comparisons to perform and the accuracy required of
+the wire lengths. Return to tensors over \(\Q\) and prices in bits.
+A \emph{basic system} specifies finitely many nonnegativity,
+product and comparison rules of Section~\ref{sec:fees}, and
+Euclidean lengths for finitely many binary wires. In a system
+\(F\) we also allow the following tests on nonzero tensors.
 \begin{enumerate}[label=(\roman*),nosep]
  \item The price at the interpolated positions is at most the
  interpolated price, for a specified rational fraction.
- \item A common translation preserves the price. A positive rational
- dilation multiplies it by the dilation factor.
+ \item A common translation preserves the price.
  \item A common bit on \(S\) has price \(W(S)\).
 \end{enumerate}
-All positions in this subsection are rational. These are weak
-affine tests with finite alternatives and real algebraic coefficients.
-Use a separate column for each array with its placement.
+All positions are rational. Each array with its placement has
+its own column. A wire carrying an index of size \(r\) across
+distance \(d\) will cost \(d\lgz r\).
 
 \begin{lemma}\label{lem:regular}
-Every such \(F\) has a solution. For a fixed nonzero tensor \(B_{\rm all}\), include its nonnegative price in \(F\).
-Let \(\mu(F)\) be the minimum of this coordinate.
-Given a rational \(\delta>0\) there is a finite basic system
-containing the basic tests in \(F\) whose every solution \(p\)
-satisfies
-\begin{equation}\label{eq:minlower}
-                     p(B_{\rm all})\ge\mu(F)-\delta .
-\end{equation}
+Every \(F\) is feasible, even with the bounds
+\[
+ 0\le p(X;\mathbf x)\le B_X:=\sum_i|x_i-x_1|\lgz r_i
+\]
+on any finite list, for index sizes \(r_i\), with \(B_X=0\)
+for scalars. Suppose \(F\) is infeasible with specified rational
+upper bounds on finitely many columns. We can find a finite
+basic system and a rational \(\eta>0\) which still exclude
+these bounds when each is raised by \(\eta\) and each prescribed
+distance is allowed error \(\eta\).
 \end{lemma}
 \begin{proof}
-Basic systems are feasible. In Section~\ref{sec:grid} use the
-same tests with edge errors tending to zero, and eliminate just
-the variables of the fixed finite system as in Section~\ref{sec:rows}.
-In what follows we enlarge the list of basic tests before taking
-a solution \(p\).
-
-\head{Bounds independent of the number of tests}
-Move each index to the first point. If the index sizes are \(r_i\),
-this proves
+Keep the homogeneous basic rules of \(F\). On rational sites use
+nonnegativity, products, rational local restrictions and the tests
 \[
-             0\le p(X;\mathbf x)\le
-             B_X=\sum_i\ceil{\lgz r_i}|x_i-x_1| .
+   A+B\sqsubseteq\{A\Delta,B\Delta\},
+   \qquad \Delta=D_S(2),
 \]
-Include the movements, the contractions returning the vector and
-the required wire tests. A nonzero vector at one point is
-obtainable from the unit by a local map. For a scalar use \(B_X=0\).
-A wire of size \(r\) between fixed sites
-at distance \(d\) has price within \(d/n\) of \(d\lgz r\) using
-its \(n\)-th power. Indeed \(r^n\) lies between the consecutive
-powers of two starting at exponent \(\floor{n\lgz r}\).
-Take the family of all basic requests on rational sites with the
-prescribed Euclidean distances. On its correction these brackets give
-the exact wire prices. Changing units to \((\log 2)p\), we obtain
-the common label bounds from \eqref{eq:finlabels}, hence (iii).
-The binary comparison in Section~\ref{sec:power} now bounds the
-cost of addition on \(S\) by \(W(S)\log 2\). This verifies the
-remaining hypothesis of Lemma~\ref{lem:motion}, giving (i) and
-translation invariance. At any one step only finitely many sites
-are needed.
+of \eqref{eq:binsum}, for nonzero inputs and sum on \(S\).
+Prescribe all binary distances to arbitrary positive rational
+tolerances. Every finite list is feasible by Section~\ref{sec:grid},
+using the smallest tolerance on the union of its sites.
 
-These conclusions hold also after any compatible weak affine
-refinement. Thus a finite basic enlargement forces any specified
-finite list of these conclusions to a given positive tolerance.
-Otherwise some one-sided violation with that margin would remain
-compatible with every enlargement, by the finite alternative argument
-of Section~\ref{sec:rows}. Its weak inequality survives correction
-and contradicts the conclusion just proved. The exact prices involving
-\(\lgz r\) were auxiliary. The basic requests for the brackets
-use integer powers, and the tests in \(F\) have algebraic coefficients.
+Correct this family as in Section~\ref{sec:rows}. The distances
+are now exact. Projecting the \(n\)-th power of an \(r\)-letter
+wire to and from the neighbouring powers of two gives its
+stated price to within \(d/n\), hence exactly by correction.
+Producing \(X\) at \(x_1\) and sending each index to its site
+gives \(B_X\). A nonzero scalar is equivalent to the unit.
+The bound on a common bit now supplies a fixed binary fee on
+any finite set. Lemma~\ref{lem:motion} and Section~\ref{sec:motion}
+give (i) and (ii). In natural units \((\log 2)p\), the same
+rules suffice for \eqref{eq:finlabels}, giving (iii).
+These arguments use only the listed rules on rational sites.
+Thus each finite \(F\) and the stated movement bounds hold together.
 
-\head{Choosing a common dilation}
-The extra step for (ii) is that we may have to replace the row.
-Set \(R_X(s)=p(X;s\mathbf x)/s\). On any finite list of positive
-rational scales we may require
-\[
-               0\le R_X(s)\le B_X,\qquad
-               R_X(s)\le R_X(t)+\beta\quad(s\le t)
-\]
-for any \(\beta>0\). For the last inequality interpolate with the
-zero placement, requesting precision \(s\beta\) before dividing.
-Include the tensors on both sides of every requested dilation,
-all columns of \(F\) including \(B_{\rm all}\). Let \(d\ge1\) be
-their number.
+For the exclusion, enumerate these additional rules and pairs
+of sites by rational data, including the local matrices.
+At stage \(j\ge1\) take all basic tests of \(F\) and the first
+\(j\) requests. Keep the homogeneous rules exact. For
+\(\eta=2^{-j}\), enclose each prescribed length in a rational
+interval of width at most \(\eta\) and enlarge both ends by
+\(\eta\). Raise each given upper bound by \(\eta\).
+If affine elimination with alternatives fails, these tests
+give the required exclusion.
 
-Choose \(m\ge1\) so all requested ratios are in
-\([2^{-m},2^m]\). For \(\alpha>0\) use more than
-\(\sum_X B_X/\alpha\) consecutive intervals with endpoints
-\(t_j=2^{-2mj}\), \(t_{j+1}\), starting at \(t_0=1\).
-Their centres on the logarithmic scale are \(c_j=t_j2^{-m}\).
-Require all comparisons of the endpoints, the centres, the
-requested multiples of the centres and 1 with \(\beta=\alpha/d\).
-The sum of all endpoint differences
-\(R_X(t_j)-R_X(t_{j+1})\) is at most \(\sum_X B_X\) by cancellation.
-On at least one interval the sum over \(X\) is at most \(\alpha\).
-Since each difference is at least \(-\beta\), each is at most
-\(2\alpha\). Any two readings within that interval differ by at
-most \(2\alpha+2\beta\le4\alpha\).
-
-For this \(j\), put \(q(X;\mathbf x)=R_X(c_j)\). Request the
-scaled copies of every basic test at every centre before choosing
-\(j\). Products and comparisons are homogeneous, and every
-distance at this centre is multiplied by \(c_j\). Thus all the
-basic tests of \(F\) hold exactly after division by \(c_j\).
-For a requested dilation by \(s\), both \(c_j\) and \(sc_j\)
-lie in the chosen interval. Consequently
-\[
- |q(X;s\mathbf x)-s q(X;\mathbf x)|
-      =s|R_X(sc_j)-R_X(c_j)|\le 4s\alpha .
-\]
-Also \(c_j\le1\) gives
-\(q(B_{\rm all})\le p(B_{\rm all})+\beta\).
-For (i), translation and (iii) request
-accuracy \(c_j\epsilon\) at each centre before dividing.
-Choosing \(4\cdot 2^m\alpha<\epsilon\) gives all the extra
-conditions to error \(\epsilon\). Every list has been chosen
-before inspecting \(p\).
-
-\head{The minimum price on a fixed list of tests}
-Since the prescribed \(F\) can be solved to every tolerance, affine
-elimination gives a solution. Projecting onto the
-specified coordinate gives a nonempty finite union of closed
-intervals or rays bounded below by zero. The least endpoint is
-\(\mu(F)\). With the extra test
-\(q(B_{\rm all})\le\mu(F)-\delta/2\) every branch fails at zero error.
-Choose \(\epsilon\) small enough to keep every branch inconsistent,
-and smaller than \(\delta/2\). As
-\(q(B_{\rm all})\le p(B_{\rm all})+\epsilon\), the basic enlargement used above
-forces \eqref{eq:minlower}. The comparison rules come with their derivations.
-We need no decision procedure for arbitrary tensor comparisons.
-
-The endpoint comparisons here reduce to rational arithmetic.
-The coefficients of the price variables are rational. Distances
-between rational sites introduce square roots of nonnegative
-rationals in the constant terms. Elimination can use positive
-rational multiples and addition. To find the sign of a difference,
-write it as \(a+b\sqrt d\), where \(d>0\) is rational and
-\(a,b\) involve only the remaining square roots. First determine
-the signs of \(a,b\). If they are opposite, the sign is that of
-\(a\) times the sign of \(a^2-db^2\). Otherwise the two terms
-already determine it. This recursion removes one square root at
-a time, even when the difference is zero.
+If no stage fails, any finite sublist occurs at every late
+stage with distance errors at most \(2\eta\) and excesses
+at most \(\eta\). Correction gives the unraised bounds together
+with the rules recovering \(F\), a contradiction. We need
+only the comparisons of \(F\) and the listed rules.
 \end{proof}

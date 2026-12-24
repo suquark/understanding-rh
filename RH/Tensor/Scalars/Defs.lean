@@ -65,16 +65,12 @@ abbrev place : Place K := .fin v
 def e (_ : FinPlace K) : ℕ := 1
 def f (_ : FinPlace K) : ℕ := 1
 def deg : ℕ := v.e * v.f
-def residueSize : ℕ := v.resPrime.val
-
 omit [NumberField K] in
 lemma e_pos : 0 < v.e := Nat.one_pos
 omit [NumberField K] in
 lemma f_pos : 0 < v.f := Nat.one_pos
 omit [NumberField K] in
 lemma deg_pos : 0 < v.deg := Nat.mul_pos v.e_pos v.f_pos
-lemma card_eq : v.residueSize = v.resPrime.val ^ v.f := (pow_one _).symm
-
 open WithZero
 open scoped NNReal
 
@@ -149,18 +145,6 @@ def deg : ℕ := match v with
   | .fin w => w.deg
 
 def weight : ℝ := v.deg / (Module.finrank ℚ K : ℝ)
-
-section
-variable (w : InfinitePlace K) (z : FinPlace K)
-
-omit [NumberField K] in
-@[simp] lemma deg_inf : (inf w).deg = w.mult := rfl
-omit [NumberField K] in
-@[simp] lemma deg_fin : (fin z).deg = z.deg := rfl
-omit [NumberField K] in
-@[simp] lemma _root_.OAI.NumberTheory.Transcendence.Arith.FinPlace.place_eq : z.place = fin z := rfl
-
-end
 
 omit [NumberField K] in
 lemma deg_pos : 0 < v.deg := by

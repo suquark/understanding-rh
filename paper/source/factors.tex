@@ -1,0 +1,40 @@
+\subsection{Recording a letter and its image under an injection}\label{sec:two-factors}
+
+In a finite abelian group every decomposition of \(h\) as
+a sum has the form \((u,h-u)\). Its second entry is a bijective
+function of the first. We need a lower bound even when the total
+depends on an old index. Write \(O=(0,0)\) and
+\(e_u^K=\bigotimes_{x\in K}e_u^x\). Use the geometric price
+rules with the same logarithm base throughout the comparison.
+
+\begin{proposition}\label{prop:read}
+In a nonzero array \(T\), let the index \(i\) at \(O\)
+determine an injection \(f_i\) from \(b\) letters into a finite set.
+Take finite sets \(K_1,K_2\) containing \(O\). A \emph{read}
+appends to each entry the sum
+\(\sum_u e_u^{K_1}\otimes e_{f_i(u)}^{K_2}\), retaining
+the old indices. For the resulting array \(Y\),
+\begin{equation}\label{eq:baseline}
+  p(Y)\ge p(T)+B,\qquad B=W(K_1\cup K_2)\log b .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Scale the new positions by \(t\in[0,1]\), keeping one index
+per original position even at \(t=0\). Fix rational \(0<a<1\).
+Throughout the motion add a copy of \(i\) on \(aK_2\).
+Write \(T'\) for \(T\) with this copy and \(p_t\) for the
+price after the read as well. If \(i\) has \(r\) values, then
+\[
+ p_0=p(T'),\qquad p_a=p(T')+aB,\qquad
+ p_1\le p(Y)+aW(K_2)\log r .
+\]
+At zero append the sum locally at \(O\), or project onto
+one first letter to recover \(T'\). At \(a\) invert \(f_i\) on its image at each second site,
+sending unused basis vectors to zero. This gives an independent
+common letter. Applying \(f_i\) recovers the original pair.
+At one, match the extra copy to \(i\) at \(O\).
+Thus joint convexity \(p_a\le (1-a)p_0+ap_1\) gives
+\(p(Y)\ge p(T')+B-aW(K_2)\log r\), and \(p(T')\ge p(T)\).
+Choose \(a\) to make the loss less than half the tolerance
+and allow the other half times \(a\) before division by \(a\).
+\end{proof}

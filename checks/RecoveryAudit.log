@@ -1,0 +1,8 @@
+18 reconstruction roots checked
+RH before reconstruction
+'Disk.Recovery.reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk.Recovery.data_at_log {q : ℝ} (hq : 1 < q) (α : ℝ) (n j : ℕ) :
+  have u := ↑⌊√↑n⌋₊;
+  Disk.Recovery.data α (Real.log q) n j =
+    Disk.primeSum α (Real.log q) u (n + j) - Real.log q +
+      (√q - 1) * Real.exp (u / 2) / Disk.Recovery.wall α ^ (n + j + 1)

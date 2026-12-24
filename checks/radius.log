@@ -1,0 +1,65 @@
+PlanarPrice.pair checked 447 with bodies alone, 459 including types, 17 required proof links, 0 interface checks and 23 exclusions
+Certified.Watch.Width.coarseFamily checked 285 with bodies alone, 369 including types, 5 required proof links, 0 interface checks and 23 exclusions
+PlanarPrice.gain checked 622 with bodies alone, 634 including types, 24 required proof links, 0 interface checks and 17 exclusions
+Certified.Watch.Width.trial_exposure checked 782 with bodies alone, 855 including types, 28 required proof links, 0 interface checks and 18 exclusions
+Certified.Watch.Width.gain_of_exposure checked 148 with bodies alone, 148 including types, 1 required proof links, 0 interface checks and 9 exclusions
+Certified.Watch.Width.upper checked 224 with bodies alone, 268 including types, 5 required proof links, 2 interface checks and 5 exclusions
+Certified.Watch.Width.lower checked 242 with bodies alone, 286 including types, 6 required proof links, 2 interface checks and 5 exclusions
+Certified.Watch.trial_label checked 857 with bodies alone, 916 including types, 6 required proof links, 0 interface checks and 3 exclusions
+Certified.Watch.Direct.trial_table checked 859 with bodies alone, 919 including types, 4 required proof links, 0 interface checks and 0 exclusions
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Local.calibrated checked 190 with bodies alone, 202 including types, 1 required proof links, 1 interface checks and 5 exclusions
+Certified.RationalRead.LocalBound.FiniteDemand.TrivialFamily.column checked 947 with bodies alone, 1033 including types, 4 required proof links, 0 interface checks and 3 exclusions
+Certified.RationalRead.LocalBound.FiniteDemand.Visit.Sheet.family checked 1762 with bodies alone, 1824 including types, 7 required proof links, 0 interface checks and 3 exclusions
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.width_reading checked 431 with bodies alone, 442 including types, 2 required proof links, 0 interface checks and 9 exclusions
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.copying checked 651 with bodies alone, 683 including types, 26 required proof links, 0 interface checks and 16 exclusions
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.exact_header checked 909 with bodies alone, 916 including types, 5 required proof links, 0 interface checks and 2 exclusions
+OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.table checked 913 with bodies alone, 921 including types, 6 required proof links, 0 interface checks and 0 exclusions
+Certified.Watch.Direct.reveal_cell checked 450 with bodies alone, 473 including types, 4 required proof links, 0 interface checks and 0 exclusions
+LocalMirror.IceLane.lower_tag checked 949 with bodies alone, 956 including types, 5 required proof links, 0 interface checks and 0 exclusions
+'SharingCheck.square_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharingCheck.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Local.calibrated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Certified.RationalRead.LocalBound.FiniteDemand.TrivialFamily.column' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Certified.RationalRead.LocalBound.FiniteDemand.Visit.Sheet.family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.width_reading' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.table' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.copying' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Ice.exact_header' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharingCheck.exact_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharingCheck.Perimeter.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharingCheck.Perimeter.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarPrice.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarPrice.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarPrice.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarPrice.Frame.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarPrice.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certified.Watch.Width.coarseFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certified.Watch.Width.trial_exposure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certified.Watch.Width.gain_of_exposure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certified.Watch.Width.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certified.Watch.Width.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certified.Watch.trial_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certified.Watch.Width.Reading.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certified.Watch.Direct.exposure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certified.Watch.Direct.reveal_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalMirror.IceLane.lower_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certified.RationalRead.LocalBound.FiniteDemand.TrivialFamily.headers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Certified.RationalRead.LocalBound.FiniteDemand.Visit.Sheet.headers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

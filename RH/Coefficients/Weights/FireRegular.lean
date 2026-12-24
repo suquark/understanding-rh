@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Geometry.Sharing.Lanes.PaperBounded
 public import RH.Coefficients.Weights.FireModel
 public import RH.Coefficients.Masks.ProofRegular
@@ -19,11 +19,14 @@ namespace Cook
 variable (S : Cook R K G v₀)
 
 variable [Fintype Y] [Finite I] [Finite J]
-lemma wire (c d : Pair) (hd : d.b < 0) :
-    S.scalar c (fun _ : Unit => c + d) = value G (wireQuote S.t d) := by
-  unfold wireQuote
-  simpa only [scalar, cost, Pair.add_b, Pair.add_site, add_sub_cancel_left] using
-    fire_model_wire S.P S.j S.hnv S.ht c (c + d) (by simpa using hd)
+/-- The scalar model is evaluated in a panel. Its reading may depend on
+the price row. The recurrence uses one fixed displacement at a time. -/
+structure WireRule (S : Cook R K G v₀) where
+  quote : Pair → Panel G
+  wire (c d : Pair) : d.b < 0 →
+    S.scalar c (fun _ : Unit => c + d) = quote d
+  double (d : Pair) : d.b < 0 → quote (d+d) = quote d + quote d
+  bound (c a : Pair) : a.b < c.b → Bounded (S.scalar c (fun _ : Unit => a))
 
 /-- A joint list of linear taps costs no more than the separate lists. -/
 lemma cost_join (r : Y → Pair) (a : I → Pair) (A : I → Y → R)
@@ -37,7 +40,10 @@ lemma cost_join (r : Y → Pair) (a : I → Pair) (A : I → Y → R)
   · exact e.elim
   · exact ⟨j, rfl, rfl⟩
 
-lemma scalar_finite (c : Pair) (a : I → Pair) (ha : ∀ i, Below (a i) c) :
+variable (charge : ∀ c a : Pair, a.b < c.b → Bounded (S.scalar c (fun _ : Unit => a)))
+include charge
+
+lemma scalar_finite_by (c : Pair) (a : I → Pair) (ha : ∀ i, Below (a i) c) :
     Bounded (S.scalar c a) := by
   induction h : Nat.card I using Nat.strong_induction_on generalizing I with
   | h n ih =>
@@ -51,7 +57,7 @@ lemma scalar_finite (c : Pair) (a : I → Pair) (ha : ∀ i, Below (a i) c) :
         rcases ha i with he | hlt
         · rw [S.scalar_base _ _ (fun _ => he)]
           exact Bounded.zero
-        · exact ⟨S.scalar_nonneg c _,_,(fire_model_wire S.P S.j S.hnv S.ht c (a i) hlt).le⟩
+        · exact charge c (a i) hlt
       have hlt : Nat.card {j // j ≠ i} < n := by
         rw [← h]
         exact Finite.card_subtype_lt fun h => h rfl
@@ -65,12 +71,12 @@ lemma scalar_finite (c : Pair) (a : I → Pair) (ha : ∀ i, Below (a i) c) :
         exact ⟨.inl (), rfl, rfl⟩
       · exact ⟨.inr ⟨j, he⟩, rfl, rfl⟩
 
-lemma cost_finite {r : Y → Pair} {a : I → Pair} {A : I → Y → R}
+lemma cost_finite_by {r : Y → Pair} {a : I → Pair} {A : I → Y → R}
     (ha : Regular r a A) : Bounded (S.cost r a A) := by
   let d (y) (i : {i // A i y ≠ 0}) := a i
   have hsum : Bounded (∑ y, S.scalar (r y) (d y)) :=
     Finset.sum_induction _ Bounded (fun _ _ hx hy => hx.add hy)
-      Bounded.zero (fun y _ => S.scalar_finite _ _ (fun i => ha _ _ i.prop))
+      Bounded.zero (fun y _ => S.scalar_finite_by charge _ _ (fun i => ha _ _ i.prop))
   rw [← S.diagonal] at hsum
   apply hsum.lower (S.cost_nonneg _ _ _)
   refine S.cost_mono fun i => Taps.sum fun y _ => ?_

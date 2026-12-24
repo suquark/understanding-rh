@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Certificates.Logarithms.IssueStage
 public import RH.Certificates.Detection.RationalLimit
@@ -7,7 +8,7 @@ public import RH.Certificates.Detection.RationalLegal
 rational geometry tests are visited, with the same answers in each stage.
 No compatibility is imposed on answers at different stages. -/
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope Unified Setting FiniteRows
 open Certified Certified.Watch OneTarget Filter Topology Real
 open scoped Certified.RationalRead.Sparse
@@ -40,13 +41,6 @@ theorem check_row {n : GroundInput} {y} (hy : fits w n y) :
   rw [Test.rename_ok,sheet,Test.holds,Test.rename_ok,Test.all_ok,all_local] at h
   exact h
 
-theorem trim (q : GroundInput) (n : ℕ) {y} (hy : fits w (q.grow n) y) :
-    fits w (prefixAt n) y := by
-  unfold fits at *
-  simp only [Test.rename_ok,sheet,Test.holds,Test.all_ok,Issue.series,requests,
-    GroundInput.grow,List.filterMap_append,List.mem_append] at hy ⊢
-  exact ⟨fun x hx => hy.1 x (.inr hx),fun x hx => hy.2 x (.inr hx)⟩
-
 def reader : Price (answers w) where
   w := w
   ask c _ h := by
@@ -73,14 +67,14 @@ theorem scanned (s : Finset (Unified.Bundle K)) :
   rintro ⟨d,I,E⟩ _
   obtain ⟨j,rfl⟩ := RationalRead.job_full w d
   have wires (e : Unified.Edge) : ∀ᶠ u in answers w,
-      -(0:ℝ) ≤ recorded u.H (u.P (j.task w)) (segment K e.val) 1 := by
+      -(0:ℝ) ≤ recorded ((j.task w).hat u.H) (u.P (j.task w)) (segment K e.val) 1 := by
     let g := (index e.val.1,index e.val.2)
     have same : RationalRead.edge g.1 g.2 = e := Subtype.ext (Prod.ext e.prop.1 e.prop.2)
     filter_upwards [scanned_one w ⟨j,some (.inl g)⟩] with u h
     exact h.2.1 e (List.mem_toFinset.mpr
       (List.mem_map.mpr ⟨g,List.mem_cons_self,same⟩))
   have rule (i : Unified.Item (j.task w)) : ∀ᶠ u in answers w,
-      i.t.loss i.v.val.resPrime.val u.H (u.P (j.task w) i.v) ≤ 0 := by
+      i.t.loss i.v.val.resPrime.val ((j.task w).hat u.H) (u.P (j.task w) i.v) ≤ 0 := by
     obtain ⟨a,v,eq⟩ := Issue.completed w j i
     filter_upwards [scanned_one w ⟨j,some (.inr a)⟩] with u h
     have pay := h.2.2 (a.item w)

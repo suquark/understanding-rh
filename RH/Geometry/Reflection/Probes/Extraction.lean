@@ -9,8 +9,9 @@ import Mathlib.LinearAlgebra.Lagrange
 /-!
 # Extracting a basis leg via a tap
 
-Bose to ordinary label-copy extraction by finite interpolation, via a sector kernel.
-Used for `r:frobread`.
+For the extraction in `r:frobread`, `image_vander` interpolates
+the indicators of the signal values. The coefficient identity
+`coeff_addTap_C` isolates the requested power of the label value.
 -/
 
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Bose
@@ -46,15 +47,13 @@ private lemma image_vander {k : Type} [Field k] [DecidableEq k] (S : Finset k) :
 variable {k K L X : Type} [Field K]
 
 private lemma coeff_addTap_C (T : Bose K L X) (a : Pair) (z : L → K)
-    (t : ℝ) (w : BoseWeight K L X)
+    (t : ℝ)
     (l : L) (d : Deg X T.I) (n : ℕ) :
-    ((T.addTap a (Signal.C z)).graded t w).coeff l (splitTap.symm (d, n)) =
-      (T.graded t w).coeff l d * z l ^ n := by
-  change MvPowerSeries.coeff d.1
-      (w l * (↑((T.addTap a (Signal.C z)).powers
-        (d.2.sumElim (Finsupp.single () n)) l) : MvPowerSeries X K)) = _
-  rw [powers_addTap, Pi.mul_apply, Pi.pow_apply, Signal.C_apply, ← map_pow,
-    MvPolynomial.coe_mul, MvPolynomial.coe_C, ← mul_assoc, MvPowerSeries.coeff_mul_C]
+    ((T.addTap a (Signal.C z)).graded t).coeff l (splitTap.symm (d, n)) =
+      (T.graded t).coeff l d * z l ^ n := by
+  change ((T.addTap a (Signal.C z)).powers (d.2.sumElim (Finsupp.single () n)) l).coeff d.1 = _
+  rw [powers_addTap,Pi.mul_apply,Pi.pow_apply,Signal.C_apply,← map_pow,mul_comm,
+    MvPolynomial.coeff_C_mul,mul_comm]
   rfl
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Bose

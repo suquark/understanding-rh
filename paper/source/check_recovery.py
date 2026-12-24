@@ -44,10 +44,11 @@ for n in range(1,28):
     for j in range(1,n+1):
         unsigned = sum(F(comb(k,j-1),2**(k+1)) for k in range(j-1,n))
         assert unsigned == F(sum(comb(n,i) for i in range(j,n+1)),2**n)
-assert r"\alpha=1" in chapter and "1400" in chapter
-assert r.BITS == 2304 and r.Q == 1<<2304
-logs = r.logarithms(1400)
-coeff = list(r.counts(1400,203,logs))
+assert r"\alpha=1" in chapter and "900" in chapter
+assert r.BITS == 1024 and r.Q == 1<<1024
+logs = r.logarithms(900)
+eta = r.eta_series(900,204,logs)
+coeff = list(r.counts(eta,logs[2]))
 fine = re.findall(r"^\s*(\d+)\s*&\s*(\d+\.\d+)\s*&\s*(\d+\.\d+)\\\\", chapter, re.M)
 assert [int(row[0]) for row in fine] == [12,24,48,96,200], fine
 for order, re_text, im_text in fine:
@@ -61,7 +62,9 @@ centre = re.findall(r"s_0\s*=\s*(\d+\.\d+)\s*\+\s*(\d+\.\d+)",chapter)
 assert len(centre) == 1
 assert [F(v) for v in centre[0]] == [F(a,10**28) for a in (real,imag)]
 assert F(1,2) == F(real,10**28)
-assert comb(30,15) < 2**30 and F(15,2) < 13*F(2,3)
+assert F(10,3)**2 < 12
+assert F(571,40)+F(1,8) == 48*F(3,10)
+assert 2**262 * F(3,10)**205 / (1-F(3,10)) < F(1,2**93)
 radius = F(1,2**80)
-assert F(1,2**85) + 2**50*(8*radius)**2/(1-8*radius) < radius/2
-print(r.verify_disk(real,imag,10**28,logs))
+assert F(1,2**85) + 2**21*(8*radius)**2/(1-8*radius) < radius/2
+print(r.verify_disk(real,imag,10**28,eta))

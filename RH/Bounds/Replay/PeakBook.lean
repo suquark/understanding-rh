@@ -1,3 +1,4 @@
+-- Modified for the v2 source cleanup. See NOTICE.
 module
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Data.Nat.Pairing
@@ -8,7 +9,7 @@ public import RH.Certificates.Unified.UnifiedForms
 public import RH.Prices.Places.Projection.Live
 
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open Certified Certified.Watch OneTarget Filter Topology Real
 open scoped Classical
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.Unified.Ceiling

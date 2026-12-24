@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Certificates.Detection.RationalView
 import Mathlib.Tactic.Linarith
@@ -5,7 +6,7 @@ import Mathlib.Tactic.Linarith
 /-! Each original geometric request is met to any prescribed accuracy.
 At fixed mesh size the number of rational requests is finite. -/
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope Unified Setting FiniteRows
 open Certified Certified.Watch OneTarget Filter Topology Real
 open scoped Classical
@@ -32,8 +33,8 @@ theorem all_rules {t : Test (Obj K Plane)} (a : Recipe t) {δ : ℝ} (hd : 0 < �
     filter_upwards [h.mul (grid_map _ (grid_site n) x) (grid_map _ (grid_site n) y)
       ((Obj.map_eq_zero _ _).not.mpr c) ((Obj.map_eq_zero _ _).not.mpr d)] with u hu
     simpa only [Test.eq_ok,Lin.eval,Function.comp_apply,map_mul,hu,sub_self,abs_zero] using hd.le
-  | linear x f g ha hb =>
-    filter_upwards [h.blend x f g ha hb hd] with n hn
+  | linear x f g ha hb hs =>
+    filter_upwards [h.blend x f g ha hb hs hd] with n hn
     filter_upwards [hn] with u hu
     exact (Test.le_ok ..).mpr (sub_le_iff_le_add'.mpr hu)
   | wire a b A _ _ l k =>

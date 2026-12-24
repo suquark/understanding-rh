@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Geometry.Sharing.Bounds.PaperBranch
 public import RH.Coefficients.Bose.Face
@@ -19,25 +20,25 @@ variable {F : Type} [Field F] (j : R →+* F)
 lemma plain_face_lin [Fintype Y] (l : L) (a : Y → R) {w : X → ℝ} {f : Y → X}
     {c : ℝ} (hf : ∀ y, w (f y) = c) :
     IsFace w c
-      (plainSeries j l (Signal.lin a (fun y => Signal.var (f y))))
-      (plainSeries j l (Signal.lin a (fun y => Signal.var (f y)))) := by
+      (Signal.atLabel j l (Signal.lin a (fun y => Signal.var (f y))))
+      (Signal.atLabel j l (Signal.lin a (fun y => Signal.var (f y)))) := by
   rw [Signal.lin, map_sum]
   refine IsFace.sum fun y _ => ?_
-  rw [Algebra.smul_def, map_mul, plainSeries_var]
-  change IsFace w c (plainSeries j l (Signal.C (fun _ => a y)) * _) (plainSeries j l (Signal.C _) * _)
-  rw [plainSeries_C, ← hf y, ← zero_add (w (f y))]
+  rw [Algebra.smul_def, map_mul, Signal.atLabel_var]
+  change IsFace w c (Signal.atLabel j l (Signal.C (fun _ => a y)) * _) (Signal.atLabel j l (Signal.C _) * _)
+  rw [Signal.atLabel_C, ← hf y, ← zero_add (w (f y))]
   exact (IsFace.const _ _).mul (IsFace.var _ _)
 
-lemma plain_face_rename [Finite Y] (l : L) {w : X → ℝ} {f : Y → X}
+lemma plain_face_rename (l : L) {w : X → ℝ} {f : Y → X}
     (hf : ∀ y, w (f y) = 0) (z : Signal R L Y) :
-    IsFace w 0 (plainSeries j l (Signal.rename f z)) (plainSeries j l (Signal.rename f z)) := by
-  rw [plainSeries_rename]
+    IsFace w 0 (Signal.atLabel j l (Signal.rename f z)) (Signal.atLabel j l (Signal.rename f z)) := by
+  rw [Signal.atLabel_rename]
   exact .rename_zero hf _
 
 section
 variable (T : Bose R L X) (w : X → ℝ) (c : T.I → ℝ)
   (z : T.I → Signal R L X)
-  (hz : ∀ l i, IsFace w (c i) (plainSeries j l (T.tap i)) (plainSeries j l (z i)))
+  (hz : ∀ l i, IsFace w (c i) (Signal.atLabel j l (T.tap i)) (Signal.atLabel j l (z i)))
 
 include hz
 
@@ -47,7 +48,7 @@ lemma plain_face (l : L) (d : Deg X T.I) :
       (T.plain j l d) (({ T with tap := z } : Bose R L X).plain j l d) := by
   let U := { T with tap := z }
   have hp (e : T.I →₀ ℕ) : IsFace w (Finsupp.weight c e)
-      (plainSeries j l (T.powers e)) (plainSeries j l (U.powers e)) := by
+      (Signal.atLabel j l (T.powers e)) (Signal.atLabel j l (U.powers e)) := by
     induction e using Finsupp.induction_linear with
     | zero =>
       rw [map_zero, powers_zero, powers_zero, map_one]

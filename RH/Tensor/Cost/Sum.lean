@@ -125,11 +125,6 @@ lemma prod_positions {M : Type*} [CommMonoid M] {n : ℕ} (v : Fin n → Bool �
   · exact Finset.prod_congr rfl fun i hi => by rw [show f i = true by simpa [onePositions] using hi]
   · exact Finset.prod_congr rfl fun i hi => by rw [show f i = false by simpa [onePositions] using hi]
 
-lemma sum_bool_word {M : Type*} [AddCommMonoid M] (v : Bool → M) {n : ℕ} (f : Fin n → Bool) :
-    ∑ i, v (f i) = (countOnes f).val • v true + (n-(countOnes f).val) • v false := by
-  simpa only [Finset.sum_const,Finset.card_compl,Fintype.card_fin,countOnes] using
-    sum_positions (fun _ => v) f
-
 /-- The r-th coefficient of the n-fold tensor power of B + zA. -/
 def binaryPart (v : Bool → X → K) {n : ℕ} (r : Fin (n+1)) :=
   ∑ f : BinaryWords r, tpi (fun i => v (f.val i))
@@ -142,12 +137,6 @@ lemma sum_parts (v : Bool → X → K) (n : ℕ) (x : Fin n → X) :
     (Fintype.sum_fiberwise countOnes (fun f => tpi (fun i => v (f i)) x)).symm
 
 namespace BinaryWords
-theorem inhabited {n : ℕ} (r : Fin (n+1)) : Nonempty (BinaryWords r) := by
-  obtain ⟨s,_,h⟩ := Finset.exists_subset_card_eq (s:=Finset.univ (α:=Fin n))
-    (n:=r.val) (by simpa using Nat.le_of_lt_succ r.isLt)
-  let f (i : Fin n) := decide (i ∈ s)
-  have e : onePositions f = s := by ext i; simp [onePositions,f]
-  exact ⟨f, Fin.ext (by simp [countOnes,e,h])⟩
 
 def select {n k : ℕ} (s : Finset (Fin n)) (h : s.card = k) (x : Fin n → X) :
     Fin k → X := fun i => x (s.orderEmbOfFin h i)
@@ -268,18 +257,21 @@ lemma sum_at (L : Layout S X) (t : Bool → X → K)
 fit the budget. The same finite alphabet then handles all multiples of J. -/
 lemma tx_sum (L : Layout S X) (t : Bool → X → K)
     (g : I → S) (h : L.supp ⊆ Set.range g)
-    (V : Set (Obj K S))
+    (V : Set (Obj K S)) (live : Live V)
     (hV : ∀ j, (Raw.of L (t j)).obj * (Raw.label K g Bool).obj ∈ V) :
     CertifiedOrder {(Raw.of L (∑ j, t j)).obj} V := by
-  rintro T _ _ f _ rfl m s z r c k hc hk
-  let J := polyLength m 1 k
+  rintro T _ _ f _ rfl m s z r
+  by_cases hz : z = 0
+  · rw [hz]; exact CertifiedSpan.zero _
+  have hs := left_ne_zero_of_mul (r.ne hz)
+  apply CertifiedSpan.of_blocks ((Live.singleton hs).mul ((live.map f).pow m))
+  intro c e hc he
+  let J := polyLength m 1 (2*e)
   have pos : 0 < J := polyLength_pos ..
-  obtain ⟨D,fin,sub,test⟩ := sum_at L t g h V hV f m s z r J pos
-  refine ⟨D,sub,J,pos,0,?_⟩
-  rw [one_mul]
-  refine Runs.direct fin test ?_
+  apply BlockTests.of_single he pos (sum_at L t g h V hV f m s z r J pos)
   rw [bits_le_iff,Fintype.card_fin,Nat.mul_comm m]
-  simpa only [pow_one] using (poly_at m (d:=1) (n:=J) hk le_rfl)
+  simpa only [pow_one] using (poly_at m (d:=1) (n:=J) (k:=2*e) (by positivity) le_rfl)
 
 end Sum
+
 end OAI.NumberTheory.Transcendence.Schanuel.TensorPrice

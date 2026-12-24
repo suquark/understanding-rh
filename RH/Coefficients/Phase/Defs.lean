@@ -1,115 +1,79 @@
-module
 -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
-public import RH.Coefficients.Bose.Defs
-public import RH.Coefficients.Phase.PhaseMaximum
+module
+public import RH.Coefficients.Net.NetSoft
 
-/-!
-# Tag certificates
+/-! A tag is a finite derivation. Only the two-line congruences are
+charged. A predicate on the list of available congruences lets the
+price proof choose that list before selecting the scale or any sector. -/
+@[expose] public noncomputable section
+namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Bose
+variable {R L X : Type} [CommRing R] {p : ℕ} {T : Bose R L X}
 
-As in ERH "Frobenius and the pressure of a product", certificates record how
-much a signal can be lowered in local pressure comparisons. The tags are natural
-numbers. The counting bound on a tag is not built into the certificate, only
-needed at the pressure theorem (`n ≤ p`). A certificate at a high tag, even
-above `p`, can be used at any smaller tag.
+namespace Net
+structure Seed (T : Bose R L X) (p : ℕ) where
+  x : L → R
+  u : Signal R L X
+  v : Signal R L X
+  A : Pair
+  B : Pair
+  hu : T.Taps u A
+  hv : T.Taps v B
+  eq : Signal.C x = u + v
+  h : ∀ l, (p : R) ∣ x l ^ p - x l
+  neg : A.b < 0
+  pos : 0 < B.b
 
-We implement only the product rules for **constant profiles**, as needed in
-"From spectral cuts to finite certificates". The two-sided product rule has positivity constraints
-including zero constant term for one of the input signals; these will simplify
-the formal series substitutions in the comparison. In the application, that input
-is a row variable.
--/
+def Seed.profile (s : Seed T p) := (s.A.pl ⊓ s.B.pl).rescale (p : ℝ)
 
-namespace OAI.NumberTheory.ExtendedRiemannHypothesis
-open Pressure.Exchange.SimpleMask LocalData
+inductive Derivation (T : Bose R L X) (p : ℕ) (allow : Seed T p → Prop) :
+    ℕ → Signal R L X → PL → Prop
+  | read {n x f} (hx : Soft T x f) : Derivation T p allow n x f
+  | two (s : Seed T p) (hs : allow s) : Derivation T p allow 1 (Signal.C s.x) s.profile
+  | add {n x y f g} (hx : Derivation T p allow n x f) (hy : Derivation T p allow n y g) :
+      Derivation T p allow n (x+y) (f ⊓ g)
+  | sup {n x f g} (hx : Derivation T p allow n x f) (hy : Derivation T p allow n x g) :
+      Derivation T p allow n x (f ⊔ g)
+  | mono {n x f g} (hx : Derivation T p allow n x f) (h : g ≤ f) : Derivation T p allow n x g
+  | smul {n x f} (hx : Derivation T p allow n x f) (r : R) : Derivation T p allow n (r • x) f
+  | mul_profile {n x y} {f g h : PL} (hx : Derivation T p allow n x f) (hy : Net.Soft T y g)
+      (split : ∀ P Q, h (P+Q) ≤ f P + g Q) : Derivation T p allow n (x*y) h
+  | joint {a b x y} {f g w k h : PL}
+      (hx : Derivation T p allow a x f) (hy : Derivation T p allow b y g)
+      (wx : Soft T x w) (zy : Soft T y k)
+      (left : ∀ P Q, h (P+Q) ≤ f P + k Q)
+      (right : ∀ P Q, h (P+Q) ≤ w P + g Q) :
+      Derivation T p allow (a+b) (x*y) h
 
-@[expose] public section
+end Net
 
-/-- This list of instructions ignores signal values, number fields and
-temperatures. A binary sum is kept distinct from a maximum of two tests. -/
-inductive Fee
-  | free
-  | plus (left right : Fee)
-  | copies (m n : ℕ) (left right : Fee)
-  | pair (c : ℝ) (anchor : Pair) (left right : Fee)
-
-noncomputable def Fee.eval : Fee → ℝ → ℝ
-  | .free => 0
-  | .plus u v => fun d => u.eval d + v.eval d
-  | .copies m n u v => fun d => m * u.eval (d/2) + n * v.eval (d/2)
-  | .pair c C u v => pairFee c C u.eval v.eval
-
-namespace Bose
-variable {R L X : Type} [CommRing R]
-
-inductive Receipt (T : Bose R L X) (p : ℕ) : ℕ → Signal R L X → PL → Fee → Prop
-  | bottom {x f} : Receipt T p 0 x f .free
-  | read {n x f} (hx : T.Read x f) : Receipt T p n x f .free
-  | dvd {n x f} (h : (p : Signal R L X) ∣ x) : Receipt T p n x f .free
-  | frob {x z} {f g : PL} (hz : T.Read z g) (h : (p : Signal R L X) ∣ x ^ p - z)
-      (hfg : ∀ P, p * f P ≤ g (p • P)) : Receipt T p 1 x f .free
-  | add {n x y f g A B} (hx : Receipt T p n x f A) (hy : Receipt T p n y g B) :
-      Receipt T p n (x+y) (f ⊓ g) (.plus A B)
-  | sup {n x f g A B} (hf : Receipt T p n x f A) (hg : Receipt T p n x g B)
-      {s t : Rows} (hs : s.Holds f) (ht : t.Holds g) :
-      Receipt T p n x (f ⊔ g) (.copies (Fintype.card s.I) (Fintype.card t.I) A B)
-  | mono {n x f g A} (hx : Receipt T p n x f A) (h : g ≤ f) : Receipt T p n x g A
-  | smul {n x f A} (hx : Receipt T p n x f A) (r : R) : Receipt T p n (r • x) f A
-  | mul {n x y c A} (hx : Receipt T p n x (.const c) A) (hy : T.Taps y 0) :
-      Receipt T p n (x*y) (.const c) A
-  | mul_add {a b x y c A B} {u : Pair}
-      (hx : Receipt T p a x (.const c) A) (hy : Receipt T p b y (.const c) B)
-      (xt : T.Taps x 0) (yt : T.Taps y 0) (hc : 0 < c)
-      (hx0 : ∀ l, MvPolynomial.constantCoeff (x l) = 0)
-      (hu : T.Taps x u) (huc : c ≤ u.b) :
-      Receipt T p (a + b) (x * y) (.const c) (.pair c u A B)
-
-/-- Asking whether a signal has tag n leaves its fee unspecified.
-The proof records one fee for the whole argument. -/
 def Tag (T : Bose R L X) (p n : ℕ) (x : Signal R L X) (f : PL) : Prop :=
-  ∃ A, T.Receipt p n x f A
+  Net.Derivation T p (fun _ => True) n x f
 
 namespace Tag
+variable {n : ℕ} {x y : Signal R L X} {f g : PL} {c : ℝ}
 
-variable {T : Bose R L X} {p n : ℕ} {x y : Signal R L X} {f g : PL} {c : ℝ}
+lemma read (hx : T.Read x f) : Tag T p n x f := Net.Derivation.read (.read hx)
+lemma ordinary (hx : Net.Soft T x f) : Tag T p n x f := Net.Derivation.read hx
+lemma two {z : L → R} {u v : Signal R L X} {A B : Pair}
+    (hu : T.Taps u A) (hv : T.Taps v B) (eq : Signal.C z = u + v)
+    (h : ∀ l, (p : R) ∣ z l ^ p - z l) (neg : A.b < 0) (pos : 0 < B.b) :
+    Tag T p 1 (Signal.C z) ((A.pl ⊓ B.pl).rescale (p : ℝ)) :=
+  Net.Derivation.two ⟨z,u,v,A,B,hu,hv,eq,h,neg,pos⟩ True.intro
 
-lemma bottom : T.Tag p 0 x f := ⟨_,.bottom⟩
-lemma read (hx : T.Read x f) : T.Tag p n x f := ⟨_,.read hx⟩
-lemma dvd (hx : (p : Signal R L X) ∣ x) : T.Tag p n x f := ⟨_,.dvd hx⟩
-lemma frob {z : Signal R L X} (hz : T.Read z g) (h : (p : Signal R L X) ∣ x ^ p - z)
-    (hfg : ∀ P, p * f P ≤ g (p • P)) : T.Tag p 1 x f := ⟨_,.frob hz h hfg⟩
-
-lemma add (hx : T.Tag p n x f) (hy : T.Tag p n y g) : T.Tag p n (x+y) (f ⊓ g) := by
-  obtain ⟨_,u⟩ := hx
-  obtain ⟨_,v⟩ := hy
-  exact ⟨_,.add u v⟩
-
-lemma sup (hx : T.Tag p n x f) (hy : T.Tag p n x g) : T.Tag p n x (f ⊔ g) := by
-  obtain ⟨_,u⟩ := hx
-  obtain ⟨_,v⟩ := hy
-  obtain ⟨s,hs⟩ := tests f
-  obtain ⟨t,ht⟩ := tests g
-  exact ⟨_,.sup u v hs ht⟩
-
-lemma mono (hx : T.Tag p n x f) (h : g ≤ f) : T.Tag p n x g :=
-  hx.imp fun _ u => u.mono h
-
-lemma smul (hx : T.Tag p n x f) (r : R) : T.Tag p n (r • x) f :=
-  hx.imp fun _ u => u.smul r
-
-lemma mul (hx : T.Tag p n x (.const c)) (hy : T.Taps y 0) : T.Tag p n (x*y) (.const c) :=
-  hx.imp fun _ u => u.mul hy
-
-lemma mul_add {a b : ℕ} {u : Pair}
-    (hx : T.Tag p a x (.const c)) (hy : T.Tag p b y (.const c))
-    (xt : T.Taps x 0) (yt : T.Taps y 0) (hc : 0 < c)
-    (hx0 : ∀ l, MvPolynomial.constantCoeff (x l) = 0)
-    (hu : T.Taps x u) (huc : c ≤ u.b) :
-    T.Tag p (a + b) (x * y) (.const c) := by
-  obtain ⟨_,s⟩ := hx
-  obtain ⟨_,t⟩ := hy
-  exact ⟨_,.mul_add s t xt yt hc hx0 hu huc⟩
-
+lemma add (hx : Tag T p n x f) (hy : Tag T p n y g) : Tag T p n (x+y) (f ⊓ g) :=
+  Net.Derivation.add hx hy
+lemma sup (hx : Tag T p n x f) (hy : Tag T p n x g) : Tag T p n x (f ⊔ g) :=
+  Net.Derivation.sup hx hy
+lemma mono (hx : Tag T p n x f) (h : g ≤ f) : Tag T p n x g := Net.Derivation.mono hx h
+lemma smul (hx : Tag T p n x f) (r : R) : Tag T p n (r • x) f := Net.Derivation.smul hx r
+lemma mul_profile {h : PL} (hx : Tag T p n x f) (hy : Net.Soft T y g)
+    (split : ∀ P Q, h (P+Q) ≤ f P + g Q) : Tag T p n (x*y) h :=
+  Net.Derivation.mul_profile hx hy split
+lemma joint {a b : ℕ} {w k h : PL} (hx : Tag T p a x f) (hy : Tag T p b y g)
+    (wx : Net.Soft T x w) (zy : Net.Soft T y k)
+    (left : ∀ P Q, h (P+Q) ≤ f P + k Q)
+    (right : ∀ P Q, h (P+Q) ≤ w P + g Q) : Tag T p (a+b) (x*y) h :=
+  Net.Derivation.joint hx hy wx zy left right
 end Tag
-end Bose
+end OAI.NumberTheory.ExtendedRiemannHypothesis.Bose
 end
-end OAI.NumberTheory.ExtendedRiemannHypothesis

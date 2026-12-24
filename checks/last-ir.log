@@ -1,0 +1,6 @@
+'UniformDigits.Weight.Program.leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Weight.Table.Terms.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Weight.Table.Terms.E_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Weight.Table.Terms.lane_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformDigits.Weight.Table.Terms.least_adjusted' depends on axioms: [propext, Classical.choice, Quot.sound]
+26 integer roots, 141 IR declarations, 25 listed externals

@@ -51,10 +51,6 @@ lemma map₂ (hx : V.Holds s x) (hy : V.Holds s y) (f : X → Y → Z) :
     V.Holds s (fun e => f (x e) (y e)) :=
   (hx.pair hy).map (fun z => f z.1 z.2)
 
-lemma congr (hx : V.Holds s x) {x' : E → X} (h : ∀ e, x e = x' e) :
-    V.Holds s x' :=
-  funext h ▸ hx
-
 lemma mono (hx : V.Holds s x) (h : V ≤ W) : W.Holds s x := by
   induction hx with
   | actual hx => exact .actual fun _ _ e => hx (h e)
@@ -133,15 +129,6 @@ lemma map₂ (hx : V.HoldsOn S x) (hy : V.HoldsOn S y) (f : X → Y → Z) :
 
 lemma mono (hx : V.HoldsOn S x) (h : V ≤ W) : W.HoldsOn S x :=
   fun s hs => (hx s hs).mono h
-
-lemma comap (hx : V.HoldsOn S x) (f : E' → E) :
-    (V.comap f).HoldsOn S (fun e => x (f e)) :=
-  fun s hs => (hx s hs).comap f
-
-lemma pull {f : E' → E} {W : View Plane E'}
-    (hx : V.HoldsOn S x) (h : V.comap f ≤ W) :
-    W.HoldsOn S (fun e => x (f e)) :=
-  (hx.comap f).mono h
 
 lemma subset {T : Set Plane} (hx : V.HoldsOn S x) (h : T ⊆ S) : V.HoldsOn T x :=
   fun s hs => hx s (h hs)

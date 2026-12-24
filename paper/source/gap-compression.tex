@@ -1,197 +1,340 @@
-\sect{Compressing a product of panels}{sec:compress}
-Recall that a panel is a network drawn in a disk with numbered terminals on the boundary. For each assignment of the terminal bits it gives a signed sum over the internal choices. Inside a panel we will use \secref{sec:patch} on connected parts
-that contain no terminals. A part with few external ports needs few
-new vertices. The terms at either end of the exponent range may
-need wider vertices. In a large product, a single such term can be harmless. We must limit their number without taking absolute values of all the other large terms. A second issue is the description of the result. Listing separately every graph in a repeated expansion would cost more than the original calculation.
+\sect{Bounds on volume and error in a compression step}{sec:compress}
+A disk with \(s\) cut ports uses at most \(3s\) vertices.
+To control the widths, we bound the number of large exponents
+in a product of expansions \eqref{eq:patch}.
 
-\begin{example}\label{ex:clipping}
-Suppose the first factor has a small alternative \(2^{-10}\). The second has the three alternatives \(2^8,-2^8,1\). We ask what error we make by omitting the small alternative in the first factor. The two large terms in the second factor cancel. Disregarding the signs after expansion gives an error estimate larger by a factor of 513. The calculation below will make the same cancellation available even when the individual signs are unknown. One retains the value of the unsplit table.
-\end{example}
+\begin{example}[Denominators in a product]\label{ex:clipping}
+Take a scalar entry in the division formula of
+Lemma~\ref{lem:patch}. Choose \(q=8,\ X=5,\ Y=-1\). The equality
+\[
+       8X=23Y+64-1,\qquad 23=16+4+2+1
+\]
+gives four copies of the same narrow table \(Y\), with weights
+\(2,1/2,1/4,1/8\). The quotient \(1\) contributes \(8\) and
+the remainder \(-1\) contributes \(-1/8\).
+Figure~\ref{fig:exponentrange} groups the six terms by
+denominator, as needed when multiplying several expansions.
+
+\art{fig:exponentrange}{\pic{}
+\node[tagx]at(56,78){Denominator};
+\node[tagx]at(161,78){Narrow disk};
+\node[tagx]at(264,78){Wide disk};
+\node[tagx]at(377,78){Row value};
+\draw[ln](5,68)--(423,68);
+\foreach \y/\den/\narrow/\wide/\val in {56/1/-2/8/6,41/2/-1/0/{-1/2},26/4/-1/0/{-1/4},11/8/-1/-1/{-2/8}}{
+ \node at(56,\y){\(\den\)};
+ \node at(161,\y){\(\narrow\)};
+ \node at(264,\y){\(\wide\)};
+ \node at(377,\y){\(\val\)};}
+\stoppic}{Add the two numerators in each row and divide by
+its denominator. The total is \(6-1/2-1/4-2/8=5\).
+Only the quotient and the remainder need the full boundary word.}
+
+In Figure~\ref{fig:exponentrange} multiply the first row by
+the sum of the first two rows and divide by four. This gives
+\((8-2)(8-2-1/2)/4\). Group \(8,-2\) before taking absolute
+values, since they have the same denominator.
 
 \art{fig:clip}{\pic{}
-\node[tagx,anchor=west]at(0,119){Individual products};
-\node[tagx,anchor=west]at(238,119){Error from omitting \(2^{-10}\)};
-\draw[ln](218,1)--(218,124);
-\foreach \yy/\expr/\out/\a/\b/\co in {91/{2^{-10}\cdot 2^8}/{1/4}/147/193/graphite,67/{2^{-10}\cdot(-2^8)}/{-1/4}/101/147/graphite,43/{2^{-10}\cdot1}/{1/1024}/147/147.1796875/accent}{
-\node[anchor=east]at(87,\yy){\(\expr\)};
-\draw[ln](98,\yy)--(196,\yy);
-\draw[\co,line width=4pt](\a,\yy)--(\b,\yy);
-}
-\draw[graytext,dashed](147,35)--(147,101);
-\node[lab]at(147,28){\(0\)};
-\node[text=graphite,anchor=west]at(157,100){\(1/4\)};
-\node[fill=white,text=graphite,anchor=west]at(152,67){\(-1/4\)};
-\node[fill=white,text=kept,anchor=west]at(152,43){\(1/1024\)};
-\node[anchor=west]at(0,7){Sum of moduli \(\;=513/1024\)};
-\fill[pale](245,78)rectangle(277,101);
-\fill[pale](294,78)rectangle(330,101);
-\fill[keptfill](349,78)rectangle(380,101);
-\node at(235,89){\(2^{-10}\big(\)};
-\node at(390,89){\(\big)\)};
-\node at(261,89){\(2^8\)};
-\node at(285,89){\(+\)};
-\node at(312,89){\(-2^8\)};
-\node at(340,89){\(+\)};
-\node at(365,89){\(1\)};
-\draw[graytext](261,76)--(261,67)--(312,67)--(312,76);
-\node[lab]at(287,58){sum \(0\)};
-\draw[arr,draw=accent](365,76)--(365,41)--(327,41);
-\node[anchor=east]at(324,41){\(2^{-10}\cdot 1\)};
-\node[anchor=west]at(238,7){Modulus of sum \(\;=1/1024\)};
-\stoppic}{The error from dropping \(2^{-10}\) in the first
-factor includes all three choices in the second. The bars share
-one linear scale. On the right the terms \(2^8\) and \(-2^8\)
-cancel before we bound the modulus. In \eqref{eq:coupledclip}
-we group by the set of parts using small alternatives.}
+\node[lab]at(40,96){\(ab/4\)};
+\node[lab]at(143,117){Denominator 4};
+\node[lab]at(254,117){Denominator 8};
+\node at(110,96){\(8\)};
+\node at(176,96){\(-2\)};
+\node at(254,96){\(-1/2\)};
+\draw[ln](7,81)--(286,81);
+\draw[ln](76,111)--(76,16);
+\draw[dashed,graphite](213,111)--(213,16);
+\node at(40,62){\(8\)};
+\node at(40,30){\(-2\)};
+\foreach \x/\y/\z in {110/62/{16},176/62/{-4},254/62/{-1},110/30/{-4},176/30/{1},254/30/{1/4}}{
+ \node at(\x,\y){\(\z\)};}
+\foreach \x/\y in {110/62,176/62,110/30}{
+ \draw[graphite,line width=.8pt] (\x-14,\y-10) rectangle (\x+14,\y+10);}
+\node[lab]at(143,3){Sum \(9\)};
+\node[lab]at(254,3){Sum \(-3/4\)};
+\node[tagx]at(361,100){All six terms};
+\node at(361,78){\(33/4\)};
+\node[tagx]at(361,49){After deletion};
+\node at(361,27){\(1/4\)};
+\draw[ln](299,110)--(299,15);
+\stoppic}{Each entry is one product, including the factor \(1/4\).
+The dashed line separates the two choices of denominators
+before cancellation. The boxed products have positive total
+exponent. Removing them changes the sum by \(8\).}
+\end{example}
 
-\head{Records for a signed sum}
-A record gives a vertex with four ordered pairs, now called sockets, a weight in \(\{0,\pm1\}\), optionally a terminal number and bit, and a short list of integer contributions. An assembly is a multiset of records. It is balanced if for every ordered pair the number of occurrences as a socket equals the number for the reverse pair. We can then match the ports by an involution, taking symmetric pairs as stubs. We use lists of allowed records with the following property.
+\head{Records and groups}
+A record gives a vertex with four ordered pairs called sockets,
+a weight \(0,\pm1\), an integer waiting time, a root flag,
+a display at a protected vertex, and integer contributions
+to running totals. A root is protected. Give different choices
+different record names, even if their other fields agree.
+A multiset of records is balanced when the two orders of each
+socket occur equally often. Match reverse pairs, taking symmetric
+sockets as stubs. Our lists have the following property.
+
 \begin{quote}
-A nonempty balanced multiset with at most one occurrence of terminal 0 gives a panel on the specified terminal list. All oriented sockets in that assembly are distinct.
+A nonempty balanced multiset with at most one root has one
+root and gives a connected graph. All its oriented sockets
+are distinct.
 \end{quote}
-A root means an occurrence of terminal zero.
-Keep the name of a record as part of its description, even when
-two choices give the same numerical fields.
-In particular, if we require one root then the wiring is forced. Distinct ports cannot have the same ordered socket, so each record occurs at most once. We count the multiset once, with no factor for its order. A panel with fixed wiring has this presentation. Give every port its own name and the name of its mate, in that order, together with its two numerical messages. Permit one record per vertex state, checking the equality
-of the numerical coordinates at any fixed port. A different
-nonstub mate has a different port name even on the same vertex. Matching forces equal multiplicities at the two ends of every edge. Connectivity and the single root force all multiplicities to be one.
 
-We use powers of two \(h=2^T\) with \(T\to\infty\). Put
-\[
-                 \ell=h^{10^6},\qquad N=2^\ell,\qquad D=N^2 .
-\]
-Here \(D=N^2\) bounds the exponents in the next two sections.
-The denominator in our four-site test is \(D_\square\).
-A truth table on \(o(\ell)\) arguments fits in \(N\) bits,
-while an individual word of length polynomial in \(h\) can be much
-longer than \(\ell\).
+Thus the wiring is forced and no record repeats. We count
+the multiset once. In both applications the protected
+vertices form the terminal path of \secref{sec:separator}.
+Display its length, the index starting at zero and the bit
+at that index. Require the same length along the path.
 
-\begin{lemma}[Compression]
-Fix a positive integer \(m\).\label{lem:compression} The parameters below determine
-\(D_\square,R_\square\) from \(m\) alone. Given positive integers
-\(t,z\) and a stride \(\sigma\ge1\), the following implication
-holds for every sufficiently large integer \(T\). Set \(h=2^T\)
-and assume \eqref{eq:side-layer} at the \(T\) lengths
-\eqref{eq:gap-blocks} with
-\[
-             w=2h^{t+1}4096^i,\qquad 0\le i<T.
-\]
-Take any finite library of panels, each with at least one
-terminal, at most \(h^m\) vertices and width at most \(h^t\).
-Put \(S=Nh^z\). Each type of panel then has a list of records
-as above, with the following common specifications.
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item The record and each socket can be specified in at most \(h^{t+20}\) bits. Each record contributes to \(O(T)\) integer sums. Each contribution has \(O(T)\) bits, with constants allowed to depend on \(m,t,z\).
-\item Take any tuple from the library with repetitions and with at most \(S\) terminals in total. Fix all its terminal bits. For any integer \(j\le0\), let \(P\) be the product of its original panel values. Then
-\begin{equation}\label{eq:compressed}
-      2^j P\simeq_{2^{-Sh}}\sum_{\text{accepted assemblies}}
-                      2^{j+\sum e}\prod \text{weights}.
+For a fixed connected graph with one root use one record
+per vertex state. Name both ports in order, local first,
+and append the numerical messages. At a stub repeat the
+name and require equal messages. Erasing messages preserves
+balance. Thus vertex counts agree along edges and the root
+forces multiplicity one.
+
+At width \(w\), assign each vertex a waiting time
+\(0\le r\le K\) and volume \(Q_0^r\). Allow at most
+\(2^{(r+1)w}\) record types of waiting time at most \(r\).
+Increasing the width to \(4096w\) allows us to reduce a
+positive waiting time by one, dividing its volume by \(Q_0\).
+Terminals keep their displays. To preserve a report for
+checking outside the group, raise the vertex's waiting time
+to at least one before the round, adding at most \(Q_0\) units.
+
+Let \(V\) bound the old volume. To reduce it by \(a\ge2\),
+allow \(V/(4a)\) for each of four contributions.
+Take \(K=K(12a)\) from Lemma~\ref{lem:separator}.
+In a part of volume \(v\ge Q_0\) with a waiting vertex we
+want \(v/Q_0+K\le v/(4a)\). A disk with \(12K\) vertices
+of waiting time \(K\) costs \(12KQ_0^K\). Set
+\begin{equation}\label{eq:shrinkparams}
+ \begin{aligned}
+ Q_0&=4a(K+1),& B&=48aKQ_0^K,\\
+ C&=12000K(K+1),& J&=16B(C+2).
+ \end{aligned}
 \end{equation}
-The sum runs over tuples with one balanced assembly per panel. Each assembly must have one root and display the prescribed bits. One contribution \(e\) records exponent changes. Acceptance also tests \(O(T)\) linear inequalities in the aggregate sums and \(j\), the same for all tuples. Their limits have \(O(\ell)\) bits.
-\item Every accepted tuple has at most \(Sh\) records and \(-D\le j+\sum e\le0\).
-\end{enumerate}
-The lists, including the tests, can be chosen before the tuple,
-\(j\), or any terminal bit is given. The lower threshold for \(h\)
-is uniform in the library. It may depend on the fixed integers and
-the stride.
+Since \(12KQ_0^K=B/(4a)\), we can afford \(V/B\) such disks.
+The exponent cutoff determined by \(J\) enforces this bound,
+with \(C\) accounting for the states in one disk.
+
+\head{Input to a round}
+A term has an ordered family of groups. Each group is a
+nonempty balanced multiset with one root. Its graph has
+\(\gamma=0\). Fix the terminals and their displayed bits.
+We can also specify tests on the multisets of reports and on
+the sums of integer columns of the records. One column gives
+the exponent \(j\), including a fixed exterior contribution.
+The term has weight \(2^j\) times the product of its signs.
+Every term passing the tests must have \(j\le0\).
+
+Put \(W=2w\). Let \(V\) bound the volume after raising the
+waiting times for reports. Let \(s_*\) be the total number
+of terminals. The input bounds are
+\begin{equation}\label{eq:compressed}
+ \sum_v Q_0^{r_v}\le V,\qquad 4aK s_*\le V .
+\end{equation}
+The sum is over all vertex occurrences. We assume that the
+description of a part, without its numerical states, takes
+\(o(w)\) bits. We verify this bound at both applications.
+
+\begin{lemma}[Compression with prescribed boundary data]\label{lem:compression}
+Suppose every positive multiple of \(b\) passes
+\eqref{eq:side-layer} for the parameters of
+Lemma~\ref{lem:patch}. For all sufficiently large \(w\), one
+can replace the list while keeping the terminals, their edges,
+the report multisets and the tests on them. The error in the
+sum at the fixed exterior data is at most \(2^{-2V}\) modulo
+two. Each retained term has volume at most \(V/a\) and
+exponent in \([-4(C+2)WV,0]\). The new width is \(4096w\).
+Each group grows in vertex count by at most a factor of 12.
 \end{lemma}
 
 \begin{proof}
-Set
-\begin{equation}\label{eq:shrinkparams}
- a=2^{m+1},\quad K=K(12a),\quad q_*=4a(K+1),\quad
- w_i=h^{t+1}4096^i,\qquad V_i=Sh\,a^{T-i}\quad(0\le i\le T),
-\end{equation}
-where \(K(\cdot)\) is from \lemref{lem:separator}. Run \(T\) rounds. The width allowance grows by a fixed factor while the allowed volume falls by a factor \(a\). Each record has an integer \(d\) between 0 and \(K\). It counts how many further rounds the record must wait before being eligible for another replacement. Assign it volume \(q_*^d\). At the start all \(d=0\), and the total volume is at most
-\(Sh^m\le V_0\) since there are at most \(S\) panels.
-The waiting time lets the width allowance grow before we use a
-wide vertex again. A large initial volume \(q_*^K\) per such vertex
-will pay for keeping its part unchanged in the intervening rounds.
-
-\head{Bounds at the start of each round}
-At round \(i\), at most \(2^{(d+1)w_i}\) different records at a given panel type have waiting time at most \(d\), including states and their socket data. All balanced assemblies with one root, before global tests, have at most \(n_i=12^i h^m\) vertices per panel. There are \(O(1+i)\) additive tests, including the current exponent. Individual contributions are \(h^{O(1)}\) in modulus. The initial lists above have these properties, since vertex names use \(O(\log h)\) bits. For the tuple write \(j_i\) for the current exponent, initially \(j\), and retain the condition \(j_i\le0\).
-
-At one step abbreviate \(w=w_i,\ V=V_i,\ W=2w\). Keep at a vertex just the terminal and bit if any, \(d\), and its additive data. Regard the old record itself as a state of a numerical vertex table with this profile, retaining its weight and numerical sockets. Relabel the two members of all old sockets by integers, in order of first appearance in a list sorted by \(d\). For records of waiting time 0, each member fits in \(2w\) bits since there are at most \(8\cdot 2^w\) such names. In general \(2(K+1)w\) bits suffice. Relabelling preserves reversal. This step separates the wiring of a proposed graph from the test that its old states are consistent.
+The profile of a vertex gives its waiting time, root status,
+terminal, report and contributions to the integer tests.
+Use all records of this profile as its numerical states, retaining
+their signs and sockets. Number the members of all old sockets
+in order of first appearance, records with \(r=0\) first.
+Their sockets use at most \(8\cdot2^w\) names, fitting
+in \(W\) bits each. For all records \((K+1)W\) bits suffice.
+Use the same numbers in both orders of a pair.
 
 \head{Certifying the wiring}
-Allow all graphs of profiles that pass the unique checks of \secref{sec:separator}, with size bound \(n_i\) and partition parameter \(12a\). The checks ignore numerical states. A structural record specifies its own label and the labels and reciprocal port numbers of its neighbours. Put these labelled port names on its sockets, in ordered pairs, so that reversal verifies the information. Names are distinct by the root certificate. Even a graph whose numerical value is zero must pass the panel and partition checks. Conversely, each old assembly has exactly one such labelling. A choice of matching numerical states on an accepted labelled graph is exactly an old assembly, because the old sockets force the same wiring.
-
-A labelled part can now be specified in \(O((1+\log h)^c)=o(w)\) bits for a fixed \(c\). Indeed \(K\) is fixed, the names are of length \(O(\log n_i)\), and the \(O(T)\) contributions each have \(O(T)\) bits. Include all neighbours' labels and port numbers, and use the order of vertex names. This is the reason for removing the numerical states before describing a whole part.
+Apply the rooted tree and face checks of \secref{sec:separator}
+within each group with its current size bound. Check the terminal
+length, indices, stubs and path edges on the proposed wiring,
+even when no old numerical states match. Sum
+\[
+     4[\text{root}]-2+\#\text{nonstub ports}
+                                 -2\#\text{face leaders}
+\]
+over the vertices to obtain \(4\sum\gamma\).
+Use \lemref{lem:separator} at \(12a\) within each group.
+List one to \(K\) vertices per proposed part in increasing
+number order, including the named centre. A vertex label consists of
+its profile, graph certificates and merger history.
+At each port give the opposite label and port number.
+Require reciprocity for internal edges. Check the vertex
+rules and replay the mergers by \secref{sec:separator},
+requiring distinct final names at cuts. Exclude a part with
+no outside port and no protected vertex, since the group is
+connected and rooted. The description excludes the numerical state.
+Its size is bounded by a constant depending on \(K,a\)
+times the profile length plus \(O(\log(n_0+2))\), where
+\(n_0\) bounds the group size. The graph labels and the
+fixed number of merger steps give this logarithmic term.
 
 \head{Replacing the numerical tables}
-Leave every part containing a terminal or a positive waiting time in place. Decrease its positive waiting times by one. On each remaining part apply \lemref{lem:patch} at width \(W\) to the ports leading outside it, in the order given by its spanning tree. There is at least one such port by connectedness and absence of terminals in the part. Attach exponent \(e=0\) to unchanged parts. In all parts retain the sums of the old contributions, placing them once on a distinguished new vertex. Add the exponent change once in the same way.
-
-We specify constants before the estimates. Put
-\[
- \begin{aligned}
- M&=12000K+3,\qquad C=12000K(K+1),\\
- B&=96aKq_*^K,\qquad L=8B(C+2),\qquad H=2BL .
- \end{aligned}
-\]
-These satisfy \lemref{lem:patch}. In particular \(H\ge L>2M\). They fix
-\(D_\square,R_\square\) in that lemma before the stride, \(h\) or
-the tables are chosen. At each round all the replacements use the
-same length computed from \(W=2w_i\). Call a replacement low if \(e\le-LW/2\), high if \(e\ge HW\). Give every new vertex in either case waiting time \(K\). In the other cases give every replaced vertex time zero. These cases cover the wide terms since \(L>2M\).
+If a part contains a terminal or a vertex with positive
+waiting time, keep the part. Replace each waiting time
+\(r\) there by \(\max(r-1,0)\), give the part exponent zero
+and retain all reports.
+For any other part use Lemma~\ref{lem:patch} at width \(W\).
+Order the outside ports along the tree of selected joins.
+There is at least one such port by connectedness and absence
+of a root in the part. Take
+\(k=D_\square b\floor{W/(F_0D_\square b)}\).
+For large \(w\) this is a positive multiple of \(b\) and
+\(F_0k\le W<2F_0k\). Set the waiting time at each vertex
+of the chosen disk to zero for \(-JW/2<e<JW\), and to
+\(K\) otherwise. Put the sums of all old contributions
+on one designated vertex per part.
 
 \head{Encoding the new lists}
-For each new vertex specify its old labelled part, the chosen summand number, its position in the new piece and its new numerical state. On an internal port record both ends' structural names, including part and summand number, with the numerical message pair. On edges between parts use instead the two \emph{old} structural port names and the new boundary messages. Give internal and external names distinct prefixes. Unpaired stubs use their own name twice and must have matching numerical entries. The old and new numerical ranges on a joining edge are compatible by the last sentence of \lemref{lem:patch}.
+Fix one expansion per part description for all exposed
+messages. A new record gives the description, disk choice
+(one for an unchanged part), position and numerical state.
+For internal ports use these first three fields and the
+port number to name each end. For outside ports use the
+old vertex labels and port numbers with a different prefix.
+Put the local end first and attach the numerical messages,
+repeating the same end with equal messages at a stub.
+Only replaced parts restrict exposed messages to the range
+of width \(W\). Outside that range the old part vanishes and we
+allow no state in any disk of its expansion.
 
-These rules force an entire piece to occur together. In fact after forgetting the numerical data, each internal pair is specific to its two ports, so the multiplicities of their structural vertices agree. The piece is connected. Thus even prior to any uniqueness assertion, a balanced multiset
-yields a multiset of whole pieces. If a structural vertex occurs
-\(r\) times, balance after forgetting numerical data forces each
-neighbour inside that piece to occur \(r\) times, and this propagates
-throughout the piece. Restoring each old part and matching the exterior names yields a graph of old profiles with all local certificates. The number of roots has not changed. Hence for a nonempty assembly with at most one root the old graph is a panel, its names are unique and its parts are just the specified ones, each with one choice. In particular the internal and external oriented sockets of the new graph are all distinct. The tree-neighbourhood argument in \secref{sec:separator} gives the new panel. This proves the required property of the lists. Conversely, for fixed old structural data all choices of pieces and their compatible states are recovered once. Summing over these states implements \eqref{eq:patch} with its signs. This argument counts no extra permutations of identical records.
+Take a nonempty balanced multiset with at most one root.
+Erase numerical messages. Within a fixed description and disk
+each position occurs equally often, by connectedness.
+Count its old part that many times. Root counts are preserved.
+The old port reports balance, internally by construction
+and externally because each outside report is unchanged.
 
-At most \(12K\) vertices replace a part, and at most 12 times its old size, since \(s\) is at most four times that size. This proves the \(n_{i+1}\) bound. The summand index requires at most \(2W\) bits. For time zero a replaced state requires at most \(1000W\) bits, and at time \(K\) at most \(1000(K+1)W\). At time \(d\) in an unchanged part the previous state requires at most \((d+2)w\) bits. Adding the part description and the choice of vertex, these bounds, even summed over the finitely many times up to \(d\) in cardinality, fit \(2^{(d+1)4096w}\). The socket data are functions of a record. The new additive tests below use old sums on at most \(K\) vertices together with constants times \(W\), and the old volume at most \(Kq_*^K\) per part. Thus the largest absolute individual entry \(Z_i\) satisfies
-\(Z_{i+1}\le C_0(Z_i+W+1)\) for a constant \(C_0\) depending on the
-fixed integers. Since \(i\le T=\lgz h\) and \(W\le2h^{t+13}\),
-this gives \(Z_i\le h^{O(1)}\), or \(O(T)\) bits per entry. In particular the profile bound used above holds inductively.
+At a vertex \(v\) let \(I_v\) start at its number \(p_v\) and
+have its reported subtree size. The preorder check partitions
+\(I_v\) into \(\{p_v\}\) and the child intervals. Sum over
+occurrences. By reversal every nonroot interval cancels
+once as a child, giving
+\[
+              \sum_v\mathbf1_{\{p_v\}}=
+              \sum_{v\ \mathrm{root}}\mathbf1_{I_v}.
+\]
+Thus there is one root and all numbers are distinct.
+They force the wiring of the connected old graph, without
+requiring old numerical states. Each part contains its
+named centre, so each centre in use has one description
+and disk, occurring once. The merger checks force the partition.
+The new oriented sockets are distinct, so restoring the
+messages checks the prescribed edges and stubs.
 
+On a labelled graph compatible old states give an old assembly,
+and its sockets force the wiring. Conversely each assembly has
+unique structural labels. On any graph passing the structural
+tests each choice of disks and compatible new states gives one
+new assembly. This counts every term of \eqref{eq:patch}
+once, even for a zero entry.
 
-\head{Controlling the discarded terms}
-Initially every record contributes zero exponent and every
-panel satisfies the starting volume bound for the allowed tuples.
-At this step require the old volume to be at most \(V\), and, writing \(n_-\) for the number of low choices, require
+Parts meeting protected vertices stay unchanged, so all
+required path edges and marked stubs survive. For the genus
+count delete the internal edges outside the chosen tree in
+each replaced part. Keep their equalities in the numerical
+table. Contract the chosen tree before replacement and the
+output tree afterwards. Both give the same cyclic list of
+outside ports. By \secref{sec:separator} the genus cannot increase.
+
+A replacement uses at most \(12K\) vertices and at most
+12 times the old size, since \(s\) is at most four times that
+size. Its alternative number takes at most \(2W\) bits.
+At waiting time \(r\) its numerical state takes at most
+\(1000(r+1)W\) bits. For an unchanged part the old record
+takes at most \((r+2)w\) bits after the decrease. Including
+the \(o(w)\) bits for the part and position, all records of
+waiting time at most \(r\) fit in \((r+1)4096w\) bits.
+
+\head{The parity test for products of disk tables}
+First fix the old graph data \(G\), including profiles,
+the partition and all contributions to \(j\). Require the
+old tests and \eqref{eq:compressed} even when some parts
+have no compatible numerical states. At fixed messages
+\(\tau\) on the cut ports the part tables \(X_P\) multiply.
+The sum before replacement is
+\[
+ \sum_G 2^j\sum_\tau\prod_{P\in\mathcal P(G)}
+                        X_P(\tau|_{\partial P}).
+\]
+Write \(e_P\) for the exponent of the chosen alternative on
+\(P\), zero on an unchanged part. A denominator exponent
+is \(t_P=\max(-e_P,0)\). Put \(F=4(C+2)W\). Keep exactly the
+products satisfying
 \begin{equation}\label{eq:coupledclip}
-         -j_i+\tfrac12 LW n_-\le 4(C+2)WV,\qquad
-              j_{i+1}=j_i+\sum e\le0 .
+       \sum_P t_P-j\le FV,\qquad j'=j+\sum_P e_P\le0 .
 \end{equation}
-The volume bound holds by induction for every previously
-accepted tuple. Enforcing it on the proposed graphs therefore
-leaves the old sum unchanged. It also bounds the size of graphs
-which admit no compatible old states. These have old sum zero,
-but discarding some of their new terms could change that value. All the old tests survive since they use just the profiles. The extra tests require only sums of contributions, with \(j\) appearing with coefficient \(0,1\) or \(-1\).
+For a part contributing \(j_P\) to \(j\), record its old
+volume, \(t_P-j_P\) and \(j_P+e_P\) at one vertex. Sum
+these columns with the exterior contributions to check the
+volume and both inequalities. The last column gives \(j'\).
 
-Fix a tuple of old structural graphs passing the old tests including the volume bound. There are at most \(V\) vertices. Fix compatible numerical labels on the ports cut between parts. At each part the absolute value of the sum over \emph{all} alternatives is the absolute value of its old entry, at most \(2^{(K+1)KW}\) by its state count. In the sum over low alternatives the bound is
-\(2^{(C+2)W-LW/2}\le1\). Indeed there are at most \(2^{2W}\) alternatives, at most \(12K\) vertices apiece and at most \(2^{1000(K+1)W}\) states per vertex. Subtract the sum over low alternatives from the old entry.
-Thus the complementary sum has modulus at most
-\(2^{(K+1)KW}+1\le2^{(C+2)W}\). This bound is independent of the size of the high terms.
-
-Fix the \emph{set} of low parts before summing. With the cut
-labels fixed, choices in distinct parts are independent. The first
-inequality in \eqref{eq:coupledclip} depends only on the old
-profiles and the chosen set. Postpone the test on \(j_{i+1}\),
-so the grouped sum factors into the low and complementary sums
-just bounded, one per part. If the first inequality fails, the
-absolute value of this grouped sum is at most
+Apply the first test to whole groups. At fixed \(G,\tau\),
+group each expansion by \(t=\max(-e_i,0)\), with sums
 \[
-       2^{j_i+(C+2)WV-LW n_-/2}\le 2^{-3(C+2)WV}
+ X_{P,t}=2^{-t}\!\!\sum_{i:e_i=-t}V_i\quad(t>0),
+ \qquad X_{P,0}=X_P-\sum_{t>0}X_{P,t}.
 \]
-including the factor \(2^{j_i}\). We can sum these bounds over all structural graphs, all cut labels and all sets of low parts. To check the count, encode the at most \(V\) vertices in panel order, then name order, with delimiters between panels. Each structural record requires \(o(w)\) bits, giving at most \(2^{WV}\) choices for large \(h\). An involution pairs the cut ports. At each of at most \(4V\)
-such ports, one integer of \(1000(K+1)W\) bits suffices by
-Example~\ref{ex:stub}. There are at most \(2^V\) low sets. Altogether this uses at most \((4000(K+1)+2)WV\le CWV\)
-bits. The order of the panels in the tuple is fixed for this count. Hence the entire discarded contribution has modulus at most \(2^{-2V}\). Only now expand the surviving sums. Terms with \(j_{i+1}>0\) are even integers, and so cause no further loss of absolute precision modulo 2.
+Put \(u=CW\). A disk uses at most \(12K\) vertices of
+width at most \(1000(K+1)W\), an old part at most \(K\)
+of width at most \((K+1)W\). Thus \(|X_P|,|V_i|\le2^u\).
+There are at most \(2^{2W}\le2^u\) alternatives, so
+\(|X_{P,t}|\le2^{2u-t}\) for \(t>0\). The second identity
+gives \(|X_{P,0}|\le2^u+2^{2u}\le2^{2u+1}\) regardless of
+the positive exponents.
 
-\head{Volume after replacement}
-Every retained choice satisfies \(n_-\le8(C+2)V/L=V/B\), \(-j_i\le4(C+2)WV\). As each change is at least \(-LW\), the number \(n_+\) of high choices satisfies
+A product failing the first test has \(\sum_P t_P-j>FV\).
+There are at most \(V\) parts, so
 \[
-                HWn_+\le LWV-j_i\le(L+4(C+2))WV,\qquad n_+\le V/B.
+ \left|2^j\prod_P X_{P,t_P}\right|
+ \le 2^{(2u+1)V+j-\sum_P t_P}\le 2^{-2uV}.
 \]
-Ordinary replacements have total new volume at most \(3V/(12a)\) by \lemref{lem:separator}. Exceptional ones contribute at most \(12Kq_*^K(2V/B)\le V/(4a)\). Unchanged parts with a positive waiting time have total volume at most \((K+1)/q_*\) times their old volume. This follows by dividing the volumes at positive times by \(q_*\) and associating at most \(K\) new units of volume with each old volume of at least \(q_*\). All other unchanged parts meet a terminal, so contribute at most \(KS\le V/(4a)\) for large \(h\). These four estimates give \(V_{i+1}=V/a\) as asserted. Also
-\[
-                     j_{i+1}\ge -(L+4(C+2))WV\ge-D
-\]
-for large \(h\), since \(WV\) is at most \(N\) times a fixed polynomial in \(h\).
+There are at most \(2^{uV}\) choices of denominator groups.
+This leaves at most \(2^{-uV}\) error at fixed \(G,\tau\).
+To count \(G,\tau\), write each group in preorder. Each
+vertex uses \(o(W)\) bits for its structural data and at
+most \(8(K+1)W\) for the four pairs of messages, with zeros
+at uncut ports. Include delimiters and padding to \(V\)
+vertices. These descriptions use at most \(uV/2\) bits,
+so the total error is at most \(2^{-uV/2}\le 2^{-2V}\).
+Now expand the retained groups. Every individual term
+failing the second test in \eqref{eq:coupledclip} is an even
+integer. We can discard it before the next round.
 
-Finally \(w_T=h^{t+13}\). Even after encoding the sockets and the finitely many waiting times, \(h^{t+20}\) bits suffice. The limits in the tests have \(O(\ell)\) bits. From one complete sum to the next we lost at most \(2^{-2V_i}\) modulo 2 in absolute value. These errors add, since at each step the old scalar was already included. Their sum is at most \(T2^{-2Sh}\le2^{-Sh}\). The last volume bounds the unweighted number of records. This proves the lemma.
+\head{Bounding the volume}
+On a retained product \eqref{eq:coupledclip} gives
+\[
+ \begin{aligned}
+ \sum_P(-e_P)_+ &= \sum_P t_P \le FV+j \le FV,\\
+ \sum_P(e_P)_+ &= j'-j+\sum_P t_P \le FV+j'\le FV.
+ \end{aligned}
+\]
+Hence \(j'\ge-FV\) and \(\sum_P|e_P|\le2FV\). Each new disk assigned waiting
+time \(K\) contributes at least \(JW/2=2BF\) to
+\(\sum_P |e_P|\). If there are \(z\) such disks then \(Bz\le V\).
+
+A part with positive waiting times and old volume \(v\)
+has new volume at most \(v/Q_0+K\le v/(4a)\), since
+\(v\ge Q_0\). Unchanged parts with all waiting times zero
+use at most \(Ks_*\le V/(4a)\) vertices. Disks assigned
+time zero use at most three vertices per cut port and hence
+at most \(3V/(12a)=V/(4a)\) by Lemma~\ref{lem:separator}.
+Finally, the \(z\) remaining disks use volume at most
+\(12K Q_0^K z=Bz/(4a)\le V/(4a)\). Adding gives \(V/a\).
 \end{proof}

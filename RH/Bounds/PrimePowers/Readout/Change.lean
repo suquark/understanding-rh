@@ -26,10 +26,6 @@ lemma map_tapSig (φ : R →+* S) (i : M.Tap) :
     Signal.map φ (M.tapSig j z i) = M.tapSig j (Signal.map φ z) i := by
   cases i <;> simp [tapSig]
 
-lemma comap_tapSig (f : L' → L) (i : M.Tap) :
-    Signal.comap f (M.tapSig j z i) = M.tapSig j (Signal.comap f z) i := by
-  cases i <;> simp [tapSig]
-
 end Mask
 
 variable [Finite α]
@@ -45,13 +41,6 @@ lemma map_masks (φ : R →+* S) :
   funext i
   cases i <;> simp [Mask.map_tapSig, Signal.map_rename]
 
-lemma comap_masks (f : L' → L) :
-    (T.masks M z).comap f = (T.comap f).masks M (fun i => Signal.comap f (z i)) := by
-  dsimp [comap, masks, addTaps, addRows]
-  congr 1
-  funext i
-  cases i <;> simp [Mask.comap_tapSig, Signal.comap_rename]
-
 end Bose
 
 namespace View
@@ -65,14 +54,6 @@ lemma map_maskBose (φ : R →+* S) :
     congr 1
     exact Subsingleton.elim _ _
   simp [maskBose, Bose.map_masks, this]
-
-lemma comap_maskBose (f : L' → L) :
-    (V.maskBose M x).comap f = (V.comap f).maskBose M (fun i => x i ∘ f) := by
-  have : (Bose.empty R V).comap f = Bose.empty R (V.comap f) := by
-    dsimp [Bose.empty, Bose.comap]
-    congr 1
-    exact Subsingleton.elim _ _
-  simp [maskBose, Bose.comap_masks, this]
 
 end View
 

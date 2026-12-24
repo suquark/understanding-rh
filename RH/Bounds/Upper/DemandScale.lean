@@ -1,18 +1,15 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Bounds.Upper.DemandEntries
 
-/-! Dyadic scales and powers of integer representatives. -/
+/-! Powers of integer representatives. -/
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope Unified Setting FiniteRows
 open Certified Certified.Watch OneTarget Filter Topology Real NumberField
 open Envelope.Unified.Ceiling
 open scoped Classical
 namespace Certified.RationalRead.LocalBound.FiniteDemand.Visit
-
-def a (m : ℕ) := ((2:ℝ)^m)⁻¹
-lemma pos (m : ℕ) : 0 < a m := by unfold a; positivity
-def sumDist (s : Finset Plane) := ∑ x ∈ s, dist x (0:Plane)
 
 variable {K : Subfield ℂ} [NumberField K] {X : Type} [Finite X]
 

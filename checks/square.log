@@ -1,0 +1,11 @@
+stock_after_squares reaches 45257 declarations including 34 required, excludes crossing and relay, axioms [Quot.sound,
+ Classical.choice,
+ propext]
+InsertRows.Uniform.Regular.convexWithin reaches 20715 declarations including 10 required, excludes crossing and relay, axioms [Quot.sound,
+ Classical.choice,
+ propext]
+'stock_after_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InsertRows.Diagram.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InsertRows.Uniform.Regular.convexWithin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InsertRows.seed_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certified.Kit.seed_one' depends on axioms: [propext, Classical.choice, Quot.sound]

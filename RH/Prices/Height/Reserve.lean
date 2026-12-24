@@ -24,11 +24,11 @@ lemma cleared_eq (r : Raw K S) (i : r.X) :
   rw [Set.Finite.mem_toFinset]
   exact Set.mem_range_self i
 
-/-- The square-sum includes repeated entries. The denominator is
+/-- The sum of absolute values includes repeated entries. The denominator is
 the one computed on distinct entries by the short dual test. -/
 def raw_cost (r : Raw K S) :=
   let := Fintype.ofFinite r.X
-  Nat.clog 4 (∑ i, (cleared r i).natAbs ^ 2)
+  Nat.clog 2 (∑ i, (cleared r i).natAbs)
 
 def cost : Obj K S → ℕ := by
   refine Quotient.lift raw_cost ?_
@@ -61,14 +61,12 @@ lemma arch (r : Raw K S) :
     let := Fintype.ofFinite r.X
     LocalBound (.inr ()) (denom r • r.val) (cost r.obj) := by
   let := Fintype.ofFinite r.X
-  change ∑ i, ‖Rows.arch K (denom r*r.val i)‖^2 ≤ ((2:ℝ)^(cost r.obj:ℝ))^2
-  rw [Real.rpow_natCast,← pow_mul,mul_comm, pow_mul,show (2:ℝ)^2 = 4 by norm_num]
-  have h : ∑ i, (cleared r i).natAbs ^ 2 ≤ 4^(cost r.obj) :=
-    Nat.le_pow_clog (by decide : 1 < 4) (∑ i, (cleared r i).natAbs ^ 2)
+  change ∑ i, ‖Rows.arch K (denom r*r.val i)‖ ≤ (2:ℝ)^(cost r.obj:ℝ)
+  rw [Real.rpow_natCast]
+  have h : ∑ i, (cleared r i).natAbs ≤ 2^(cost r.obj) :=
+    Nat.le_pow_clog (by decide : 1 < 2) (∑ i, (cleared r i).natAbs)
   simp only [← cleared_eq,map_intCast,Complex.norm_intCast]
   simpa only [Nat.cast_sum,Nat.cast_pow,Nat.cast_ofNat,Nat.cast_natAbs,Int.cast_abs] using
     (Nat.cast_le (α:=ℝ)).mpr h
-
-def cap (d : Menu K S) : ℕ := Finset.univ.sup fun x : ↥d => cost x.val
 
 end OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Reserve

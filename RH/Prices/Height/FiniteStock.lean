@@ -110,10 +110,9 @@ theorem finiteBill.words {fin : Z.Finite} {D : LocalIndex K → Finset (GradedTe
 
 end
 
-/-- Integer weights alone determine the count vectors. -/
+/-- Enumerate the unsplittable products at this place. -/
 def blocks (s : Finset (GradedTensor K S)) : Set (GradedTensor K S) :=
-  let g (i : s) := toAdd i.val.2
-  Blocks.library (fun i : s => i.val) g (max 1 (Finset.univ.sup (fun i => (g i).natAbs)))
+  Blocks.library s (MonoidHom.snd _ _) (max 1 (s.sup fun z => (toAdd z.2).natAbs))
 
 def selected (D : Finset (GradedTensor K S)) : Alpha K S :=
   (fun z => (toAdd z.1.1,z.1.2)) '' (blocks D)
@@ -130,12 +129,12 @@ theorem selected.valid {D : Finset (GradedTensor K S)}
     {P : Submonoid (GradedTensor K S)} (ok : ∀ z ∈ D, z ∈ P)
     {n : ℕ} {x : Obj K S} (hx : (n,x) ∈ selected D) :
     ∃ j : ℤ, 0 ≤ j ∧ issue n x j ∈ P := by
-  obtain ⟨z,⟨a,ha,rfl⟩,e⟩ := hx
+  obtain ⟨z,hz,e⟩ := hx
   obtain ⟨rfl,rfl⟩ := Prod.mk.inj e
-  let w : GradedTensor K S →* Multiplicative ℤ := MonoidHom.snd _ _
-  refine ⟨toAdd (w (Blocks.eval (fun i : D => i.val) a)), ?_,
-    Submonoid.prod_mem P (fun i _ => pow_mem (ok i.val i.property) _)⟩
-  exact (Blocks.weighted w (fun i : D => i.val) a).symm ▸ ha.2.2.1
+  have v := Blocks.valid hz
+  have inc : Submonoid.closure (D : Set (GradedTensor K S)) ≤ P :=
+    Submonoid.closure_le.mpr (fun _ h => ok _ h)
+  exact ⟨toAdd z.2,v.1,inc v.2⟩
 
 omit [NumberField K] [Rows K] in
 /-- Nonnegative total grade suffices to split a product into selected
@@ -155,32 +154,18 @@ theorem withdraw (D : Finset (GradedTensor K S))
       intro e
       obtain ⟨l,r⟩ := Nat.add_eq_zero_iff.mp (show toAdd z.1.1 + toAdd v.1.1 = 0 from e)
       exact (congrArg₂ (· * ·) (a l) (b r)).trans (one_mul _)
-  let s := D
-  let g (i : s) := toAdd i.val.2
-  let W := max 1 (Finset.univ.sup (fun i => (g i).natAbs))
-  have hW (i) : |g i| ≤ (W:ℤ) := by
+  have mem : issue n x j ∈ Submonoid.closure (blocks D) := by
+    refine Blocks.decompose D w (le_max_left ..) ?_ h hj
+    intro y hy
     rw [← Int.natCast_natAbs]
-    exact_mod_cast (Finset.le_sup (f := fun i => (g i).natAbs)
-      (Finset.mem_univ i)).trans (le_max_right 1 _)
-  have mem : issue n x j ∈ Submonoid.closure (blocks s) := by
-    obtain ⟨a,_,ha⟩ := Submonoid.mem_closure_finset.mp h
-    let m (i : s) := a i.val
-    have eq : Blocks.eval (fun i : s => i.val) m = issue n x j :=
-      (s.prod_attach (fun i => i ^ a i)).trans ha
-    rw [← eq]
-    exact Blocks.decompose _ g (le_max_left ..) hW m
-      (by change 0 ≤ Blocks.bill (fun i : s => toAdd (w i.val)) m
-          rw [← Blocks.weighted w (fun i : s => i.val) m, eq]; exact hj)
-  suffices ∀ z ∈ Submonoid.closure (blocks s), z.1.2 ∈ Words (selected D) (toAdd z.1.1) from
+    exact_mod_cast (Finset.le_sup (f := fun z => (toAdd z.2).natAbs) hy).trans (le_max_right 1 _)
+  suffices ∀ z ∈ Submonoid.closure (blocks D), z.1.2 ∈ Words (selected D) (toAdd z.1.1) from
     this _ mem
   intro z hz
   induction hz using Submonoid.closure_induction with
   | mem z hz =>
     rcases Nat.eq_zero_or_pos (toAdd z.1.1) with e | pos
-    · obtain ⟨u,_,rfl⟩ := hz
-      have inside : Blocks.eval (fun i : D => i.val) u ∈ Submonoid.closure (D : Set (GradedTensor K S)) :=
-        Submonoid.prod_mem _ (fun i _ => pow_mem (Submonoid.subset_closure i.property) _)
-      rw [trivial _ inside e,e]
+    · rw [trivial _ (Blocks.valid hz).2 e,e]
       exact word_one
     exact word_single ⟨z,hz,rfl⟩ pos
   | one => exact word_one
@@ -232,7 +217,7 @@ theorem finiteBill.redeem {Z : Alpha K S} {fin : Z.Finite} {k d : ℕ}
     Set.Subset.rfl le_rfl ?_
   · rw [bits_fun, Nat.card_fin]
     linarith only [mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg n) room,
-      h2, rate, bits_nonneg (LocalIndex K)]
+      h2, rate, bits_nonneg (LocalIndex K), mul_nonneg (Nat.cast_nonneg (α := ℝ) n) (bits_nonneg r.X)]
   · linarith only [h2, rate, bits_nonneg (LocalIndex K)]
 
 end OAI.NumberTheory.Transcendence.Schanuel.TensorHeight

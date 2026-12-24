@@ -10,17 +10,11 @@ import Mathlib.Tactic.Ring
 /-!
 # Clipping a product of numerical expansions
 
-Each factor has an exact expansion in short integer terms times powers
-of two; exponents near or outside two cutoffs will be exceptional.
-We need the exceptional factors to be sparse.
+Use one denominator class for each negative exponent and one for
+all nonnegative exponents together. Bound the latter by subtraction.
+Discard classes with excessive total denominator before the parity test.
 
-* Truncate products by a joint charge on low terms and the incoming exponent.
-  Here it's crucial that we bound high terms only in aggregate with
-  the ordinary terms (by subtraction).
-* Clip positive **combined** exponents for free modulo 2.
-* Thus even high terms are sparse in each surviving product.
-
-See `combined_product` and `Clip.high_bound`.
+See `combined_product` and `Params.joint_shrink`.
 -/
 
 @[expose] public section
@@ -52,138 +46,55 @@ theorem abs_prod_le_two_zpow {s : Finset I} {f : I → ℝ} {e : I → ℤ}
   apply le_trans (map_prod absHom f _).le
   exact prod_le_prod₀ (fun i _ => abs_nonneg _) h
 
-omit [Fintype I] in
-theorem abs_sum_le_two_zpow {s : Finset I} {f : I → ℝ} {e : ℤ}
-    (h : ∀ i ∈ s, |f i| ≤ 2 ^ e) {b : ℕ} (hc : s.card ≤ 2^b)
-    {m : ℤ} (hm : b + e ≤ m) :
-    |∑ i ∈ s, f i| ≤ 2 ^ m := by
-  calc
-    _ ≤ ∑ i ∈ s, |f i| := abs_sum_le_sum_abs ..
-    _ ≤ ∑ _i ∈ s, (2 : ℝ)^e := sum_le_sum h
-    _ ≤ 2 ^ ((b:ℤ)+e) := by
-      rw [sum_const, nsmul_eq_mul, zpow_add₀ (by norm_num : (2:ℝ) ≠ 0), zpow_natCast]
-      exact mul_le_mul_of_nonneg_right (by exact_mod_cast hc) (zpow_nonneg (by norm_num) _)
-    _ ≤ _ := zpow_le_zpow_right₀ (by norm_num) hm
+/-! Bounds on a whole group of products of the same denominator. -/
+def Below (k : ℤ) (x : ℝ) := |x| ≤ (2:ℝ)^k
+section
+variable {k l : ℤ} {x y : ℝ}
 
-private theorem abs_mul_le_two {x y : ℝ} {a b c : ℤ}
-    (hx : |x| ≤ 2 ^ a) (hy : |y| ≤ 2 ^ b) (hc : a+b ≤ c) :
-    |x*y| ≤ 2 ^ c := by
-  rw [abs_mul]
-  apply le_trans (mul_le_mul hx hy (abs_nonneg _) (zpow_nonneg (by norm_num) _))
-  rw [← zpow_add₀ (by norm_num : (2:ℝ) ≠ 0)]
-  exact zpow_le_zpow_right₀ (by norm_num) hc
+theorem Below.mono (h : Below k x) (e : k ≤ l) : Below l x :=
+  le_trans h (zpow_le_zpow_right₀ (by norm_num) e)
 
-private theorem abs_sub_le_two {x y : ℝ} {a b : ℤ}
-    (hx : |x| ≤ 2 ^ a) (hy : |y| ≤ 2 ^ a) (hab : a+1 ≤ b) :
-    |x-y| ≤ 2 ^ b := by
-  apply le_trans (abs_sub _ _)
-  apply le_trans (add_le_add hx hy)
-  apply le_trans _ (zpow_le_zpow_right₀ (by norm_num : (1:ℝ) ≤ 2) hab)
-  rw [zpow_add_one₀ (by norm_num : (2:ℝ) ≠ 0), mul_two]
-
-private theorem abs_two_zpow_le (a : ℤ) : |(2:ℝ) ^ a| ≤ 2 ^ a :=
+theorem Below.zero (k) : Below k 0 := by unfold Below; rw [abs_zero]; exact zpow_nonneg (by norm_num) _
+theorem Below.pow (k) : Below k ((2:ℝ)^k) :=
   (abs_of_nonneg (zpow_nonneg (by norm_num) _)).le
 
-/-- Omit terms by a condition on the set of low factors. -/
-private theorem abs_sum_product_tail [DecidableEq I] {J : I → Type} [∀ i, Fintype (J i)]
-    (f : (i : I) → J i → ℝ) (low : (i : I) → J i → Prop) [∀ i, DecidablePred (low i)]
-    (omitSet : Finset I → Prop) [DecidablePred omitSet]
-    (a fee : ℤ)
-    (hlo : ∀ i, |∑ j with low i j, f i j| ≤ 2 ^ (a - fee))
-    (hrest : ∀ i, |∑ j with ¬low i j, f i j| ≤ 2 ^ a)
-    (b : ℤ)
-    (hcost : ∀ S, omitSet S → Fintype.card I * (a+1) - S.card * fee ≤ b) :
-    |∑ j : ∀ i, J i with omitSet {i | low i (j i)}, ∏ i, f i (j i)| ≤ 2 ^ b := by
+theorem Below.int {n : ℕ} {z : ℤ} (h : |z| ≤ 2^n) : Below n z := by
+  rw [Below, zpow_natCast]
+  exact_mod_cast h
 
-  let L (j : ∀ i, J i) : Finset I := {i | low i (j i)}
-  rw [← sum_fiberwise_of_maps_to (t := univ.filter omitSet) (g := L)
-    (by intro j hj; exact mem_filter.mpr ⟨mem_univ _, (mem_filter.mp hj).2⟩)]
-  apply abs_sum_le_two_zpow (e := b - Fintype.card I) (b := Fintype.card I)
-  · intro S hS
-    have hs := (mem_filter.mp hS).2
-    rw [show (univ.filter (fun j => omitSet (L j))).filter (L · = S) =
-        univ.filter (L · = S) by ext j; simp; intro h; rwa [h]]
-    have expand :
-        (∏ i, ∑ j with (low i j ↔ i ∈ S), f i j) =
-          ∑ j with L j = S, ∏ i, f i (j i) := by
-      simp only [sum_filter, Fintype.prod_sum, Fintype.prod_ite_zero]
-      apply sum_congr rfl
-      intro j _
-      simp [Finset.ext_iff, L]
-    rw [← expand]
-    apply abs_prod_le_two_zpow (e := fun i => a - if i ∈ S then fee else 0)
-    · intro i _
-      by_cases hi : i ∈ S
-      · simpa [hi] using hlo i
-      · simpa [hi] using hrest i
-    · rw [sum_sub_distrib, ← sum_filter]
-      simpa using show (Fintype.card I : ℤ)*a - S.card*fee ≤ b - Fintype.card I by
-        linarith [hcost S hs]
-  · simpa using card_le_card (filter_subset omitSet univ)
-  · omega
+theorem Below.neg (h : Below k x) : Below k (-x) := by rwa [Below,abs_neg]
 
-/-- Separate geometric constraints implied by the combined inequality. -/
-def Clip (B L w N : ℕ) (d : ℤ) (e : I → ℤ) : Prop :=
-  -(L : ℤ)*w*N ≤ d ∧ B * #{i | 2*e i ≤ -(L : ℤ)*w} ≤ N ∧ d + ∑ i, e i ≤ 0
+theorem Below.add (h : Below k x) (j : Below k y) : Below (k+1) (x+y) := by
+  rw [Below,zpow_add₀ (show (2:ℝ) ≠ 0 by norm_num), zpow_one,mul_two]
+  exact (abs_add_le ..).trans (add_le_add h j)
 
-/-- One unit of lost accuracy per component of the product. -/
-def lossUnit (C w : ℕ) : ℕ := 2*(C+2)*w
+theorem Below.sub (h : Below k x) (j : Below k y) : Below (k+1) (x-y) := h.add j.neg
 
-/-- The previous negative exponent and low alternatives spend one allowance. -/
-def Combined (B C L w N : ℕ) (d : ℤ) (e : I → ℤ) : Prop :=
-  (lossUnit C w : ℤ)*B*#{i | 2*e i ≤ -(L:ℤ)*w} - d ≤ lossUnit C w * (N : ℤ) ∧
-  d + ∑ i, e i ≤ 0
+theorem Below.mul (h : Below k x) (j : Below l y) : Below (k+l) (x*y) := by
+  rw [Below, abs_mul, zpow_add₀ (show (2:ℝ) ≠ 0 by norm_num)]
+  exact mul_le_mul h j (abs_nonneg _) (zpow_nonneg (by norm_num) _)
 
-instance (B C L w N : ℕ) (d : ℤ) (e : I → ℤ) : Decidable (Combined B C L w N d e) :=
+theorem Below.sum {I : Type} [Fintype I] {f : I → ℝ}
+    (h : ∀ i, Below k (f i)) {n : ℕ} (hc : Fintype.card I ≤ 2^n) :
+    Below (↑n+k) (∑ i, f i) := by
+  rw [Below, zpow_add₀ (show (2:ℝ) ≠ 0 by norm_num), zpow_natCast]
+  refine (Finset.abs_sum_le_sum_abs ..).trans <|
+    (Finset.sum_le_sum (g := fun _ => (2:ℝ)^k) (fun i _ => h i)).trans ?_
+  rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ]
+  exact mul_le_mul_of_nonneg_right (by exact_mod_cast hc) (zpow_nonneg (by norm_num) _)
+
+end
+
+/-- Binary denominator exponent and loss per factor. -/
+def denom (e : ℤ) := max (-e) 0
+
+def lossUnit (C w : ℕ) : ℕ := 4*(C+2)*w
+
+def Combined (C w N : ℕ) (d : ℤ) (e : I → ℤ) : Prop :=
+  (∑ i, denom (e i)) - d ≤ lossUnit C w * (N : ℤ) ∧ d + ∑ i, e i ≤ 0
+
+instance (C w N : ℕ) (d : ℤ) (e : I → ℤ) : Decidable (Combined C w N d e) :=
   inferInstanceAs (Decidable (_ ∧ _))
-
-theorem unit_fee {B C L w : ℕ} (hL : 8*B*(C+2) ≤ L) :
-    lossUnit C w * B ≤ L*w := by
-  rw [lossUnit, show 2*(C+2)*w*B = 2*B*(C+2)*w by ring]
-  exact Nat.mul_le_mul_right _ ((Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by decide))).trans hL)
-
-/-- The geometric argument needs two separate inequalities. -/
-theorem Combined.bounds {B C L w N : ℕ} {d : ℤ} {e : I → ℤ}
-    (h : Combined B C L w N d e) (hd : d ≤ 0) (hB : 0 < B)
-    (hw : 0 < w) (hL : 8*B*(C+2) ≤ L) : Clip B L w N d e := by
-  have hu : 0 < (lossUnit C w : ℤ) := by unfold lossUnit; positivity
-  have h' : (lossUnit C w : ℤ) ≤ (L:ℤ)*w := by
-    exact_mod_cast (Nat.le_mul_of_pos_right _ hB).trans (unit_fee hL)
-  obtain ⟨a,c⟩ := h
-  refine ⟨?_,?_,c⟩
-  · have p : 0 ≤ (lossUnit C w : ℤ)*B*#{i | 2*e i ≤ -(L:ℤ)*w} := by positivity
-    linarith [mul_le_mul_of_nonneg_right h' (show (0:ℤ) ≤ N by positivity)]
-  · rw [← Int.ofNat_le, Int.natCast_mul]
-    apply le_of_mul_le_mul_left _ hu
-    rw [← mul_assoc]
-    omega
-
-theorem Clip.lower {B L w N : ℕ} {d : ℤ} {e : I → ℤ} (h : Clip B L w N d e)
-    (he : ∀ i, -(L : ℤ)*w ≤ e i) (hc : Fintype.card I ≤ N) :
-    -2*(L : ℤ)*w*N ≤ d + ∑ i, e i := by
-  have s := sum_le_sum (s := univ) (fun i _ => he i)
-  simp only [sum_const, card_univ, nsmul_eq_mul] at s
-  have c := mul_le_mul_of_nonneg_left (show (Fintype.card I : ℤ) ≤ N by exact_mod_cast hc)
-    (show 0 ≤ (L : ℤ)*w by positivity)
-  linarith [h.1]
-
-theorem Clip.high_bound {B L w N : ℕ} {d : ℤ} {e : I → ℤ} (h : Clip B L w N d e)
-    (he : ∀ i, -(L : ℤ)*w ≤ e i) (hc : Fintype.card I ≤ N)
-    (hL : 0 < L) (hw : 0 < w) :
-    B * #{i | 2*(B : ℤ)*L*w ≤ e i} ≤ N := by
-  let bit := 2*(B : ℤ)*L*w
-  have p : 0 ≤ (L : ℤ)*w := by positivity
-  have s : ∑ i, (if bit ≤ e i then bit else 0) ≤ ∑ i, (e i + (L : ℤ)*w) := by
-    apply sum_le_sum
-    intro i _
-    split <;> linarith [he i]
-  rw [← sum_filter, sum_add_distrib, sum_const, sum_const, card_univ,
-    nsmul_eq_mul, nsmul_eq_mul] at s
-  have c := mul_le_mul_of_nonneg_left (show (Fintype.card I : ℤ) ≤ N by exact_mod_cast hc) p
-  rw [← Int.ofNat_le, Int.natCast_mul]
-  apply le_of_mul_le_mul_left _ (show 0 < 2*(L : ℤ)*w by positivity)
-  unfold bit at s
-  linarith [h.1, h.2.2]
 
 theorem Near.omit_pos {d : ℤ} (hd : 0 < d) (v : ℤ) :
     Near 0 (2 ^ d * v) 0 := by
@@ -206,88 +117,91 @@ theorem Near.omit_pos_sum (s : Finset I) (e v : I → ℤ) :
   · exact Near.refl _
   · exact Near.omit_pos (by omega) _
 
-private theorem factor_bounds (B C L w : ℕ)
-    (hB : 0 < B) (hL : 8*B*(C+2) ≤ L)
-    (e v : I → ℤ) (x : ℝ)
-    (hx : |x| ≤ 2 ^ (C*w))
-    (hv : ∀ j, |v j| ≤ 2 ^ (C*w))
-    (hc : Fintype.card I ≤ 2 ^ (C*w))
-    (he : x = ∑ j, 2 ^ e j * (v j : ℝ)) :
-    |∑ j with 2*e j ≤ -(L:ℤ)*w, (2:ℝ) ^ e j * (v j : ℝ)|
-        ≤ 2 ^ (((C:ℤ)*w + 1) - 2*B*(C+2)*w) ∧
-    |∑ j with ¬2*e j ≤ -(L:ℤ)*w, (2:ℝ) ^ e j * (v j : ℝ)|
-        ≤ 2 ^ ((C:ℤ)*w + 1) := by
-  have hL' : 8*(B:ℤ)*(C+2)*w ≤ L*w := by
-    exact_mod_cast Nat.mul_le_mul_right w hL
-  have hB' : (C:ℤ)*w ≤ B*(C+2)*w := by
-    rw [← one_mul (C:ℤ)]
-    gcongr <;> omega
-  have low :
-      |∑ j with 2*e j ≤ -(L:ℤ)*w, (2:ℝ) ^ e j * (v j : ℝ)|
-        ≤ 2 ^ (-(2*(B:ℤ)*(C+2)*w)) := by
+/-- All terms with nonnegative powers are in one class.
+Bound that class by subtracting the terms with negative powers. -/
+private theorem denominator_group {n : ℕ} (t : ℤ) (e v : I → ℤ) (x : ℝ)
+    (hx : |x| ≤ 2^n) (hv : ∀ j, |v j| ≤ 2^n)
+    (hc : Fintype.card I ≤ 2^n) (he : x = ∑ j, 2 ^ e j * (v j : ℝ)) :
+    Below (2*(n:ℤ)+1-t) (∑ j with denom (e j) = t, (2:ℝ)^e j * (v j:ℝ)) := by
+  have small (P : I → Prop) [DecidablePred P] (a : ℤ) (h : ∀ j, P j → e j ≤ a) :
+      Below (2*(n:ℤ)+a) (∑ j with P j, (2:ℝ)^e j * (v j:ℝ)) := by
+    rw [sum_filter]
+    refine (Below.sum (k := a+n) (fun j => ?_) hc).mono (by omega)
+    split
+    · exact ((Below.pow _).mul (Below.int (hv j))).mono (add_le_add (h j ‹_›) le_rfl)
+    · exact Below.zero _
+  by_cases ht : t = 0
+  · subst t
+    rw [← sum_filter_add_sum_filter_not univ (fun j => denom (e j) = 0)] at he
+    rw [← sub_eq_of_eq_add he,sub_zero]
+    refine Below.sub ((show Below (n:ℤ) x by rwa [Below,zpow_natCast]).mono (by omega)) ?_
+    exact (small _ 0 (by intro j h; unfold denom at h; omega)).mono (by omega)
+  exact (small _ (-t) (by intro j h; unfold denom at h; omega)).mono (by omega)
 
-    apply abs_sum_le_two_zpow (e := -(3*(B:ℤ)*(C+2)*w)) (b := C*w)
-    · intro j hj
-      apply abs_mul_le_two (abs_two_zpow_le _) (b := ((C*w:ℕ):ℤ))
-      · rw [zpow_natCast]
-        exact_mod_cast hv j
-      · push_cast
-        linarith [(mem_filter.mp hj).2]
-    · exact (card_filter_le ..).trans (by simpa using hc)
-    · push_cast
-      linarith
-  constructor
-  · apply le_trans low (zpow_le_zpow_right₀ (by norm_num) _)
-    linarith [show 0 ≤ (C:ℤ)*w by positivity]
-  · rw [← sum_filter_add_sum_filter_not univ (fun j => 2*e j ≤ -(L:ℤ)*w)] at he
-    rw [← sub_eq_of_eq_add' he]
-    apply abs_sub_le_two (a := (C:ℤ)*w)
-    · rwa [← Int.natCast_mul, zpow_natCast]
-    · exact low.trans (zpow_le_zpow_right₀ (by norm_num)
-        ((neg_nonpos.mpr (by positivity)).trans (by positivity)))
-    · exact le_rfl
-
-/-- Combined numerical clipping lemma. -/
+/-- The loss test acts on whole denominator classes. The parity test acts on single products. -/
 theorem combined_product [DecidableEq I] {J : I → Type} [∀ i, Fintype (J i)]
-    (B C L w N : ℕ) (d : ℤ)
-    (e v : (i : I) → J i → ℤ) (x : I → ℝ)
-    (hB : 0 < B) (hw : 0 < w) (hL : 8*B*(C+2) ≤ L)
-    (hI : Fintype.card I ≤ N)
+    (C w N : ℕ) (d : ℤ) (e v : (i : I) → J i → ℤ) (x : I → ℝ)
+    (hw : 0 < w) (hI : Fintype.card I ≤ N)
     (hJ : ∀ i, Fintype.card (J i) ≤ 2 ^ (C*w))
     (hx : ∀ i, |x i| ≤ 2 ^ (C*w))
     (hv : ∀ i j, |v i j| ≤ 2 ^ (C*w))
     (he : ∀ i, x i = ∑ j, 2 ^ e i j * (v i j : ℝ)) :
     Near (err (C*w*N))
       (2 ^ d * ∏ i, x i)
-      (∑ j : ∀ i, J i with Combined B C L w N d (fun i => e i (j i)),
+      (∑ j : ∀ i, J i with Combined C w N d (fun i => e i (j i)),
         2 ^ (d + ∑ i, e i (j i)) * ((∏ i, v i (j i) : ℤ) : ℝ)) := by
-  have hI' : (Fintype.card I : ℤ) ≤ N := by exact_mod_cast hI
-  let good (j : ∀ i, J i) :=
-    (lossUnit C w : ℤ)*B*#{i | 2*e i (j i) ≤ -(L:ℤ)*w} - d ≤ lossUnit C w * (N:ℤ)
-  let clipped (j : ∀ i, J i) : ℝ :=
+  classical
+  let n := C*w
+  let f (i : I) (k : J i) := (2:ℝ) ^ e i k * (v i k : ℝ)
+  let tag (j : ∀ i, J i) (i : I) := denom (e i (j i))
+  let good (j : ∀ i, J i) := (∑ i, tag j i) - d ≤ lossUnit C w * (N:ℤ)
+  let term (j : ∀ i, J i) : ℝ :=
     2 ^ (d + ∑ i, e i (j i)) * ((∏ i, v i (j i) : ℤ) : ℝ)
-  have mid : Near (err (C*w*N)) (2 ^ d * ∏ i, x i) (∑ j with good j, clipped j) := by
-    have identity : 2 ^ d * ∏ i, x i = ∑ j, clipped j := by
-      simp only [he, Fintype.prod_sum, mul_sum, clipped, prod_mul_distrib,
+  have mid : Near (err (C*w*N)) (2 ^ d * ∏ i, x i) (∑ j with good j, term j) := by
+    have identity : 2 ^ d * ∏ i, x i = ∑ j, term j := by
+      simp only [he, Fintype.prod_sum, mul_sum, term, prod_mul_distrib,
         prod_two_zpow, Int.cast_prod, zpow_add₀ (by norm_num : (2:ℝ) ≠ 0), mul_assoc]
     apply Near.of_abs
     rw [identity, ← sum_filter_add_sum_filter_not univ good, add_sub_cancel_left, err_eq_zpow]
-
-    let f (i : I) (j : J i) : ℝ := 2 ^ e i j * (v i j : ℝ)
-    have ce (j : ∀ i, J i) : clipped j = 2 ^ d * ∏ i, f i (j i) := by
-      simp only [clipped, f, prod_mul_distrib, prod_two_zpow, Int.cast_prod,
+    let out := univ.filter (fun j => ¬good j)
+    have count : #(out.image tag) ≤ 2^(n*N) := by
+      refine card_image_le.trans ((card_filter_le ..).trans ?_)
+      rw [card_univ,Fintype.card_pi]
+      refine (prod_le_prod₀ (fun _ _ => Nat.zero_le _) (fun i _ => hJ i)).trans ?_
+      rw [prod_const,card_univ, ← pow_mul]
+      exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left _ hI)
+    rw [← sum_fiberwise_of_maps_to (t := out.image tag) (g := tag)
+      (fun _ h => mem_image_of_mem _ h), ← sum_attach]
+    refine (Below.sum (k := -2*(n:ℤ)*N) (n := n*N) (fun t => ?_)
+      (by rwa [Fintype.card_coe])).mono (by unfold n; push_cast; linarith)
+    obtain ⟨t,ht⟩ := t
+    have costly : (lossUnit C w:ℤ)*N < (∑ i, t i) - d := by
+      obtain ⟨j,hj,rfl⟩ := mem_image.mp ht
+      exact not_le.mp (mem_filter.mp hj).2
+    have full : out.filter (tag · = t) = univ.filter (tag · = t) := by
+      ext j
+      simp only [out,mem_filter,mem_univ,true_and,good]
+      exact and_iff_right_of_imp (by intro h; rw [h]; exact not_le.mpr costly)
+    have group : (∏ i, ∑ k with denom (e i k) = t i, f i k) =
+        ∑ j with tag j = t, ∏ i, f i (j i) := by
+      simp only [sum_filter, Fintype.prod_sum, Fintype.prod_ite_zero]
+      exact sum_congr rfl fun j _ => by simp [funext_iff,tag]
+    have val (j : ∀ i, J i) : term j = 2 ^ d * ∏ i, f i (j i) := by
+      simp only [term, f, prod_mul_distrib, prod_two_zpow, Int.cast_prod,
         zpow_add₀ (by norm_num : (2:ℝ) ≠ 0), mul_assoc]
-    simp_rw [ce, ← mul_sum]
-    apply abs_mul_le_two (abs_two_zpow_le _) (b := -((C*w*N:ℕ):ℤ) - d) _ (by omega)
-    have factors (i : I) :=
-      factor_bounds B C L w hB hL _ _ _ (hx i) (hv i) (hJ i) (he i)
-    apply abs_sum_product_tail f (fun i j => 2*e i j ≤ -(L:ℤ)*w) (fun S => ¬(lossUnit C w : ℤ)*B*S.card - d ≤ lossUnit C w * (N:ℤ))
-      _ _ (fun i => (factors i).1) (fun i => (factors i).2)
-    intro S hS
-    have c := mul_le_mul_of_nonneg_right hI' (show 0 ≤ ((C:ℤ)*w+1+1) by positivity)
-    unfold lossUnit at hS
-    push_cast at hS ⊢
-    linarith [mul_le_mul_of_nonneg_right (show (1:ℤ) ≤ w by omega) (show 0 ≤ (N:ℤ) by positivity)]
+    rw [full]
+    simp_rw [val, ← mul_sum, ← group]
+    refine ((Below.pow d).mul (l := -2*(n:ℤ)*N-d) ?_).mono (by omega)
+    apply abs_prod_le_two_zpow (e := fun i => 2*(n:ℤ)+1-t i)
+    · exact fun i _ => denominator_group (t i) _ _ _ (hx i) (hv i) (hJ i) (he i)
+    rw [sum_sub_distrib,sum_const,card_univ,nsmul_eq_mul]
+    have card := mul_le_mul_of_nonneg_right
+      (show (Fintype.card I:ℤ) ≤ N by exact_mod_cast hI) (show 0 ≤ 2*(n:ℤ)+1 by positivity)
+    have slack : 4*(n:ℤ)+1 ≤ lossUnit C w := by
+      unfold n lossUnit
+      push_cast
+      linarith
+    linarith only [card,costly,mul_le_mul_of_nonneg_right slack (by positivity : (0:ℤ) ≤ N)]
   have z := Near.omit_pos_sum (univ.filter good)
     (fun j => d + ∑ i, e i (j i)) (fun j => ∏ i, v i (j i))
   rw [filter_filter] at z

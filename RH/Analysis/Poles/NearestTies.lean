@@ -1,43 +1,18 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 import RH.Analysis.Poles.NearestZeros
 
 noncomputable section
 open scoped ComplexConjugate
 namespace Disk
 
-/-- If the real parts differ, this is the only parameter for which the
-two squared distances can agree. The case of equal real parts is handled directly. -/
-def tie (s t : ℂ) : ℝ :=
-  ((1 - s.re) ^ 2 + s.im ^ 2 - ((1 - t.re) ^ 2 + t.im ^ 2)) /
-    (2 * (s.re - t.re))
-
-theorem equal_radii {α : ℝ} (hp : 0 < α) {s t : ℂ}
-    (hn : α ≠ tie s t) (he : ‖point α s‖ = ‖point α t‖) :
-    s = t ∨ s = conj t := by
-  have e := squared hp s
-  rw [he,squared hp t] at e
-  by_cases hs : s.re = t.re
-  · rw [hs] at e
-    rcases sq_eq_sq_iff_eq_or_eq_neg.mp (show s.im ^ 2 = t.im ^ 2 by linarith only [e]) with h|h
-    · exact Or.inl (Complex.ext hs h)
-    · exact Or.inr (Complex.ext hs h)
-  · exfalso
-    apply hn
-    apply (eq_div_iff (mul_ne_zero (by norm_num : (2:ℝ) ≠ 0) (sub_ne_zero.mpr hs))).mpr
-    linarith only [e]
-
-/-- The disk is chosen before the parameter. Removing one number for each
-ordered pair leaves an admissible parameter in any nonempty open interval. -/
-theorem choose_alpha (Z : Finset ℂ) (A : ℝ) (ha : 0 < A) :
-    ∃ α : ℝ, A < α ∧ α < A + 1 ∧
-      ∀ s ∈ Z, ∀ t ∈ Z, ‖point α s‖ = ‖point α t‖ → s = t ∨ s = conj t := by
-  classical
-  let F := (Z ×ˢ Z).image fun e => tie e.1 e.2
-  obtain ⟨α,⟨hl,hu⟩,h⟩ := (Set.Ioo_infinite (show A < A+1 by linarith)).exists_notMem_finset F
-  refine ⟨α,hl,hu,fun s hs t ht => equal_radii (ha.trans hl) ?_⟩
-  intro he
-  apply h
-  rw [he]
-  exact Finset.mem_image.mpr ⟨(s,t),Finset.mem_product.mpr ⟨hs,ht⟩,rfl⟩
+/-- A vertical line meets the nearest circle in at most a conjugate pair. -/
+theorem equal_pair {z a : ℂ} (hn : ‖z‖ = ‖a‖) (hr : z.re = a.re) :
+    z = a ∨ z = conj a := by
+  have e : ‖z‖^2 = ‖a‖^2 := congrArg (fun x : ℝ => x^2) hn
+  rw [Complex.sq_norm,Complex.sq_norm,Complex.normSq_apply,Complex.normSq_apply,hr] at e
+  rcases sq_eq_sq_iff_eq_or_eq_neg.mp (show z.im^2 = a.im^2 by nlinarith only [e]) with h|h
+  · exact Or.inl (Complex.ext hr h)
+  · exact Or.inr (Complex.ext hr h)
 
 /-- Insert the prescribed outer radius before taking a minimum. This handles the
 case in which the finite list has no radius strictly above the smallest one. -/

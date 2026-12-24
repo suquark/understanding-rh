@@ -29,9 +29,4 @@ lemma addTaps_embeds_iff {b : J → Pair} {z : J → Signal R L X} {e : X → Y}
   ⟨fun h => ⟨(T.embeds_addTaps b z).trans h, fun j => h.tap (.inr j)⟩,
     fun h => h.1.addTaps h.2⟩
 
-lemma addTap_embeds_iff {b : Pair} {z : Signal R L X} {e : X → Y} :
-    (T.addTap b z).Embeds U e ↔
-      T.Embeds U e ∧ U.Taps (Signal.rename e z) b := by
-  simp [addTap, addTaps_embeds_iff]
-
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Bose

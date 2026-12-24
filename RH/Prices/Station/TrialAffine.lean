@@ -1,9 +1,10 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Prices.Station.TrialSize
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope.Setting
 open Certified Certified.Watch OneTarget Filter Topology Real
 open scoped Classical
@@ -31,7 +32,7 @@ private lemma approaches {a : ℝ} (ha : 0 ≤ a) :
   exact (le_div_iff₀ (by positivity)).mpr (Nat.lt_floor_add_one _).le
 
 theorem trial_blend {J : Type} [Nonempty J] (x : Obj K J) (f g : J → Plane)
-    {a b ε : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (he : 0 < ε) :
+    {a b ε : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hs : a+b ≤ 1) (he : 0 < ε) :
     ∀ᶠ p in trial Z, natPage p (Obj.map (a • f + b • g) x) ≤
       a * natPage p (Obj.map f x) + b * natPage p (Obj.map g x) + ε := by
   let F := a • f + b • g
@@ -51,7 +52,9 @@ theorem trial_blend {J : Type} [Nonempty J] (x : Obj K J) (f g : J → Plane)
     exact h.trans (add_le_add_right fee _)
   obtain ⟨n,hn⟩ := close.exists
   have nn (t : ℝ) : 0 ≤ lower t n := by unfold lower; positivity
-  filter_upwards [hn, trial_ask Z (.linear x f g (nn a) (nn b)),trial_nn Z] with p near h pos
+  have sub : lower a n + lower b n ≤ 1 := by
+    exact_mod_cast (add_le_add (below ha n) (below hb n)).trans hs
+  filter_upwards [hn,trial_ask Z (.linear x f g (nn a) (nn b) sub),trial_nn Z] with p near h pos
   rw [ExactPrice.Test.le_ok,sub_nonpos] at h
   have live (z) : 0 ≤ natPage p z := mul_nonneg (pos _) (log_nonneg (by norm_num))
   refine near.trans (add_le_add_left (h.trans ?_) _)

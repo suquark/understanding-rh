@@ -108,24 +108,6 @@ theorem Pure.factor (h : L.Pure T) (s : Finset S) (hs : L.supp ⊆ s) :
     rw [e, hv, Finset.prod_ite_mem, mul_assoc,
         Finset.prod_sdiff Finset.inter_subset_right]
 
-theorem Pure.factor_nonempty (h : L.Pure T) (s : Finset S) (hne : s.Nonempty)
-    (hs : L.supp ⊆ s) :
-    ∃ f : S → X → K, (∀ i, L.At i (f i)) ∧ ∀ x, T x = ∏ i ∈ s, f i x := by
-  classical
-  obtain ⟨c,f,hf,e⟩ := h.factor s hs
-  obtain ⟨a,ha⟩ := hne
-  refine ⟨fun i x => (if i = a then c else 1) * f i x, ?_, ?_⟩
-  · intro i x y he
-    dsimp only
-    rw [hf i x y he]
-  · intro x
-    simp only [e, Finset.prod_mul_distrib]
-    simp [ha]
-
-theorem Pure.factor_all [Fintype S] [Nonempty S] (h : L.Pure T) :
-    ∃ f : S → X → K, (∀ i, L.At i (f i)) ∧ ∀ x, T x = ∏ i, f i x :=
-  h.factor_nonempty _ Finset.univ_nonempty (by simp)
-
 end Monoid
 
 /-- Equality tests between indices computed locally are themselves pure. -/
@@ -250,11 +232,6 @@ theorem res_pull [Finite X] (T : X → K) {f : Y → X} (hf : M.Local L f) :
 theorem res_refl [Finite X] (L : Layout S X) (T : X → K) :
     L.Res T L T := res_pull T L.local_id
 
-theorem res_contract [Finite X] [Fintype Y] (L : Layout S X) (M : Layout S Y)
-    (T : X × Y → K) :
-    (L.prod M).Res T L (fun x => ∑ y, T (x,y)) := by
-  simpa using res_pull_contract T (L.prod M).local_id ((L.prod M).pure_const (1 : K))
-
 theorem res_mul [Finite X] (T : X → K) (h : L.Pure T') :
     L.Res T L (fun x => T x * T' x) :=
   res_pull_mul T L.local_id h
@@ -285,26 +262,6 @@ theorem Res.tmul [Finite X] [Finite X']
   exact Finset.sum_congr rfl fun _ _ =>
     Finset.sum_congr rfl fun _ _ => mul_mul_mul_comm ..
 
-theorem res_tpi [Fintype I] {X Y : I → Type} [∀ i, Finite (X i)]
-    {L : ∀ i, Layout S (X i)} {M : ∀ i, Layout S (Y i)}
-    {T : ∀ i, X i → K} {U : ∀ i, Y i → K}
-    (h : ∀ i, (L i).Res (T i) (M i) (U i)) :
-    (pi L).Res (tpi T) (pi M) (tpi U) := by
-  classical
-  let (i : I) := Fintype.ofFinite (X i)
-  simp only [res_iff] at h ⊢
-  obtain ⟨f,hf⟩ := Classical.axiomOfChoice h
-  let a (i : I) (p : (∀ j, X j) × (∀ j, Y j)) := (p.1 i, p.2 i)
-  have ha (i : I) : ((pi L).prod (pi M)).Local ((L i).prod (M i)) (a i) :=
-    fun _ _ _ h => ⟨h.1 i, h.2 i⟩
-  refine ⟨fun p => ∏ i, f i (a i p), pure_prod (fun i _ => (hf i).1.pull (ha i)), ?_⟩
-  intro y
-  simp only [tpi_apply, fun i => (hf i).2, Fintype.prod_sum, Finset.prod_mul_distrib, a]
-
-theorem Res.tpow [Finite X] (h : L.Res T M U) (n : ℕ) :
-    (L.pow n).Res (tpow T n) (M.pow n) (tpow U n) :=
-  res_tpi (fun _ => h)
-
 /-! ## Multiplexing restrictions -/
 
 /-- Eliminating a shared label. -/
@@ -327,47 +284,5 @@ theorem sum_shared_mul [Nonempty I] [Fintype X] [Fintype (I → X)]
   simp_rw [h]
   rw [Finset.sum_comm]
   simp [f]
-
-/-- Encode local rows by one shared index. Unused codes give zero
-because at least one site sees the code. -/
-theorem res_coded [Fintype X] [Fintype I] {A J : Type} [Fintype A] [Nonempty A] [Fintype J]
-    (g : A → S) (e : I ↪ J) (t : I → A → X × Y → K)
-    (atSite : ∀ i a, (L.prod M).At (g a) (t i a))
-    (rows : ∀ y, U y = ∑ i, ∑ x, T x * ∏ a, t i a (x,y)) :
-    (L.prod (shared g J)).Res (tmul T (Tensor.shared A J K)) M U := by
-  classical
-  let k (a : A) (p : (X × (A → J)) × Y) :=
-    ∑ i, if e i = p.1.2 a then t i a (p.1.1,p.2) else 0
-  rw [res_iff]
-  refine ⟨fun p => ∏ a, k a p, pure_prod (fun a _ => At.pure (s := g a) ?_), ?_⟩
-  · intro p q w
-    dsimp only [k]
-    rw [w.1.2 a rfl]
-    exact Finset.sum_congr rfl fun i _ => if_congr Iff.rfl (atSite i a _ _ ⟨w.1.1,w.2⟩) rfl
-  · intro y
-    simp only [rows, Fintype.sum_prod_type, tmul_apply, mul_assoc, ← Finset.mul_sum, sum_shared_mul]
-    rw [Finset.sum_comm]
-    apply Finset.sum_congr rfl
-    intro x _
-    rw [Finset.mul_sum]
-    refine Fintype.sum_of_injective e e.injective _ _ ?_ ?_
-    · intro j hj
-      simp [k,fun i => show e i ≠ j from fun h => hj ⟨i,h⟩]
-    · intro i
-      simp [k,e.injective.eq_iff]
-
-/-- Restrict the same tensor to every summand, and use the common
-code of the summand to select all factors of its local map. -/
-theorem res_sum_shared [Fintype S] [Nonempty S] [Finite X] [Fintype I] {J : Type}
-    [Fintype J] {U : I → Y → K} (e : I ↪ J) (h : ∀ i, L.Res T M (U i)) :
-    (L.prod (shared id J)).Res (tmul T (Tensor.shared S J K)) M (∑ i, U i) := by
-  classical
-  let := Fintype.ofFinite X
-  simp only [res_iff] at h
-  choose f hf he using h
-  choose t ht eq using fun i => (hf i).factor_nonempty Finset.univ Finset.univ_nonempty
-    (fun _ _ => Finset.mem_univ _)
-  refine res_coded id e t ht fun y => ?_
-  simp only [Finset.sum_apply,he,eq]
 
 end OAI.NumberTheory.Transcendence.Tensor.Layout

@@ -149,11 +149,6 @@ theorem buffer_apply (a : ℝ) (P : Plane) :
 
 variable {a : ℝ} {P : Plane}
 
-theorem buffer_sum (ha : 0 < a) : IsSum (buffer a) := by
-  rw [buffer, Fin.sum_univ_two]
-  exact .add (.add (.hinge (neg_neg_of_pos ha)) (.hinge (neg_neg_of_pos ha)))
-    (.add (.hinge (neg_neg_of_pos ha)) (.hinge (neg_neg_of_pos ha)))
-
 /-- Buffer pays at least half the norm past radius `4*a`. -/
 theorem buffer_bound (h : 4 * a ≤ ‖P‖) : ‖P‖ ≤ 2 * buffer a P := by
   have : ‖P‖ ≤ buffer a P + 2 * a := by

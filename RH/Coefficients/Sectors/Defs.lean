@@ -13,9 +13,12 @@ indexed by `ℕ`, carrying additive degree scores. Their ordinary legs use a cen
 label system, matching the application to Bose systems.
 
 *Sectors* are finite tensors with fixed degree totals across any number of copies.
-Pressure is the supremum of sector rates over **all** finite powers and sectors;
-we use unmarked arrays only. (In the tag argument a scalar can be used in place
-of a formal marker.)
+For a positive number of copies, each nonzero sector gives a rate.
+`Family.graded` uses these rates as a family of rows. To bound one
+requested rate to a given accuracy, a comparison supplies a finite
+list of possible responses before the prices are read.
+We use unmarked arrays only. In the tag argument a scalar can be
+used in place of a formal marker.
 
 Follows ERH §8.
 -/

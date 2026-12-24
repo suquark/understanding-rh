@@ -1,0 +1,47 @@
+% A line in the margin marks the extent of a worked example.
+% pdfLaTeX records the endpoints on one pass and draws on the next.
+% The line has no width in the text block. Figures and proofs keep
+% their ordinary measures, and paragraphs can break across pages.
+\makeatletter
+\newcounter{workedblock}
+\def\work@list{}
+\newcommand{\WorkStart}[3]{%
+  \expandafter\gdef\csname work@page@#1\endcsname{#2}%
+  \expandafter\gdef\csname work@y@#1\endcsname{#3}}
+\newcommand{\WorkEnd}[3]{%
+  \g@addto@macro\work@list{\work@draw{#1}{#2}{#3}}}
+\newcommand{\work@record}[1]{%
+  \pdfsavepos
+  \protected@write\@auxout{}{%
+    \string#1{\arabic{workedblock}}{\thepage}{\noexpand\the\noexpand\pdflastypos}}}
+\newdimen\work@x
+\newdimen\work@top
+\newdimen\work@bottom
+\newcommand{\work@draw}[3]{%
+  \ifcsname work@page@#1\endcsname
+   \ifnum\value{page}<\csname work@page@#1\endcsname\relax\else
+    \ifnum\value{page}>#2\relax\else
+      \work@x=\dimexpr1in+\hoffset+\oddsidemargin-9pt\relax
+      \work@top=\dimexpr1in+\voffset+\topmargin+\headheight+\headsep\relax
+      \work@bottom=\dimexpr\work@top+\textheight\relax
+      \ifnum\value{page}=\csname work@page@#1\endcsname\relax
+        \work@top=\dimexpr\paperheight-\csname work@y@#1\endcsname sp-9pt\relax
+      \fi
+      \ifnum\value{page}=#2\relax
+        \work@bottom=\dimexpr\paperheight-#3sp+1pt\relax
+      \fi
+      \ifdim\work@bottom>\work@top
+       \put(\strip@pt\work@x,-\strip@pt\work@bottom){%
+         \color[gray]{.55}\rule{1.05pt}{\dimexpr\work@bottom-\work@top\relax}}%
+      \fi
+    \fi
+   \fi
+  \fi}
+\AddToHook{shipout/background}{\begingroup\unitlength=1pt\work@list\endgroup}
+% Keep the two markers inside the same amsthm environment as the text.
+\AddToHook{env/example/begin}{%
+  \par\stepcounter{workedblock}\keepspace{5}%
+  \AddToHookNext{para/begin}{\work@record\WorkStart}}
+\AddToHook{env/example/end}{%
+  \par\removelastskip\nobreak\work@record\WorkEnd}
+\makeatother

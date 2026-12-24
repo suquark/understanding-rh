@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Coefficients.Weights.FireScalar
 public import RH.Geometry.Approximation.Offers
 @[expose] public noncomputable section
@@ -15,19 +15,20 @@ variable {Ω : Type*} {G : Filter Ω} {K : Type} [Field K] {v₀ : AbsoluteValue
   {R L X Y I J : Type} [CommRing R]
 
 namespace Cook
-variable (S : Cook R K G v₀)
+variable (S : Cook R K G v₀) (hcal : S.P.Calibrated)
+include hcal
 
 lemma le_add_excess [Finite L] [Finite X] [Finite I] [Finite J] [Nonempty I] [Nonempty J]
     (T : Bose R L X) (z : Signal R L X)
     {a : I → Pair} {c : Pair} (b : J → Pair)
     (h : TopTap a c) (hb : ∀ j, (b j).b < c.b)
-    (ha : ∀ i, T.Taps z (a i)) (w : BoseWeight K L X := 1) :
-    (T.addTaps b (fun _ => z)).fire S.P S.j S.t w ≤ T.fire S.P S.j S.t w +
+    (ha : ∀ i, T.Taps z (a i)) :
+    (T.addTaps b (fun _ => z)).fire S.P S.j S.t ≤ T.fire S.P S.j S.t +
       value G (quote S.t (env b - env a)⁺) := by
   have hc : T.Taps z c := by
     obtain ⟨i, rfl⟩ := h.mem
     exact ha i
-  have hi := S.scalar_increment c a b T z hc ha w
+  have hi := S.scalar_increment c a b T z hc ha
   have hf := Flat.excess (f:=env b) (g:=env a)
     (show env b 0 < env a 0 by
       rw [h.origin,env,PL.finSup_apply,finSup_lt_iff]
@@ -39,7 +40,7 @@ lemma le_add_excess [Finite L] [Finite X] [Finite I] [Finite J] [Nonempty I] [No
     rfl
   refine (S.scalar_finite c a h.below).cancel.add_le_add_iff_right.mp (hi.trans ?_)
   rw [add_assoc,add_comm (value ..)]
-  exact add_le_add_right (S.scalar_compare hj h hf he.ge) _
+  exact add_le_add_right (S.scalar_compare hcal hj h hf he.ge) _
 
 variable {D W : Type} [Finite W] [Nonempty W]
   [Fintype Y] [Finite I] [Finite J] [Nonempty J] [Finite D] [Nonempty D]
@@ -66,7 +67,7 @@ lemma spread_cost_insertion :
   rw [← (Panel.value_cancellable G
       (Fintype.card Y * quote S.t (env d))).add_le_add_iff_right,
     add_right_comm (S.cost r a A),
-    ← S.spread_cost hreg hf hd, ← S.spread_cost (hreg.join hb) hf' hd]
+    ← S.spread_cost hcal hreg hf hd, ← S.spread_cost hcal (hreg.join hb) hf' hd]
   -- In the extruded system apply the scalar increment bound.
   have hb' (i) : (spread b d i).b < c.b := by
     have h : env (spread b d) 0 < env v 0 := by
@@ -74,7 +75,7 @@ lemma spread_cost_insertion :
       exact (add_lt_add_left h0 (env d 0)).trans_le (he 0)
     have hi := (le_env (spread b d) i 0).trans_lt h
     exact (by simpa using hi.trans_eq hv.origin)
-  have hs := S.le_add_excess _ _ (spread b d) hv hb' htap
+  have hs := S.le_add_excess hcal _ _ (spread b d) hv hb' htap
   rw [model_addTaps _ _ _ _ (fun _ => B)] at hs
   refine le_trans ?_ (hs.trans ?_)
   · -- The family of extruded taps of the joint model
@@ -94,19 +95,6 @@ lemma spread_cost_insertion :
     simp only [env_spread, PL.add_apply]
     refine max_le_max ?_ le_rfl
     exact (sub_le_sub_left (he p) _).trans_eq (add_sub_add_right_eq_sub _ _ _)
-
-/-- Transfer to actual systems: if all taps and rows of the model
-are available on substitution, bound the actual increment. -/
-lemma insertion [Finite L] [Finite X] (T : Bose R L X)
-    (z : Y → Signal R L X)
-    (hr : ∀ y, T.Taps (z y) (r y))
-    (ha : ∀ i, T.Taps (Signal.lin (A i) z) (a i)) (w : BoseWeight K L X := 1) :
-    (T.addTaps b (fun _ => Signal.lin B z)).fire S.P S.j S.t w ≤
-      T.fire S.P S.j S.t w + value G (quote S.t (env b - g)⁺) := by
-  have old := (S.cost_finite hreg).cancel
-  rw [← old.add_le_add_iff_right, add_right_comm (T.fire S.P S.j S.t w), add_assoc]
-  exact (S.increment r a A b (fun _ => B) T z hr ha w).trans
-    (add_le_add_right (S.spread_cost_insertion hreg hf B hb h0 hd hv he htap) _)
 
 end Cook
 end OAI.NumberTheory.ExtendedRiemannHypothesis.BoseInsertion

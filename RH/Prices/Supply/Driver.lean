@@ -2,12 +2,11 @@ module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.
 public import RH.Prices.Station.PaidSeed
 public import RH.Prices.Supply.Supply
 public import RH.Prices.Supply.Registered
-public import RH.Prices.Derivation.Joint
-public import RH.Prices.Rules.TensorHeight
+public import RH.Prices.Derivation.Global
 public import RH.Prices.Height.Inputs
 
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height
 open scoped Classical
 namespace Certified.Derivation

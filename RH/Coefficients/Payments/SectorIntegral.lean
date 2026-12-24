@@ -1,5 +1,7 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Coefficients.Grading.SectorFamilyReadout
+public import RH.Bounds.PrimePowers.Balance.SectorDominance
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.PriceDescent.Window.Family
 open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice

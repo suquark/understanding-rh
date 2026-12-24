@@ -11,24 +11,9 @@ open scoped RealInnerProductSpace
 
 variable {t r s b : ℝ} {f g : PL}
 
-lemma Paid.zero (t : ℝ) : Paid t 0 0 :=
-  ⟨0,⟨[],[],by simp,by simp,by simp,by simp⟩,le_rfl⟩
-
 lemma Paid.mono (h : Paid t f r) (hg : g ≤ f) (hs : r ≤ s) : Paid t g s := by
   obtain ⟨u,hu,hr⟩ := h
   exact ⟨u,offers.weaken hu hg,hr.trans hs⟩
-
-lemma Paid.add (h : Paid t f r) (k : Paid t g s) : Paid t (f + g) (r + s) := by
-  obtain ⟨u,hu,hr⟩ := h
-  obtain ⟨v,hv,hs⟩ := k
-  exact ⟨u+v,offers.add hu hv,add_le_add hr hs⟩
-
-lemma Paid.sum {ι : Type} (s : Finset ι) {f : ι → PL} {c : ι → ℝ}
-    (h : ∀ i, Paid t (f i) (c i)) : Paid t (∑ i ∈ s, f i) (∑ i ∈ s, c i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using Paid.zero t
-  | insert i s hi ih => rw [Finset.sum_insert hi, Finset.sum_insert hi]; exact (h i).add ih
 
 def ridge (v : Plane) (b r n : ℝ) : PL :=
   n • ((ramp v (b-r) + ramp v (b+r)) + (-ramp v b + -ramp v b))

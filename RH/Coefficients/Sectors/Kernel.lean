@@ -46,7 +46,9 @@ private noncomputable def simple : Transform v a b η R Unit where
     exact hp.pull (f := fun z : L × Deg X I × Deg Y J × Unit => (z.1, z.2.1, z.2.2.1))
       (fun _ _ _ h => ⟨h.1, h.2.1, h.2.2.1⟩)
   hfin := fun l e _ => hfin l e
-  hcoeff l e j := by
+  hcoeff := by
+    refine ⟨0, fun l e j => ⟨fun _ => le_rfl,?_⟩⟩
+    rw [AddMonoidHom.zero_apply,ite_eq_left (show (0:ℝ)=0 from rfl)]
     rw [ite_eq_left (Subsingleton.elim ..), hcoeff, finsum_eq_single _ (⟨l, rfl⟩ : {l' // id l' = l})]
     exact fun x h => (h (Subtype.ext x.property)).elim
   hscore := fun l d e _ => hscore l d e

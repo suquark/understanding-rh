@@ -1,8 +1,9 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Prices.Program.H17Push
 
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis NumberField
 open Filter Real Certified Certified.Watch
 open scoped Classical Pointwise
@@ -14,7 +15,7 @@ variable {v : FinPlace K} {G : Filter (Money K)} {A B : Type} [Finite A] [Finite
     {r s : Cost K} {x y z : Obj K S} {Z : Kit K}
 
 def acts (Z : Kit K) (v : FinPlace K) (x y z : Obj K S) (c : Cost K) :=
-  ∀ {G : Filter (Money K)}, G ≤ paper Z → ∀ t : Obj K S,
+  ∀ {G : Filter (Money K)}, G ≤ inCurrency Z → ∀ t : Obj K S,
     ∀ {r s : Cost K}, Credit G v (y*t) r → Credit G v (z*t) s →
       Credit G v (x*t) (fun p => max (r p) (s p) + c p)
 
@@ -62,7 +63,7 @@ lemma kernel {A : Type} (Z : Kit K) (v : FinPlace K) [Fintype A]
       (f := fun t => (t.2,t.1.2))
       (g := fun t => f (t.2,t.1.1)) (fun _ _ _ h => ⟨h.2,h.1.2⟩)
       (hf.pull (M := (M.prod N).prod L) (f := fun t => (t.2,t.1.1)) (fun _ _ _ h => ⟨h.2,h.1.1⟩))
-  filter_upwards [(paper_res Z (res.map Subtype.val)).filter_mono base] with p sub nz
+  filter_upwards [(Currency.res Z (res.map Subtype.val)).filter_mono base] with p sub nz
   have live : U ≠ 0 := fun e => nz (by funext i; simp [F,e])
   refine ⟨live,?_⟩
   rw [add_zero]

@@ -1,9 +1,7 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Fit.FitFace
 public import RH.Tensor.Edges.Realize
 public import RH.Tensor.Edges.EdgeCharge
-import RH.Tensor.Crossing.Integral
-import RH.Tensor.Crossing.Growth
 @[expose] public noncomputable section
 open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice TensorPrice.Menu
 open Filter Topology

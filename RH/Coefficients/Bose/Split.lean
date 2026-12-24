@@ -25,25 +25,9 @@ def splitTaps : Deg X (I ⊕ J) ≃+ Deg X I × (J →₀ ℕ) :=
   (AddEquiv.prodCongr (.refl _) Finsupp.sumFinsuppAddEquivProdFinsupp).trans
     AddEquiv.prodAssoc.symm
 
-@[simp] lemma splitTaps_row (d : Deg X (I ⊕ J)) : (splitTaps d).1.1 = d.1 := rfl
-
-@[simp] lemma splitTaps_tap (d : Deg X (I ⊕ J)) (i : I) :
-    (splitTaps d).1.2 i = d.2 (.inl i) := rfl
-
-@[simp] lemma splitTaps_new (d : Deg X (I ⊕ J)) (j : J) :
-    (splitTaps d).2 j = d.2 (.inr j) := rfl
-
 /-- Split off the degree for a single new tap. -/
 def splitTap : Deg X (I ⊕ Unit) ≃+ Deg X I × ℕ :=
   splitTaps.trans (AddEquiv.prodCongr (.refl _) (Finsupp.uniqueAddEquiv ()))
-
-@[simp] lemma splitTap_row (d : Deg X (I ⊕ Unit)) : (splitTap d).1.1 = d.1 := rfl
-
-@[simp] lemma splitTap_tap (d : Deg X (I ⊕ Unit)) (i : I) :
-    (splitTap d).1.2 i = d.2 (.inl i) := rfl
-
-@[simp] lemma splitTap_new (d : Deg X (I ⊕ Unit)) :
-    (splitTap d).2 = d.2 (.inr ()) := rfl
 
 lemma splitTap_symm (d : Deg X I × ℕ) :
     splitTap.symm d = (d.1.1, d.1.2.sumElim (Finsupp.single () d.2)) := rfl
@@ -53,14 +37,6 @@ variable {Y : Type}
 /-- Split off the degrees for a new batch of rows. -/
 def splitRows : Deg (X ⊕ Y) I ≃+ Deg X I × (Y →₀ ℕ) :=
   (AddEquiv.prodComm.trans splitTaps).trans (.prodCongr .prodComm (.refl _))
-
-@[simp] lemma splitRows_row (d : Deg (X ⊕ Y) I) (x : X) :
-    (splitRows d).1.1 x = d.1 (.inl x) := rfl
-
-@[simp] lemma splitRows_tap (d : Deg (X ⊕ Y) I) : (splitRows d).1.2 = d.2 := rfl
-
-@[simp] lemma splitRows_new (d : Deg (X ⊕ Y) I) (y : Y) :
-    (splitRows d).2 y = d.1 (.inr y) := rfl
 
 lemma splitRows_symm (d : Deg X I × (Y →₀ ℕ)) :
     splitRows.symm d = (d.1.1.sumElim d.2, d.1.2) := rfl

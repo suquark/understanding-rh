@@ -1,8 +1,8 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Requests.SlotRows
 
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice WireGeometry Cube
+open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice WireGeometry
 open Filter Topology GridApprox Book Schedule Tensor.Tropical.Units
 open OneTarget FinitePrice
 open scoped Classical Pointwise
@@ -43,13 +43,5 @@ abbrev root (T : Obj K Plane) := Sites.add T ∅
 def cap (T : Obj K Plane) : ℝ :=
   let d := root T
   (coinBits d.lift:ℝ) * ∑ i, dist (d.X i) (d.X d.origin)
-
-/-- The original positions and a finite proof of a price lower bound. -/
-structure Card (B : Kit K) (T : Obj K Plane) where
-  d : Sites T
-  a : LowerTest K d.SlotOf
-  ok : Eligible B d.X d.lift a
-
-abbrev Card.value (t : Card B T) : ℝ := t.a.value
 
 end Certified.Kit.LocalSheet

@@ -1,11 +1,12 @@
 module
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Compatibility.H17Shifts
 
-/-! The full price of a long edge includes half the logarithm
-of 3. In the smaller wire test this term is absent. -/
+/-! Each long wire costs one bit in the ordinary size bound.
+The short deficit records only the sum of local price drops. -/
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Envelope.FiniteRows
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open Certified Filter
 open Setting Real
 open scoped Classical
@@ -27,36 +28,36 @@ lemma moved_cover (sub : ∀ i ∈ a.L.supp, i + z ∈ S) :
   rintro _ ⟨i,hi,rfl⟩
   exact sub i hi
 
-lemma edge_eq : (fun i => (Tensor.wire (Fin 3) ℤ i : K)) = Tensor.wire (Fin 3) K := by
+lemma edge_eq : (fun i => (Tensor.wire (Fin 2) ℤ i : K)) = Tensor.wire (Fin 2) K := by
   ext i
   simp [Tensor.wire]
 
 def edge (K : Subfield ℂ) (x y : Plane) : Lot K where
-  X := Fin 3 × Fin 3
-  L := Layout.wire x y (Fin 3)
-  z := Tensor.wire (Fin 3) ℤ
+  X := Fin 2 × Fin 2
+  L := Layout.wire x y (Fin 2)
+  z := Tensor.wire (Fin 2) ℤ
   live := by rw [edge_eq]; exact wire_ne_zero _
 
 lemma edge_cover (K : Subfield ℂ) (hx : x ∈ S) (hy : y ∈ S) :
     (edge K x y).L.supp ⊆ S :=
-  ((Layout.atom x (Fin 3)).supp_prod _).trans (Set.union_subset
+  ((Layout.atom x (Fin 2)).supp_prod _).trans (Set.union_subset
     ((Layout.supp_atom _ _).trans (Set.singleton_subset_iff.mpr hx))
     ((Layout.supp_atom _ _).trans (Set.singleton_subset_iff.mpr hy)))
 
 lemma edge_obj (K : Subfield ℂ) (x y : Plane) :
     (edge K x y).obj = segment K (x,y) := by
-  change ticket _ (fun i => (Tensor.wire (Fin 3) ℤ i : K)) = _
+  change ticket _ (fun i => (Tensor.wire (Fin 2) ℤ i : K)) = _
   rw [edge_eq]
   rfl
 
-lemma edge_mass (K : Subfield ℂ) (x y : Plane) : (edge K x y).mass = 3 := by
-  change Charges.mass (Tensor.wire (Fin 3) ℤ) = 3
-  norm_num [Charges.mass,finsum_eq_sum_of_fintype,Fintype.sum_prod_type,Fin.sum_univ_three,Tensor.wire]
+lemma edge_mass (K : Subfield ℂ) (x y : Plane) : (edge K x y).mass = 2 := by
+  change Charges.mass (Tensor.wire (Fin 2) ℤ) = 2
+  norm_num [Charges.mass,finsum_eq_sum_of_fintype,Fintype.sum_prod_type,Fin.sum_univ_two,Tensor.wire]
 
 variable [NumberField K] (d : Desk K) (Z : Kit K)
 
 lemma pay_limit (sub : a.L.supp ⊆ d.S) :
-    Under (d.requests Z) (fun u => a.pay u) (fun _ => log a.mass/2) := by
+    Under (d.requests Z) (fun u => a.pay u) (fun _ => log a.mass) := by
   have cap (v : d.s) : Under (d.requests Z)
       (fun u => u.P v a.obj - u.H a.obj) (fun _ => 0) := by
     intro _ hd
@@ -79,7 +80,7 @@ lemma to_view : Under (d.requests Z) (fun u => (a.moved z).pay u) (fun u => a.vi
     intro _ hd
     filter_upwards [d.move Z a.obj z hd] with u e
     linarith only [(abs_le.mp e).1]
-  exact (Under.total _ _ h).add (Under.refl _ (fun _ => log a.mass/2))
+  exact (Under.total _ _ h).add (Under.refl _ (fun _ => log a.mass))
 
 lemma from_view : Under (d.requests Z) (fun u => a.view z u) (fun u => (a.moved z).pay u) := by
   have h (v : d.s) : Under (d.requests Z)
@@ -88,10 +89,10 @@ lemma from_view : Under (d.requests Z) (fun u => a.view z u) (fun u => (a.moved 
     intro _ hd
     filter_upwards [d.move Z a.obj z hd] with u e
     linarith only [(abs_le.mp e).2]
-  exact (Under.total _ _ h).add (Under.refl _ (fun _ => log a.mass/2))
+  exact (Under.total _ _ h).add (Under.refl _ (fun _ => log a.mass))
 
 lemma gap_eq {d : Desk K} {Z : Kit K} (u : d.PageData Z) (x y : Plane) :
-    (edge K x y).pay u = u.gap x y + log 3/2 := by
+    (edge K x y).pay u = u.gap x y + log 2 := by
   simp [pay,edge_obj,edge_mass,Desk.PageData.gap,recorded]
 
 lemma gap_limit (hx : x ∈ d.S) (hy : y ∈ d.S) :
@@ -101,7 +102,7 @@ lemma gap_limit (hx : x ∈ d.S) (hy : y ∈ d.S) :
   simp [gap_eq,edge_mass]
 
 lemma gap_view {d : Desk K} {Z : Kit K} (u : d.PageData Z) (x y : Plane) :
-    ((edge K x y).moved z).pay u = u.gap (x+z) (y+z) + log 3/2 := by
+    ((edge K x y).moved z).pay u = u.gap (x+z) (y+z) + log 2 := by
   have eq : (edge K x y).moved z = edge K (x+z) (y+z) := by
     simp [moved,edge,Layout.wire,Layout.map_prod,Layout.map_atom]
   rw [eq,gap_eq]

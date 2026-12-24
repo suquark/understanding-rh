@@ -26,8 +26,6 @@ lemma angular_eval : Has K.support K.width := by
   funext P
   rw [support_eq,Flat.Cap.support,dite_eq_left K.vertices_nonempty]
 
-lemma width_eq_angular : K.width = amount K.support := K.angular_eval.value.symm
-
 /-- Planar width is independent of finite generating set. -/
 lemma width_of_convexHull (s : Finset Plane) (h : convexHull ℝ (s : Set Plane) = K) :
     K.width = Flat.width s := by
@@ -65,24 +63,6 @@ lemma width_sup_le : (K ⊔ L).width ≤ K.width + L.width := by
   apply (angular_eval _).unique
   convert unit_projection x using 1
   funext P;rw [support_seg]
-
-lemma width_sup_sub :
-    (K ⊔ L).width - K.width = amount (fun P => max (L.support P - K.support P) 0) := by
-  symm
-  apply Has.value
-  convert (K ⊔ L).angular_eval.sub K.angular_eval using 1
-  funext P
-  rw [support_sup, PL.sup_apply, ← max_sub_sub_right, sub_self, max_comm]
-
-/-- Width increment on adjoining a point; this integral appears in the low cost
-`B_low` of equation (r:normalized). -/
-lemma width_sup_seg_sub (x : Plane) :
-    (K ⊔ seg x).width - K.width = amount (fun P => max (⟪x, P⟫ - K.support P) 0) := by
-  rw [width_sup_sub]
-  congr 1
-  funext P
-  rw [support_seg, ← max_sub_sub_right, max_assoc,
-    max_eq_right (sub_nonpos.mpr (K.support_nonneg_apply _))]
 
 end Cell
 end OAI.NumberTheory.ExtendedRiemannHypothesis

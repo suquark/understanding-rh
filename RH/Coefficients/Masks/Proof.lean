@@ -11,8 +11,8 @@ import RH.Coefficients.Masks.Read
 /-!
 # The mask theorem
 
-We complete the proof of `Mask.Law`, using the general tap
-upper bound obtained via extrusion.
+The side profiles and the potential `baseAt` enter the two
+comparisons `Cook.upper` and `Cook.stationary_lower`.
 
 * For the upper bound, pay for adding side rows using the
   scalar formula; then add the head taps.
@@ -50,7 +50,7 @@ def facets (j : Σ y, Option (M.J y)) : Pair :=
 lemma excess (a b : ℝ) : (a - b)⁺ = a - (a ⊓ b) := by
   rw [posPart_def, sub_inf, sub_self, sup_comm]
 
-/-! ### Mask upper bound -/
+/-! ### Potential for the rows still missing the head taps -/
 
 -- Remainder of the uncharged rows. The mask and the index type never change.
 def floorAt (u : Finset M.Y) := finInf fun i : Option u =>
@@ -66,7 +66,7 @@ lemma floor_empty : floorAt M ∅ = M.headProfile := by
 
 lemma floor_full : floorAt M Finset.univ = M.profile := by
   apply eq_of_forall_le_iff
-  simp [floor_iff, Mask.profile, le_finInf_iff, Option.forall]
+  simp [floor_iff, Mask.profile, le_finInf_iff, Option.forall, Mask.clause]
 
 lemma floor_insert [DecidableEq M.Y] (u : Finset M.Y) (y : M.Y) :
     floorAt M (insert y u) = M.sideProfile y ⊓ floorAt M u := by

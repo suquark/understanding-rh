@@ -1,371 +1,458 @@
-\subsection{Bounds on three ranges of powers from the prime sum}\label{sec:sensors}
-Use the parameters and intervals of Section~\ref{sec:opening}. Put
-\(d_p=(p-1)/p^2\), \(\mathcal G(S)=\sum_{p\in S}d_p\log p\), and \(c=\log q\).
-Here \(s\) denotes the horizontal coordinate of \(P=(s,r)\). The dilation variable of that section will be \(Xs\), so its prime condition is \((Xs)p/X=ps\in I\). If every tested midpoint has sum at least \(c+b/m\), then by the closed endpoints
+\subsection{A common interval for all output digits}\label{sec:sensors}
+
+Fix \(T\) from Section~\ref{sec:assembly}. One grid of prime
+intervals must work for every shift vector \(e\) in
+Section~\ref{sec:opening}. The failed gaps and the short rows
+may depend on \(e\).
+Use \(q=2,\ c=\log 2,\ b=2^t,\ m=b^J\) with \(J\ge100000\)
+and \eqref{eq:start-binary}. Since \(F_e\le b^2\),
+we can assume \(2t\ge C_0\), hence \(t>a\).
+Each of the \(n\) outputs satisfies
+\[
+  0\le y<q^w,\qquad w=m+a,\qquad
+  \log\max(1,y)\le mc+W_0,\qquad W_0=ac<8\log m ,
+\]
+since \(a<t\le Jt\) and \(\log m=Jt\log2\). Suppose
+\eqref{eq:block-check} fails at this \(e\), so that
 \begin{equation}\label{eq:excess}
-       \mathcal G(\{p:ps\in I\})\ge c+b/m
-                   \qquad(Xs\in\cH).
+              \log F_e\ge C_0c .
 \end{equation}
-Section~\ref{sec:opening} gives \(c-m^{-3}\le |I|_{\log}\le c\).
 
-The first group of output sensors uses the prime sum
-\eqref{eq:excess} with multiplicity \(m\). It gives a saving of at
-least \(m(c+b/m)=mc+b\) against log height at most \(mc+W_0\) with fixed \(W_0\). To extend the range far enough for interpolation, the next two
-groups will use the length bound \(|I|_{\log}\ge c-m^{-3}\)
-together with the prime number theorem, after fixing \(m\).
+On each interval failing \eqref{eq:integer} the right endpoint
+gives a fixed prime list. Its mass with multiplicity \(m\)
+exceeds \(mc+32\log m\), more than \(16\log m\) above the
+output height. The auxiliary reads of Lemma~\ref{lem:qualify}
+give this multiplicity. Each failed gap then provides a short
+interval for a second prime sum. Together the two sums will
+bound the cost of one long row per output. We use that row
+for every binary digit in Section~\ref{sec:extraction}.
 
-\subsubsection{The allowance for auxiliary signals}
-Call a centred integer table with \(n\) outputs qualifying if it has the following size bounds and admits the finite deductions of Corollary~\ref{cor:finite-digits}. The \(n\) output coordinates have absolute values at most \(q^m e^{W_0}\) for a fixed \(W_0\ge0\). For the table of Section~\ref{sec:k8-digit} take \(W_0=ac\) since \(0\le y_j<q^{m+a}\). The remaining bounds for this table come from Theorem~\ref{th:digit}(i). Each auxiliary signal \(x_i\) is held on \(K_i\ni O\). It has log height \(h_i=\log\max(1,\max_E|x_i|)\), a destination \(V_i=v_iD\) with \(v_i>0\), and a union \(S_i\) of \(J_i\) closed positive intervals with minimum \(s_i\). As for the digit table, put
+\subsubsection{One coefficient row per auxiliary interval}
+
+Write \(s=P\cdot D\). For each \(x_i\) recall the list
+\(\mathcal I_i\) in \eqref{eq:initial-bands}, with union \(S_i\).
+At an early position (\(2j<N\)) it consists of the \(C\)
+translated cells of \(L/(2m)\), closed at both ends.
+At a late position it consists of the single interval
+\([s_*,Q_i s_*]\), where \(s_*=1/(32mb^3)\) and \(Q_i=2^{r_i}=m^2\).
+In both cases the interiors are disjoint and
+\(\sum_{[l,R]\in\mathcal I_i}\log(R/l)=\log Q_i\).
+
+At an early position the required arguments \(\lambda u\)
+may fall just outside \(S_i\), even when \(\lambda\) is an endpoint
+of a cell. We choose the lines high enough at both endpoints
+to cover this displacement. Recall from \eqref{eq:aux-sites} that
 \[
- \BB=c\sum_i\big(W(K_i\vee\{V_i\})-W(K_i)\big).
+ v_0=32m,\qquad h_*=m^{10},\qquad
+ P_\pm=(v_0\pm h_*)D,\qquad V_*=v_0+h_* .
 \]
-We require \(\int_{S_i}\dd s/s=c\), and the sets \(q^jS_i\) for \(j\in\Z\) cover all positive reals. Require the angular estimate
-\begin{equation}\label{eq:angularbudget}
- \sum_i\frac{1+h_i}{s_i}
- \int_{\{\theta\in\sph:\ s(\theta)>0,\ h_{K_i}(\theta)\le2v_i s(\theta)\}}
-                     s(\theta)\dd\mu(\theta)
-   \le n m^2 b^{50}.
+For each \([l,R]\in\mathcal I_i\) take powers of \(x_i+Y\)
+at \(P_+\) and a fresh row \(Y\) at \(P_-\), with lines
+\begin{equation}\label{eq:aux-tent}
+ F_1(s)=V_*s-h_*l,\qquad G(s)=(v_0-h_*)s+h_*R .
 \end{equation}
-The bounds on \(1/s_i,v_i,J_i\) and the number of signals per output are \(\exp((\log m)^{C_1})\) for some fixed \(C_1\). In the digit construction each position contributes at most \(nm b^{10}\) to \eqref{eq:angularbudget} by \eqref{eq:k8-single-budget} and Theorem~\ref{th:digit}(i). Summing over fewer than \(N=mb^2\) positions gives at most \(nm^2 b^{12}\). The factor \(N\) in the total signal count is absorbed by enlarging \(C_1\). The angular estimate applies only to the directions where the extra copy can cost something, allowing a factor two at the boundary.
-
-Choose a power \(B=m^d\), \(d\ge1\) an integer, bounding \(1/s_i,v_i,J_i\) on every signal and the number of signals divided by \(n\). For the rational data constructed in Sections~\ref{sec:k8-digit}--\ref{sec:assembly} we can use the supplied bound or increase \(d\) from 1 until these comparisons hold. Set
+In rule (ii) of Section~\ref{sec:finite-tags} the summands are
+\(x_i+Y,-Y\). Lemma~\ref{lem:taps}(ii),(iii) supplies
+powers of \(-Y\) at the row's own pair. The line intercepts
+have the required signs.
+The lines meet at \(\xi=(l+R)/2\). Let \(W_i\) be the maximum
+of the reads \(\min(F_1,G)\) for this integer. For \(z\in[l,R]\)
+we have
 \[
-       \eta=\frac{1}{b B^3},\qquad \rho=\eta^2/4 .
+ W_i(s)\ge v_0s+h_*\min(s-l,R-s)\ge v_0s-h_*|s-z|.
 \]
-The size assumptions give \(\log B=O(\log m+(\log m)^{C_1})\) for the least choice. Any supplied bound with this property works. For each component \([u,v]\) of \(S_i\), start at \(x=u\) and set
+Take \(\lambda\in L,\ \xi_j\le u\le\xi'_j\) as in Lemma~\ref{lem:qualify}.
+At an early position \(r=m,\ B=R_j\ge m^{40}\) since \(N-j>N/2\).
+Take \(z=\lambda/(2m)\in S_i\). Then
 \[
-       y=\min\{v,(1+13\eta^2/4)x\},\qquad a=(x+y)/2.
+ h_*|u-1/(2m)|\le m^{10}(B^{-4}+3B^{-10})
+              \le2m^{-150}<1/(16m)<u.
 \]
-Record \(a\) once per signal, stop when \(y=v\), and otherwise replace \(x\) by \(y\). The endpoints in the construction will be rational. The distance in logarithms from either endpoint of the step to \(a\) is at most \(13\eta^2/8\), by \(\log(1+z)\le z\). Each nonfinal step adds at least \(3\eta^2\) to \(\log x\), by \(\log(1+z)\ge z/(1+z)\) and \(\eta\le1/16\). Thus the total number of rows is at most \(J_i+c/(3\eta^2)\).
-
-Use two straight clauses at each centre, with minimum
+At a late position take \(z=\lambda u\), since
+\(s_*<1/(16mb)<\lambda u<2b<m/(32b^3)=m^2s_*\).
+In either case \(|\lambda u-z|\le m^{-10}\lambda u\).
+Take \(r_0=\log(1+m^{-10})\). If
+\(|\log(y/(\lambda u))|\le r_0\), then
 \[
-                  W_a(s)=(1+3\eta)v_i s-(v_i/\eta)|s-a|.
+ |y-z|\le m^{-10}(y+\lambda u)\le3m^{-10}y,
+ \qquad W_i(y)\ge(32m-3)y\ge16my .
 \]
-Call these the low sensors. Within log distance \(\rho\) of \(S_i\) an appropriate centre satisfies \(|1-a/s|\le e^{2\eta^2}-1<3\eta^2\). Hence the maximum reaches \(v_i s\). Conversely \(W_a>0\) only within log distance \(O(\eta)\) of \(a\).
+This verifies the hypothesis of Lemma~\ref{lem:qualify}.
 
-\begin{example}\label{ex:commoncentre}
-A row is indexed by its signal and centre. Take one interval on each of two signals. With \(\eta=1/16\) both \([1,129/128]\) and \([513/512,515/512]\) have centre \(257/256\) in one step. If the rows read different labels, a local observer receives the ordered pair. Retaining just one of the rows would change the tensor. With \(v_i=10\) the two affine functions at this centre have slopes \(1375/8,-1185/8\) and intercepts \(-10280/64,10280/64\), respectively.
+\subsubsection{Short rows for intervals where the integer test fails}
+
+For the prime counts below put \(M=32CU_*\) and \(\tau_0=1+1/M\).
+Since \(M=32m^4 b^{206}\) we have
+\(2m<M\le m^5\).
+
+For each failed gap \((l,d]\) from Section~\ref{sec:opening} put
+\begin{equation}\label{eq:gap-width}
+ A=l/X,\quad B=d/X,\quad S=(A+B)/2,\quad \ell=(B-A)/8 .
+\end{equation}
+For each \(p\in P_e(d)\), the point \(px\) stays in one shifted cell
+as \(x\) runs through \((A,B]\), since no mark lies inside the gap.
+Closing that cell gives \([pA,pB]\subseteq L\). The prime list
+is nonempty, so \(B\le2A\).
+On each lane add one sensor for \(y\) with
+\begin{equation}\label{eq:tent}
+ W_S(x)=x/2-(S/\ell)|x-S|,\qquad N_S=[S-\ell,S+\ell].
+\end{equation}
+On the whole of \(N_S\) we can use the fixed list \(P_e(d)\).
+Indeed \(p\ge X/b^2>m\) and \(px\in L\) there.
+The read is \(S/2\) at the centre and negative at both ends.
+Lemma~\ref{lem:qualify} gives height at least \(3x/4\),
+exceeding \(W_S(x)\) by at least \((S-\ell)/4\).
+
+For a lower bound on the read itself we stay closer to \(S\).
+If \(|x-S|\le\ell/12\), then
+\(W_S(x)\ge x/2-S/12>3x/8\) since \(x>2S/3\).
+Count primes only on \(K_S=[S-\ell/16,S+\ell/16]\).
+The difference \(\ell/12-\ell/16=\ell/48\) allows the
+argument to move while the lower bound still holds.
+The \(K_S\) are disjoint, with log lengths at least
+\((B-A)/(64 B)\ge\log(B/A)/128\). Hence
+\begin{equation}\label{eq:seed-length}
+         \sum_S|K_S|_{\log}\ge \log F_e/128 .
+\end{equation}
+
+\subsubsection{A finite test for the prime intervals}
+
+In each doubling interval \([a,2a]\) take \(M\) equal parts,
+using the same rule as for \((1,2]\) in Section~\ref{sec:opening}.
+Consecutive points have ratio at most \(\tau_0\).
+For each trial \(H\) put
+\begin{equation}\label{eq:phasechoice}
+ \sigma=2^{-H},\qquad \omega=\sigma\,2^{-w-6}.
+\end{equation}
+Use this grid on
+\[
+ [A_H,B_H]=[1/(2bX\sigma),2b/\omega].
+\]
+Try \(H=20Jt,20Jt+1,\ldots\) before choosing any shifts.
+All prime grid points are integers. Indeed
+\(A_H=2^{H-1-(2J+101)t}>X\) is divisible by \(M=2^{5+(4J+206)t}\).
+List primes through \(B_H\) by trial division.
+Stop at the first \(H\) for which every prime cell \((l,d]\) passes
+\begin{equation}\label{eq:integercheck}
+          l^{(m-1)d}\left(\prod_{l<p\le d}p\right)^m
+                         \ge d^{(m-1)d}.
+\end{equation}
+
+There are \(M(w+8+(2J+102)t)\) cells, since this is \(M\)
+times \(\log_2(B_H/A_H)\). Increasing \(H\) doubles every endpoint.
+For each fixed ratio \(r=d/l>1\), the prime number theorem
+\(\vartheta(x)=\sum_{p\le x}\log p=x+o(x)\)
+\cite[p.~305, (1.1)]{selberg} gives
+\begin{equation}\label{eq:pntband}
+ \frac{\vartheta(d)-\vartheta(l)}d\longrightarrow
+  1-1/r>\frac{\log r}{r}>(1-1/m)\log r ,
+\end{equation}
+because \(r\le\tau_0\). For the fixed finite list,
+\eqref{eq:pntband} proves termination.
+Taking logs in \eqref{eq:integercheck} gives a mass of at least \((1-1/m)^2\log r\), since
+\(d_p=(1-1/p)/p\ge(1-1/m)/d\).
+
+\head{Prime lists at a single position}
+Fix \(x\in[\omega,\sigma]\). Take all primes with \(px\in L\)
+at order \(m\), and all those with \(px\in K_S\) for some \(S\)
+at order one. The two sets are disjoint since \(b/X<1/b\).
+In each set include both endpoints but count a shared prime only once.
+The mass we need at this \(x\) is
+\[
+  \sum_{p:\,px\in\bigcup_S K_S} d_p\log p
+                  +m\sum_{p:\,px\in L} d_p\log p .
+\]
+
+\begin{example}[Two membership tests for the same interval]\label{ex:interval-tests}
+Use the third step of
+Figure~\ref{fig:prime-slide}. Dividing \(9/7<s\le18/13\)
+by \(X=12\) gives \((A,B]=(3/28,3/26]\). For the primes
+\(7,11,13\) of this step we have
+\[
+\begin{array}{c|ccc}
+ p_0&7&11&13\\ \hline
+ p_0[A,B]&[3/4,21/26]&[33/28,33/26]&[39/28,3/2]
+\end{array}
+\]
+Each image lies in \(L=[3/4,1]\cup[1,3/2]\). This is how
+the interval gives a short row. To compute the mass at a fixed
+sample \(x\), we now vary \(p\) as in Figure~\ref{fig:short-interval}.
+
+\art{fig:short-interval}{\pic{%
+ flow/.style={-{Stealth[length=4pt,width=4pt]},line width=.59pt},
+ smalllab/.style={lab,inner sep=1pt},
+ ar/.style={font=\small,inner sep=1pt}}
+\node[smalllab,anchor=west]at(1,134){Scaled gap \([A,B]\)};
+\draw[second,line width=1.2pt](21,109)--(405,109);
+\draw[line width=.8pt](21,105)--(21,113) (405,105)--(405,113);
+\fill[accent](210,104)rectangle(216,114);
+\draw[accent](213,114)--(213,124);
+\node[ar,anchor=south,text=accent]at(213,125){\(K_S\)};
+\node[ar,below] at(21,104){\(A=3/28\)};
+\node[ar,below] at(213,104){\(S=81/728\)};
+\node[ar,below] at(405,104){\(B=3/26\)};
+\draw[hair](0,80)--(425,80);
+\node[smalllab,anchor=west] at (1,66){Products at \(x=S/5\)};
+\begin{scope}[xshift=8pt,x=260pt]
+\draw[flow] (0,24)--(1.57,24)node[right,ar]{\(px\)};
+\draw[accent,line width=2.1pt](.75,24)--(1.5,24);
+\foreach \x/\v in {0/0,.75/{3/4},1/1,1.5/{3/2}}{
+ \draw (\x,20)--(\x,28);
+ \node[ar,below]at(\x,17){\(\v\)};}
+\node[ar,below,text=accent]at(1.25,17){\(L\)};
+\fill[accent]({81/728},24) circle(2.4pt);
+\fill({43*81/3640},24) circle(2.6pt);
+\draw[accent]({81/728},27)--({81/728},40);
+\draw ({43*81/3640},27)--({43*81/3640},40);
+\node[ar,anchor=west,text=accent]at(.02,47){\(5x=S\in K_S\)\quad\textsf{\footnotesize order \(1\)}};
+\node[ar,anchor=west]at(.82,47){\(43x=3483/3640\in L\)\quad\textsf{\footnotesize order \(m\)}};
+\end{scope}
+\stoppic}{The upper axis enlarges \([A,B]\). The ordinary length
+of \(K_S\) is \((B-A)/64\). The lower axis uses \(x=81/3640\).
+The prime 5 puts \(px\) in \(K_S\), while 43 puts it in \(L\).
+These tests concern membership only.}
 \end{example}
 
-\begin{lemma}\label{lem:low}
-The normalized geometric family of the low sensors is \(\preceq\HH(T)+\BB+o(n)\), uniformly in \(\kappa\). Their contribution to the bound \(U_0\) in \eqref{eq:k9-old} is at most \(nm^2 b^{60}\) for large \(m\), even after further sensors are added.
-\end{lemma}
-\begin{proof}
-For any homogeneous nonnegative \(F\) of degree one vanishing on \(s\le0\),
-\[
- \int_{s(P)\in S_i} F(P)\dd\Lambda(P)
-   =\int_{\sph}F(\theta)\dd\mu(\theta)\int_{S_i}\frac{ds}s
-\]
-by \(s(P)=r s(\theta)\) in polar coordinates. The old read of \(x_i\) is \(h_{K_i}\). Apply \eqref{eq:envelope} and \(\nu_\kappa\le\Lambda\) from \lemref{lem:radial}. On \(S_i\) use \(F=(v_i s-h_{K_i})_+\) and \(|S_i|_{\log}=c\). The increased slope and the enlargement of the intervals contribute \(O(\eta v_i(c+J_i))\) in all for signal \(i\), since \(\int s_+\dd\mu=1\). Over at most \(nB\) signals this is \(O_q(n\eta B^3)=O_q(n/b)\).
-
-For the second assertion, increase all intercepts on all low sensors for one signal \(x_i\) by the same \(\delta>0\). Take \(\delta<v_i s_i/8\). This preserves the negative first intercept. The reference costs do not change. In comparing the two families use \(h_{K_i}\) as old read, leaving all other sensors in place. The envelope increases by at most \(\delta\). For \(s\le s_i/2\), each \(W_a\) is increasing up to \(s_i/2\), and
-\[
- W_a(s_i/2)\le v_i(s_i/2)\big(1+3\eta-1/\eta\big)<-\delta .
-\]
-For \(s\ge s_i/2\), \(W_a(s)+\delta\le(1+3\eta+1/4)v_i s<2v_i s\). Thus the increase vanishes unless \(s\ge s_i/2\) and \(2v_i s\ge h_{K_i}\). On a ray \(P=R\theta\) with \(s(\theta)>0\), the integral of \(\dd R/R^2\) from \(s_i/(2s(\theta))\) to infinity equals \(2s(\theta)/s_i\). By \eqref{eq:envelope} the normalized cost of this simultaneous increase is therefore at most \(\delta L_i\), where
-\[
- L_i=\frac2{s_i}\int_{s>0,\ 2v_i s\ge h_{K_i}}s\dd\mu .
-\]
-Group the old low sensors by signal. The simultaneous shift bound of the finite activation estimate applies to each group with coefficient \(L_i\), and \(\sum_i(1+h_i)L_i\le 2nm^2b^{50}\) by \eqref{eq:angularbudget}. Denote the cutoff called \(s_j\) in \eqref{eq:k9-increment} by \(s_{0,j}\) here, to distinguish it from the minimum of \(S_i\). For a low sensor \(j\) on \(i\), the cutoff \(s_{0,j}=s_i/2\) is valid, since its increasing clause is negative there and its decreasing clause positive. Hence
-\[
- \sum_{j\text{ low}}1/s_{0,j}\le 2nB^2\big(B+c/(3\eta^2)\big)=O_q(n b^2 B^8).
-\]
-Choose the binomial parameter \(R_B=3b\) for every low group. The shift of all intercepts is charged once per signal
-through \(L_i\). The degree terms for the individual clauses
-still have to be charged at every centre. The bound contributed by all of them satisfies
-\[
- \begin{aligned}
- \sum_i(h_i+3b)L_i+e^{-3b}\sum_{j\text{ low}}1/s_{0,j}
- &\le 2(1+3b)nm^2 b^{50}+O_q(n b^2 B^8 e^{-3b})\\
- &<nm^2 b^{60},
- \end{aligned}
-\]
-since \(\log B=o(b)\) for fixed \(J\).
-\end{proof}
-
-The low sensors also give the starting reads in Lemma~\ref{lem:qualify}. At a qualifying horizontal coordinate \(s'\), choose \(l\in I\) with \(|\log(ps'/l)|\le\rho\). At any other coordinate \(s\) satisfying \(ls/s'\in S_i\), the product \(ps=(ps'/l)(ls/s')\) is within logarithmic distance \(\rho\) of \(S_i\). Thus \(\max_a W_a(ps)/p\ge v_i s\), as required for the tag-one step.
-
-\subsubsection{Three ranges of powers}
-Let \(r_0=1/(8A)\), \(r_1=r_0/1000\), \(L_0=4/r_0\). At a positive centre \(S\) use one sensor for every output with the common profile
-\begin{equation}\label{eq:tent}
-                W(s)=a s-L_0|s-S|.
-\end{equation}
-Its two facets meet at \(s=S\). The number \(a\) specifies the depth there per unit \(s\). The core is \(|\log(s/S)|\le r_1\).
-
-How many centres do we need? Section~\ref{sec:extraction} will use
-a prime \(\ell\) just above \(q^{5m}\) to distinguish that many
-independent integer labels. To cover one logarithmic period of
-length \(\log\ell\) by cores of length \(2r_1\) requires order
-\(m\) centres for fixed \(A\). In \eqref{eq:k9-increment} we
-can afford this many if \(r=8\log m\), since then
-\(m e^{-r/2}=m^{-3}\). The first group has just \(h\) cores.
-The bound \(Ah\ge\floor{\log_2 m}\) does not guarantee
-\(r_1h\ge8\log m+1+W_0\). We first construct a second group
-of \(B_2=160000A^2h\) cores, still of order \(\log m\). Then
-\(r_1B_2=20Ah\) suffices for the last group. The estimates
-below include the cost of each preceding group.
-\begin{center}\small
-\begin{tabular}{@{}cclp{.50\linewidth}@{}}
-\toprule
-Group&\(a\)&Number of centres&Source of surplus over \(mc+W_0\)\\
-\midrule
-1&\(1/2\)&\(h\asymp_A\log m\)&The excess in \eqref{eq:excess}, counted \(m\) times.\\
-2&\(1/5\)&\(B_2\)&One additional count on each disjoint core of group 1.\\
-3&\(1/16\)&\(B_3\)&One additional count on each disjoint core of group 2.\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-The positive part of \eqref{eq:tent} lies in \(|\log(s/S)|<r_0\), since otherwise \(|1-S/s|\ge r_0/2\) for \(s>0\). On the core we have \(L_0|1-S/s|\le 8/1000<0.2a\). Thus with strict margins
-\begin{equation}\label{eq:tentrestrict}
- W(s)<1.1a s\ \ (s>0),\qquad W(s)>0.8a s\ \ \text{on the core}.
-\end{equation}
-Also \(f<\min(0,g)\) for \(s\le S/2\). The slopes have absolute value at most \(2L_0=64A\).
-
-\head{One prime list on each short interval}
-The primes available in \lemref{lem:qualify} can change along
-one side of a tent. Apply \thref{th:finite-activation} to the
-straight profile \eqref{eq:tent}. Take
-\[
- [d,e]=[S e^{-r_0}, S e^{r_0}],\qquad
- \omega=\min\{\rho,r_1/4\},\qquad L=\ceil{6/\omega}.
-\]
-Divide \([d,e]\) into \(L+1\) equal intervals, starting at
-\(t_0=d\). Keep the last endpoint \(t_{L+1}=e\) as a singleton
-interval too. Since \(e\le4d\), the step is less than
-\(d\omega/2\). Hence the interval starting at \(t_i\)
-lies in the interior of
-\(N_i=[t_i e^{-3\omega/4},t_i e^{3\omega/4}]\).
-Choose a rational \(s_*\in(d,e)\) with
-\(|\log(s_*/t_i)|<\omega/4\). The inequalities are strict, so
-one may enumerate dyadic rationals with successively finer
-bounds on the endpoints. The search stops because the allowed
-interval has positive length, even at an end of the window.
-For \(s\in N_i\) we now have
-\[
-          |\log(s/s_*)|<\omega\le\min\{\rho,r_1/2\}.
-\]
-
-In group 1 put \(I_*=\varnothing\). In each later group we
-will fix one rational subinterval of log radius at most \(r_1/2\)
-about each of the \(B_0\) preceding centres. More precisely,
-the subinterval lies in \([S_o e^{-r_1/2},S_o e^{r_1/2}]\)
-for its centre \(S_o\). Their union \(I_*\) lies below \(2b/X\),
-whereas \(I\subset[1/b,b]\). For each sample use
-\[
- S_1(s)=\{p:ps\in I\},\qquad S_2(s)=\{p:ps\in I_*\},
- \qquad \mathcal P_i=S_1(s_*)\cup S_2(s_*).
-\]
-
-\head{Disjoint prime ranges in each window}
-For any two points \(s,s'\) in the closed window, including its endpoints,
-\[
-                 S_1(s)\cap S_2(s')=\varnothing .
-\]
-Indeed \(|\log(s/S)|,|\log(s'/S)|\le r_0\), so \(s/s'\le e^{2r_0}\). A common prime would give
-\[
- \frac{s}{s'}=\frac{ps}{ps'}\ge\frac{X}{2b^2}>e^{2r_0},
-\]
-since \(X=m^2b^{100}\) and \(m\) is large. Thus the two unions
-\(P_k=\bigcup_{s_*}S_k(s_*)\), \(k=1,2\), over all samples of this window are disjoint. For each sensor \(j\) in the window set
-\[
- n_j(p)=
- \begin{cases}
- m & p\in P_1,\\
- 1 & p\in P_2,\\
- 0 & p\notin P_1\cup P_2 .
- \end{cases}
- \qquad
- \gamma_i=m\GG(S_1(s_*))+\GG(S_2(s_*)).
-\]
-The sum for \(\gamma_i\) uses only \(p\in\mathcal P_i\). Each list is finite since \(s_*>0\) and the bands are bounded. Take \(\mathcal P\) in \secref{sec:finite-activation} to be the union of these lists over all windows being added together.
-
-\head{A common certificate on the selected intervals}
-Assume for now that \(p\ge X/b^5\) for \(p\in P_1\) and \(p>m\) for \(p\in P_2\). We verify this for each group below. Fix a sensor \(j\), with signal \(z_j\) equal to one of the outputs, and a prime \(p\in P_1\). For each selecting sample use \(l=ps_*\in I\) in \lemref{lem:qualify}. Hence for \(s\in N_i\),
-\[
- \dist(\log(ps),\log I)\le|\log(s/s_*)|<\omega\le\rho .
-\]
-This holds even at an endpoint of \(I\). The union \(K_{j,p}\) of these closed intervals is a finite union of closed bounded intervals and every point in it qualifies for \(p\). Apply \lemref{lem:qualify} once with \(K=K_{j,p}\) and just this list of \(l\)'s. For any prescribed error it gives one tag-\(m\) certificate above \(3s/4\) throughout the inverse image of this union. Only \(T\) and the low sensors are needed.
-
-For \(p\in P_2\), each selecting sample satisfies \(ps_*\in I_*\). Choose an old centre \(S_{\rm old}\) whose inner interval contains \(ps_*\). For \(s\in N_i\),
-\[
- |\log(ps/S_{\rm old})|\le|\log(s/s_*)|+|\log(ps_*/S_{\rm old})|
- \le\omega+r_1/2\le r_1 .
-\]
-The old sensor reads \(z_j\). Since \(z_j^p\equiv z_j\bmod p\) entrywise, rule (ii) of \secref{sec:finite-tags} gives a tag-1 certificate on \(W_{\rm old}(ps)/p\). The old centre may depend on the sample. Take the maximum of these profiles over the selected samples, as allowed by rule (iii) at the common tag \(1\). The resulting certificate uses no auxiliary rows. At each \(s\in K_{j,p}\) at least one of the profiles exceeds \(0.8a_{\rm old}s\).
-
-Both certificates have a margin independent of the prescribed error. Indeed \(W_j(s)<1.1a s\), and the differences
-\[
- 3/4-1.1a,\qquad 0.8a_{\rm old}-1.1a
-\]
-are positive whenever used. For \((a_{\rm old},a)=(1/2,1/5)\) and \((1/5,1/16)\) the second difference is \(0.18\) and \(0.09125\), respectively. Each nonempty \(K_{j,p}\) has a positive minimum. Taking half the least product of this minimum and the applicable difference gives a common \(\delta_*>0\) for the finite family in the finite activation estimate.
-
-Apply \eqref{eq:k9-increment} to the whole first group and
-then to one centre at a time. Each application compares the
-straight profiles with the preceding straight profiles. Its
-scale threshold is fixed before the request for a sector.
-
-\head{Centres obtained from the dilation intervals}
-Take as centres the geometric means of the endpoints of the components of \(X^{-1}\cH\). Their logarithmic lengths are \(\ge1/(2A)=4r_0\). Hence \(Xs_*\in\cH\) for every sample. If \(ps_*\in I\), then \(p\ge X/b^2\ge X/b^5>m\). The tag-\(m\) choice alone gives
-\[
-       \gamma_i=m\GG(\{p:ps_*\in I\})\ge mc+b
-\]
-by \eqref{eq:excess}. In the finite activation estimate take \(r=8\log m\), since \(b-W_0>8\log m\) for large \(m\). As \(1/(bX)\le S\le b/X\), the peak is at most \(2b/X\) and \(1/s_0\le2bX\). Apart from the prescribed allowance, the normalized cost of adding the entire first group is at most
-\[
- O_A\left(\frac{b}{Xr}
-        \big(nm^2 b^{60}+n b X(\log m)e^{-r/2}\big)\right)=o(n)
-\]
-by the finite activation estimate, \lemref{lem:low} and \(X=m^2b^{100}\). The factor \(b^{-39}/r\) in the first term is the reason for the spare power of \(b\) in the definition of \(X\).
-
-\head{Centres determined by the preceding group}
-Fix \(m\) and the preceding group before choosing the new centres. Both bands have positive lower endpoints. For sufficiently small \(S\), all primary primes exceed \(X/b^5\) and all others exceed \(m\), since \(s_*\le S e^{r_0}\). Thus the certificates just constructed apply. It remains to bound \(\gamma_i\) from below uniformly in this window.
-
-For any fixed \(0<\alpha<\beta\) the prime number theorem
-\(\vartheta(u)=\sum_{p\le u}\log p=u+o(u)\) gives the following
-fixed-interval limit.\footnote{The form of the theorem used here
-has an elementary proof in Selberg~\cite[p.~305, (1.1)]{selberg}.
-We require no rate. In Lean, the one-sided estimate for
-fixed intervals is proved analytically in \texttt{Primes.rational\_band}.}
-\begin{equation}\label{eq:pntband}
- \lim_{s\downarrow0}\sum_{\alpha\le ps\le\beta}d_p\log p
-                       =\log(\beta/\alpha).
-\end{equation}
-Indeed for \(u=\alpha/s,v=\beta/s\), summing with \(1/p\) on \((u,v]\) gives \(\vartheta(v)/v-\vartheta(u)/u+\int_u^v\vartheta(w)dw/w^2\). The first two terms tend to zero together. Replacing
-\(\vartheta(w)\) by \(w\) in the integral costs at most
-\[
- \sup_{w\ge u}\left|\frac{\vartheta(w)}w-1\right|
-             \log(\beta/\alpha)=o(1).
-\]
-Including \(u\) costs at most \((\log u)/u\). The contribution
-of \(p^{-2}\) is at most \(1/u\) times the bounded sum with
-\(1/p\). Use this limit on each component of a fixed finite band,
-merging touching intervals. We will use it to terminate a search
-for centres satisfying, throughout their windows,
-
+Return to a fixed sample \(x\in[\omega,\sigma]\).
+The order-\(m\) intervals \(L\) give weighted log length
+\(mc\). The order-one intervals \(K_S\) give at least
+\((\log F_e)/128\) by \eqref{eq:seed-length}.
+We next bound the loss from the ends of the grid cells.
+For the weight estimate use only \(u<px\le v\) on each constituent
+interval \([u,v]\). The endpoints \(u/x,v/x\) lie in \([A_H,B_H]\)
+because \(1/(bX)\le u<v\le b\). The complete prime cells in
+\((u/x,v/x]\) have total log length at least
+\(\log(v/u)-2/M\). At most two partially covered cells were
+discarded and \(\log\tau_0\le1/M\).
+There are \(C\) cells of \(L\) and at most \(2CU_*+1\) short
+rows per lane. The total loss is at most
+\(2(mC+4CU_*)/M\le5/16\), since \(m\le U_*\).
+By \eqref{eq:bands}, \eqref{eq:seed-length} and \eqref{eq:integercheck}
+the mass, including the orders, is at least
 \begin{equation}\label{eq:bothsets}
- m\GG(S_1(s))+\GG(S_2(s))\ \ge\ mc-1+r_1 B_0 .
+ (1-1/m)^2\left[mc+\frac{\log F_e}{128}\right]-\frac5{16}
+ \ge mc+\frac{\log F_e}{256}-4>h+32,\qquad h=wc .
 \end{equation}
-The preceding centres stay fixed in each such search.
+Indeed \((1-1/m)^2\ge1/2\), the loss on \(mc\) is at most
+\(2c\), and \eqref{eq:excess} gives \(\log F_e\ge2^{14}W_0\)
+with \(W_0=ac>2\).
 
-\head{Covering all scales}
-Let \(\ell\) be the first prime greater than \(q^{5m}\). For large \(m\) we have \(\ell\le2q^{5m}\), since the same prime number theorem gives \(\vartheta(2x)-\vartheta(x)=x+o(x)>0\) at \(x=q^{5m}\). We need the last cores to meet every class modulo \(\log\ell\) in logarithmic coordinates. Use
+To use this list at nearby arguments let \(\beta\) be the minimum
+of \(1\) and all the ratios \(\ell/S\) in \eqref{eq:gap-width}.
+Put \(r=\min\{1,r_0/2,\log(1+\beta/64)\}\).
+For \(|\log(s/x)|\le r\) the order-\(m\) read reaches
+\(13s/16\) by Lemma~\ref{lem:qualify}.
+If \(px\in K_S\), then \(|s/x-1|\le\ell/(64S)\).
+Since \(\ell<S\), the displacement satisfies
 \[
-   B_2=160000 A^2h,\qquad
-   B_3=\min\{m^3,4000 A(\floor{\log_2\ell}+1)\}
+ |ps-px|\le (S+\ell/16)\ell/(64S)<\ell/48 .
 \]
-centres in groups 2 and 3. For large \(m\) the second term attains the minimum and \(B_3=O_A(m)\). It gives \(2r_1B_3\ge\log\ell\), since \(\log2<1\).
+Hence \(|ps-S|<\ell/16+\ell/48=\ell/12\).
+The two lines of \eqref{eq:tent} have intercepts
+\(-S^2/\ell,S^2/\ell\). Thus rule (ii) on \(y+Y,-Y\)
+gives an order-one read \(W_S(ps)/p>3s/8\).
 
-In each group number the centres from \(i=0\) in order of installation. Place the \(i\)-th centre at
-\begin{equation}\label{eq:phasechoice}
- S=\ell^{(2(i\bmod B_3)+1)/(2B_3)-j}.
+\head{Sampling the profile of an output row}
+Use
+\[
+ F(s)=s/4-\omega,\qquad G(s)=F(s)+2(\sigma-s)/r,\qquad
+ W(s)=\min(F(s),G(s)).
+\]
+The prescribed read is \(s/4-\omega\) up to \(\sigma\).
+Its positive part lies in \((\omega,(1+r/2)\sigma)\).
+At any \(s\) within the stated range of a sample \(x\), both
+certified reads exceed \(W(s)\) by at least \(\omega\).
+The finite choice of samples must ensure that each power line uses
+only the prime list at its own sample.
+
+The short rows already satisfy this condition. The fixed
+list on \(N_S\) covers every point where \(W_S\ge0\),
+with a strict margin by \eqref{eq:tent}.
+
+For the long row put \(l=\omega,\ s_+=(1+r/2)\sigma\). Sample the rising part
+at \(u_i=\min(\sigma,l+iE)\), where \(E=lr/2\) and
+\(0\le i\le N=\ceil{(\sigma-l)/E}\). We want the highest
+line at \(s\) to select a nearest sample. Add \(b_i\) to \(F\)
+and \(b_N\) to \(G\). Fix any rational
+\(0<\gamma\le\omega/(8\sigma^2)\) and put
+\[
+ b_i(s)=\gamma
+          \big(\sigma^2+2u_i s-u_i^2\big)
+       =\gamma
+          \big(\sigma^2+s^2-(s-u_i)^2\big).
+\]
+At the crossing and on the falling side only \(u_N=\sigma\)
+attains the maximum. The new falling line still
+decreases since \(b_N'=2\gamma\sigma\le\omega/(4\sigma)<1/4\) and \(r\le1\).
+Hence the crossing and the reference in \eqref{eq:k9-reference}
+are unchanged. The new read is \(W+\max_i b_i\).
+On \([0,s_+]\) each correction lies between zero and
+\(13\omega/32\), since \(s_+\le3\sigma/2\).
+Thus the read is still negative at \(l,s_+\), and the
+certified margin is at least \(\omega/2\).
+
+Give line \(i\) the list at \(u_i\) and take
+\(N_i=[l,s_+]\cap[u_i e^{-r},u_i e^r]\).
+For \(l\le s\le\sigma\) a nearest sample satisfies
+\(\lvert\log(s/u_i)\rvert\le |s-u_i|/l\le r/2\).
+For \(\sigma\le s\le s_+\) we have
+\(\log(s/u_N)\le\log(1+r/2)<r\).
+This puts each assigned interval in the interior of \(N_i\),
+as required by Theorem~\ref{th:finite-activation}.
+The corrected read dominates the original wherever it is
+positive. By \eqref{eq:envelope} an upper bound for the
+corrected rows therefore holds for the original rows.
+
+\subsubsection{Score changes for the long and short rows}
+
+We will remove the long rows first. Their maximum height is at
+most \(\Delta=\sigma/2\). For the short rows use \(P=b/X\).
+We have \(0<\Delta<P\) since \(H\ge20Jt>(2J+99)t\).
+The smaller shift on the long rows matters because their
+reference cost per unit displacement can be as large as
+\(4/\sigma\).
+
+Choose the parameters of Theorem~\ref{th:finite-activation}
+as follows. Write \(h_j\) for an upper bound on
+\(\log\max(1,|z^{(j)}|)\), set \(\rho_j=e^{-L_j}\) and require
+\(\Gamma_j+c_j=h_j+L_j+\rho_j\).
+\[
+\begin{array}{c|rrrc}
+ \text{signal}&h_j&L_j&c_j&\Gamma_j\\ \hline
+ \text{auxiliary integer}&b&3b&4b+\rho_j&0\\
+ \text{short row}&h&8\log m&-16&h+8\log m+\rho_j+16\\
+ \text{long row}&h&15&-16&h+15+\rho_j+16
+\end{array}
+\]
+For a short row,
+\(\Gamma_j\le mc+W_0+8\log m+17<mc+32\log m\),
+since \(W_0<8\log m\) and \(17<16\log m\).
+For the long rows use \eqref{eq:bothsets}.
+The choice of \(\rho_j\) gives \eqref{eq:k9-mass} in all three rows,
+since
+\[
+ |z^{(j)}|e^{-\Gamma_j-c_j}+e^{-\rho_j}
+ \le (1+\rho_j)e^{-\rho_j}<1 .
+\]
+
+\head{Removing the output rows}
+Subtract the reference of each row from the pressure.
+Write \(C_{\rm before},C_{\rm after}\) for the pressures
+before and after removing rows. Remove the long rows first,
+then the short rows, keeping the auxiliary rows throughout.
+Use the corrected long row. In the first
+comparison put \(d=\Delta/16\), in the second \(d=P/16\).
+
+Apply the positive shift consequence of \eqref{eq:k9-increment}
+after Theorem~\ref{th:finite-activation} to the rows before removal, with \(\epsilon=1/8\). In both systems the auxiliary rows give tag \(m\) for the short
+rows by Lemma~\ref{lem:qualify}. For the long rows in the first
+system the same lemma gives tag \(m\) when \(px\in L\).
+When \(px\in K_S\), the short row at \(S\) gives tag one.
+Take the larger threshold for \(\kappa\) before any sector requests
+and use the same geometric prices by Corollary~\ref{cor:prefix}.
+
+In \(R(d)\) the two output lines drop by \(16d\) and
+\((16+\rho_j)d\). Thus the rows to be removed have nonpositive
+reads, and the other output reads can only decrease. For each
+auxiliary integer the increase of the maximum with zero is at
+most \(5bd\), and only for \(s>s_*/2\). Indeed \(l\ge s_*\) in
+\eqref{eq:aux-tent} and
+\(5bd\le5b^2/(16X)<(h_*-v_0)s_*/2\).
+
+For every row, \(F_j-G_j\) increases by \(d\rho_j\).
+Write \(s_j\) for the original crossing, respectively
+\((l+R)/2,S,\sigma\) on auxiliary, short and long rows.
+The common height there is at least \(s_j/8\), by
+\eqref{eq:aux-tent}, \eqref{eq:tent} and \(\omega\le\sigma/64\).
+Since \(F_j\) is increasing and convex with \(F_j(0)<0\)
+and \(G_j\) is decreasing,
+\[
+ G_j(s)-F_j(s)\ge F_j(s_j)/2\ge s_j/16\ge d\rho_j
+                         \qquad(s\le s_j/2).
+\]
+Indeed \(P<s_*\) on auxiliary rows, \(Pm^{-8}\le 1/(bX)\le S\)
+on short rows, and \(16d=\Delta=\sigma/2\) when long rows occur.
+Thus the shifted masks are admissible at zero. Each reference
+increases by at most \(2d\rho_j/s_j\) by \eqref{eq:k9-reference}
+and Lemma~\ref{lem:radial}.
+
+Starting with \(R(0)\preceq R(d)+1/8\), subtract the old
+references. Pay the increases just computed and compare the
+shifted reads with those of the remaining original rows
+by \eqref{eq:envelope}. The centre supplies the zero bound.
+The auxiliary read increase is paid once per integer,
+the reference increase once per row. Thus
+\[
+ C_{\rm before}\preceq C_{\rm after}+\tfrac18
+     +2d\left(\frac{5bnmb^2}{s_*}+\sum_j\frac{\rho_j}{s_j}\right).
+\]
+There are at most \(nmb^2\) auxiliary integers, \(nm^5\)
+auxiliary rows, \(nm^5\) short rows and \(n\) long rows.
+The long rows occur only in the first comparison. Adding
+the last terms of both comparisons and dividing by \(n\)
+gives at most
+\[
+ \frac P4\left(\frac{5mb^3+m^5e^{-3b}}{s_*}
+               +\frac{bX}{m^3}\right)+\frac{e^{-15}}{16}
+ \le \frac{48}{b^{93}}+\frac{b^2}{4m^3}+\frac{e^{-15}}{16}<\frac12 ,
+\]
+since \(3b>32\log m\) by \eqref{eq:binary-room}.
+Write \(V_{\rm orig}\) for the pressure before correcting the
+long rows, \(V_{\rm aux}\) for the pressure with only auxiliary
+rows, and \(D_{\rm out}\) for the sum of the short and long
+references. Adding the two comparisons cancels the intermediate
+pressure. The auxiliary references occur on both sides, so
+\begin{equation}\label{eq:raw-both}
+ V_{\rm orig}\preceq V_{\rm aux}+D_{\rm out}+n/2+1/4 .
 \end{equation}
-In group 3 put \(\Delta=(\log\ell)/B_3\le 2r_1\).
-For \(x>0\) write \(\floor{\log x/\Delta}=b' B_3+i\)
-with \(0\le i<B_3\). If \(j_i\) is the integer shift used
-for that centre, then
-\[
- \left|\log\frac{x}{\ell^{b'+j_i}S^{(i)}}\right|
-      =|\log x-(b' B_3+i+1/2)\Delta|\le\Delta/2\le r_1.
-\]
-Thus every choice of the shifts covers the period. For \(x\ge1\)
-the exponent is nonnegative. Even when a phase repeats between
-groups, the shifts will put its cores at disjoint scales.
 
-\head{A rational interval inside each old core}
-For a fixed preceding group write \(u=r_1/2\) and \(M=8(B_0+1)\). Each old centre \(S_o\) is a positive root of a rational number, by the geometric mean in group 1 and by \eqref{eq:phasechoice}. Bisect to obtain rational numbers
-\[
- 0<l\le S_o\le v,\qquad v/l\le 1+\min\{u/4,1/(2M)\}.
-\]
-Each comparison uses integer powers. Starting with the radicand and 1 as endpoints gives a positive lower bound and hence termination. Set \(z=(1+u/M)^M\). Use \([v/z,lz]\) inside \([S_o e^{-u},S_o e^u]\). Indeed \(u-u^2/(2M)\le\log z\le u\) by integrating \(1/(1+x)\) between 0 and \(u/M\). Thus \(2\log z-\log(v/l)>0\), and the loss in log length is at most \(u^2/M+1/(2M)\le 1/M\).
+\head{The two indices of an auxiliary row}
+For \([l,R]\in\mathcal I_i\) put \(h=h_*,\ v=v_0\) and
+\(d_\pm=h\pm v\). The centre \(O\) holds \(x_i\).
+Give it the power index \(u\) by a wire to \(P_+\) and the row
+index \(e\) by a wire to \(P_-\). It can now multiply by
+\(\binom ue x_i^{u-e}\) for \(u\ge e\), and by zero otherwise,
+then discard its own copies of \(u,e\). The two remote indices
+remain. Their deductions \(hlu/\kappa,hRe/\kappa\) agree
+with \eqref{eq:aux-tent}, so this is a local map on every
+finite box of Lemma~\ref{lem:sector}(iv).
 
-Let \(I_*\) be the union of these smaller intervals. Write \(\mathcal J_*\) for its components. Their disjointness gives
-\[
- R_*=\prod_{[a,d]\in\mathcal J_*}d/a,\qquad
- r_1 B_0-1/4\le\log R_*=|I_*|_{\log}\le r_1 B_0 .
-\]
-Here \(B_0/M<1/8\). Both the numerator and the denominator of \(R_*\) are known before \(j\) is chosen.
+The wire lengths are \(d_+,d_-\). With \(t_+=hl/d_+\) and
+\(t_-=hR/d_-\) their combined price is
+\(\sum_\pm d_\pm b_\kappa(t_\pm)\) by \eqref{eq:hingevalue}.
+We compare it with \(2h b_\kappa(R)\), the price of a wire
+from \(P_-\) to \(P_+\) with deduction \(2hR/\kappa\) per degree.
+This is the wire left after digit recovery in
+Section~\ref{sec:extraction}.
 
-\head{A finite test uniform over the window}
-For a trial \(j\) the interval
-\[
- [l_j,u_j]=[1/(2\ell^j),\,2\ell/\ell^j]
-\]
-contains \([S/2,2S]\) for every phase in \eqref{eq:phasechoice}. For \(s\) in this larger interval let \(P=S_1(s)\), \(Q=S_2(s)\). If \(v_*\) is the largest right endpoint of either band, enumerate primes up to \(\floor{v_*/l_j}\). Subdivide at each band endpoint divided by each of these primes. Test the midpoint of every open gap. At a boundary all primes from an adjacent gap still qualify because the bands are closed. The lower bound on the prime sum derived from a successful midpoint therefore holds also at that boundary.
-
-The number of factors to round depends on these two prime lists. Put
-\[
- D=\prod_{p\in P}p\prod_{p\in Q}p,\qquad
- k=2(\floor{\log_2 D}+1),\qquad
- A_k(P)=\prod_{p\in P}p^{\floor{k d_p}} .
-\]
-Round only after multiplying the first weights by \(m\). At every midpoint require
-\begin{equation}\label{eq:integercheck}
-       (q^m R_*)^k \le 2^k A_{mk}(P) A_k(Q) .
+The function \(g(s)=b_\kappa(s)+\log s\) is increasing and
+concave on \(s>0\). Indeed
+\(g'(s)=1/s-1/(\kappa(e^{s/\kappa}-1))\ge0\) and
+\(g''(s)=a_\kappa(s)-1/s^2\le0\) by Lemma~\ref{lem:radial}.
+The weighted mean of \(t_\pm\) is \((l+R)/2\le R\).
+Thus \(\sum_\pm d_\pm g(t_\pm)\le 2h g(R)\), giving
+\begin{equation}\label{eq:interval-gap}
+ \begin{aligned}
+ \sum_\pm d_\pm b_\kappa(t_\pm)-2h b_\kappa(R)
+ &\le\sum_\pm d_\pm\log(R/t_\pm)\\
+ &=V_*\log(R/l)+\sum_\pm d_\pm\log(d_\pm/h)\\
+ &\le V_*\log(R/l)+2v^2/h .
+ \end{aligned}
 \end{equation}
-Clearing the denominator of \(R_*\) gives an integer comparison. To verify its precision let \(H=mc+\log R_*\) and \(V=m\GG(P)+\GG(Q)\). The two products satisfy
-\[
-  0\le kV-\log\big(A_{mk}(P)A_k(Q)\big)\le\log D
-    \le (k/2)\log 2 .
-\]
-Write \(V_k=\log(A_{mk}(P)A_k(Q))/k\).
-The integer test asks for \(V_k+\log 2\ge H\). Since
-\(V-(\log 2)/2\le V_k\le V\), we obtain both implications
-\[
- V\ge H-1/4\ \Longrightarrow\ V_k+\log 2\ge H
- \ \Longrightarrow\ V\ge H-\log 2>H-3/4 .
-\]
-Here \(1/2<\log 2<3/4\). The last bound on \(V\) extends
-from the midpoints to the endpoints by inclusion of the prime
-sets, even if \(k\) changes. Since \(\log R_*\ge r_1 B_0-1/4\),
-we have proved \eqref{eq:bothsets} throughout the window.
-
-For termination, keep the two bands fixed. By \eqref{eq:pntband}, \(V\) tends to \(m|I|_{\log}+\log R_*\ge H-1/m^2\) as \(s\downarrow0\). For \(m\ge4\) this limit exceeds \(H-1/4\). Thus every sufficiently large \(j\) passes, since \(u_j\to0\). The search uses no rate for the prime number theorem.
-
-\head{One shift condition for separation and cost}
-The two bands in \eqref{eq:integercheck} stay fixed throughout
-one group. A successful \(j\) works at every phase. We use
-successively smaller scales to keep the earlier costs small.
-
-Let \(N\) count the installed high centres and let \(K\) be
-an integer bound for all their reciprocals. Start with
-\(N=h,\ K=bX\). The old cost is \(O(nU_*)\), as checked below.
-To make \(S U_*<1/F\) we use \(S<\ell^{1-j}\) and set
-\[
- U_*=m^2b^{60}+N(mq+4)K,\qquad
- \begin{array}{c|cc}
- &r&F\\ \hline
- 2&r_1 h/2&2^{\ceil{h/(16000A)}}\\
- 3&8\log m&m^4
- \end{array}
-\]
-Here \(r\) is the surplus over \(mc+W_0\) and \(F\ge e^{r/2}\)
-since \(\log2>1/2\). Indeed \eqref{eq:bothsets} gives this
-surplus in group 2 once \(r_1 h/2\ge1+W_0\). In group 3
-\(r_1 B_2=20Ah\ge20\floor{\log_2 m}\ge8\log m+1+W_0\)
-for large \(m\).
-
-Starting with the least \(j\ge0\) such that
-\[
-                   \ell^j>\ell U_* F ,
-\]
-increase \(j\) by one until every midpoint passes
-\eqref{eq:integercheck}. Then \(1/S<\ell^j\) and
-\[
-         S K< K/(U_* F)<1/(4m)
-\]
-since \(N\ge1\), \(q\ge4\). Thus \(S\) is less than half every
-earlier centre and the cores stay disjoint. In the new window
-\(s\le 2S\), so \(ps\in I\) gives \(p>K/b\ge X\).
-If \(ps\in I_*\) then \(ps\ge1/(2K)\), giving \(p\ge1/(4KS)>m\).
-After installing this centre set \(K=2\ell^j\), increase \(N\)
-by one and continue. The same strict inequality on \(j\)
-forces the updated bound to exceed the previous \(K\).
-
-\head{Total cost}
-
-The previous contribution \(U_0\) is \(O(nU_*)\). Indeed \lemref{lem:low} handles the low sensors. Choose the binomial parameter zero for every earlier high sensor. Each earlier high centre \(S_o\) then contributes at most \(2n(1+mc+W_0)/S_o\) with cutoff \(s_0=S_o/2\). Hence \(S U_0=O(n/F)\). The new peak is \(O(S)\) and each \(1/s_0\le 2/S\). The finite activation estimate bounds the normalized cost per centre, apart from the prescribed allowance, by
-\[
-     O\big((S U_0+ne^{-r/2})/r\big)=O(ne^{-r/2}/r).
-\]
-In group 2, \(B_2/r=O_A(1)\) and \(r\to\infty\). In group 3, \(B_3=O_A(m)\) and \(e^{-r/2}=m^{-4}\). Thus the three groups have a combined bound \(o(n)\) apart from the prescribed allowances. For group 1 and each later centre take \(e=1/[2(1+B_2+B_3)]\) in \eqref{eq:k9-increment}. This adds at most \(1/2\) in all. Take the largest of the finitely many scale thresholds. On the group 3 cores every output has a read of value at least \(0.8s/16=s/20\). These finitely many closed cores cover all positive scales modulo \(\ell^\Z\).
+Indeed \(\log x\le x-1\) gives
+\(\sum_\pm d_\pm\log(d_\pm/h)\le
+\sum_\pm d_\pm(d_\pm/h-1)=2v^2/h\).
+Over at most \(nm^5\)
+intervals the errors sum to at most \(2048n/m^3\le n/2\).
+The log lengths sum to \(\log Q_i\) for each \(i\). By
+\eqref{eq:budget}, with the sum taken over the same intervals,
+\begin{equation}\label{eq:aux-cost}
+ C_{\rm aux}=\sum_i\sum_{[l,R]\in\mathcal I_i}2h_* b_\kappa(R),
+ \qquad
+ V_{\rm aux}\preceq\HH(T)+\BB+C_{\rm aux}+n/2 .
+\end{equation}
+Substitution in \eqref{eq:raw-both} gives
+\begin{equation}\label{eq:k9-endpoint}
+ V_{\rm orig}\preceq\HH(T)+\BB+C_{\rm aux}+D_{\rm out}+n+1/4 .
+\end{equation}
+The threshold for \(\kappa\) precedes all sector requests.

@@ -1,66 +1,49 @@
-\paragraph{Prices at the requested precision.}
-We now turn an eventual price inequality back into a power test.
-Let \(V\) be a supply list, \(m\ge0\) an integer, and
-\(V^{[m]}=\{v^m:v\in V\}\). We give a sufficient condition for
-\(x\trianglelefteq V^m\). From each bounded family of prices,
-suppose we can obtain a family of prices, possibly on more sites,
-with both of the following properties.
-\begin{itemize}[nosep]
-\item Each eventual gap \(p(B)\ge l p(A)+\delta\), with \(l\) a
-positive integer and \(\delta>0\), holds eventually on the old
-tensors in their specified new positions with some positive margin.
-That margin may depend on the gap.
-\item The inequality \(p(x)\le m p(V)\) holds eventually there.
-\end{itemize}
-An old tensor on more sites has a singleton index at every added
-site, with the original indices in their specified positions.
-Both properties must refer to the same resulting family. We prove
-that this suffices for the claimed test of powers.
+\keepspace{9}
+\paragraph{Price bounds at fixed precision.}
+At precision \(c,e\), the list in \eqref{eq:comp-rule} may
+use \(1/e\) bit per copy to specify an image. If every such
+list fails, we can separate prices by that amount.
 
-For \(x\ne0\), fix integer height and precision parameters
-\(c,q\ge1\). Here \(q\) denotes the precision parameter called
-\(e\) in Section~\ref{sec:power}. In
-\eqref{eq:no-one-extra} take
+\begin{lemma}\label{lem:price-test}
+Let \(x\ne0\) and let \(V\) be a nonempty list of nonzero
+tensors. Fix positive integers \(c,e\). If no length passes
+\eqref{eq:comp-rule} for \(x\) over \(V\) at \(c,e\), there
+is a bounded family of prices with
 \[
- X=x^q,\qquad Y=(V^{[m]})^{[q]}\Delta,
+             p(\Delta)=1,\qquad p(x)\ge p(V)+1/e ,
 \]
-where \(\Delta\) is shared by all old sites. Select a nonzero
-\(v\in V\) and discard \(v^{mq}\) from one member of \(Y\).
-This supplies \(\Delta\). In turn \(\Delta\) supplies each tensor
-after taking enough copies. Suppose \eqref{eq:no-one-extra} holds.
-The family from the preceding price argument includes the tests
-\(p(X)\ge1,\ p(Y)\le1\). For each nonzero \(T\), choose
-\(c_T\ge1\) with \(T\le_*\Delta^{c_T}\) and include
-\(p(T)\le c_T p(\Delta)\). Hence \(p(\Delta)\ge 1/c_X\).
-For each finite request include \(p(\Delta)\ge1/c_X\)
-and divide by \(p(\Delta)\). The homogeneous price rules survive
-and \(p(T)\le c_T\) holds for each requested \(T\).
-For every nonzero \(v\in V\), before division the two tests give
-\(p(v^{mq}\Delta)\le1\le p(X)\). After division and the product
-rules, this gives
-\[
-                    q p(v^m)+1\le p(x^q).
-\]
-Use the first property with \(B=x^q,\ A=v^m,\ l=q\).
-After the change, request all these finitely many gaps and the
-product tests together. They give \(m p(v)<p(x)\) for every
-nonzero \(v\in V\), contradicting the second property.
+where \(\Delta\) shares one bit among all sites.
+\end{lemma}
+\begin{proof}
+Set \(X=x^e\) and \(U=\Delta V^e\). For each finite request
+include \(X\), all members of \(U\) and their product rules.
+For each requested tensor \(T\), include the comparison with
+\(c_T\ge1\) shared bits numbering its entries and the product
+rule for those bits. Include all intermediate products. Give each letter \(T_i\) an integer cost \(u_i\ge1\)
+such that \(T_i\sqsubseteq U^{u_i}\), taking one for
+members of \(U\). Indeed, we can discard the other factors
+and number the entries of any tensor with shared bits.
 
-Consequently \(X^{k+1}\sqsubseteq Y^k\) for some \(k\ge0\).
-Set \(M=q(k+1)\). In \eqref{eq:comp-rule} use the identity grouping,
-exponent one and auxiliary scalar one. This gives a test for
-\(x^M\) from \(Y^k\). At height parameter \(cM\) and precision
-one, \(n\) copies use at most \(2^n\) products for all
-sufficiently large multiples \(n\) of some \(J\ge1\). A packet of length
-\(j\) uses \(qkj\) factors from \(V^{[m]}\) and \(kj\) common bits.
-Expand the bits before applying its maps. In each resulting term
-append \(qj\) nonzero factors from \(V^{[m]}\) and discard them
-by local maps. This gives a packet of length \(Mj\) over \(V^m\).
-The original alphabet was finite, so the expanded alphabet is finite.
-At total length \(Mn\) the new block length is \(MJ\)
-and the list size is at most
-\(2^n 2^{kn}=2^{Mn/q}\). An allowed form has coefficients bounded
-by \(2^{cMn}\) in the rational case. If it vanishes on the new
-list it vanishes on the old products by linearity, hence on \(x^{Mn}\).
-This proves the claim. The zero target uses the empty expansion.
-In particular no lower bound on \(m\) depending on \(q\) is required.
+Suppose a list of words of cost at most \(\ell-1\) supplies
+\(X^\ell\), for some \(\ell\ge1\). Each word is supplied by
+\(U^{\ell-1}\). Adding one more \(V^e\) and discarding it gives
+\[
+              x^{e\ell}\sqsubseteq\Delta^{\ell-1} V^{e\ell}.
+\]
+By Lemma~\ref{lem:all-lengths} at \(ce\ell,1\), for every
+sufficiently large \(n\) we have at most \(2^n\) binary images.
+In each image fix the
+\((\ell-1)n\) shared bits in every possible way. Each resulting
+array is a binary image of a product of \(e\ell n\) members
+of \(V\). They sum to the old image, so any form vanishing on
+the new list vanishes on the old one. Its allowed height is
+\(ce\ell n\), and the new list has at most \(2^{\ell n}\)
+entries. This passes at length \(e\ell n\), a contradiction.
+
+Thus \eqref{eq:reserve} holds with \(L=1,\ C=0\).
+Lemma~\ref{lem:fees} gives \(p(U)\le1\le p(X)\).
+The shared bits give \(p(T)\le c_Tp(\Delta)\).
+In particular \(p(\Delta)\ge1/c_X\). Divide all prices by
+\(p(\Delta)\). The bounds \(c_T\) give a bounded family, and
+the product tests now give \(1+e p(V)\le e p(x)\).
+\end{proof}

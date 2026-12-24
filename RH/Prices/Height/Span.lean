@@ -200,7 +200,7 @@ variable {c : ℝ} {A : Set (Obj K S)}
 
 /-- From a sufficiently negative-mass vault we can exit with a ticket. -/
 theorem LocalExpansion.retained_exit (h : LocalExpansion L v a b W) (hb : 0 ≤ b) (hc : 0 ≤ c)
-    (hneg : a + (b + c + bits X) < 0)
+    (hneg : a + (b + c) < 0)
     (hw : ∀ t r j, W t r j → r ≠ 0 → 0 < j → r ∈ A) :
     Tests A c (bits (LocalIndex K) + b) L v := by
   obtain ⟨hv, u, hu, h⟩ := h
@@ -252,29 +252,28 @@ theorem LocalExpansion.retained_exit (h : LocalExpansion L v a b W) (hb : 0 ≤ 
       exact hz _ (Finset.mem_biUnion.mpr ⟨t, Finset.mem_univ _,
         Finset.mem_image_of_mem _ (Finset.mem_filter.mpr
           ⟨Finset.mem_univ _, h, hne⟩)⟩)
-    apply row_product_zero (fun t => u t + (b+c+bits X)) _ (solid_dot hf' hv)
+    apply row_product_zero (fun t => u t + (b+c)) _ (solid_dot hf' hv)
     · rw [tax_add, tax_const]
       linarith only [hu, hneg]
     · let t : LocalIndex K := .inr ()
       rw [eq t, map_sum]
       calc
-        _ ≤ ∑ _i : I t, (2:ℝ)^(bits X) * (2^c * 2^(u t)) := by
+        _ ≤ ∑ _i : I t, (2:ℝ)^c * 2^(u t) := by
           refine (norm_sum_le ..).trans (Finset.sum_le_sum fun i _ => ?_)
           rcases hterm t i with h|h
           · rw [h, map_zero, norm_zero]
             positivity
           rw [map_sum]
-          refine le_trans ?_ (mul_le_mul_of_nonneg_right (card_le_rpow_bits X)
-            (by positivity : 0 ≤ (2:ℝ)^c * 2^(u t)))
-          rw [← Finset.card_univ, ← nsmul_eq_mul, ← Finset.sum_const]
+          have row : ∑ x, ‖Rows.arch K (w t i x)‖ ≤ (2:ℝ)^(u t) := h
+          refine le_trans ?_ (mul_le_mul_of_nonneg_left row (by positivity : 0 ≤ (2:ℝ)^c))
+          rw [Finset.mul_sum]
           refine (norm_sum_le ..).trans (Finset.sum_le_sum fun x _ => ?_)
           rw [map_mul, norm_mul]
-          exact mul_le_mul (box x (Rows.arch K)) (h.entry x) (by positivity)
-            (by positivity)
-        _ ≤ (2:ℝ)^b * (2^(bits X) * (2^c * 2^(u t))) := by
+          exact mul_le_mul_of_nonneg_right (box x (Rows.arch K)) (norm_nonneg _)
+        _ ≤ (2:ℝ)^b * (2^c * 2^(u t)) := by
           rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
           exact mul_le_mul_of_nonneg_right (hi _) (by positivity)
-        _ = _ := by rw [two_add, two_add, two_add]; dsimp [t]; ring
+        _ = _ := by rw [two_add, two_add]; dsimp [t]; ring
     · intro place
       rw [eq (.inl place)]
       apply RowBound.sum
@@ -283,10 +282,10 @@ theorem LocalExpansion.retained_exit (h : LocalExpansion L v a b W) (hb : 0 ≤ 
       · rw [h]; exact RowBound.zero
       refine RowBound.sum _ _ fun x _ =>
         ((RowBound.of_int _ (hf' x)).mul (h x)).mono ?_
-      linarith only [hb, hc, bits_nonneg X]
+      linarith only [hb, hc]
 
 theorem SpanBound.exit (h : SpanBound L v a b W) (hb : 0 ≤ b) (hc : 0 ≤ c)
-    (hneg : a + b + c + 2 * bits X < 0)
+    (hneg : a + b + c + bits X < 0)
     (hw : ∀ t r j, W t r j → r ≠ 0 → 0 < j → r ∈ A) :
     Tests A c (b + (bits (LocalIndex K) + b)) L v := by
   obtain ⟨I, tI, hi, d, y, e, g⟩ := h

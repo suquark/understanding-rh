@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Coefficients.Family.SectorFamilyFee
 public import RH.Coefficients.Sectors.Comparison
 import all RH.Coefficients.Sectors.Comparison
@@ -50,33 +50,33 @@ lemma square_count (n k D B : ℕ) (hn : 0 < n) :
 
 include hv in
 theorem by_checks
-    (cert : ∀ n, 0 < n → ∀ e k, 0 < k →
+    (cert : ∀ n, 0 < n → ∀ e, b.sector n e ≠ 0 → ∀ k, 0 < k →
       ∃ m, 0 < m ∧ ∃ t : Finset (Deg X I), t.Nonempty ∧ t.card ^ k ≤ 2 ^ (m*n) ∧
         T.output m n e = ∑ d ∈ t, T.piece m n e d) :
     r.graded b ≤ r.graded a + value G η := by
   apply Panel.toCosts.mpr
   intro x ε he
   obtain ⟨S,hs,sub⟩ := T.sites
-  let c := Flat.width S * log 2 + 1
+  let c := r.width S * log 2 + 1
   let k := ⌈2*c/ε⌉₊ + 1
   have hk : 0 < k := Nat.succ_pos _
   have pay : 2*c ≤ k*ε := by
     rw [←div_le_iff₀ he]
     exact (Nat.le_ceil _).trans (by unfold k; gcongr;omega)
-  obtain ⟨m,hm,t,ht,size,eq⟩ := cert _ x.property.1 x.val.2 k hk
+  obtain ⟨m,hm,t,ht,size,eq⟩ := cert _ x.property.1 x.val.2 x.property.2 k hk
   exact r.pay_block hv T hs x hm (sub m _ _) t ht eq (binary_tax size he pay)
 
 include hv in
 theorem by_tables
     (all : ∀ e, ∃ D S B, T.Changes e D S B) :
     r.graded b ≤ r.graded a + value G η := by
-  refine r.by_checks hv T fun n hn e k _ => ?_
+  refine r.by_checks hv T fun n hn e live k _ => ?_
   obtain ⟨D,S,B,hc⟩ := all e
   let q := 4 * S.card * k * (B+1) + 1
   let m := q*q
   refine ⟨m,by unfold m q;positivity,_,totals_nonempty S B (m*n) (m • D e),
     (Nat.pow_le_pow_left (totals_card ..) _).trans (square_count n k S.card B hn),
-    T.output_eq_sum _ (fun _ => T.live_total hc)⟩
+    T.output_eq_sum live _ (fun _ => T.live_total hc)⟩
 
 include hv T in
 theorem graded_transform :

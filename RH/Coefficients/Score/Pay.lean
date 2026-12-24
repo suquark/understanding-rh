@@ -1,10 +1,8 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Coefficients.Score.Weighted
-public import RH.Coefficients.Score.Atom
-public import RH.Coefficients.Payments.SectorComparison
 @[expose] public noncomputable section
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Score
-open MvPowerSeries
 variable {R K L X Y : Type} [CommRing R] [Field K]
 variable {p : ℕ} {D : LocalData R K p} {t : ℝ} {P H : AbsoluteValue K ℝ}
 variable {ρ : X → ℝ} {σ : Y → ℝ} {a b : ℝ} {x y : Signal R L X}
@@ -38,23 +36,22 @@ theorem sum {I : Type} {s : Finset I} {f : I → Signal R L X} (hv : IsNonarchim
 theorem var (i : X) (e : ρ i = a) :
     payable D P t ρ a (Signal.var i : Signal R L X) := by
   intro l
-  rw [D.image_var,← e]
+  rw [Signal.atLabel_var,← e]
   exact Pays.variable_pay _
 
-theorem rename [Finite X] (hv : IsNonarchimedean P) (hx : payable D P t ρ a x)
+theorem rename (hv : IsNonarchimedean P) (hx : payable D P t ρ a x)
     {f : X → Y} (e : ∀ i, σ (f i) = ρ i) :
     payable D P t σ a (Signal.rename f x) := by
   intro l
-  rw [D.image_rename]
+  rw [Signal.atLabel_rename]
   exact (hx l).rename hv fun i => by rw [e]
 
 theorem smul (h : D.Scalar t P H) (hx : payable D P t ρ a x) (r : R) :
     payable D P t ρ a (r • x) := by
   intro l d
-  have hs : D.image l (r • x) = D.φ r • D.image l x := by
-    rw [LocalData.image_apply, LocalData.image_apply,Signal.map_apply,Signal.map_apply]
+  have hs : Signal.atLabel D.φ l (r • x) = D.φ r • Signal.atLabel D.φ l x := by
+    rw [Signal.atLabel_apply, Signal.atLabel_apply,Signal.map_apply,Signal.map_apply]
     simp [Algebra.smul_def]
-    exact Or.inl rfl
   rw [hs,map_smul,smul_eq_mul,map_mul]
   exact (mul_le_of_le_one_left (P.nonneg _) (h.integral r)).trans (hx l d)
 

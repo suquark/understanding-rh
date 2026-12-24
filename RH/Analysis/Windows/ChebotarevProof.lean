@@ -251,42 +251,6 @@ lemma interval (hw : PrimeAnalytic w r d) (hd : 0 < d)
   exact le_trans (by linarith only [hy'] : t*L ≤ ∑ p ∈ seen (primes ⌊exp y⌋₊) h y, d * w p)
     (Finset.sum_le_sum_of_subset_of_nonneg sub fun p _ _ => mul_nonneg (Nat.cast_nonneg _) (hw.nonneg _))
 
-lemma band (hd : 0 < d) (hw : PrimeAnalytic w r d) (B : Band)
-    {c : ℝ} (hc : c < B.logLength / d) :
-    ∀ᶠ s in 𝓝[>] (0 : ℝ), c ≤ B.weight s w := by
-  have dp : (0 : ℝ) < d := Nat.cast_pos.mpr hd
-  obtain ⟨t, ht, hct⟩ : ∃ t : ℝ, t < 1 ∧ d * c < t * B.logLength := by
-    have hlim : Tendsto (fun t ↦ t * B.logLength) (𝓝[<] 1) (𝓝 B.logLength) := by
-      simpa using (tendsto_nhdsWithin_of_tendsto_nhds
-        (show Tendsto id (𝓝 (1 : ℝ)) _ from tendsto_id) (s := Set.Iio 1)).mul_const B.logLength
-    exact (eventually_mem_nhdsWithin.and
-      (hlim.eventually (lt_mem_nhds ((lt_div_iff₀' dp).mp hc)))).exists
-  filter_upwards [self_mem_nhdsWithin, (eventually_all_finset B.intervals).mpr
-    fun i hi ↦ interval hw hd (B.pos i hi) (B.lt i hi) ht] with s hs h
-  let U (i : ℝ × ℝ) := segment s i.2 \ segment s i.1
-  have mem {i} {p} (hp : p ∈ U i) :
-      s * p.val ∈ Set.Ioc i.1 i.2 :=
-    ⟨lt_of_not_ge (fun h ↦ (Finset.mem_sdiff.mp hp).2 ((mem_segment hs).mpr h)),
-      (mem_segment hs).mp (Finset.mem_sdiff.mp hp).1⟩
-  have disj : (B.intervals : Set _).PairwiseDisjoint U := by
-    intro i hi j hj hij
-    refine Finset.disjoint_left.mpr fun p hpi hpj ↦ ?_
-    rcases B.separated i hi j hj hij with h | h
-    · exact (mem hpj).1.not_ge ((mem hpi).2.trans h)
-    · exact (mem hpi).1.not_ge ((mem hpj).2.trans h)
-  apply (mul_le_mul_iff_right₀ dp).mp
-  calc
-    d * c ≤ t * B.logLength := hct.le
-    _ ≤ ∑ p ∈ B.intervals.biUnion U, d * w p := by
-      rw [Band.logLength, Finset.mul_sum, Finset.sum_biUnion disj]
-      refine Finset.sum_le_sum fun i hi ↦ ?_
-      exact h i hi
-    _ ≤ d * B.weight s w := by
-      rw [Band.weight, Finset.mul_sum]
-      refine Finset.sum_le_sum_of_subset_of_nonneg (fun p hp ↦ ?_) (fun p _ _ ↦ mul_nonneg (Nat.cast_nonneg _) (hw.nonneg p))
-      obtain ⟨i, hi, hp⟩ := Finset.mem_biUnion.mp hp
-      exact B.mem_primes.mpr (B.interval_subset hi (Set.Ioc_subset_Icc_self (mem hp)))
-
 end ChebAux
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Primes

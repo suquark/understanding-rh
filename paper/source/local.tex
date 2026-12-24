@@ -1,0 +1,184 @@
+\section{Local linear maps on coefficient tables}\label{sec:local}
+
+A change of columns in \eqref{eq:v-power} must use the same
+coefficients in every row. Put the row index at one \emph{site}
+and the power index at another. A linear map at either site
+acts only on its own index. Together they send
+\(A\) to \(LAR^{\mathsf T}\).
+Section~\ref{sec:projection} will choose different column maps
+at different primes by taking polynomial remainders.
+
+\subsection{A shared index and matrix rank}\label{sec:matrices}
+Let \(e_i\) be the basis vector with a single 1 at position \(i\).
+Write \(e_i^x\) when we need to specify its site \(x\).
+If we record the same index \(i\in\{1,\ldots,r\}\) at both sites,
+summing over its values, the matrix is
+\[
+             \sum_{i=1}^r e_i e_i^{\mathsf T}=I_r .
+\]
+Starting with \(I_r\), the two maps produce \(LR^{\mathsf T}\).
+Thus the least number of shared values that suffices for
+a nonzero matrix \(A\) is its rank. Indeed any such product has
+rank at most \(r\). Conversely take the columns of \(L\) to be
+a basis of the column space of \(A\), and let each column
+of \(R^{\mathsf T}\) give the coordinates of the corresponding
+column of \(A\).
+
+Reducing the entries of a matrix preserves both index sets.
+Combining two indices requires a separate linear map on the
+corresponding basis vectors.
+
+The tensor product of \(N\) matrices of rank \(r\) has rank
+\(r^N\). One sees this by reducing each matrix to an identity
+block with zeros elsewhere. Thus \(\log_2 r\) measures the number
+of shared bits per copy in the limit, since
+\(\lceil N\log_2 r\rceil\) bits suffice and fewer do not.
+
+\subsection{Tensors and local maps at several sites}\label{sec:more-sites}
+Fix a nonempty finite set of sites. A tensor is an array over
+\(\Q\) or a finite field, with one finite nonempty index set at
+each site. These sets form its \emph{format}. Use a singleton
+index at an unused site. In a product \(AB\) multiply the entries
+and pair the indices at each site. Thus \(x^N=x^{\otimes N}\)
+uses an \(N\)-tuple at each site. Local index bijections only
+permute entries. The scalar \(1\) is a unit.
+
+A local map applies a matrix to the coordinate vectors at one site.
+Applying one such map at every site of \(V\) gives a
+\emph{restriction} \(U\), written \(U\le_*V\). For instance we can
+copy a basis index by \(e_i\mapsto e_i\otimes e_i\), or sum it by
+the row of ones. We can discard a nonzero factor by selecting a
+nonzero entry and dividing by its value at one site.
+If every matrix has entries in \(\{0,1\}\), call the result a
+\emph{binary image}. Each output entry sums selected input entries.
+
+In the arithmetic construction an \emph{assignment} specifies
+all the integer and permutation choices in a single summand.
+The index at the first site identifies this assignment.
+An index at any other site can record a function of it.
+
+A supply list \(V\) offers a choice of its members. It is finite
+and has a nonzero member. Products of lists allow all choices,
+so \(\{A,B\}^2\) offers \(A^2,AB,B^2\) up to index bijections.
+We omit braces for singletons. A bit shared by all sites is
+\(\Delta=\sum_{b=0}^1\bigotimes_i e_b^{(i)}\). Its \(s\)-th power
+supplies a common index with \(2^s\) values. For any tensor \(A\),
+take enough values to number its entries. At each site send
+the basis vector for each label to the indicated basis vector,
+multiplying by the entry at one site. Send unused basis vectors
+to zero. This gives \(A\le_*\Delta^s\).
+The same construction with \(m\) shared values lets us add \(m\)
+restrictions of a single source by choosing their maps locally.
+
+\keepspace{12}
+\begin{example}[Indices for the three odd integers]\label{ex:integer-indices}
+In Example~\ref{ex:odd} the possible assignments
+are \(i=1,2,3\), selecting \(y_i=5,7,11\) in that order.
+For \(V\bmod2\) one shared value suffices, while \(W\bmod2\)
+in \eqref{eq:w-read} requires three. This increase in rank
+would be impossible by local maps over \(\F_2\).
+
+Record \(i\) at the first site and \(y_i\) at the second.
+The resulting matrix is \(I_3\), with columns named \(5,7,11\).
+Reducing the entries modulo 2 leaves all three columns distinct.
+Applying \(e_y\mapsto e_{y\bmod2}\) at the second site would
+identify them. If instead we keep the two indices and record
+\(y_i\bmod3\) at a third site, the tensor is
+\[
+ \sum_{i=1}^3 e_i\otimes e_{y_i}\otimes e_{y_i\bmod3}.
+\]
+Its three nonzero entries are 1 at \((1,5,2),(2,7,1),(3,11,2)\).
+\end{example}
+
+\subsection{Upper and lower bounds on the cost of recovery}\label{sec:cost-plan}
+
+At a site holding \(y\) as an index, the map
+\(e_y\mapsto e_y\otimes e_{y\bmod 2}\) appends its low bit.
+To append that bit at another site, we have to account for
+what the other site already holds. For matrices we multiply
+log rank by the distance between the two sites. For several
+sites we require a \emph{price} that is additive on independent
+products and nonincreasing under local maps. The cost of a new
+record is the price after appending it minus the price before.
+
+The rank of a tensor written as a matrix depends on how we
+partition the sites. With independent bits shared by the pairs
+\(0,1\) and \(2,3\), rows \(0,1\) against columns \(2,3\) give
+rank one. Rows \(0,2\) against columns \(1,3\) give \(I_4\). To prescribe
+distances on several pairs at once, we use the prices of
+Section~\ref{sec:fees}. Section~\ref{sec:distances} proves
+that the required distances can be imposed.
+
+\head{Counting choices with equal cost}
+Group choices in a product by total charge. If a group of size
+\(M\) incurs charge \(a\), its value at unit distance is
+\(\log M-a\).
+
+\begin{example}[Grouping words by total valuation]\label{ex:word-count}
+Start with the diagonal \(1,2,24\) in \eqref{eq:v-diagonal}.
+At the prime 2 these entries have exponents \(0,1,3\).
+In \(N\) copies let \(M_t\) count the words with total exponent \(t\).
+A shared choice among the \(M_t\) words at unit distance costs
+\(\log M_t\) in natural units. Deducting \(\log2\) per factor
+of 2 leaves \(\log(M_t2^{-t})\). The largest term
+\(A_N=\max_t M_t2^{-t}\) satisfies
+\[
+ A_N\le\sum_t M_t2^{-t}=(1+1/2+1/8)^N\le(3N+1)A_N.
+\]
+Indeed the middle sum factors by position, and \(0\le t\le3N\).
+Thus \((\log A_N)/N\) tends to \(\log(13/8)\).
+Figure~\ref{fig:word-count} gives the count for two copies.
+Section~\ref{sec:matrix-price} proves that the rules for
+prices at 2 force this value to any desired precision.
+\input{overview}
+\end{example}
+
+For powers, replace the three choices by \(j\ge0\) with
+charge \(uj\), \(u>0\). The \(\binom{N+k-1}k\) ways to split
+degree \(k\) among \(N\) copies give at distance \(d>0\)
+\[
+ \max_{k\ge0}\frac{d\log\binom{N+k-1}k-uk}{N}
+       \longrightarrow F_d(u)=-d\log(1-e^{-u/d}).
+\]
+Section~\ref{sec:wire-sums} bounds the truncation error uniformly
+for bounded \(d\). Since \(F_d(dv)=dF_1(v)\), both axes scale
+by \(d\) and areas by \(d^2\). Comparing areas gives the
+parallelogram law (Section~\ref{sec:quadratic-form}). The
+four-site inequality in Section~\ref{sec:four-certificate}
+excludes collapse to a line.
+
+\head{The cost of the remainder}
+A site may hold a word but lack the permutation needed to
+reorder it. Proposition~\ref{prop:vertical} bounds the cost
+of recording the permuted word. Part~\ref{part:digits} makes
+each update of a binary sum require such a permutation.
+After correcting for carries and paying for the quotient,
+we have a lower bound for recording the remainder \(y\)
+(Section~\ref{sec:k8-digit}).
+
+\head{The coefficient estimate}
+In \((y+Z)^d\), the coefficient of \(Z^e\) is
+\(\binom de y^{d-e}\). Weighting its absolute value by
+\(\alpha,\beta>0\) per degree of \(y,Z\) gives
+\[
+ \sum_{e=0}^d\binom de(|y|\alpha)^{d-e}\beta^e=(|y|\alpha+\beta)^d .
+\]
+The sum over \(d\) converges for \(|y|\alpha+\beta<1\).
+We may assume \(2t\ge C_0\), since otherwise \(F_e\le b^2<2^{C_0}\).
+Then \(a<t\) and the outputs \(0\le y<2^{m+a}\) have
+\(\log\max(1,y)\le mc+ac<mc+\log m\).
+Failure of \eqref{eq:prime-minimum} gives
+\(m\mathcal G(P)>mc+32\log m\).
+Section~\ref{sec:sensors} uses this margin to choose the weights. Theorem~\ref{th:finite-activation} pays for
+the change using the product inequality of Theorem~\ref{th:rough}.
+
+Group entries across copies by their degree totals. On each
+such \emph{sector} \(U\) the weights are constant.
+Section~\ref{sec:extraction} compares the adjusted price
+\(Y_U\) per copy with a reference \(Y_*\) covering the initial
+table, the auxiliary digits and the degree indices at zero signal.
+Section~\ref{sec:finite-test} fixes a finite list before choosing
+prices. For \(n\) outputs, every admissible choice gives
+\(Y_U>Y_*+13n\) for some \(U\) on this list. A failure of
+\eqref{eq:block-check} would give one choice with
+\(Y_U<Y_*+4n\) for every \(U\) on the same list.

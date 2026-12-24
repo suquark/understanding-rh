@@ -1,3 +1,4 @@
+-- Modified for the v2 source cleanup. See NOTICE.
 module
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
@@ -7,7 +8,6 @@ public import Mathlib.Tactic.Linarith
 open Set Filter Real Topology
 noncomputable section
 namespace SegmentEstimate
-
 
 variable {a b k : ℝ} {f g : ℝ → ℝ}
 
@@ -26,16 +26,6 @@ theorem upper (hab : a ≤ b)
     (by simp [B]) (fun x _ => (dB x).continuousAt.continuousWithinAt)
     (fun x _ => (dB x).hasDerivWithinAt) bound (right_mem_Icc.mpr hab)
   exact (sub_le_iff_le_add'.mpr v)
-
-theorem both (hab : a ≤ b)
-    (df : ∀ x ∈ Icc a b, HasDerivAt f (g x) x)
-    (bound : ∀ x ∈ Ico a b, |g x| ≤ k) :
-    |f b - f a| ≤ k * (b-a) := by
-  apply abs_le.mpr
-  refine ⟨?_, upper hab df (fun x h => (abs_le.mp (bound x h)).2)⟩
-  have q := upper (f:=fun x => -f x) (g:=fun x => -g x) (k:=k)
-    hab (fun x h => (df x h).neg) (fun x h => neg_le.mpr (abs_le.mp (bound x h)).1)
-  linarith only [q]
 
 /-- Pass to the left endpoint by continuity. There need not be a derivative there. -/
 theorem rise (hab : a ≤ b) (hc : ContinuousOn f (Icc a b))

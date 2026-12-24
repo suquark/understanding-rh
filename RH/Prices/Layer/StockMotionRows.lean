@@ -1,5 +1,5 @@
-module
-public import RH.Prices.Layer.StockContract
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
+public import RH.Prices.Layer.StockExtend
 public import RH.Prices.Fractions.SpreadRows
 
 @[expose] public section
@@ -61,22 +61,4 @@ theorem motion [Fintype I] (A : Rows K I) (f g : J → I) (r : Raw K J) (n : ℕ
   exact le.trans (eq.trans_le (add_le_add le_rfl
     (sum.trans_le (Finset.sum_le_sum fun j _ => test j))))
 
-/-- To prove an affine comparison, contradict the survival of a fixed
-positive gap on any refinement. A later extension retains that gap. -/
-theorem prove_le (cl : Settled A.rows id) (l r : Line (Obj K I))
-    (ok : ∀ B : Rows K I, B.rows ≤ A.rows → ∀ ε : ℝ, 0 < ε →
-      (∀ᶠ p in B.rows, r.val p + ε ≤ l.val p) → False) :
-    ∀ᶠ p in A.rows, l.val p ≤ r.val p := by
-  refine cl.le (f:=l) (g:=r) ?_
-  intro ε he
-  by_contra h
-  let G := A.rows ⊓ 𝓟 {p | r.val p + ε ≤ l.val p}
-  have sub : G ≤ A.rows := inf_le_left
-  have live : G.NeBot := by
-    apply (frequently_iff_neBot (p:=fun p => r.val p + ε ≤ l.val p)).mp
-    intro bad
-    exact h (bad.mono (fun p v => le_of_not_ge v))
-  let B : Rows K I := ⟨G,live,smaller A.laws sub,
-    fun x => (A.cap x).imp fun _ m => m.filter_mono sub⟩
-  exact ok B sub ε he (eventually_inf_principal.mpr (Eventually.of_forall fun _ u => u))
 end FiniteStock

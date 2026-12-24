@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Certificates.Unified.RationalColumns
 public import RH.Prices.Places.Slopes.RationalSites
@@ -25,7 +26,7 @@ def LocalTest.loss {A : Type*} (p : ℕ) (H P : A → ℝ) : LocalTest A → ℝ
   | .product x y z => |P z - (P x + P y)|
   | .scalar x y k => |P y - (k * Real.log p + P x)|
   | .kernel x y => P y - P x
-  | .binary x y z a => P z - (max (P x) (P y) + H a)
+  | .binary x y z a => P z - (max (P x) (P y) + P a)
 
 variable {K : Type} [Field K] [NumberField K]
 

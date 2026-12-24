@@ -1,18 +1,7 @@
 module
 -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
-public import RH.Tensor.Comparison.Square
-public import RH.Geometry.Grid.Plane
-import RH.Tensor.Diagonal.Final
-import RH.Tensor.Grammar.GrammarStep
-import RH.Tensor.Simulation.HostSimulate
-import RH.Tensor.Planar.PatchFinish
-import RH.Tensor.Simulation.PhaseA
-import RH.Tensor.Simulation.PhaseBOutput
-import RH.Tensor.Separation.SeparatorConstruction
-import RH.Tensor.Separation.SeparatorMeso
-import RH.Tensor.Separation.SeparatorNumeric
-import RH.Tensor.Separation.SeparatorTree
-import RH.Tensor.Edges.Crossing
+public import RH.Tensor.Repeat.Multiples
+import RH.Tensor.Regroup.Failure
 
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height
 
@@ -21,40 +10,21 @@ open OAI.NumberTheory.Transcendence.Schanuel
 
 private theorem denom_pos (n : ℕ) : 0 < branchDenom n := Nat.succ_pos _
 
-open TensorPrice.Square
+public def baseD : ℕ := branchDenom (4 * Separator.cutCap (12 * 2^(cutSize+1)))
+public def baseR : ℕ := needed cutSize
 
-/-- Each round supplies two block counts for the prescribed multiple. -/
-def trialBlocks (m step lower : ℕ) : List ℕ :=
-  let s := trialScale m step lower
-  let rounds := List.range s.T
-  rounds.map (wireBlocks m step s 100) ++ rounds.map (wireBlocks m step s 10000)
+private theorem baseD_pos : 0 < baseD := denom_pos _
+private theorem at_scale : TensorPrice.Square.Failures baseD baseR := Grammar.Mark.failures
 
-private theorem noCrossing (step lower : ℕ) (hp : 0 < step)
-    (ok : ∀ a ∈ trialBlocks cutSize step lower, lower ≤ a →
-      let D := branchDenom (4 * Separator.cutCap (12 * 2^(cutSize+1)))
-      Patch.Layer D (needed cutSize) (D*step*a)) :
-    False := by
-  have meso := @HasMeso.assemblyStep Graded.Numeric.assemblyStep
-  have phaseA := @CompressionImpliesPhaseA.paired_calls meso
-  apply NoCrossing.of_two_cuts Host.assemble_gates phaseA Recut.grouped
-  apply Patch.Ready.twoCuts cutSize step lower hp
-  intro t ht r hr
-  apply ok
-  rcases ht with rfl|rfl
-  · exact List.mem_append.mpr (.inl (List.mem_map_of_mem (List.mem_range.mpr hr)))
-  · exact List.mem_append.mpr (.inr (List.mem_map_of_mem (List.mem_range.mpr hr)))
+public theorem inputD_pos : 0 < 4 * baseD := Nat.mul_pos (by decide : 0 < 4) baseD_pos
 
-public def inputD : ℕ := branchDenom (4 * Separator.cutCap (12 * 2^(cutSize+1)))
-public def inputR : ℕ := needed cutSize
+/-- The constants are fixed before n. The list and the vanishing
+functional use precisely the bounds in the four-site theorem. -/
+public theorem inputNoLength (n : ℕ) (hn : 0 < n) :
+    ¬ TensorBlocks.Side.Passes (4*baseD) (TensorBlocks.Side.rate baseD baseR+TensorBlocks.Side.rate baseD baseR+8) n :=
+  TensorBlocks.Side.never (D:=baseD) (R:=baseR) (n:=n) baseD_pos at_scale hn
 
-public theorem inputD_pos : 0 < inputD := denom_pos _
-
-public theorem inputFailures : TensorPrice.Square.Failures inputD inputR := by
-  intro step hp start
-  obtain ⟨a,_,_,lt,miss⟩ := failure_on (denom_pos _) hp start _ (noCrossing _ _ hp)
-  exact ⟨a,lt.le,miss⟩
+public theorem inputFailures : TensorPrice.Square.Failures (4*baseD) (TensorBlocks.Side.rate baseD baseR) :=
+  TensorBlocks.Side.on_multiples (D:=4*baseD) (R:=TensorBlocks.Side.rate baseD baseR) inputD_pos inputNoLength
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height
-
-open OAI.NumberTheory.Transcendence.Schanuel
-open OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height

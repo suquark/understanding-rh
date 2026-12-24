@@ -1,6 +1,7 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Fractions.Radial
-public import RH.Prices.Planar.FiniteChart
+public import RH.Prices.Local.ApproxChart
+public import Mathlib.Tactic.Module
 
 @[expose] public section
 open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice WireGeometry

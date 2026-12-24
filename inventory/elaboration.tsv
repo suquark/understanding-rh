@@ -1,0 +1,150 @@
+module	kind	command_sha256	occurrence	use
+RH.Bounds.PrimePowers.Sensors.Tent	instance	44d10a6546c4f3dc52ec22aaece961df99171fa0568681840a6e19c41e18526b	1	Elaborates an affine line applied to its argument in the sensor definitions.
+RH.Bounds.PrimePowers.Sensors.Tent	theorem	cfca70ea7f52b8eea2de4493c01f8de8143f746b71c3ae3b559bb9cf90c52813	1	Line evaluation in Near, BinaryIntervals and RampShapeCore uses Line.mk_apply.
+RH.Coefficients.Bose.Split	lemma	cb7c99ce199fa53b903efb724db0391ea826bf38c4bd4f4e9934d4fe7ce87223	1	The proof of FireShift rewrites the degree indices after splitting rows and taps.
+RH.Coefficients.Masks.Basic	lemma	afba7003c842b7baacf22bb3257016f9b0fccca26b31bb85fb57b8659d3ffa89	1	Simplifies the data of a present side clause in the mask inequalities.
+RH.Coefficients.Masks.Basic	lemma	46b733647cc72bf9b1b8e6c126cf8e9ff702d2e0b77c78b526630f900a0976c2	1	Simplifies the data of a present side clause in the mask inequalities.
+RH.Coefficients.Score.RawRows	theorem	3a5bb3ae6d93ddea9f15d1eb2e611beab693caafbe81c86568d4cf94a801cced	1	Preserves the site under translation in WeightedAppend, NetBox, NetRules and NetTerminal.
+RH.Coefficients.Score.RawRows	theorem	cda7f06ae119b1bedc9208d0f63c901b000101830acb1410f5203d02683f641d	1	Simplifies the intercept of a shifted pair in RawRows.
+RH.Coefficients.Sectors.Word	instance	1247772ef23215a54199ece25ab56d9e3216193bddbb043dd9f42db6ceb5084d	1	Supplies the function coercion used when evaluating a word at a position.
+RH.Coefficients.Weights.FireTable	lemma	f6eb971def387a86c0a9e5f5317ed35936b16da0899e10be439ad220ba3da558	1	The proof of FireShift rewrites the degree indices after splitting rows and taps.
+RH.Digits.Arithmetic.WeightBound	notation	f0e26c487c48ac72fd515540ede543427b994d2304b7fdbd43914ee6c9796dc0	1	Local notation for rows in this scope.
+RH.Digits.Arithmetic.WeightBoundRange	notation	f0e26c487c48ac72fd515540ede543427b994d2304b7fdbd43914ee6c9796dc0	1	Local notation for rows in this scope.
+RH.Digits.Arithmetic.WeightBoundRows	notation	f0e26c487c48ac72fd515540ede543427b994d2304b7fdbd43914ee6c9796dc0	1	Local notation for rows in this scope.
+RH.Digits.Arithmetic.WeightBoundRows	notation	2e180b437e5662439e1a6f77a82d86690121fb37ed3ed502938c0c1162c52555	1	Local notation for shiftCost in this scope.
+RH.Digits.Correction.WeightRead	notation	df4add87a276acbaa1302e535ba80f36d9603e5b99edf30381cd294191b30e72	1	Local notation for s₀ in this scope.
+RH.Digits.Correction.WeightRead	notation	e9d85fa9621f6b82a3392b10a999f25da3ca5b94798bcc8f517af3b695754001	1	Local notation for r₀ in this scope.
+RH.Digits.Correction.WeightReadPieces	notation	df4add87a276acbaa1302e535ba80f36d9603e5b99edf30381cd294191b30e72	1	Local notation for s₀ in this scope.
+RH.Digits.Correction.WeightReadPieces	notation	a9fa27423516ae68071eaf061a418fb853f93dd6802843164c3a8aa05f015dd9	1	Local notation for r₀ in this scope.
+RH.Digits.Correction.WeightTransport	notation	a9fa27423516ae68071eaf061a418fb853f93dd6802843164c3a8aa05f015dd9	1	Local notation for r₀ in this scope.
+RH.Digits.Correction.WeightTransportDefs	notation	a9fa27423516ae68071eaf061a418fb853f93dd6802843164c3a8aa05f015dd9	1	Local notation for r₀ in this scope.
+RH.Digits.Correction.WeightTransportProgram	notation	a9fa27423516ae68071eaf061a418fb853f93dd6802843164c3a8aa05f015dd9	1	Local notation for r₀ in this scope.
+RH.Digits.Holdings.WeightHolds	notation	df4add87a276acbaa1302e535ba80f36d9603e5b99edf30381cd294191b30e72	1	Local notation for s₀ in this scope.
+RH.Digits.Holdings.WeightHolds	notation	e9d85fa9621f6b82a3392b10a999f25da3ca5b94798bcc8f517af3b695754001	1	Local notation for r₀ in this scope.
+RH.Digits.Recovery.PaymentEnd	notation	ed4f02c33a57fc26d7f2d43341c6f3cb4ad41324cab33ff8805e4c51a08220cb	1	Local notation for 𝔽 in this scope.
+RH.Geometry.Approximation.Basic	lemma	2906a997c5fa07e9a750f51c964fdd525be0e2fe31a480f8d90e175c103a33b6	1	Reduces pointwise evaluation of piecewise-linear expressions in Approximation.Basic.
+RH.Geometry.Approximation.Basic	lemma	8f3aae48657c5a3811f4eee1ac9e0cacf03a11a8d7da8681e44b1bf34e16a1f1	1	Reduces pointwise evaluation of piecewise-linear expressions in Approximation.Basic.
+RH.Geometry.Approximation.Basic	lemma	48d0ee784b9ec86f4f21fbe447fad5217ef40bf094229a7780210f65d46ca0f3	1	Geometry.Integration.Cancel uses PL.preScale_apply for the rescaled argument.
+RH.Geometry.Approximation.Hinge	notation	38cee4d2c357deb359d1ae4306582f52a44f9a695f844702315843c75d32b439	1	Local notation for e in this scope.
+RH.Geometry.Approximation.Pair	lemma	0280bd4a6242f774f0a37f05de5f92f638ac49856833437b41505cb3186b2d3a	1	Simplifies the coordinates of an affine form in the evaluation identities for Pair.
+RH.Geometry.Approximation.Pair	lemma	9946b06a435d2bc8d13021cb1c580318199995d10e2c6028f57a2df43e0a9dca	1	Simplifies the coordinates of an affine form in the evaluation identities for Pair.
+RH.Geometry.Approximation.Pair	lemma	4919cd3cfad7164c6a273bb344bd0d75f5128638e085e3fd44d5205b16c29dc2	1	Simplifies the coordinates of an affine form in the evaluation identities for Pair.
+RH.Geometry.Approximation.Pair	lemma	edc434853b2edd84c839ef71d8a2fb8860ba1b1da0d4fe275f4f361af2ab2211	1	Simplifies the coordinates of an affine form in the evaluation identities for Pair.
+RH.Geometry.Approximation.Pair	lemma	731e261e9830c3572a34cf9486eceed5671fd0505f22c574179c7f64c6649dec	1	The subtraction of intercepts is used explicitly by Coefficients.Masks.Approx.
+RH.Geometry.Approximation.Pair	lemma	199801565d8ae7cb0666227c385110bc3c4158c54f1bd4831a4d7966a52e465b	1	Simplifies the coordinates of an affine form in the evaluation identities for Pair.
+RH.Geometry.Approximation.Pair	instance	c76d1b41a222092e3d5cd2335168cf906a28c0d597000b90af33507d5852a830	1	Elaborates an affine form applied to a point of the plane.
+RH.Geometry.Approximation.Pair	lemma	108d5ebaccf16437d30e69da25400fb39443796f81a14458396979eb37e4410e	1	Simplifies both coordinates in the formula for evaluating a rescaled affine form.
+RH.Geometry.Approximation.Pair	lemma	78696795a6f540705b58bf17cd5d9b15ab4dc574aa73349f314b5344c161d400	1	Simplifies both coordinates in the formula for evaluating a rescaled affine form.
+RH.Geometry.Reflection.Pages.Presentation	notation	026f4483e9f351f3d97e65e913bee311ab8fbad8dc94c141775887a522da1a3d	1	Local notation for word in this scope.
+RH.Geometry.Reflection.Pages.Presentation	notation	1535665b4d88389b1a399692e47a642b86f630eaa54373f6de4adbff9b7dcc6f	1	Local notation for perm in this scope.
+RH.Geometry.Width.Axis	lemma	a8a02d7514e3b84d40b8f82c9341e704c104784bae993d865722104617310c76	1	Reduces the two coordinate evaluations in Width.Axis.
+RH.Geometry.Width.Axis	lemma	d27ed67e3045276c876183c1c90b94984b154d415e1a10207d8db6d9184a97df	1	Reduces the two coordinate evaluations in Width.Axis.
+RH.Prices.Fractions.AffTests	macro	11e8e0c1cef9cb41b643678ea974bae3b728176446ed760d9781e126d4b324f0	1	Generates linearity proofs in Contracts, ForceRows and Stabilize.
+RH.Prices.Fractions.ScaleIntrinsic	lemma	8ade2eebc8e2fb46fc863b9d610ed2cb01e2b2d9ea106f265449866197bffffa	1	Reduces the scaled pair at zero in ScaleIntrinsic.
+RH.Prices.Interpolate.Corners	notation	41ec3c3bbf2b05c80401fae2a168d8c3892b7f3814c81864ab8c84f7b25bd25c	1	Local notation for S in this scope.
+RH.Prices.Rules.Soft	lemma	52f9edb49a5cadec1e160f480868cb9ecf49f1ce46f2f4d88cf5295bd04082f0	1	Reduces the exponential at bottom in the extended-real simplifications in Soft.
+RH.Prices.WireGrid.Data.WireNode	lemma	9223401eeb66845b0c27d2a9ad00a96200ee22e3b1bac56c41bdb98ba8ef8459	1	WireNet.net_map rewrites the product of wires for a nonempty list.
+RH.Prices.WireGrid.First.ShiftMean	notation	3d4bb3edf4c6a63721d65fa494e38ee9aa7d05dc8b5800f96b869faa015ee2cd	1	Local notation for up in this scope.
+RH.Prices.WireGrid.First.ShiftPanel	notation	3d4bb3edf4c6a63721d65fa494e38ee9aa7d05dc8b5800f96b869faa015ee2cd	1	Local notation for up in this scope.
+RH.Prices.WireGrid.Second.CableCosts	notation	98f4e4b48028c23030053461450490184dfc6c0e7d12e81dbec4bbc04567b4ea	1	Local notation for reading in this scope.
+RH.Prices.WireGrid.Second.CableCosts	notation	f038d5b94334979415f17716456f99a6a3a6c01b0a26d8082f1d23de3ef82208	1	Local notation for budget in this scope.
+RH.Prices.WireGrid.Second.CableCosts	notation	1b784d2d5a54e03b7bba650613df459230c3fc074ecc51b4c0e538460f3804ee	1	Local notation for pin in this scope.
+RH.Primes.Tests.WholeEnd	instance	549615324321c06e47622300df92ec1aca8a59cd692053f2d8bcc7a4d59cf35a	1	Elaborates the chosen NumberField instance on the image of the rationals for checked_at.
+RH.RampInteger	instance	549615324321c06e47622300df92ec1aca8a59cd692053f2d8bcc7a4d59cf35a	1	Elaborates the chosen NumberField instance on the image of the rationals for checked_at.
+RH.Tactics.Diagonal	structure	c3c990ce1c511601b91d5bbaafdf4115b0a3b99959415fd5308789b7455ed982	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	structure	80b8198a7963d1d61c37c6c1d3203b9fe376d3b13bc873da7bbd6547f7e61105	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	9976f30db79147ef1155e45396df8ee8336d3951b9ac65e558facbb41caaf11e	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	71a424ad70d613fe55086af0cc33b1762a88cac1dff478207ade7aa6f9c49267	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	1106b652661e18c0b3d53af41b07f394d236b7fb1ef30e788b69ada10164c879	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	e73d11a90de04801cf694f93149b2ae63c7d85d983477856a382bcb50d184b19	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	ae79c3f7325cf2eb3020f05f2b657b00e111f81b804e8298fe1b8187a6af1f47	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	539b30575b3546c640b0fb829097a3ef52b1ab529d145da0eca6fd4351dd54b2	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	8f3dbfcb8c479f0ce2519662882b0175e67ad0ba7574dd69c5c2944dc9065aa1	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	aed618d5bbcb7a76d312f5a0b11a728323449d724ad302514377eb83c79faf71	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	a1c8bed065a6e4c058896333e6f5e388a431bbf67cdc7eeca26a60341ce68a79	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	a4b946bb0dd6df3d7628e0354498ddd66b4d642ff298d1b394c85db1d8995ebf	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	structure	b9c9c4de41ff9b550ea51ce7c1cdd99b7fd8d9edd4015e2b2a4f354f8057c0bd	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	e2df0547d24b1fba0738b6bc8f1a2e8128082e8b5303361c79ef64297aa1007f	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	d5600720abe6559fae4158e88e079655bfa28caef702ec53e3e8fc4f5e79df61	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	ba8bd6248e39befd8d14c7590d8c53b18d5ccf5670ab6dfc240139ee5b550baa	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	0ad3afdad14ba453fa11f250efbe650de51b2874f808f4452ffc3f21fbd00dc8	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	39d6c078d735f6d721c2da087b8851ffa3b631137f415b4b6bfd3627d07127de	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	f5c72a1af7d56d54f0e70a6409344d0d6fadca15c750f8f86c9d79e025eafa3c	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	2dd6f31eeaca6787aa9f656a0b5a3f7372f80b12436271a9d387f574b6028e2e	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	f4d376b7528170ae9d1f302d6441453661b04a0530705a6851f96f79c09d3239	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	09e0c75845801cbacaa7a563ee8bfda746b627d3ef791b62032dee9ec5f24f03	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	920369e02d3ae03fd59103a08131bac79b4846b8893b2dc84340118b009e8345	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	inductive	b07c1761ac5cba794c7c1c0041a49a14064f78999ea012dd44c227253ffdf256	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	466b14063778029a95ceab1148b047e0cc9dba6af197f9b735d8bf2dcac2b32b	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	feb849ec737e0c7cfe964ce805e138f185d563002158a94302d8703a23d9dab7	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	9c720c705279e7792f30f5fab9137d09529a08b217734acb74586a89ccb39b92	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	19e1a470ea047db05007fbb43804f505716b93affc792a82abad6fbf59ddf473	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	61aaaf41699e9883dffa7e8ac96fd896e7732793f6c00b7be2e77eeb0bcf426f	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	daba17d564353d83db3692ae113125dd9207f62368c8cad2a54e2b1a9eb62474	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	abbrev	9494ac1fe41c2f5637f90920f758824120d007ceed37f3c7dd66be2cb400f4e9	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	1936d05882bc588034a62cfc4108a63f6b5a366b67018ba6bc9a229dd2ed4c32	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	2ddb8ba75b68a1d79563e0edbdd72a3e8b44d7c02f4b71afff9f679d30a01062	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	97ffc53c939fbed7f2ba031d1fb1f76be4f52903f1d854301a4a45181c5ba40d	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	e732eceee9d59befb4d600486e7050f69e43c78cdca8f5f250f56cc747abde29	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	mutual	e11d57a1633fd479a46dbc094a4e9ccd162757314feb2a91fd44bdada9696c6e	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	0e48e768b477624eb3648c3b69475c2f49e12992059fb4c2e3b16f594eb5b8b0	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	definition	a0e5c326fe01fbf3d669e40cada6a469e307d3006f5fee6ce54ad36050529b4a	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	syntax	d31844dd6abced58d6df9c830c3b2615604fdd65927025b1b9c0ab4efb107e8a	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tactics.Diagonal	elab_rules	99dfdfc4a88c2910074788c12d52bcc01a41950abd1b0929d8ea8832cf824fe4	1	Reached from the syntax or elaborator of diag_bound, including compiled recursion.
+RH.Tensor.Cost.Retract	lemma	525dfaac67ad09f018ec587c5cf1f5cdb087670593adf2df59e3a96042832aff	1	Reduces the cost of the unit ticket in the proof of retraction.
+RH.Tensor.Diagonal.BoundCore	theorem	6d36437f0c19815456f8641322f56a7239c9a4482973e0eb56cb86223a0fccbc	1	The diagonal tactic explicitly constructs a proof with this constant in fromScale or litCert.
+RH.Tensor.Diagonal.BoundCore	theorem	05900ca1c5acc60ed1d28181da7394aab472581106af45da48f8e6f7011b8474	1	The diagonal tactic explicitly constructs a proof with this constant in fromScale or litCert.
+RH.Tensor.Diagonal.BoundCore	theorem	5c769762d5ddf0802e4f6ab82667ae596689b3de054e9c5ead809d79059d8057	1	The diagonal tactic explicitly constructs a proof with this constant in fromScale or litCert.
+RH.Tensor.Diagonal.Map	theorem	aad9648944a294a37e4db2d16608749c4764505ad352b16f05cfa5058505a1d3	1	Env.self_map and Env.nbr_map occur in the simp lists for Order.
+RH.Tensor.Diagonal.Map	theorem	4c2806481f8d7b012aac6e4487b82cb0cc68fa15fbb70994a651123ae2c4b105	1	Env.self_map and Env.nbr_map occur in the simp lists for Order.
+RH.Tensor.Diagonal.Map	theorem	5ad4a02f697e63f94e6208806d596bf218f0a2fdb32e6bf88957ef0ab156de31	1	Map.env_self occurs in the simp lists for Panels and SeparatorTree.
+RH.Tensor.Diagonal.Map	theorem	3317efecbc299c8d680549065e14b25124081b198fc75a247da3533e9cd35e94	1	Rewrites edge reversal under renaming in Map and GrammarSocket.
+RH.Tensor.Diagonal.Walk	notation	b257342de43eea2727cd46967d8e00d4e9b599e8f1412faff28cc3a26a24a03e	1	Local notation for S in this scope.
+RH.Tensor.Diagonal.Walk	notation	c4e89e0d52e873770ff59f9557cec2c3d3e9f40bd971fad30f4345404a97eef3	1	Local notation for R in this scope.
+RH.Tensor.Grammar.DSLLogic	theorem	0266bbe7921ec7116eae4a3543f3c54ff518a1dbe4a2051113eddbed30b06665	1	Simplifies the code length after a restriction in DSLLogic.
+RH.Tensor.Grammar.GrammarProject	theorem	945428e633de531e51f1d80856bc7987d4c424046672feeaf8ec41ffd3cffd50	1	Projects the rows of a configuration for volume and bill in GrammarReset and for size in GrammarExpand.
+RH.Tensor.Identities.Norm	lemma	c2163e917471312acb2e168f61a5a421d25f5f6f3f2760ceae0b0c2d28804784	1	FusionBox uses l1_apply in the polynomial norm computation.
+RH.Tensor.Layout.Basic	theorem	50ea02cb61d960e0ebb9d0b3e9bfd6137de3609e475e690efd9986a5d82155d3	1	Reduces the coordinate equivalence in the proof for relabelled tensor legs.
+RH.Tensor.Planar.DiskBasic	theorem	dbb383ec446d7a60e3859e0649db25bfa5a7db86f3c72c5afe65a94f25f1088d	1	Reduces the empty boundary in the area formulas of DiskBasic.
+RH.Tensor.Planar.DiskBasic	notation	70fb13596777a8fdc98d32ffbc90ee173b331012d02847848250adc9be7c6dca	1	Local notation for J in this scope.
+RH.Tensor.Planar.DiskEuler	theorem	12146cbf4362b53d6bc5116267aab6d1fe0070567d1cd04b2943e9e2182f4954	1	Applies the rotation formula to one dart in DiskEuler.
+RH.Tensor.Planar.DiskEuler	notation	16f19c87cb124a3b1264fd3af85687ab222261a94c620002861d4056a9474127	1	Local notation for T in this scope.
+RH.Tensor.Planar.DiskPanel	notation	0ac13143bed177996fa5f3fe3f8c95267d60d42a9ce309db61f6acc31d9a3282	1	Local notation for k in this scope.
+RH.Tensor.Planar.DiskPanel	notation	1c9bb98f7be2334df51a3793a39e6e263493bd852ec58678d062c1ead8765c7d	1	Local notation for E in this scope.
+RH.Tensor.Planar.DiskPanel	notation	0a8bd2482b99992ffbe626cb164d1ebeebc0e59eace573dd3e36df377b7828e8	1	Local notation for L in this scope.
+RH.Tensor.Planar.DiskPanel	notation	8434df7a617cc0c7bbed800b2a8b3f0d562a458b31c51c2b373a7125e9732b0e	1	Local notation for Local in this scope.
+RH.Tensor.Planar.DiskRouting	notation	9bdf78de964d79f233ea5c586836a00ccb913b15e1066d778817c4dac427739b	1	Local notation for T in this scope.
+RH.Tensor.Planar.DiskRouting	notation	3b4d2d768a769348986154b1152b7f896df7427cbb5a85e2ad6676fadd3190e6	1	Local notation for R in this scope.
+RH.Tensor.Planar.PatchNetwork	theorem	9e39896e34e75c919a1f6be4c9dce53bf5ed2347d5901e856fdbae21ed338241	1	Reduces the left and right edge permutations when joining two networks.
+RH.Tensor.Planar.PatchNetwork	theorem	cf4922b336a294845e68383edb5dd3960128cb5ef3431837a3095a2f0a7bba10	1	Reduces the left and right edge permutations when joining two networks.
+RH.Tensor.Planar.PatchNetwork	theorem	6a7e2a69f30f762c694a47a3cd0af7e2b03321f8bac85fba405aeaddcdd7a4e9	1	Simplifies restrictions of the message map of a graft in PatchNetwork.
+RH.Tensor.Planar.PatchNetwork	theorem	6104fa029fbc6750d2c7453eedc206d7e60e2e6b63abb30186ccbffd9eda30d0	1	Simplifies restrictions of the message map of a graft in PatchNetwork.
+RH.Tensor.Planar.PatchPolygon	theorem	4023bcba038d50bdfbf940b4aee59475b5d039045a83bf3b62260542d2d4d1d3	1	PatchUncross uses Web.cost_pull in the count of the four side tables.
+RH.Tensor.Regroup.Bounds	instance	538249bdebc80aa638fb2e42a6292a9f8b2e44c47a58be8a784269fb4ac98dfe	1	Resolves the local order on sites in Regroup.Bounds.
+RH.Tensor.Regroup.Collect	notation	ee7b109b96af65d093a6620c7695b21c557df63d887ddc7aa5a533c5b1cade82	1	Local notation for U in this scope.
+RH.Tensor.Regroup.Collect	notation	ee7b109b96af65d093a6620c7695b21c557df63d887ddc7aa5a533c5b1cade82	2	Local notation for U in this scope.
+RH.Tensor.Regroup.Encoding	notation	82e50857b53a66941bccee090c881bf03b3aeab8472c5d73dc736ef33fa83b0a	1	Local notation for M in this scope.
+RH.Tensor.Regroup.Encoding	notation	aebc6210a494c1dfe9c3dde5bb0b03281594e5512e35a129dedf72683c4f4d1a	1	Local notation for Y in this scope.
+RH.Tensor.Regroup.PanelLift	notation	9ba9e3fa4b5d1eccc805fc7d862733e65e226afc61398510d7975d6a6e815c63	1	Local notation for U in this scope.
+RH.Tensor.Regroup.PanelLift	notation	2a005956acc166df72f3e1e05d7c3f8167ae21c64b64bd56fe9392bfb13e368c	1	Local notation for read₀ in this scope.
+RH.Tensor.Regroup.PanelLift	notation	9ba9e3fa4b5d1eccc805fc7d862733e65e226afc61398510d7975d6a6e815c63	2	Local notation for U in this scope.
+RH.Tensor.Regroup.PanelLift	notation	2a005956acc166df72f3e1e05d7c3f8167ae21c64b64bd56fe9392bfb13e368c	2	Local notation for read₀ in this scope.
+RH.Tensor.Regroup.PanelLift	notation	9ba9e3fa4b5d1eccc805fc7d862733e65e226afc61398510d7975d6a6e815c63	3	Local notation for U in this scope.
+RH.Tensor.Regroup.PanelLift	notation	2a005956acc166df72f3e1e05d7c3f8167ae21c64b64bd56fe9392bfb13e368c	3	Local notation for read₀ in this scope.
+RH.Tensor.Regroup.Panels	notation	34aee0af534091dcec47a6125f0e6d28dd2fcaa1bf69d0af1200b6b69fcf28ec	1	Local notation for U in this scope.
+RH.Tensor.Regroup.Panels	notation	34aee0af534091dcec47a6125f0e6d28dd2fcaa1bf69d0af1200b6b69fcf28ec	2	Local notation for U in this scope.
+RH.Tensor.Regroup.Panels	notation	d2fa7ea8e7a92190f3334560ed777208cf7b4bdea3f85a13057cbaa15143fd7f	1	Local notation for U in this scope.
+RH.Tensor.Regroup.Printing	notation	ddc5303a101208bb637709c6197c6829336d58373d4bd365a613086a9ba1ea5f	1	Local notation for A in this scope.
+RH.Tensor.Regroup.Printing	notation	82e50857b53a66941bccee090c881bf03b3aeab8472c5d73dc736ef33fa83b0a	1	Local notation for M in this scope.
+RH.Tensor.Regroup.Printing	notation	ddc5303a101208bb637709c6197c6829336d58373d4bd365a613086a9ba1ea5f	2	Local notation for A in this scope.
+RH.Tensor.Regroup.Printing	notation	82e50857b53a66941bccee090c881bf03b3aeab8472c5d73dc736ef33fa83b0a	2	Local notation for M in this scope.
+RH.Tensor.Regroup.Root	notation	ee7b109b96af65d093a6620c7695b21c557df63d887ddc7aa5a533c5b1cade82	1	Local notation for U in this scope.
+RH.Tensor.Regroup.Splitting	notation	ee7b109b96af65d093a6620c7695b21c557df63d887ddc7aa5a533c5b1cade82	1	Local notation for U in this scope.
+RH.Tensor.Regroup.Splitting	notation	ee7b109b96af65d093a6620c7695b21c557df63d887ddc7aa5a533c5b1cade82	2	Local notation for U in this scope.
+RH.Tensor.Regroup.Splitting	notation	ee7b109b96af65d093a6620c7695b21c557df63d887ddc7aa5a533c5b1cade82	3	Local notation for U in this scope.
+RH.Tensor.Regroup.Splitting	notation	ee7b109b96af65d093a6620c7695b21c557df63d887ddc7aa5a533c5b1cade82	4	Local notation for U in this scope.
+RH.Tensor.Regroup.Tiles	notation	ee7b109b96af65d093a6620c7695b21c557df63d887ddc7aa5a533c5b1cade82	1	Local notation for U in this scope.
+RH.Tensor.Regroup.Tiles	notation	ee7b109b96af65d093a6620c7695b21c557df63d887ddc7aa5a533c5b1cade82	2	Local notation for U in this scope.
+RH.Tensor.Regroup.Witness	notation	9ba9e3fa4b5d1eccc805fc7d862733e65e226afc61398510d7975d6a6e815c63	1	Local notation for U in this scope.
+RH.Tensor.Separation.SeparatorRound	theorem	6b8d6dfb42376e9801c1049c79637702276ec7b5009509b0822d7252b5baa5ff	1	Reduces the volume component at none in SeparatorRound.
+RH.Tensor.Simulation.HostNetwork	theorem	2da2b23bb4813dc7a6fc59eea7eadbf02c72f9c8f48eb000932b29b317760897	1	Reduces the lookup at none when checking a host network.

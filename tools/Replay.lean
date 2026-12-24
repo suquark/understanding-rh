@@ -2,6 +2,7 @@ import Lean.CoreM
 import Lean.Replay
 import Lean.Util.FoldConsts
 
+-- Adapted for the binary proof. The checker reads the entry, path, and exclusions separately.
 /-! Recheck the ordinary RH declarations in the Lean kernel. The base
 environment contains only the external library imports. Project declarations
 are inserted by Kernel.Environment.replay, independently of elaboration. -/
@@ -53,14 +54,15 @@ def contents (mod : Name) : IO ModuleData := do
 
 unsafe def main (args : List String) : IO Unit := do
   initSearchPath (← findSysroot)
-  let file :: mode :: other := args | throw <| IO.userError "Replay.lean MODULES (integer|union) [ROOTS]"
-  let wanted := `ResidueGrowth.Grid.via_integer_test
-  unless ["integer", "union"].contains mode do throw <| IO.userError "unknown mode"
+  let reachedOnly := args.head? == some "--reachable"
+  let file :: root :: need :: excludes :: rest := (if reachedOnly then args.drop 1 else args) |
+    throw <| IO.userError "Replay.lean [--reachable] MODULES ROOT REQUIRED EXCLUDED [EXTRA]"
+  let wanted := root.toName
+  let required := (← IO.FS.lines need).map String.toName
+  let blocked := (← IO.FS.lines excludes).map String.toName
   let mut extra : Std.HashSet String := {}
-  if mode == "union" then
-    let [list] := other | throw <| IO.userError "missing additional root list"
-    for n in (← IO.FS.lines list) do extra := extra.insert n
-    unless extra.size == 47 && !extra.contains wanted.toString do throw <| IO.userError "bad auxiliary roots"
+  for other in rest do
+    for n in (← IO.FS.lines other) do extra := extra.insert n
   let extraNames := extra
   let mut project : NameSet := {}
   let modules := (← IO.FS.lines file).map String.toName
@@ -102,33 +104,44 @@ unsafe def main (args : List String) : IO Unit := do
     unless roots.size == extraNames.size + 1 do throw <| IO.userError "root missing or ambiguous"
     if rawMap.contains forbidden || libs.contains forbidden then
       throw <| IO.userError "another RH entry was imported"
-    for target in #[`ResidueGrowth.Grid.arithmetic_checks, `ResidueGrowth.Grid.integer_check_suffices,
-        `ResidueGrowth.Grid.naturalTest, `ResidueGrowth.Ordinary.checked_from_tables,
-        `ResidueGrowth.Ordinary.readings_for, `ExactPrice.Temperatures.Peak.certify,
-          `Disk.PrimePoles.translated_bound, `Disk.nearest_of_wave, `Disk.rh_of_nearest,
-          `Disk.primeGenerator, `Disk.prime_phase_samples, `Fractional.direct] do
-      unless rawMap.contains target do throw <| IO.userError s!"missing local declaration {target}"
+    let onlyRoot ← needed #[wanted] visit
+    for target in required do
+      unless rawMap.contains target && onlyRoot.contains target do
+        throw <| IO.userError s!"Missing from main proof {target}"
+      IO.println s!"used {target}"
+    for target in blocked do
+      if onlyRoot.contains target then throw <| IO.userError s!"forbidden dependency {target}"
+      IO.println s!"excluded {target}"
     IO.println s!"roots {roots.size}"
-    let live ← needed roots visit
-    if mode == "integer" then
-      for target in #[`ResidueGrowth.Grid.arithmetic_checks, `ResidueGrowth.Grid.integer_check_suffices,
-          `ResidueGrowth.Grid.naturalTest, `ResidueGrowth.Ordinary.checked_from_tables,
-          `ResidueGrowth.Ordinary.readings_for, `ExactPrice.Temperatures.Peak.certify,
-          `Disk.PrimePoles.translated_bound, `Disk.nearest_of_wave, `Disk.rh_of_nearest,
-          `Disk.primeGenerator, `Disk.prime_phase_samples, `Fractional.direct] do
-        unless live.contains target do throw <| IO.userError s!"bypassed declaration {target}"
-      IO.println "checked the path through the tensor certificates and integer comparison"
+    let live ← if roots.size = 1 then pure onlyRoot else needed roots visit
+    for target in blocked do
+      if live.contains target then throw <| IO.userError s!"unexpected dependency in auxiliary proof {target}"
+    if rawMap.contains `ResidueGrowth.Grid.via_integer_test then
+      throw <| IO.userError "Published theorem imported"
     let mut localLive := 0
     for n in live do
       if !libs.contains n then localLive := localLive+1
-    IO.println s!"reachable project declarations {localLive}, replay input {decls.size}, unreachable unsafe or partial entries {skipped}"
+    -- The narrow replay starts from the external library environment as well.
+    -- Refuse to accept an imported project declaration in place of a selected one.
+    let replayInput ← if reachedOnly then do
+        let mut selected : Std.HashMap Name ConstantInfo := {}
+        for n in live do
+          if !libs.contains n then
+            let some d := decls[n]? | throw <| IO.userError s!"missing required declaration {n}"
+            selected := selected.insert n d
+        pure selected
+      else pure decls
+    IO.println s!"reachable project declarations {localLive}, replay input {replayInput.size}, unreachable unsafe or partial entries {skipped}"
     (← IO.getStdout).flush
-    let checked ← libs.toKernelEnv.replay decls
+    let checked ← libs.toKernelEnv.replay replayInput
     for n in live do
       if (checked.find? n).isNone then throw <| IO.userError s!"not replayed: {n}"
-    let some (.thmInfo ok) := checked.find? wanted
-      | throw <| IO.userError "theorem did not survive replay"
-    if ok.type != root.type || ok.value != root.value then
-      throw <| IO.userError "theorem type or value changed"
+    for n in roots do
+      let some (.thmInfo ok) := checked.find? n
+        | throw <| IO.userError s!"theorem did not survive replay: {n}"
+      let some (.thmInfo original) := rawMap[n]?
+        | throw <| IO.userError s!"missing original: {n}"
+      if ok.type != original.type || ok.value != original.value then
+        throw <| IO.userError s!"theorem type or proof changed: {n}"
     IO.println s!"kernel replay {wanted} : RiemannHypothesis"
     IO.println "EXIT 0"

@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Coefficients.Grading.SectorFamilyPower
 public import RH.Coefficients.Sectors.Product
@@ -21,7 +22,7 @@ include huv in
 theorem split_sector (n : ℕ) (d : Deg (X ⊕ Y) (I ⊕ J)) :
     ((a.prod b).sector n d ≠ 0 ↔
      a.sector n (split d).1 ≠ 0 ∧ b.sector n (split d).2 ≠ 0) ∧
-    ((a.prod b).sector n d ≠ 0 → ∀ᶠ u in G, 
+    ((a.prod b).sector n d ≠ 0 → ∀ᶠ u in G,
       r.seen ((a.prod b).sectorView n d) ((a.prod b).sector n d) u =
       r.seen (a.sectorView n (split d).1) (a.sector n (split d).1) u +
       r.seen (b.sectorView n (split d).2) (b.sector n (split d).2) u) := by

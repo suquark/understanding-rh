@@ -1,10 +1,11 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Geometry.Sharing.Bounds.PaperTotal
 public import RH.Prices.Views.Push
 
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice 
-open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope.Setting 
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice
+open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope.Setting
 open Filter Topology Real
 open scoped Classical
 namespace Certified.Watch

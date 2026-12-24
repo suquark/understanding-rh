@@ -162,15 +162,6 @@ theorem mul (h : Low w S k n x) (g : Low w S l n y) :
         rw [Nat.mul_succ _ n, Nat.mul_succ, Nat.mul_succ, Nat.add_mul]
         omega)
 
-theorem sum (t : Finset I) {z : I → σ → ℤ} (h : ∀ i ∈ t, Low w S k n (z i)) :
-    Low w S (t.card * (k + 2*n)) n (fun s => ∑ i ∈ t, z i s) := by
-  induction t using Finset.induction_on with
-  | empty => simp only [Finset.sum_empty]; exact const 0
-  | @insert i t hi ih =>
-    simp only [Finset.sum_insert hi, Finset.card_insert_of_notMem hi]
-    rw [Nat.succ_mul]
-    exact ((h i (by simp)).add (ih (fun j hj => h j (by simp [hj])))).mono (by omega)
-
 theorem prod (t : Finset I) {z : I → σ → ℤ} (h : ∀ i ∈ t, Low w S k n (z i)) :
     Low w S (t.card * (k + 3*n*n)) n (fun s => ∏ i ∈ t, z i s) := by
   induction t using Finset.induction_on with
@@ -242,12 +233,6 @@ theorem le (h : Digits w S k x) (g : Digits w S l y) (n : ℕ)
     Test w S ((n+3)*(k+l+3)+1) (fun s => x s ≤ y s) := by
   rw [Nat.add_comm k l]
   exact (g.lt h n hy hx).not.congr (fun _ => not_lt)
-
-theorem sum (t : Finset I) {z : I → σ → ℤ} (h : ∀ i ∈ t, Digits w S k (z i)) (n : ℕ)
-    (bd : ∀ s, (∑ i ∈ t, z i s).natAbs ≤ 2^n) :
-    Digits w S (t.card * ((n+2)*(k+2))) (fun s => ∑ i ∈ t, z i s) := by
-  rw [Nat.mul_add (n+2) k, Nat.mul_comm (n+2) (2)]
-  exact of_low (.sum t (fun i hi => (h i hi).low _)) bd
 
 theorem prod (t : Finset I) {z : I → σ → ℤ} (h : ∀ i ∈ t, Digits w S k (z i)) (n : ℕ)
     (bd : ∀ s, (∏ i ∈ t, z i s).natAbs ≤ 2^n) :
@@ -465,9 +450,6 @@ def encNat : α ↪ Fin (2^c.len) where
     have h' := congrArg (Nat.testBit · (c.pos i)) h
     simpa only [testBit_ofBits_fin, Equiv.symm_apply_apply] using h'
 
-def embedFin (hm : 2^c.len ≤ m) : α ↪ Fin m :=
-  c.encNat.trans (Fin.castLEEmb hm)
-
 theorem testBit_encNat (a : α) (i : c.idx) :
     (c.encNat a).val.testBit (c.pos i) = c.val a i := by
   change (Nat.ofBits (fun j => c.val a (c.pos.symm j))).testBit _ = _
@@ -488,11 +470,6 @@ theorem easy_encNat_iff :
 
 theorem Easy.encNat (h : c.Easy w S k x) :
     (fin (2^c.len)).Easy w S k (fun s => c.encNat (x s)) := easy_encNat_iff.mpr h
-
-theorem easy_embedFin_iff (hm : 2^c.len ≤ m) :
-    (fin m).Easy w S k (fun s => c.embedFin hm (x s)) ↔ c.Easy w S k x := by
-  rw [easy_fin_iff]
-  exact (easy_fin_iff (x:=fun s => c.encNat (x s))).symm.trans easy_encNat_iff
 
 theorem Easy.order_lt (h : c.Easy w S k x) (g : c.Easy w S l y) :
     Test w S ((c.len+3)*(k+l+3)) (fun s => c.order.lt (x s) (y s)) :=

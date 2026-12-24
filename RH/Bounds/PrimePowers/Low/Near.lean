@@ -1,6 +1,5 @@
 module
 -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
-public import RH.Bounds.PrimePowers.Sensors.LogInterval
 public import RH.Bounds.PrimePowers.Sensors.Tent
 
 /-!
@@ -47,49 +46,11 @@ lemma near_left (hs : s < S) : (near ha hC hS).f s < (near ha hC hS).g s := by
   rw [f_near, g_near]
   linarith only [mul_neg_of_pos_of_neg (ha.trans hC) (sub_neg.mpr hs)]
 
-lemma near_right (hs : S < s) : (near ha hC hS).g s < (near ha hC hS).f s := by
-  rw [f_near, g_near]
-  linarith only [mul_pos (ha.trans hC) (sub_pos.mpr hs)]
-
 lemma near_peak (s : ℝ) : (near ha hC hS).W s ≤ a * S := by
   rw [W_near]
   have : a * (s - S) ≤ C * |s - S| := calc
     _ ≤ a * |s - S| := mul_le_mul_of_nonneg_left (le_abs_self _) ha.le
     _ ≤ _ := mul_le_mul_of_nonneg_right hC.le (abs_nonneg _)
   linarith only [this]
-
-lemma near_validCut (hs : 0 < s) (hs' : s ≤ S / 2) : (near ha hC hS).ValidCut s := by
-  refine ⟨hs, ?_, (near_left _ _ _ (hs'.trans_lt (half_lt_self hS))).le⟩
-  rw [f_near]
-  have hn : s - S ≤ -s := by linarith
-  linarith only [mul_le_mul_of_nonneg_left hn (ha.trans hC).le,
-    mul_le_mul_of_nonneg_right hC.le hs.le]
-
-lemma near_reach (hs : 0 < s) (hr : r ≤ 1) (h : |log s - log S| ≤ r) :
-    (a - C * (2 * r)) * s ≤ (near ha hC hS).W s := by
-  rw [W_near, sub_mul, mul_assoc]
-  exact sub_le_sub_left (mul_le_mul_of_nonneg_left
-    (abs_sub_le_of_log_close hs hS hr h) (ha.trans hC).le) _
-
-lemma near_support (hr : r ≤ 1) (hsteep : 2 * a < C * r)
-    (h : 0 ≤ (near ha hC hS).W s) : 0 < s ∧ |log s - log S| < r := by
-  let t := near ha hC hS
-  have hs : 0 < s :=
-    lt_of_not_ge fun hn => (not_lt_of_ge (h.trans (min_le_left _ _)))
-      ((t.f_mono hn).trans_lt t.f_neg)
-  refine ⟨hs, lt_of_not_ge fun hfar => ?_⟩
-  rw [W_near, sub_nonneg] at h
-  have hd := le_abs_sub_of_log_far hs hS hr hfar
-  linarith only [h, mul_le_mul_of_nonneg_left hd (ha.trans hC).le,
-    mul_lt_mul_of_pos_right hsteep hs]
-
-lemma near_small :
-    let t := near ha hC hS
-    |t.row.a| ≤ 2 * C ∧ (∀ i, |(t.head i).a| ≤ 2 * C) ∧ ∀ j, |(t.side j).a| ≤ 2 * C := by
-  refine ⟨?_, fun _ => ?_, fun j => Empty.elim j⟩
-  · change |a - C| ≤ 2 * C
-    exact abs_le.mpr ⟨by linarith, by linarith⟩
-  · change |a + C| ≤ 2 * C
-    exact abs_le.mpr ⟨by linarith, by linarith⟩
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Tent

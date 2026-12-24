@@ -36,7 +36,7 @@ to retained and adapted material.
 The Lean formalization and verification software in this distribution
 are licensed under Apache-2.0. See LICENSE. LICENSE-OpenAI preserves the
 upstream license text. Siyuan Zhuang licenses the manuscript,
-its TeX sources and original figures on main and in v1 under Creative
+its TeX sources and original figures in this version, on main and in v1 under Creative
 Commons Attribution 4.0 International (CC BY 4.0).
 https://creativecommons.org/licenses/by/4.0/
 Third-party material retains its own terms.
@@ -44,3 +44,10 @@ Third-party material retains its own terms.
 The file notices identify changes to the corresponding source files.
 The stage1 and cache paths in inventory/sources.tsv refer to different
 comparisons. A similar path alone does not establish authorship.
+
+The preceding ledgers give the provenance of the predecessor at
+revision f35fdb97550960fbfc4168eea276dd01f7481887. The present
+binary construction places all modules for the main conclusions in
+RH/. See inventory/v2-changes.tsv for the path comparison with that
+revision, inventory/sources.json for the present module hashes and
+inventory/auxiliary.tsv for the optional search in Supplement/Sector/.

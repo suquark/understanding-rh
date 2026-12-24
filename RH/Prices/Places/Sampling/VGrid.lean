@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 module
 public import RH.Prices.Places.Descent.VRead
 public import RH.Prices.Compatibility.HScale
@@ -6,11 +7,12 @@ public import RH.Certificates.Unified.RationalMove
 public import RH.Geometry.Sharing.Lanes.PaperLabel
 public import RH.Geometry.Sharing.Bounds.PaperTotal
 import RH.Tensor.Scalars.Value
+import Mathlib.Tactic.Positivity
 
 /-! Fix a mesh before issuing a finite request. Every coefficient remains
     in the original field. Only the positions change. -/
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope Unified Setting FiniteRows PriceDescent
 open Certified Certified.Watch OneTarget Filter Topology Real NumberField
 open Envelope.Unified.Ceiling
@@ -24,6 +26,17 @@ structure Track (K : Subfield ℂ) [NumberField K] where
   val : FinPlace K
   task : ℕ → Unified.Task K
   mem : ∀ n, val ∈ (task n).primes
+
+/-- The multiplier a is fixed on the real readings. Its approximants
+appear only on the rational tasks. -/
+structure Track.At (v : Track K) (a : ℝ) : Prop where
+  le : ∀ n, a ≤ ((v.task n).rate : ℝ)
+  limit : Tendsto (fun n => ((v.task n).rate : ℝ)) atTop (𝓝 a)
+
+lemma Track.At.ratio {v : Track K} {a : ℝ} (h : v.At a) (ha : 0 < a) :
+    Tendsto (fun n => a / ((v.task n).rate : ℝ)) atTop (𝓝 1) := by
+  have c : Tendsto (fun _ : ℕ => a) atTop (𝓝 a) := tendsto_const_nhds
+  simpa only [div_self ha.ne'] using! c.div h.limit ha.ne'
 
 def Track.current (v : Track K) (n : ℕ) : ↥(v.task n).primes := ⟨v.val,v.mem n⟩
 
@@ -41,6 +54,20 @@ lemma forget : Filter.map Prod.snd (series Z) = plus Z := by
   change (∀ᶠ z in series Z, z.2 ∈ t) ↔ (∀ᶠ u in plus Z, u ∈ t)
   rw [level]
   exact ⟨fun h => h.exists.choose_spec,fun h => Eventually.of_forall fun _ => h⟩
+
+lemma global_nn (x : Obj K Plane) :
+    ∀ᶠ u in plus Z, 0 ≤ u.H x := by
+  apply (above_plus Z).mpr
+  refine Eventually.of_forall fun r w _ => ?_
+  unfold Unified.Row.H response
+  exact mul_nonneg (div_nonneg (le_max_left ..) (log_nonneg (by norm_num)))
+    (log_nonneg (by norm_num))
+
+lemma paid_hat {d : Unified.Task K} {a : ℝ} (ha : a ≤ (d.rate : ℝ))
+    {u : Unified.Row K} {x : Obj K Plane} (hx : 0 ≤ u.H x) :
+    a * d.hat u.H x ≤ u.H x := by
+  rw [Unified.Task.hat, ← mul_div_assoc,div_le_iff₀ d.rate_real,mul_comm]
+  exact mul_le_mul_of_nonneg_left ha hx
 
 lemma chart (s : Finset Plane) (n : ℕ) : RationalSites (s.image (stepTo n)) := by
   apply rat_iff.mpr
@@ -66,6 +93,8 @@ def entry (n : ℕ) (x : Live K Plane) : Ceiling.Entry K :=
     fun h => nonZeroDivisors.ne_zero x.property ((Obj.map_eq_zero ..).mp h)⟩
 
 def rate (z : ℕ × Unified.Row K) (x : Live K Plane) := z.2.P (v.task z.1) (v.current z.1) (Obj.map (stepTo z.1) x.val)
+
+def reading (a : ℝ) (z : ℕ × Unified.Row K) (x : Live K Plane) := a * rate v z x
 
 lemma times (x y : Live K Plane) :
     ∀ᶠ z in series Z, rate v z (x*y) = rate v z x + rate v z y := by

@@ -10,10 +10,10 @@ public import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
 /-!
 # ℓ¹ norm of a multivariate polynomial
 
-* `open scoped OAI.NumberTheory.Transcendence.MvPolynomialNorm` puts the norm `∑ d, ‖coeff d p‖` on polynomials
-  over a (semi)normed commutative ring.
-* `MvPolynomial.l1 v r` is the ring seminorm `∑ d, v (coeff d p) * r^d` for any seminorm `v`
-  on coefficients and nonnegative polyradius `r`.
+For a ring seminorm `v` on coefficients and a nonnegative
+polyradius `r`, `MvPolynomial.l1 v r` is the ring seminorm
+`∑ d, v (coeff d p) * r^d`. Taking all radii equal to one gives
+the sum of the coefficient seminorms.
 
 Tip: when using nested polynomial rings, `set_option maxSynthPendingDepth 4` (or larger as
 needed) helps avoid mysterious unification failures from nested typeclass synthesis

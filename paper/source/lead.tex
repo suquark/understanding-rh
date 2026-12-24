@@ -1,62 +1,76 @@
 \thispagestyle{plain}
-\phantomsection\pdfbookmark[0]{An elementary bound for weighted prime sums in the tensor proof of the Riemann hypothesis}{start}
+\phantomsection\pdfbookmark[0]{A constructive bound for weighted prime sums in the tensor proof of the Riemann hypothesis}{start}
+\vspace*{1.1em}
 \begin{center}
-{\LARGE\bfseries An elementary bound for weighted prime sums\\[3pt]
+{\LARGE\bfseries A constructive bound for weighted prime sums\\[3pt]
 in the tensor proof of the Riemann hypothesis\par}
-\medskip
+\vspace{1em}
 {\large Siyuan Zhuang\par}
+\smallskip
+{\small Version 2\par}
 \end{center}
+\vspace{1.2em}
 \begin{abstract}
-Fix the prime \(q=1\,000\,003\). Given a rational
-\(0<\epsilon<1/2\) and an integer \(N\ge1\), we construct an integer
-\(X>N\). Put \(\tau=1+\epsilon\). For an explicit \(\nu>0\)
-depending only on \(\epsilon\),
-all but an \(\epsilon\)-fraction of the intervals
-\([\tau^j,\tau^{j+1}]\subset[1,X^\nu]\), \(j=0,1,\ldots\),
-contain a rational \(s\) for which the sum over primes \(p\) satisfies
+\normalsize\setlength{\parskip}{.35em}
+We specialize OpenAI's arithmetic tensor method to the Riemann
+zeta function. We give an elementary, constructive proof of a weighted
+prime sum estimate.
+
+Given a rational \(0<\epsilon<1/2\) and an integer \(N\ge1\),
+we compute a power of two \(X>N\). In all but an
+\(\epsilon\)-fraction of the intervals
+\([(1+\epsilon)^j,(1+\epsilon)^{j+1}]\subset[1,X^\nu]\),
+\(j=0,1,\ldots\), we find a rational \(s\) in the interval with
 \[
-   \sum_{X<sp\le qX}\frac{(p-1)\log p}{p^2}
-      <\log q+X^{-1/2+\epsilon}.
+     \sum_{\substack{p\ {\rm prime}\\ X<sp\le 2X}}
+             \frac{(p-1)\log p}{p^2}<\log 2+X^{-1/2+\epsilon}.
 \]
-We compute the dilations by integer arithmetic. For this \(X\) we
-also partition \((1,q]\) into half-open cells with rational endpoints.
-Multiply each cell independently by a power \(q^i\in[X^{-\nu},X^\nu)\),
-\(i\in\Z\). The same bound holds for primes with \(sp/X\) in the
-resulting union. The dilations and exceptions may depend on the shifts.
+Here \(\nu=\nu(\epsilon)>0\) is explicit. Integer arithmetic
+suffices to check the witnesses.
 
-We give an elementary proof of this estimate%
-\footnote{Appendix~\ref{sec:scope} specifies the tools, including Selberg's elementary proof of the prime number theorem.}
-by specializing OpenAI's arithmetic tensor argument.
-The height comparison uses rational arrays. All finite-field
-calculations take place in prime fields.
-We place array indices at points of the plane. For each finite
-list of comparisons we assign costs in bits so that sharing a bit
-between two sites costs their Euclidean distance to any prescribed accuracy.
-Recovering the digits of an integer gives a lower bound on the
-cost of recording it. Divisibility of power series coefficients
-gives an upper bound that decreases as the prime sum increases.
+Recovering binary digits gives a lower bound on the cost of
+integer coefficient tables. Divisibility at primes gives an upper
+bound on the same cost. We develop the tensor geometry and
+arithmetic comparison needed for these bounds from finite systems
+of inequalities over the rationals and prime fields, without the
+general adelic comparison theorem over number fields.
 
-Averaging over the shifts bounds smoothed prime sums from above.
-These sums are coefficients of a power series whose poles reflect
-zeros of \(\zeta\). Translation changes the residues by explicit
-exponential factors. Choosing the intervals for each degree makes
-the leading conjugate pair contribute positively. The coefficient
-bound then gives a lower bound for the radius of convergence.
-We deduce the Riemann hypothesis by classical complex analysis.
-Lean verifies that one computed scale works for each input
-and that the resulting integer inequalities imply the hypothesis.
+A uniform version allowing independent dyadic rescalings of
+subintervals yields the Riemann hypothesis by classical complex analysis.
+A Lean formalization accompanies the proof.
 \end{abstract}
 
+\clearpage
+\thispagestyle{plain}
 \begingroup
 \setcounter{tocdepth}{1}
+\pdfbookmark[0]{Contents}{contents}
 \phantomsection\label{toc:main}
-\small
+\newcommand{\guidefill}{\nobreak\,\leaders\hbox to .78em{\hss.\hss}\hfill\nobreak\,}
+\newcommand{\notationentry}{%
+  \noindent\hyperref[notation:first]{\textbf{Notation}}\guidefill\pageref{notation:first}\par}
+\addtocontents{toc}{\protect\notationentry}
 \tableofcontents
+\par\vspace{1.05em}
+\noindent{\color{graytext}\rule{\linewidth}{.25pt}}\par
+\smallskip
+\noindent\hyperref[fig:proofmap]{\makebox[\partnumberwidth][l]{Figure~\ref*{fig:proofmap}}Structure of the proof}\guidefill\pageref{fig:proofmap}\par
+\noindent\hyperref[fig:dependencies]{\makebox[\partnumberwidth][l]{Figure~\ref*{fig:dependencies}}Dependencies of the main theorems}\guidefill\pageref{fig:dependencies}\par
 \endgroup
-\clearpage
 
-\bookmarksetup{startatroot}
-\section{The Riemann hypothesis and a finite test on primes}\label{sec:series-start}
+\input{tensor-notation}
+\input{price-notation}
+
+\division{prime}{Prime sums and integer tables}
+We ask how often a weighted sum of primes in a moving
+interval can exceed its logarithmic length by a prescribed
+amount. We give a finite test for the excess. To bound the
+number of failures we shall have to recover integer values
+from their powers, even when several of the values coincide
+modulo a prime.
+
+\section{The Riemann hypothesis and a bound for prime sums}\label{sec:series-start}
+
 Let \(\zeta(s)\) denote the meromorphic continuation of
 \(\sum_{n\ge1} n^{-s}\) from \(\operatorname{Re}s>1\).
 \begin{theorem}\label{th:rh}
@@ -65,70 +79,75 @@ If \(\zeta(\rho)=0\) and \(0<\operatorname{Re}\rho<1\), then
 \end{theorem}
 
 \subsection{Outline of the proof}\label{toc:outline}
-Of the nine residue classes modulo \(9\), just \(3\) and \(6\)
-are divisible by \(3\) exactly once. In general \(p-1\) classes
-modulo \(p^2\) are divisible by \(p\) exactly once. Give each
-such occurrence the weight \(\log p\) of one prime factor.
-The average contribution of \(p\) and the sum over a finite set
-\(S\) of primes are
+Among the \(p\) multiples of \(p\) modulo \(p^2\), only zero
+is divisible by \(p^2\). Thus exactly \(p-1\) classes have
+\(p\)-adic valuation one.
+Give each such occurrence the weight \(\log p\) of one prime
+factor. The average contribution of \(p\) and the mass of
+a finite set \(S\) of primes are
 \[
     d_p\log p,\qquad d_p=\frac{p-1}{p^2}=\frac1p-\frac1{p^2},\qquad
     \mathcal G(S)=\sum_{p\in S}d_p\log p .
 \]
 All logarithms without a base are natural.
 
-Place this mass at \(\log p\). Fix \(q=1\,000\,003\) and put
-\(c=\log q\). The interval \(X<sp\le qX\) has length \(c\)
-on the logarithmic axis. We seek a dilation \(s>0\) for which
-the mass in the interval is at most \(c\) plus a small error.
-We also need the same estimate when we cut the interval into
-short pieces and move each piece by its own multiple of \(c\).
-This freedom will let us average over the positions of the pieces.
+Place each mass at \(\log p\). For \(X>1\) and a dilation \(s>0\),
+\(X<sp\le2X\) describes a moving interval of length \(\log 2\)
+on this axis. We seek an upper bound on its mass with an error
+close to \(X^{-1/2}\). We need the same bound when the interval
+is cut into short pieces and each piece is shifted independently
+by an integer multiple of \(\log 2\).
 
 \head{The arithmetic estimate}
-Write \(I\) for the chosen union in the variable \(sp/X\), with
-a small gap left between adjacent pieces. Section~\ref{sec:opening}
-specifies the cuts, the shifts and a finite list of possible
-dilations, called samples. For every allowed choice of shifts
-and dilation intervals we prove that
+We bound the logarithmic length of the set of dilations
+\(1/b\le s\le b\) at which the mass exceeds
+\(\log 2+32(\log m)/m\). The integer \(m\) counts how many
+times we can use each prime at such a dilation. The bound
+is uniform over the scales and shifts in Section~\ref{sec:opening}.
+There \(X=m^2b^{100}\), so \(1/m=b^{50}/\sqrt X\).
+We can take \(b\) to be an arbitrarily small fixed positive
+power of \(X\).
+
+A common divisor gives a lower bound for the size of every
+nonzero entry of an integer column. Suppose that for each prime
+\(p\) in a finite set, \(p^{r_p}\) divides every entry.
+For any nonzero entry \(a\),
 \[
-  \mathcal G(\{p:sp/X\in I\})<c+b/m
-             \qquad\text{for some listed }s .
+                    \sum_p r_p\log p\le\log |a|.
 \]
-Here \(J\ge100000\) is an integer, \(b\) is a sufficiently large power of \(q\), \(m=b^J\) and \(X=m^2 b^{100}\).
-Thus \(b/m=X^{-(J-1)/(2J+100)}\), with exponent tending to \(-1/2\).
+The difficulty is that the primes in our intervals detect
+divisibility in \emph{different} linear combinations of entries.
+There may be no single column to which this argument applies.
 
-We construct one table of integers before choosing the shifts.
-Each row specifies the data used to compute the integers.
-A column records which rows give a particular answer.
-We can recover the column from the digits of the answer or by
-interpolating its powers. We compare the two calculations by
-placing the indices of the table at points of the plane.
-A linear map at one point can read only the indices there.
-A price measures the cost of sharing an index across points.
+We compare two calculations on the same integer table.
+Each index has a position, called its site. A local linear map
+acts on the indices at one site. We assign prices to tables
+so that local maps cannot increase the price and the prices of
+independent products add. A product inequality then allows
+different linear combinations at different primes.
 
-Recovering the digits forces a price increase. Interpolation
-would give a cheaper way to recover the same columns if all
-the sums were large. Indeed, the coefficients used for
-interpolation have both a bound on their ordinary size and
-a divisibility requirement at each counted prime. One already
-sees the constraint for an integer \(a\ne0\). If \(p^{r_p}\)
-divides \(a\) for each of several primes, then
-\(\sum_p r_p\log p\le\log|a|\).
-Section~\ref{sec:heights} proves the corresponding estimate for
-the prices of arrays. Figure~\ref{fig:proofmap} shows where
-the two calculations meet.
+For each output integer \(y\) we form tables of coefficients of
+\((y+Z)^d\) in \(Z\). A change of columns before reduction modulo
+two lets us recover the bits of \(y\) at a prescribed site.
+At each failed dilation the set \(P\) of counted primes gives
+a saving of at least \(m\mathcal G(P)>m\log2+32\log m\).
+If the failures covered too much of the interval, the saving
+would contradict the cost of recording the digits.
+Figure~\ref{fig:proofmap} shows how the bounds meet.
+Pages~\pageref{notation:first}--\pageref{notation:second} give the notation.
 
+\clearpage
+\input{proof-structure}
 \head{The deduction about zeros}
-The successful sample can depend on the shifts. We sum negative
-exponentials of the prime sums over the samples, then average over
-the shifts. This gives a small smoothed sum at some sample. The
-smoothed sums are coefficients of a power series involving
-\(-\zeta'/\zeta\). A zero \(\rho\) with \(\Re\rho>1/2\) would give a
+We express a block of consecutive coefficients of a power series
+involving \(-\zeta'/\zeta\) as weighted prime sums, each with its
+own weight, minus \(\log 2\). For each weight we choose shifts
+so that the part of the sum with \(1/b<sp/X\le b\) is at most
+the shifted mass plus \(1/m\) for every \(s\in[1/b,b]\).
+We bound the tails separately. The exceptional sets may differ. Their total logarithmic length
+is small enough to leave a rational dilation where all the bounds
+hold at once. A zero \(\rho\) with \(\Re\rho>1/2\) would give a
 pole at \(1+(1-\rho)/\alpha\) too close to the origin for large
-\(\alpha>0\). We choose the sample intervals where the nearest pair
-of poles makes a large positive contribution at \emph{every} sample.
-The functional equation then gives Theorem~\ref{th:rh}.
-
-\input{overview}
-\input{dependencies}
+positive \(\alpha\). The nearest poles would force at least one
+coefficient above its bound. Part~\ref{part:zeros} excludes such
+zeros and applies the functional equation.

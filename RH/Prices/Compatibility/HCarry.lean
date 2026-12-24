@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Certificates.Unified.RationalColumns
 public import RH.Prices.Rules.Movement
 import Mathlib.Tactic.Linarith
@@ -14,9 +14,6 @@ namespace Certified.RationalRead.LocalBound.FiniteDemand
 variable {K : Type} [Field K]
 
 def natPage (p : Page K) : Page K := fun x => p x * log 2
-
-lemma bits_log (U : Type) : bits U * log 2 = log (Nat.card U) := by
-  rw [bits,Real.logb,div_mul_cancel₀ _ (Real.log_pos (by norm_num : (1:ℝ)<2)).ne']
 
 variable {A X : Type} [Finite X]
 

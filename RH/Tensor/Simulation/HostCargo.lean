@@ -475,7 +475,7 @@ theorem test {x : σ → CargoBlock s} {v : σ → Dir s → Cert s}
     (hp : s.pidCodec.Easy w S (writeCost s) p)
     (hx : (blockCodec _ (letterCodec s)).Easy w S (writeCost s) x)
     (hv : ∀ d, (certCodec s).Easy w S (writeCost s) (fun a => v a d)) :
-    Test w S (s.B (10^1020)) (fun a => Check (p a) (x a) (v a)) := by
+    Test w S (s.B (2*peak)) (fun a => Check (p a) (x a) (v a)) := by
   have hy : (blockCodec _ (bundleCodec s)).Easy w S (writeCost s)
       (fun a => bundle (v a none).1 (v a none).2.1) :=
     easy_pi_iff.mpr fun i =>

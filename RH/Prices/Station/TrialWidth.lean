@@ -1,10 +1,10 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Station.TrialSize
 public import RH.Geometry.Sharing.Lanes.PaperLabel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope.Setting
 open Certified Certified.Watch OneTarget Filter Topology Real
 open scoped Classical
@@ -12,24 +12,6 @@ namespace Certified.Watch
 open ExactPrice
 variable {K : Type} [Field K] (Z : Kit K)
 open Certified.RationalRead.LocalBound.FiniteDemand
-
-theorem trial_cost_copies {s : Finset Plane} (hs : s.Nonempty) (A : Type) [Finite A]
-    {ε : ℝ} (he : 0 < ε) :
-    ∀ᶠ p in trial Z, |p (seen (View.copies s (id : A → A)) 1) * log 2 -
-      Flat.width s * log (Nat.card A)| ≤ ε := by
-  have eq : Finset.univ.image (Subtype.val : ↥s → Plane) = s := by ext; simp
-  simpa only [seen_copies K hs A,eq,Width.tag] using
-    trial_label Z (Subtype.val : ↥s → Plane) A he
-
-theorem trial_center_copies (s : Finset Plane) (A : Type) [Finite A]
-    {ε : ℝ} (he : 0 < ε) :
-    ∀ᶠ p in trial Z, |p (seen (View.copies s (id : A → A)).center 1) * log 2 -
-      Flat.width (insert 0 s) * log (Nat.card A)| ≤ ε := by
-  have eq : (View.copies s (id : A → A)).center = View.copies (insert 0 s) id := by
-    ext; simp only [View.rel_center, View.rel_copies, id_eq, Finset.mem_insert, or_imp]
-    exact and_comm
-  rw [eq]
-  exact trial_cost_copies Z (Finset.insert_nonempty 0 s) A he
 
 theorem trial_binary {X : Type} [Finite X] {s : Finset Plane}
     (_hs : s.Nonempty) (L : Layout Plane X) (sub : L.supp ⊆ s)

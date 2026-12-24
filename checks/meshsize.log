@@ -1,0 +1,228 @@
+absent BinaryExchange.slopes
+absent BinaryExchange.slopes_nonneg
+absent BinaryExchange.total
+absent BinaryExchange.total_nonneg
+absent BinaryExchange.line_move
+absent BinaryExchange.move
+absent RampSingleBand.install_direct
+absent RampTicket.auxiliary
+absent RampSingleBand.stepOfRows
+absent RampWindow.centers_read
+absent RampWindow.rowShift
+checked RampSingleBand.checked_at
+  reachable true  RampSingleBand.stepOfGaps
+  reachable true  RampTicket.Step.ticket
+  reachable true  RampTicket.Step.table
+  reachable true  RampTicket.tolerance_step
+  reachable true  Disk.Binary.Sensor.keptBand_length
+  reachable true  Disk.Binary.Sensor.keptBand_old
+  reachable true  RampSingleBand.checked_at
+  reachable true  RampSingleBand.install_binomial
+  reachable true  RampSingleBand.arithmetic_rows
+  reachable true  UniformDigits.BinomialRead.Rows.fit
+  reachable true  UniformDigits.BinomialRead.Rows.install
+  reachable true  UniformDigits.BinomialRead.Rows.sweep
+  reachable true  UniformDigits.BinaryAngles.bottom_ratio
+  reachable true  UniformDigits.Whole.End.Single.nearby
+  reachable true  RampWindow.Wide.scan_price
+  reachable true  RampWindow.Wide.scale_x
+  reachable true  RampWindow.Wide.gap_initial
+  reachable true  Disk.Binary.failed_upper
+  reachable true  RampTicket.readRatio_le
+  reachable true  RampWindow.Wide.sound
+  reachable true  RampWindow.Wide.gap_print
+  reachable true  RampWindow.Wide.spacing_spec
+  reachable true  RampWindow.Wide.stops
+  reachable true  Disk.Binary.checkScale_iff
+  reachable true  Disk.Binary.failed
+  reachable true  Disk.Binary.failedRatio
+  reachable true  Disk.Binary.gaps
+  reachable true  Disk.Binary.passAt
+  reachable false  BinaryExchange.slopes
+  reachable false  BinaryExchange.slopes_nonneg
+  reachable false  BinaryExchange.total
+  reachable false  BinaryExchange.total_nonneg
+  reachable false  BinaryExchange.line_move
+  reachable false  BinaryExchange.move
+  reachable false  RampSingleBand.install_direct
+  reachable false  RampTicket.auxiliary
+  reachable false  RampSingleBand.stepOfRows
+  reachable false  RampWindow.centers_read
+  reachable false  RampWindow.rowShift
+  reachable false  RampSingleBand.from_binary_tables
+checked RampSingleBand.checked
+  reachable true  RampSingleBand.stepOfGaps
+  reachable true  RampTicket.Step.ticket
+  reachable true  RampTicket.Step.table
+  reachable true  RampTicket.tolerance_step
+  reachable true  Disk.Binary.Sensor.keptBand_length
+  reachable true  Disk.Binary.Sensor.keptBand_old
+  reachable true  RampSingleBand.checked_at
+  reachable true  RampSingleBand.install_binomial
+  reachable true  RampSingleBand.arithmetic_rows
+  reachable true  UniformDigits.BinomialRead.Rows.fit
+  reachable true  UniformDigits.BinomialRead.Rows.install
+  reachable true  UniformDigits.BinomialRead.Rows.sweep
+  reachable true  UniformDigits.BinaryAngles.bottom_ratio
+  reachable true  UniformDigits.Whole.End.Single.nearby
+  reachable true  RampWindow.Wide.scan_price
+  reachable true  RampWindow.Wide.scale_x
+  reachable true  RampWindow.Wide.gap_initial
+  reachable true  Disk.Binary.failed_upper
+  reachable true  RampTicket.readRatio_le
+  reachable true  RampWindow.Wide.sound
+  reachable true  RampWindow.Wide.gap_print
+  reachable true  RampWindow.Wide.spacing_spec
+  reachable true  RampWindow.Wide.stops
+  reachable true  Disk.Binary.checkScale_iff
+  reachable true  Disk.Binary.failed
+  reachable true  Disk.Binary.failedRatio
+  reachable true  Disk.Binary.gaps
+  reachable true  Disk.Binary.passAt
+  reachable false  BinaryExchange.slopes
+  reachable false  BinaryExchange.slopes_nonneg
+  reachable false  BinaryExchange.total
+  reachable false  BinaryExchange.total_nonneg
+  reachable false  BinaryExchange.line_move
+  reachable false  BinaryExchange.move
+  reachable false  RampSingleBand.install_direct
+  reachable false  RampTicket.auxiliary
+  reachable false  RampSingleBand.stepOfRows
+  reachable false  RampWindow.centers_read
+  reachable false  RampWindow.rowShift
+  reachable false  RampSingleBand.from_binary_tables
+checked RampSingleBand.from_binary_tables
+  reachable true  RampSingleBand.stepOfGaps
+  reachable true  RampTicket.Step.ticket
+  reachable true  RampTicket.Step.table
+  reachable true  RampTicket.tolerance_step
+  reachable true  Disk.Binary.Sensor.keptBand_length
+  reachable true  Disk.Binary.Sensor.keptBand_old
+  reachable true  RampSingleBand.checked_at
+  reachable true  RampSingleBand.install_binomial
+  reachable true  RampSingleBand.arithmetic_rows
+  reachable true  UniformDigits.BinomialRead.Rows.fit
+  reachable true  UniformDigits.BinomialRead.Rows.install
+  reachable true  UniformDigits.BinomialRead.Rows.sweep
+  reachable true  UniformDigits.BinaryAngles.bottom_ratio
+  reachable true  UniformDigits.Whole.End.Single.nearby
+  reachable true  RampWindow.Wide.scan_price
+  reachable true  RampWindow.Wide.scale_x
+  reachable true  RampWindow.Wide.gap_initial
+  reachable true  Disk.Binary.failed_upper
+  reachable true  RampTicket.readRatio_le
+  reachable true  RampWindow.Wide.sound
+  reachable true  RampWindow.Wide.gap_print
+  reachable true  RampWindow.Wide.spacing_spec
+  reachable true  RampWindow.Wide.stops
+  reachable true  Disk.Binary.checkScale_iff
+  reachable true  Disk.Binary.failed
+  reachable true  Disk.Binary.failedRatio
+  reachable true  Disk.Binary.gaps
+  reachable true  Disk.Binary.passAt
+  reachable false  BinaryExchange.slopes
+  reachable false  BinaryExchange.slopes_nonneg
+  reachable false  BinaryExchange.total
+  reachable false  BinaryExchange.total_nonneg
+  reachable false  BinaryExchange.line_move
+  reachable false  BinaryExchange.move
+  reachable false  RampSingleBand.install_direct
+  reachable false  RampTicket.auxiliary
+  reachable false  RampSingleBand.stepOfRows
+  reachable false  RampWindow.centers_read
+  reachable false  RampWindow.rowShift
+checked Disk.Binary.shifted_prime_bins
+  reachable true  RampSingleBand.stepOfGaps
+  reachable true  RampTicket.Step.ticket
+  reachable true  RampTicket.Step.table
+  reachable true  RampTicket.tolerance_step
+  reachable true  Disk.Binary.Sensor.keptBand_length
+  reachable true  Disk.Binary.Sensor.keptBand_old
+  reachable true  RampSingleBand.checked_at
+  reachable true  RampSingleBand.install_binomial
+  reachable true  RampSingleBand.arithmetic_rows
+  reachable true  UniformDigits.BinomialRead.Rows.fit
+  reachable true  UniformDigits.BinomialRead.Rows.install
+  reachable true  UniformDigits.BinomialRead.Rows.sweep
+  reachable true  UniformDigits.BinaryAngles.bottom_ratio
+  reachable true  UniformDigits.Whole.End.Single.nearby
+  reachable true  RampWindow.Wide.scan_price
+  reachable true  RampWindow.Wide.scale_x
+  reachable true  RampWindow.Wide.gap_initial
+  reachable true  Disk.Binary.failed_upper
+  reachable true  RampTicket.readRatio_le
+  reachable true  RampWindow.Wide.sound
+  reachable true  RampWindow.Wide.gap_print
+  reachable true  RampWindow.Wide.spacing_spec
+  reachable true  RampWindow.Wide.stops
+  reachable true  Disk.Binary.checkScale_iff
+  reachable true  Disk.Binary.failed
+  reachable true  Disk.Binary.failedRatio
+  reachable true  Disk.Binary.gaps
+  reachable true  Disk.Binary.passAt
+  reachable false  BinaryExchange.slopes
+  reachable false  BinaryExchange.slopes_nonneg
+  reachable false  BinaryExchange.total
+  reachable false  BinaryExchange.total_nonneg
+  reachable false  BinaryExchange.line_move
+  reachable false  BinaryExchange.move
+  reachable false  RampSingleBand.install_direct
+  reachable false  RampTicket.auxiliary
+  reachable false  RampSingleBand.stepOfRows
+  reachable false  RampWindow.centers_read
+  reachable false  RampWindow.rowShift
+  reachable false  RampSingleBand.from_binary_tables
+  reachable true  Disk.Binary.firstWitness
+checked Disk.Binary.ordinary_prime_bins
+  reachable true  RampSingleBand.stepOfGaps
+  reachable true  RampTicket.Step.ticket
+  reachable true  RampTicket.Step.table
+  reachable true  RampTicket.tolerance_step
+  reachable true  Disk.Binary.Sensor.keptBand_length
+  reachable true  Disk.Binary.Sensor.keptBand_old
+  reachable true  RampSingleBand.checked_at
+  reachable true  RampSingleBand.install_binomial
+  reachable true  RampSingleBand.arithmetic_rows
+  reachable true  UniformDigits.BinomialRead.Rows.fit
+  reachable true  UniformDigits.BinomialRead.Rows.install
+  reachable true  UniformDigits.BinomialRead.Rows.sweep
+  reachable true  UniformDigits.BinaryAngles.bottom_ratio
+  reachable true  UniformDigits.Whole.End.Single.nearby
+  reachable true  RampWindow.Wide.scan_price
+  reachable true  RampWindow.Wide.scale_x
+  reachable true  RampWindow.Wide.gap_initial
+  reachable true  Disk.Binary.failed_upper
+  reachable true  RampTicket.readRatio_le
+  reachable true  RampWindow.Wide.sound
+  reachable true  RampWindow.Wide.gap_print
+  reachable true  RampWindow.Wide.spacing_spec
+  reachable true  RampWindow.Wide.stops
+  reachable true  Disk.Binary.checkScale_iff
+  reachable true  Disk.Binary.failed
+  reachable true  Disk.Binary.failedRatio
+  reachable true  Disk.Binary.gaps
+  reachable true  Disk.Binary.passAt
+  reachable false  BinaryExchange.slopes
+  reachable false  BinaryExchange.slopes_nonneg
+  reachable false  BinaryExchange.total
+  reachable false  BinaryExchange.total_nonneg
+  reachable false  BinaryExchange.line_move
+  reachable false  BinaryExchange.move
+  reachable false  RampSingleBand.install_direct
+  reachable false  RampTicket.auxiliary
+  reachable false  RampSingleBand.stepOfRows
+  reachable false  RampWindow.centers_read
+  reachable false  RampWindow.rowShift
+  reachable false  RampSingleBand.from_binary_tables
+  reachable true  Disk.Binary.firstWitness
+'RampSingleBand.checked_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampSingleBand.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampSingleBand.from_binary_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk.Binary.shifted_prime_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk.Binary.ordinary_prime_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampSingleBand.stepOfGaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampTicket.Step.ticket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampTicket.Step.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampTicket.tolerance_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk.Binary.Sensor.keptBand_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk.Binary.Sensor.keptBand_old' depends on axioms: [propext, Classical.choice, Quot.sound]

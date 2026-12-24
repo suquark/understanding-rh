@@ -1,0 +1,6 @@
+'TentTable.table_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TentTable.number_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TentTable.all_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TentTable.print_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RampWindow.Wide.gap_print' depends on axioms: [propext, Classical.choice, Quot.sound]
+Independent tent tables. 6 roots reach 55 IR declarations including 21 listed externals.

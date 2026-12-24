@@ -1,0 +1,143 @@
+\clearpage
+\bookmarksetup{startatroot}
+\section{A finite certificate for the cost of digit recovery}\label{sec:certificate}
+
+Section~\ref{sec:finite-test} proves that one finite list of
+sectors suffices for all admissible prices. To find such a list
+with a smaller margin, we test whether one choice of prices
+can satisfy the same upper bound for every sector. Computing
+the rational dilations in Corollary~\ref{cor:prime-bins} requires
+only the integer test \eqref{eq:integer}.
+
+Fix \(J\ge100000\) and \(t\) as in \eqref{eq:start-binary}.
+Compute the number \(n\) of lanes by \eqref{eq:vertical-length},
+the integer table \(T\) of Section~\ref{sec:assembly} and the
+first exponent \(H\) passing \eqref{eq:integercheck}.
+These depend only on \(J,t\). The grid search terminates by
+\eqref{eq:pntband} even when \(2t<C_0\), since its ratios
+depend only on \(J,t\). Now take any integer shifts
+\(-t\le e_i<t\) for the cells of Section~\ref{sec:opening}
+and an integer \(A'\ge0\) specifying a minimum value for \(A\)
+below. The lower bound \eqref{eq:recoveredpressure} holds for all these shifts.
+
+A sector \(U\) fixes the power and row totals in \(N_c\) copies
+of the retained rows of Section~\ref{sec:extraction}. For total
+score \(s_U\), compare the rate in \eqref{eq:pressure} with its reference
+\[
+ Y_U=\frac{\HH(U)+s_U}{N_c},\qquad
+ Y_*=\HH(T)+\BB+C_{\rm aux}+C_{\rm add}.
+\]
+The algorithm returns a feasible system of price tests and a
+finite list of sectors with odd entries. For every solution of
+the system some member satisfies \(Y_U>Y_*+10n\). The member
+can depend on the solution.
+
+\subsection{Enumerating the price tests}\label{sec:price-enumeration}
+Number the geometric and arithmetic requests of
+Section~\ref{sec:price-computation} separately. A geometric
+column specifies a rational array, its index sets and sites.
+A local column also specifies a task and a prime. An arithmetic
+request gives the task alone or adds one wire or one test at
+a prime. Requests for the same task share its price variables.
+Check that targets have integer entries, prime lists are nonempty
+and denominators are positive. Test primality by trial division,
+recompute products and sums and check the supplied local maps.
+
+Include the precision in each request. For a length \(x\) and \(j\ge0\) take the interval with endpoints
+\(a/(j+1)\) and \((a+1)/(j+1)\), where \(a=\floor{(j+1)x}\).
+Squaring determines \(a\) by integer comparisons.
+
+At depth \(M'\ge1\) decode \(0,\ldots,M'-1\) in each enumeration,
+skipping invalid descriptions. Encode a signed
+integer by a sign bit, the binary length of its magnitude in
+unary terminated by zero, then the bits of the magnitude.
+Encode a list by its length and entries. Prefix the whole string
+by a leading one. Every fixed finite set of requests, including
+their precisions, occurs at every sufficiently large depth.%
+\footnote{Lean uses its encodings of finite tuples and lists.
+The order can affect the first successful depth.}
+
+\subsection{Choosing the scale}\label{sec:certificate-scale}
+Set \(d=2^{H+6}\). We check that it clears every denominator
+in the scores and in the arguments of \(b_\kappa\).
+In \eqref{eq:initial-bands} the early endpoints are of the form
+\(2^{e_i}(1+j/C)/(2m)\) for \(j=i,i+1\). Since \(e_i\ge-t\) and \(C=m^2b^{104}\),
+their denominators divide \(2mbC=2^{1+(3J+105)t}\).
+The late endpoints have denominator dividing \(32mb^3\).
+Both bounds divide \(2^H\) by \(H\ge20Jt\). Thus \(d\)
+clears \(h_*kl,h_*R\) in \eqref{eq:aux-bits}, as well as
+\(R\) and \((R+kl)/2\) in the wire prices. In
+\eqref{eq:output-bits} we have \(b_0=1/d\), and
+\(\sigma/8=8/d\). In particular this common denominator
+is minimal.
+
+For \(x_i\) retain its \(r_i\) low bits and put
+\(R_i=\ceil{\max S_i}\) for the union \(S_i\) of its intervals
+in \eqref{eq:initial-bands}. With \(w\) output bits per lane set
+\[
+ A_0=d\left(1+nw+\sum_i r_i(\#\mathcal I_i+1)(1+V_*R_i)\right),\qquad
+ A=\max(A_0,A').
+\]
+Thus \(A\ge d C_q\) by the bound on the copying costs preceding
+\eqref{eq:recover}. Put \(b'=1+1/A\) and
+\(\kappa=1/(d\log b')\). Since \(\log b'<1/A\),
+\(\kappa>A/d\ge C_q\). Increasing \(A'\) gives arbitrarily
+large scales.
+
+We can now include the scores in the exact comparisons of
+Section~\ref{sec:price-computation}. For each wire argument \(\xi\),
+\(d\xi\) is a positive integer, so
+\(b_\kappa(\xi)=-\log(1-(b')^{-d\xi})\) is the logarithm of
+a positive rational. Each score is \(z/\kappa=dz\log b'\)
+for \(z\in\Q\). By \eqref{eq:budget} and \eqref{eq:aux-cost}, this
+accounts for \(\BB,C_{\rm aux}\) and \(C_{\rm add}\) in the comparison.
+
+\subsection{The search and its termination}\label{sec:certificate-search}
+Order the auxiliary integers by position and then lane. For
+\(x_i\) take the intervals in the order of \eqref{eq:initial-bands}.
+In each interval take \(k=2^j\) for \(0\le j<r_i\) in increasing
+order of \(j\), so only \(k=1\) occurs at early positions.
+Then take the outputs in lane order with \(k=2^j,\ 0\le j<w\)
+in increasing order of \(j\).
+
+Keep the prime grid and \(A\) fixed. At depth \(M'=1,2,\ldots\),
+for \(N_c=1,\ldots,M'\) enumerate the power totals and then the
+row totals in lexicographic order, each total ranging from zero
+through \(M'\) independently for each retained row. Use all
+distributions of the totals over the copies as indices of one
+array, in lexicographic order. Compute its entries by
+\eqref{eq:binarytranslation} and keep it if it has an odd entry.
+
+Use the tests of Section~\ref{sec:price-enumeration} at this
+depth, including nonnegativity for the geometric prices of \(T\)
+and the retained sectors. To keep the constants in logarithmic
+form, use \(16n\log2\) as the margin. For each sector the condition
+\(Y_U\le Y_*+16n\log2\) is the closed inequality
+\[
+ \HH(U)+s_U\le N_c\big(\HH(T)+\BB+C_{\rm aux}+C_{\rm add}+16n\log 2\big).
+\]
+Stop at the first depth where the input tests are feasible but
+adding all these inequalities makes them infeasible. Return the
+depth, list, one solution of the input tests and the elimination
+steps for both systems. For this solution record both vectors
+of totals for the first sector violating its inequality.
+
+Each solution violates at least one added inequality. Integrating
+the tangent at \(3/2\) and the chord on \([1,2]\) for \(1/x\)
+gives \(2/3<\log2<3/4\). Thus \(10<16\log2<12\). The first
+inequality gives the promised excess. The second puts our
+threshold below the \(13n\) in \eqref{eq:list-margin}.
+
+For termination take the finite list \(S\) of \eqref{eq:list-margin}
+at this same scale. Its sectors and \(T\) have rational sites by
+Theorem~\ref{th:digit} and \eqref{eq:aux-bits}--\eqref{eq:output-bits}.
+The lower bound tests exclude a solution with \(Y_U\le Y_*+13n\)
+for all \(U\in S\). They still do so after some positive relaxation
+of the tests. Otherwise elimination as in Lemma~\ref{lem:fees},
+with the bounds on \(Y_U\) fixed, would give a solution at zero error.
+By Corollary~\ref{cor:prefix}, finitely many rational input tests
+force that accuracy while keeping \(\HH(T)\) and the \(\HH(U)\)
+for \(U\in S\) unchanged. Eventually the enumeration includes
+all these tests and all of \(S\). The added inequalities are
+then infeasible, whereas the input tests alone are feasible by
+Theorem~\ref{th:prefix}.

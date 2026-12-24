@@ -1,5 +1,6 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Planar.FinitePlacement
+public import RH.Prices.Interpolate.Corners
 public import RH.Prices.Derivation.TrialRows
 public import RH.Geometry.Reflection.Separation.StickCross
 public import RH.Prices.Supply.Supply
@@ -10,13 +11,13 @@ open Filter ShortFit Unfixed GridApprox
 open scoped Classical
 noncomputable section
 
-namespace FiniteRoutes.Chart
+namespace FiniteRoutes.MetricGrid
 
 /-- On each of the finitely many maps of the sites into the grid, request
 the implication from accurate edges to a complete trial. The row can
 then choose its own map without changing any of these requests. -/
-theorem seed {K Ω : Type} [Field K] {F : Filter Ω} [F.NeBot]
-    {d : Ω → Distance V} {M g : ℝ} (chart : Chart F d M) (hg : 0 < g)
+theorem seed {K : Type} {Ω : Type*} [Field K] {F : Filter Ω} [F.NeBot]
+    {d : Ω → Distance V} {g : ℝ} (chart : MetricGrid F d) (hg : 0 < g)
     (wide : ∀ᶠ p in F, Wide (d p) g)
     (can : ∀ (I : Type) [Fintype I] (f : I → V) (P : Distance I → Prop),
       (∀ G : Filter (Obj K I → ℝ), G.NeBot → Sheet G id → ∀ᶠ p in G, P (distTable p)) →
@@ -36,4 +37,4 @@ theorem seed {K Ω : Type} [Field K] {F : Filter Ω} [F.NeBot]
   obtain ⟨_,ok,f,edge⟩ := (all_maps.and fit).exists
   exact ok f edge
 
-end FiniteRoutes.Chart
+end FiniteRoutes.MetricGrid

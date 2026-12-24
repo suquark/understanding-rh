@@ -4,9 +4,7 @@ public import RH.Coefficients.Masks.Apply
 public import RH.Coefficients.Bose.Press
 public import RH.Geometry.Approximation.Sandwich
 
-/-!
-# Normalized pressure of a mask family
--/
+/-! # Reference price of one mask applied to zero -/
 
 @[expose] public noncomputable section
 

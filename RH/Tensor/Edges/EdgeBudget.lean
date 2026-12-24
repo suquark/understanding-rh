@@ -1,6 +1,7 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Derivation.Control
-public import RH.Tensor.Edges.Crossing
+public import RH.Tensor.Edges.Defs
+public import RH.Tensor.Cost.Price
 
 /-! A directed family of finite tables. Only the two-letter edge readings
 have a prescribed limit. Prices of other objects can oscillate forever. -/

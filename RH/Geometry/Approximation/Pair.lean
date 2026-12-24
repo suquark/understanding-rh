@@ -42,9 +42,6 @@ def prodIso : Pair ≃ₗᵢ[ℝ] Plane × ℝ where
   toLinearEquiv := toProd.addEquiv.linearEquiv ℝ
   norm_map' _ := rfl
 
-@[simp] lemma prodIso_apply (p : Pair) : prodIso p = (p.site, p.b) := rfl
-@[simp] lemma prodIso_symm_apply (x) : prodIso.symm x = ⟨x.1,x.2⟩ := rfl
-
 variable (p q : Pair) (r : ℝ) (P : Plane)
 
 @[simp] lemma zero_site : (0 : Pair).site = 0 := rfl
@@ -53,7 +50,6 @@ variable (p q : Pair) (r : ℝ) (P : Plane)
 @[simp] lemma add_b : (p + q).b = p.b + q.b := rfl
 @[simp] lemma neg_site : (-p).site = -p.site := rfl
 @[simp] lemma neg_b : (-p).b = -p.b := rfl
-@[simp] lemma sub_site : (p - q).site = p.site - q.site := rfl
 @[simp] lemma sub_b : (p - q).b = p.b - q.b := rfl
 @[simp] lemma smul_site : (r • p).site = r • p.site := rfl
 @[simp] lemma smul_b : (r • p).b = r • p.b := rfl
@@ -118,7 +114,6 @@ def bLinear : Pair →ₗ[ℝ] ℝ where
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-@[simp] lemma evalLinear_apply : evalLinear P p = p P := rfl
 @[simp] lemma siteLinear_apply : siteLinear p = p.site := rfl
 @[simp] lemma bLinear_apply : bLinear p = p.b := rfl
 
@@ -134,13 +129,6 @@ lemma rescale_apply {t : ℝ} (ht : t ≠ 0) (P : Plane) :
     p.rescale t P = p (t • P) / t := by
   simp only [apply_def, rescale_site, rescale_b, real_inner_smul_right]
   field_simp
-
-@[simp] lemma rescale_one : p.rescale 1 = p := by
-  exact Pair.ext rfl (div_one _)
-
-lemma rescale_rescale (s t : ℝ) :
-    (p.rescale s).rescale t = p.rescale (s * t) :=
-  Pair.ext rfl (div_div ..)
 
 lemma lipschitz : LipschitzWith ‖p.site‖₊ p := by
   apply LipschitzWith.of_dist_le_mul

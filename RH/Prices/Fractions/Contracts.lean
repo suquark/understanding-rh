@@ -1,4 +1,4 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Fractions.ConvexRows
 
 @[expose] public section
@@ -25,10 +25,6 @@ lemma both (h : Retained K P) (k : Retained K Q) :
 lemma le (a b : Distance I → ℝ)
     (ha : LinearTest a := by wire_linear) (hb : LinearTest b := by wire_linear) :
     Retained K (fun d => a d ≤ b d) := fun k => k a b ha hb
-
-lemma eq (a b : Distance I → ℝ)
-    (ha : LinearTest a := by wire_linear) (hb : LinearTest b := by wire_linear) :
-    Retained K (fun d => a d = b d) := fun k ok => k.eq a b ok ha hb
 
 lemma part (a b c : I) (t : ℝ) :
     Retained K (fun d => Between d a b c t) := fun k => k.between

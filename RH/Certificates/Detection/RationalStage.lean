@@ -1,10 +1,11 @@
+-- Modified for the v2 source cleanup. See NOTICE.
 module
 public import RH.Certificates.Detection.RationalDirect
 
 /-! A finite list of rational geometry tests and a finite list of
 arithmetic panels specify one joint table. -/
 @[expose] public section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope Unified Setting FiniteRows
 open Certified Certified.Watch OneTarget Filter Topology Real
 

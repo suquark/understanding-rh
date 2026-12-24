@@ -1,20 +1,14 @@
 \subsubsection{Simultaneous tests on a finite set of prices}\label{sec:rows}
 
-For one calculation we may need to test two different placements
-of a tensor and then take the larger price. The two tests must refer
-to the same prices wherever they have variables in common.
-For example, the two inequalities \(s\le1/3\) and \(s\ge2/3\)
-each have solutions. A calculation using both on the same \(s\)
-would have no justification.
+Two tests on different placements of a tensor must agree on
+shared price variables. A \emph{row} assigns numbers to the
+variables. A \emph{family} specifies requirements on rows.
+Every finite collection of them must have a common solution.
 
-A \emph{row} is an assignment of numbers to the price variables.
-Unused coordinates have no significance. A \emph{family} specifies
-requirements on the rows such that every finite collection has a
-common solution. We say a test holds \emph{eventually} if some
-finite collection of requirements implies it. Taking a union of
-finite lists lets us use any finite number of eventual tests on a
-single row. We may refine a family by adding a requirement if it
-is compatible with every finite collection. If it cannot be added,
+A test holds \emph{eventually} if a finite collection of
+requirements implies it. Uniting the collections enforces
+finitely many such tests on one row. We can \emph{refine} the family by adding a requirement
+if it is compatible with every finite collection. If it cannot be added,
 its negation holds eventually. In particular, if a finite disjunction
 holds eventually, some one of its alternatives can be added. Otherwise
 the obstructions to the alternatives, taken together, give a contradiction.
@@ -29,8 +23,12 @@ if the bit on the whole set costs at most \(C\), a tensor with
 index construction. The product rule for the unit gives
 \(p(1)=2p(1)\), hence \(p(1)=0\).
 
-Here is how the argument treats precision. We use weak affine
-inequalities, combined by finite conjunctions and disjunctions.
+Consider the requirements \(0\le u\le1/j\) for integers
+\(j\ge1\). Every finite sublist allows some \(u>0\), yet for
+each \(\epsilon>0\) a single sufficiently large \(j\) forces
+\(u\le\epsilon\). We can add \(u=0\) to any finite sublist.
+We need the same passage to zero tolerance for weak affine
+inequalities combined by finite conjunctions and disjunctions.
 For example \(p(T)\le\max(p(U),p(V))\) is a disjunction of two such
 inequalities. The relaxation by \(\epsilon>0\) adds \(\epsilon\)
 to each right-hand side. Suppose every such relaxation of a given
@@ -42,42 +40,25 @@ Eliminate only the coordinates of the fixed sublist, keeping the
 tolerance as a variable, as in Lemma~\ref{lem:fees}. These coordinates
 therefore admit an exact solution. Other coordinates can be
 filled arbitrarily for this sublist. We call this a \emph{corrected family}.
-It retains the old affine tests and it is closed under this rule.
-Indeed, if a finite list of old tests, now made exact, forces a
-further affine test, we may include that conclusion on the new rows.
-More generally a further correction preserves everything already
-made exact.
+It retains the old eventual affine tests and is closed under correction.
 
-\head{The size of a correction}
-For a fixed finite list and any \(\epsilon>0\), sufficiently accurate
-solutions can be moved by at most \(\epsilon\) in each coordinate
-to exact solutions of that list. To verify this, fix a branch of
-each disjunction. Eliminate the last variable as before. Each new
-inequality has error bounded by a fixed multiple of the original
-error, because it is a fixed nonnegative linear combination.
-By induction choose the tolerance so that correcting all the
-remaining coordinates moves each endpoint for the last variable
-by at most \(\epsilon/2\), and moves the coordinates themselves
-by at most \(\epsilon\). Before correction the last coordinate violated
-each bound by at most \(\epsilon/2\) if the initial tolerance was
-small enough. Clip it to the corrected interval. This works for
-one-sided intervals too. With no variables the assertion follows
-by inspecting constants. Take the minimum positive tolerance over
-the finitely many branches.
+\head{Closure of the price constraints under correction}
+Suppose a test \(T\) was omitted, so at some error \(e>0\)
+it does not hold eventually on the original family.
+Reverse each atom \(a\le b\) to \(a\ge b+e\), and exchange
+conjunctions with disjunctions. The resulting test \(R\) holds
+on every failure at error \(e\) and excludes success at error \(e/2\).
+Take any finite list of corrected requirements. At each error
+\(h>0\) the original family eventually satisfies this list to
+error \(h\), and we can still choose a row failing \(T\) at error
+\(e\). Thus the list relaxed by \(h\) is compatible with \(R\)
+held fixed. Affine elimination gives compatibility at \(h=0\).
+Thus no finite corrected list forces \(T\) at error \(e/2\).
+This proves closure under correction.
 
-This also proves closure. If every relaxation of a new test is
-eventual on the corrected family, fix an error \(\epsilon\) and
-take the list forcing its relaxation by \(\epsilon/2\). On the
-original family this list can be met eventually to any tolerance.
-A correction small enough changes every affine difference in the
-new test by at most \(\epsilon/2\). Hence its relaxation by
-\(\epsilon\) already held eventually on the original family.
-The exact test belongs to the corrected requirements.
-
-We do not carry arbitrary nonlinear conclusions through this operation.
-For squared distances we approximate each square by the maximum
-of finitely many affine functions in
-Section~\ref{sec:transfer-square}.
+We use this correction only for weak affine tests with finite
+alternatives. When a later calculation involves squares of the
+distances, we estimate them on the rows already chosen.
 
 \head{Preserving a strict inequality under refinement}
 To prove \(p(B)\le h(p)\) on corrected rows, with \(h\) affine, it

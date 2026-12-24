@@ -1,5 +1,6 @@
+-- Modified for the binary proof. See NOTICE.
 module
-public import RH.Bounds.PrimePowers.Schedule.SectorSchedule
+public import RH.Bounds.PrimePowers.Sector.SectorLow
 public import RH.Geometry.Sharing.Lanes.PaperJoint
 public import RH.Bounds.Reading.CoverSector
 import RH.Prices.Views.Restrictions
@@ -7,7 +8,7 @@ import RH.Coefficients.Bose.Basic
 import RH.Coefficients.Sectors.Presentation
 
 @[expose] public noncomputable section
-open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight Cube
+open OAI.NumberTheory.Transcendence Tensor Arith Schanuel TensorPrice TensorHeight
 open OAI.NumberTheory.ExtendedRiemannHypothesis Envelope Unified Setting FiniteRows
 open Certified Certified.Watch OneTarget Filter Topology Real
 open Envelope.Unified.Ceiling

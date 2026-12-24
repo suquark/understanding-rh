@@ -101,15 +101,6 @@ theorem comap_id (V : View S X) : V.comap id = V := rfl
 theorem comap_comap (V : View S X) (r : Y → X) (q : Z → Y) :
     (V.comap r).comap q = V.comap (r ∘ q) := rfl
 
-@[simp]
-theorem comap_bot (r : Y → X) : (⊥ : View S X).comap r = ⊥ := rfl
-
-theorem comap_sup (V W : View S X) (r : Y → X) :
-    (V ⊔ W).comap r = V.comap r ⊔ W.comap r := rfl
-
-theorem comap_copies (t : Finset S) (f : X → A) (r : Y → X) :
-    (copies t f).comap r = copies t (f ∘ r) := rfl
-
 theorem comap_map (V : View S X) (p : S → S') (r : Y → X) :
     (V.map p).comap r = (V.comap r).map p := rfl
 
@@ -188,16 +179,9 @@ theorem atom_le_center (V : View S X) : atom 0 X ≤ V.center := le_sup_right
 theorem has_center_zero (V : View S X) (f : X → A) : V.center.Has 0 f :=
   (has_atom 0 f).mono V.atom_le_center
 
-theorem Has.center (h : V.Has s f) : V.center.Has s f :=
-  h.mono V.le_center
-
 @[gcongr]
 theorem center_mono (h : V ≤ W) : V.center ≤ W.center :=
   sup_le_sup_right h _
-
-@[simp]
-theorem center_bot : (⊥ : View S X).center = atom 0 X :=
-  bot_sup_eq _
 
 @[simp]
 theorem center_center (V : View S X) : V.center.center = V.center :=
@@ -210,10 +194,6 @@ theorem center_sup_left (V W : View S X) :
 theorem comap_center_le (V : View S X) (r : Y → X) :
     V.center.comap r ≤ (V.comap r).center :=
   sup_le_sup le_rfl (has_atom 0 r).copy_le
-
-theorem map_center [Zero S'] (V : View S X) (p : S → S') (hp : p 0 = 0) :
-    V.center.map p = (V.map p).center := by
-  simp [center, map_sup, map_atom, hp]
 
 theorem center_prod (V : View S X) (W : View S Y) :
     (V.prod W).center = V.center.prod W.center :=
@@ -243,11 +223,6 @@ theorem separates_atom (s : S) (X : Type) : (atom s X).Separates :=
 @[simp]
 theorem separates_center [Zero S] (V : View S X) : V.center.Separates :=
   (separates_atom _ _).mono V.atom_le_center
-
-@[simp]
-theorem separates_map_iff (V : View S X) (p : S → S') :
-    (V.map p).Separates ↔ V.Separates :=
-  ⟨fun h _ _ k => h fun _ s _ => k s, fun h _ _ k => h fun s => k (p s) s rfl⟩
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.View
 
@@ -293,18 +268,6 @@ theorem supp_comap (V : View S X) (r : Y → X) :
   rintro s ⟨x, y, hn⟩
   exact ⟨r x, r y, hn⟩
 
-@[simp]
-theorem supp_map (V : View S X) (p : S → S') :
-    (V.map p).supp = p '' V.supp := by
-  ext s
-  constructor
-  · rintro ⟨x, y, hn⟩
-    obtain ⟨s, hn⟩ := not_forall.mp hn
-    obtain ⟨e, hn⟩ := Classical.not_imp.mp hn
-    exact ⟨s, ⟨x, y, hn⟩, e⟩
-  · rintro ⟨s, ⟨x, y, hn⟩, rfl⟩
-    exact ⟨x, y, fun h => hn (h s rfl)⟩
-
 theorem supp_prod (V : View S X) (W : View S Y) :
     (V.prod W).supp ⊆ V.supp ∪ W.supp := by
   rw [prod, supp_sup]
@@ -330,9 +293,6 @@ variable {S S' X Y : Type} [Finite X] [Finite Y]
 
 @[simp]
 theorem separates_view (L : Layout S X) : L.view.Separates := fun _ _ => L.separate
-
-@[simp]
-theorem supp_view (L : Layout S X) : L.view.supp = L.supp := rfl
 
 theorem view_map (L : Layout S X) (p : S → S') :
     (L.map p).view = L.view.map p := rfl

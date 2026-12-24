@@ -1,6 +1,5 @@
-module
+module  -- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 public import RH.Prices.Fractions.ConvexRows
-public import RH.Geometry.Grid.Displacement
 
 @[expose] public section
 open OAI.NumberTheory.Transcendence Tensor Schanuel TensorPrice WireGeometry
@@ -28,10 +27,6 @@ theorem compose {i : I → J} {j : J → T} (h : Preserves A.rows i B.rows)
   filter_upwards [k _ pass] with p hit
   simpa only [Function.comp_def,Obj.map_map] using (eq _ _).mp hit
 
-theorem identity (h : Settled A.rows id) : Preserves A.rows id A.rows := by
-  intro r ok
-  simpa only [Obj.map_id,id_eq] using h r ok
-
 /-- One interpolation supplies the stated upper bound for any tensor
 on the enlarged list. In particular, a tensor can use old and new sites. -/
 def Extension (A : Rows K I) (B : Rows K J) (i : I → J) (a b : J → I) (t : ℝ) : Prop :=
@@ -54,16 +49,6 @@ theorem add [Fintype I] [Fintype J] (A : Rows K I) (a b : J → I)
       Extension A B Sum.inl (Sum.elim id a) (Sum.elim id b) t :=
   extend A _ _ _ (fun _ => rfl) (fun _ => rfl) t ht
 
-theorem time_rat (r b : Cube.Batch) :
-    ∃ t : ℚ, t ∈ Set.Icc 0 1 ∧ (t:ℝ) = (Cube.Frame.time r b : ℝ) := by
-  let t := (r.n:ℚ)⁻¹/Cube.N r b
-  have eq : (t:ℝ) = (Cube.Frame.time r b : ℝ) := by
-    simp only [t,Cube.Frame.time,Cube.Batch.h,Rat.cast_div,Rat.cast_inv,Rat.cast_natCast]
-  refine ⟨t,?_,eq⟩
-  have unit := (Cube.Frame.time r b).2
-  rw [← eq] at unit
-  constructor
-  · exact_mod_cast unit.1
-  · exact_mod_cast unit.2
+abbrev Price (K I : Type) [Field K] := Obj K I → ℝ
 
 end FiniteStock

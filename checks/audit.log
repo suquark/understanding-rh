@@ -1,0 +1,11 @@
+Python 3.12.14 pypdf 6.21.4
+Output written on build/paper.pdf (179 pages, 1729780 bytes).
+Verified printed contents and all numbered bookmark levels 144
+Confirmed title coordinates 146 and numbers at internal links 1098
+Running heads 168 part openings 6 reference sheet 1 contents links 60
+Pages 179 front matter 4 end of proof 161 first appendix page 163
+TeX files 80 parts 6 sections 22 labels 432 source reference calls 1110 number lookups 157
+Statement and example counts {'Theorem': 17, 'Proposition': 9, 'Lemma': 30, 'Corollary': 5, 'Remark': 0, 'Construction': 0, 'Example': 40, 'Definition': 0}
+Named destinations 723 bookmarks 228 figure bookmarks 37 embedded fonts 42
+Internal links 1195 external annotations 19 distinct URLs 17 (syntax checked offline)
+PDF SHA256 ff92e37f4b61345293882b73d32dde23e68285c7425efa76a2d4463fbb3324d0

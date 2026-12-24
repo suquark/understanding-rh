@@ -1,3 +1,4 @@
+-- Modified for the ordinary RH proof. See NOTICE and inventory/sources.tsv.
 import RH.Analysis.PrimeCounts.PrimeGenerator
 
 /-! Under s(z) = 1 - α(z-1), the disk of radius R has real part
@@ -12,7 +13,17 @@ def arg (α : ℝ) (z : ℂ) := 1 - (α:ℂ) * (z-1)
 
 def order (α : ℝ) (z : ℂ) : ℂ := Ordinary.count (arg α z)
 
-/-- The nearest poles are the only possible zeros in the large disk. -/
+/-- All poles of the translated series inside R lie on the first
+circle. The rightmost ones form the distinguished conjugate pair. -/
+structure FirstCircle (α : ℝ) (a : ℂ) (R : ℝ) (S : Finset ℂ) : Prop where
+  first : a ∈ S
+  second : conj a ∈ S
+  norm : ∀ z ∈ S, ‖z‖ = ‖a‖
+  right : ∀ z ∈ S, z ≠ a → z ≠ conj a → z.re < a.re
+  cover : ∀ z : ℂ, ‖z‖ ≤ R → riemannZeta (arg α z) = 0 → z ∈ S
+
+/-- The leading conjugate pair. We allow ties in the distance to zero. -/
+
 structure Pair (α : ℝ) (a : ℂ) (R : ℝ) : Prop where
   positive : 0 < α
   outer : 1 < ‖a‖
@@ -21,7 +32,7 @@ structure Pair (α : ℝ) (a : ℂ) (R : ℝ) : Prop where
   upper : 0 < a.im
   right : 1 < a.re
   zero : riemannZeta (arg α a) = 0
-  only : ∀ z : ℂ, ‖z‖ ≤ R → riemannZeta (arg α z) = 0 → z = a ∨ z = conj a
+  circle : ∃ S, FirstCircle α a R S
 
 variable {α R : ℝ} {a : ℂ}
 
@@ -65,9 +76,8 @@ private lemma local_adjusted (D : PrimeExtension) {s : ℂ} (hs : 1/2 < s.re) :
     (analyticAt_id.sub analyticAt_const) (sub_ne_zero.mpr h))).congr
   exact Eventually.of_forall fun w => by simp [adjusted,Ordinary.residue,h]; ring
 
-def analyticPart (D : PrimeExtension) (α : ℝ) (a z : ℂ) :=
-  adjusted D (arg α z) - order α a / (α : ℂ) / (z-a) -
-    order α (conj a) / (α : ℂ) / (z-conj a)
+def analyticPart (D : PrimeExtension) (α : ℝ) (S : Finset ℂ) (z : ℂ) :=
+  adjusted D (arg α z) - ∑ b ∈ S, order α b / (α : ℂ) / (z-b)
 
 private lemma at_root (D : PrimeExtension) (α : ℝ) (a : ℂ) (ha : 1/2 < (arg α a).re) :
     AnalyticAt ℂ (fun z => adjusted D (arg α z) - order α a / (α:ℂ) / (z-a)) a := by
@@ -79,31 +89,30 @@ private lemma at_root (D : PrimeExtension) (α : ℝ) (a : ℂ) (ha : 1/2 < (arg
     div_mul_eq_div_div, div_neg]
   ring
 
-lemma Pair.analytic (h : Pair α a R) (D : PrimeExtension) {z : ℂ} (hz : ‖z‖ ≤ R) :
-    AnalyticAt ℂ (analyticPart D α a) z := by
+lemma Pair.analytic (h : Pair α a R) {S : Finset ℂ} (H : FirstCircle α a R S)
+    (D : PrimeExtension) {z : ℂ} (hz : ‖z‖ ≤ R) :
+    AnalyticAt ℂ (analyticPart D α S) z := by
+  classical
   have hs := h.right_half hz
-  by_cases e : z = a
-  · subst z
-    exact (at_root D α a hs).sub (analyticAt_const.div (analyticAt_id.sub analyticAt_const)
-      (sub_ne_zero.mpr h.distinct))
-  by_cases f : z = conj a
-  · subst z
-    apply ((at_root D α (conj a) hs).sub (analyticAt_const (v:=order α a / (α:ℂ)) |>.div
-      (analyticAt_id.sub analyticAt_const) (sub_ne_zero.mpr e))).congr
+  let f (b w : ℂ) := order α b / (α:ℂ) / (w-b)
+  have other (s : Finset ℂ) (n : z ∉ s) :
+      AnalyticAt ℂ (fun w => ∑ b ∈ s, f b w) z := by
+    apply Finset.analyticAt_fun_sum s (f:=f)
+    intro b hb
+    exact analyticAt_const.div (analyticAt_id.sub analyticAt_const)
+      (sub_ne_zero.mpr (show z ≠ b from fun e => n (e.symm ▸ hb)))
+  by_cases e : z ∈ S
+  · apply ((at_root D α z hs).sub (other (S.erase z) (Finset.notMem_erase _ _))).congr
     filter_upwards with w
-    simp only [Pi.sub_apply, Pi.div_apply, id, analyticPart]
-    ring
+    change adjusted D (arg α w) - f z w - ∑ b ∈ S.erase z, f b w =
+      adjusted D (arg α w) - ∑ b ∈ S, f b w
+    rw [sub_sub,Finset.add_sum_erase S (fun b => f b w) e]
   have hn : Ordinary.count (arg α z) = 0 := by
     by_cases j : arg α z = 1
     · rw [j,Ordinary.count_zero,riemannZeta₁_one]; exact one_ne_zero
-    apply (Ordinary.count_away j).mpr
-    intro hζ
-    exact (h.only z hz hζ).elim e f
+    exact (Ordinary.count_away j).mpr (fun y => e (H.cover z hz y))
   have hd : AnalyticAt ℂ (adjusted D) (arg α z) := by
     simpa [hn] using local_adjusted D hs
-  have ha := hd.comp (show AnalyticAt ℂ (arg α) z by unfold arg; fun_prop)
-  exact (ha.sub (analyticAt_const.div (analyticAt_id.sub analyticAt_const)
-      (sub_ne_zero.mpr e))).sub
-      (analyticAt_const.div (analyticAt_id.sub analyticAt_const) (sub_ne_zero.mpr f))
+  exact (hd.comp (show AnalyticAt ℂ (arg α) z by unfold arg; fun_prop)).sub (other S e)
 
 end Disk.PrimePoles

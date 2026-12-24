@@ -9,7 +9,7 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 This file provides composition rules for `Bit` and `Test`, quantifiers over
 a finite type (or finset), and the indexing rules (`pull`, `comp`, `extend`).
-Case splits combine potentially partial witnesses (`by_cases`, `cover`).
+The `by_cases` rules combine witnesses defined on the two branches.
 -/
 
 @[expose] public section
@@ -363,13 +363,6 @@ theorem Easy.gate_easy (h : c.Easy w S k x) (hw : c.len ≤ max 4 w) (f : α →
     d.Easy w S (c.len*k+1) (fun s => f (x s)) :=
   fun j => h.gate hw (fun a => d.val (f a) j)
 
-theorem fast_short (hw : c.len ≤ max 4 w) : c.Fast w (c.len+1) where
-  len_le := by omega
-  test := by
-    have h := Bit.gate (I:=c.idx) (fun i => Bit.coord (k:=0) i) hw
-      (fun u => decide (u ∈ Set.range c.val))
-    exact (h.test.congr (by simp)).mono (by simp)
-
 /-- Partial-domain test `R` over a fast codec can be enforced on arbitrary strings. -/
 theorem Fast.test_exists (h : c.Fast w k) {R : α → Prop} (g : Test w c.src l R) :
     Test w (coords c.idx) (k+l+1) (fun u => ∃ a, c.val a = u ∧ R a) := by
@@ -413,17 +406,11 @@ theorem fast_bool : bool.Fast w 1 where
 /-! ### Repacking -/
 
 @[simp] theorem len_restrict (f : β → α) (hf) : (c.restrict f hf).len = c.len := rfl
-@[simp] theorem len_equiv (e : β ≃ α) : (c.equiv e).len = c.len := rfl
-@[simp] theorem len_subtype (p : α → Prop) : (c.subtype p).len = c.len := rfl
-
 theorem easy_restrict_iff {f : β → α} {hf} {z : σ → β} :
     (c.restrict f hf).Easy w S k z ↔ c.Easy w S k (fun s => f (z s)) := Iff.rfl
 
 theorem easy_equiv_iff {e : β ≃ α} {z : σ → β} :
     (c.equiv e).Easy w S k z ↔ c.Easy w S k (fun s => e (z s)) := Iff.rfl
-
-theorem Easy.val {p : α → Prop} {z : σ → {a // p a}} (h : (c.subtype p).Easy w S k z) :
-    c.Easy w S k (fun s => (z s).val) := h
 
 theorem Fast.restrict (h : c.Fast w k) {f : β → α} {hf : Function.Injective f}
     (g : Test w c.src l (fun x => x ∈ Set.range f)) :
@@ -440,11 +427,6 @@ theorem Fast.equiv (h : c.Fast w k) (e : β ≃ α) : (c.equiv e).Fast w k where
       obtain ⟨b,rfl⟩ := e.surjective a
       exact ⟨b,ha⟩,
       fun ⟨b,hb⟩ => ⟨e b,hb⟩⟩)
-
-theorem Fast.subtype (h : c.Fast w k) {p : α → Prop} (g : Test w c.src l p) :
-    (c.subtype p).Fast w (k+l+1) :=
-  h.restrict (g.congr (fun a => ⟨fun ha => ⟨⟨a,ha⟩,rfl⟩,
-    by rintro ⟨b,rfl⟩; exact b.property⟩))
 
 /-! ### Product -/
 
@@ -633,7 +615,5 @@ theorem Fast.sum (h : c.Fast w k) (g : d.Fast w l) :
   · exact iff_of_false (by intro h'; cases h') (by rintro ⟨(_|_),he⟩ <;> cases he)
 
 end Codec
-
-/-! ### Array indexing on derived values -/
 
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal
